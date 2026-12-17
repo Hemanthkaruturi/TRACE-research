@@ -1,0 +1,42 @@
+---
+id: 002-retrieval-benchmark-scale
+spec: spec.md
+spec_version: 61286ccd2971f34f8d2a1d3201ee5308a2d00788bf5252317de05c145e56c303
+created: 2026-12-17
+---
+
+# Plan: Context retrieval benchmark at scale
+
+## 1. Approach
+- Import the pilot split as a manifest and join it by question ID to the pinned question Parquet. Derive the reference teacher panel deterministically by question category and evidence count. Stream the pinned document Parquet to verify all labeled IDs and retain those documents in the nested tiers. Use the same tokenizer for corpus sizes across encoders. Save the partition and keep unseen questions out of laptop scoring. (FR-1, FR-2, FR-3)
+- Profile the existing cross-encoder on BM25-derived development candidate lists. Reuse its pinned graph and tokenizer. Time literal tokenization, per-batch padding and tensor creation, and inference. Compare original batching and cap with length sorting, different intra-op threads, and shorter input limits. Retain source IDs and identical candidates through profiling. Use the same source units for BM25 and the licensed BGE, IBM Granite, and Qwen dense comparisons. (FR-3, FR-5)
+- Build separate routing representations keyed to source units. Use extracted fields, gists from a pinned small model, and revisioned alias mappings. Preserve the unit index, cluster the card representations, and fuse permitted card promotions with flat candidates. Train promotion exclusively on exposed labels. Keep source evidence separate from generated text. (FR-4, NFR-1, NFR-2)
+- Use versioned text, email, and PDF fixtures with exact reference strings. Evaluate dates against body-visible and record annotations. Use local GLiNER2 and a separately labeled alias set. Generate OrgForge diagnostic questions from structured events and verify their source IDs against the released corpus. Publish templates and identify generated evidence labels separately from the official questions. (FR-6)
+- Run the teacher from a self-managed loopback endpoint on its GPU host. Use a pinned checkpoint, recorded runtime configuration, and fixed candidate panel exported from the CPU run. The teacher returns source IDs from that candidate packet. Score its results with the same panel and retain invalid output counts. Do not use the teacher outputs for holdout tuning. (FR-7, NFR-1, NFR-2)
+- Calculate seeded percentile bootstrap intervals from per-query observations. Pair the observations by query ID before computing differences. Record a clean code commit, model provenance, process CPU time, elapsed time, peak memory, and rate card with the run. (FR-8)
+
+## 2. Affected modules and files
+| Role | Location | Responsibility |
+| --- | --- | --- |
+| Wiring and entry point | `app.py`, `main.py`, `entrypoints/cli/pilot.py` | Dispatch phases and assemble benchmark adapters. (FR-1) |
+| Config | `config/scale_sources.py` | Pin model releases, seed, and input settings. (FR-2, FR-5, FR-8) |
+| Core | `core/retrieval/scale.py`, `core/retrieval/annotations.py` | Partition, sample, audit, score, and derive diagnostic labels. (FR-2, FR-3, FR-4, FR-6, FR-8) |
+| Search and corpus connectors | `connectors/search/`, `connectors/corpus/` | ONNX profiling, embedding, ranking, parsing, and licensed input handling. (FR-3, FR-4, FR-5, FR-6) |
+| Local model connector | `connectors/llm/` | Self-managed loopback gist and teacher calls. (FR-4, FR-7) |
+| Result connector | `connectors/results/scale_report.py` | Versioned manifests, reports, evidence audit, and comparison rows. (FR-1, FR-8) |
+| Tests and workflow | `tests/`, `ARCHITECTURE.md`, `AGENTS.md`, `CODEMAP.md`, `uv.lock` | Lock and verify the environment, document commands, and support deterministic fixtures. (FR-1, FR-8) |
+
+## 3. Data model and migrations
+Record source and occurrence IDs, original evidence offsets, version hash, cohort and category, per-query scores, latency samples, and candidate provenance. Store cards and evidence units as separate records. Store model evidence and source snapshots by revision, with distinct output directories behind each phase. No data migration is required. (FR-1, FR-2, FR-4, FR-8)
+
+## 4. Interfaces and contracts
+The scale CLI accepts a phase, a pilot split path, and a fresh output path. The reference CPU phase writes a teacher panel with query IDs and cited candidate evidence. The offline teacher phase reads that file from the supplied GPU host with a loopback model endpoint and records versioned annotations. The laptop phase runs without a teacher endpoint. (FR-1, FR-7)
+
+## 5. Failure modes and edge cases
+Reject overlap, unknown cohort IDs, unmatched model revisions, and unbound source hashes early. Keep gold-unlabeled and lost-source counts distinct. Write phase-level checkpoints and use temporary files for replacements. Exit with an actionable diagnostic when the reference configuration is unavailable. Emit blocked cells rather than successful zero measurements. (FR-1, FR-2, FR-4, FR-5, FR-7)
+
+## 6. Test strategy
+Use pytest with small licensed fixtures for provenance, disjoint membership, date extraction, alias resolution, padding equivalence, and paired resampling. Run the pinned corpus and CPU profiles on the laptop. Use separate real-host acceptance checks for reference performance and the teacher comparison. (FR-1–FR-8)
+
+## 7. Rollout and rollback
+Create local commits for the baseline and scored follow-up code and record both revisions. Install with `uv sync --locked`. Run the laptop command in spec §8. On the supplied CPU use `uv run python app.py --benchmark scale --phase reference --pilot-splits runs/pilot/splits.json --output runs/scale-reference`. On the supplied GPU use `uv run python app.py --benchmark scale --phase teacher --panel runs/scale-reference/teacher-panel.jsonl --output runs/scale-teacher` with the verified model listening locally. Copy the pinned pilot split and teacher panel to the respective supplied hosts. Run all phases into fresh directories. (FR-1, FR-7, FR-8)

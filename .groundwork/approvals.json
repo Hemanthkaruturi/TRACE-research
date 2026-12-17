@@ -1,0 +1,42 @@
+{
+  "DECISIONS/RFC-0001-cpu-retrieval-pilot.md": {
+    "hash": "86ee889e343486d92cfb26200c9fb261361b00341e3f141b619f7ecb42f4998a",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-17T09:57:55+0000"
+      }
+    ],
+    "changes": 0
+  },
+  "specs/001-cpu-retrieval-pilot/spec.md": {
+    "hash": "9ce9f69ec967180c3bd12b02f9bb33030f5584427b60b0efe21c54789cd3fd25",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-17T09:59:35+0000"
+      }
+    ],
+    "changes": 0
+  },
+  "DECISIONS/RFC-0002-retrieval-benchmark-scale.md": {
+    "hash": "243b5763b5f88e1239ad5667dfe51eca5ffda93bc0979a91a9926be812eaeb5c",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-17T10:53:15+0000"
+      }
+    ],
+    "changes": 0
+  },
+  "specs/002-retrieval-benchmark-scale/spec.md": {
+    "hash": "61286ccd2971f34f8d2a1d3201ee5308a2d00788bf5252317de05c145e56c303",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-17T10:57:13+0000"
+      }
+    ],
+    "changes": 0
+  }
+}

@@ -1,0 +1,15 @@
+{"ts": "2026-12-17T09:54:34+0000", "event": "created", "ref": "RFC-0001-cpu-retrieval-pilot", "by": "karuturihemanth@gmail.com"}
+{"ts": "2026-12-17T09:57:01+0000", "event": "requested", "ref": "RFC-0001-cpu-retrieval-pilot", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"], "text": "Requested in chat with the research plan PDF"}
+{"ts": "2026-12-17T09:57:02+0000", "event": "owner", "ref": "RFC-0001-cpu-retrieval-pilot", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"]}
+{"ts": "2026-12-17T09:58:11+0000", "event": "created", "ref": "001-cpu-retrieval-pilot", "by": "karuturihemanth@gmail.com"}
+{"ts": "2026-12-17T09:59:07+0000", "event": "requested", "ref": "001-cpu-retrieval-pilot", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"], "text": "From the approved CPU-only pilot proposal"}
+{"ts": "2026-12-17T09:59:07+0000", "event": "owner", "ref": "001-cpu-retrieval-pilot", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"]}
+{"ts": "2026-12-17T10:29:53+0000", "event": "implemented", "ref": "001-cpu-retrieval-pilot", "by": "karuturihemanth@gmail.com", "via": "codex", "text": "Completed the CPU pilot, source audit, and report"}
+{"ts": "2026-12-17T10:29:53+0000", "event": "support", "ref": "001-cpu-retrieval-pilot", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"], "text": "Pilot owner and first contact for scope and benchmark decisions"}
+{"ts": "2026-12-17T10:30:06+0000", "event": "handover", "ref": "001-cpu-retrieval-pilot", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"]}
+{"ts": "2026-12-17T10:51:55+0000", "event": "created", "ref": "RFC-0002-retrieval-benchmark-scale", "by": "karuturihemanth@gmail.com"}
+{"ts": "2026-12-17T10:52:41+0000", "event": "requested", "ref": "RFC-0002-retrieval-benchmark-scale", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"], "text": "Requested in feedback on the CPU pilot and confirmed laptop-first extension"}
+{"ts": "2026-12-17T10:52:41+0000", "event": "owner", "ref": "RFC-0002-retrieval-benchmark-scale", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"]}
+{"ts": "2026-12-17T10:53:49+0000", "event": "created", "ref": "002-retrieval-benchmark-scale", "by": "karuturihemanth@gmail.com"}
+{"ts": "2026-12-17T10:54:54+0000", "event": "requested", "ref": "002-retrieval-benchmark-scale", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"], "text": "From the approved scale benchmark proposal"}
+{"ts": "2026-12-17T10:54:54+0000", "event": "owner", "ref": "002-retrieval-benchmark-scale", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"]}

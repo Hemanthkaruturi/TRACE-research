@@ -1,0 +1,73 @@
+---
+id: RFC-0002
+title: Context retrieval benchmark at scale
+status: approved
+classification: internal
+signoffs_required: 1
+approvers: [Hemanth]
+requested_by: Hemanth
+request_source: Feedback on the CPU-only retrieval pilot and follow-up scope confirmation
+owner: Hemanth
+supersedes: []
+related_rfcs: [RFC-0001]
+author: karuturihemanth@gmail.com
+created: 2026-12-17
+approved_by: [karuturihemanth@gmail.com]
+---
+
+# RFC-0002 — Context retrieval benchmark at scale
+
+## 1. Summary
+Extend the laptop pilot with a comparison of BM25 and a small-model routing-card hierarchy at 10M tokens, 20M tokens, and full EnterpriseRAG-Bench scale. Start diagnostics on the laptop. Use reference hosts supplied by Hemanth for final performance measurements and the teacher reference.
+
+## 2. The need
+**User scenario:** Hemanth needs to decide whether the hierarchy merits further development. The pilot measured a clustering baseline and found strong BM25 recall at smaller tiers. It measured BM25 alone on the 10M-token tier.
+
+**Done means:** Matched results show where the routing-card hierarchy and individual components improve or degrade retrieval quality, latency, and cost. The report includes uncertainty and a recommendation grounded in the larger-scale comparisons.
+
+## 3. Interview record
+| # | Question | Answer | Effect |
+| --- | --- | --- | --- |
+| 1 | Where should the follow-up run? | Begin on the laptop. Use supplied reference CPU and GPU hosts for the final comparison and teacher run. | Confirmed |
+| 2 | How should it relate to the pilot? | Extend the pilot. Preserve its artifacts and use them for comparison. | Confirmed |
+
+### Read-back
+- **Confirmed:** Hemanth requested a matched scale comparison, stronger licensed embeddings, reranker profiling, additive routing cards with LambdaMART navigation, a teacher reference, larger OrgForge coverage, confidence intervals, and Git revision tracking.
+- **Tensions:** The laptop has no GPU. The reference results depend on access to the supplied hosts.
+- **Open decisions:** None for the laptop phase. Host access and capacity are prerequisites for the reference phase.
+- **Docs to update after approval:** Update the architecture and run commands when the follow-up benchmark is implemented.
+
+## 4. Proposal
+- Account for all 500 EnterpriseRAG-Bench questions. Keep the 100 questions used in the pilot available for development and historical comparison. Use the 400 previously unused questions as the primary holdout. Split results by question type and evidence count, and describe the questions without document labels separately.
+- At 10M, 20M and the full corpus, compare BM25, dense retrieval, hybrid retrieval, reranking, the original clustering baseline, and the routing-card hierarchy. Compare on matched questions, citation rules, and budgets. Keep the original evidence units searchable when adding cards that contain fields, gists, and resolved entities. Compare heuristic and LambdaMART navigation and measure ablations that remove cards, gists, or entity resolution.
+- Compare stronger licensed embeddings with the original dense model. Investigate Granite and Qwen3-Embedding-0.6B. Profile the reranker on fixed candidate sets, separating tokenization, padding, and inference time. Re-measure top-50 latency and ranking quality before making a retention decision.
+- Test parsing on raw files. Evaluate date extraction and GLiNER2 against usable field annotations and test entity resolution with labeled aliases beyond capitalization. Generate several hundred OrgForge questions with independently checkable evidence labels. Report the denominator and bootstrap confidence intervals, including paired intervals for differences between methods.
+- Run an offline teacher on a fixed, stratified panel of held-out questions using a supplied GPU. Verify the selected checkpoint, license and GPU capacity before use. Test Qwen3.5-35B-A3B as a candidate. Record Git commits, exact model and dataset revisions, hardware, and resource use for every benchmark stage.
+
+## 5. Alternatives considered
+- Extending the small-tier comparison would resolve implementation questions while leaving scale and the intended hierarchy unevaluated.
+- Waiting for reference hosts before starting would delay diagnostics that the laptop can run.
+- Starting an independent benchmark would lose direct continuity with the pilot's citations, baselines, and artifacts.
+
+## 6. Risks and objections
+- The pilot scored 74 labeled test questions, including 14 with multiple labeled documents. The release contains 470 with document labels. The original 100-question sample has been seen, so the follow-up needs a fresh holdout.
+- The pilot's date regex matched 2 of 200 metadata dates. Recognizing dates within timestamps raised that to 8 in the same sample. Date coverage and extraction quality need separate measures.
+- The reranker already batches pairs. The recorded latency alone does not identify the bottleneck. Keep score-preserving changes and quality-changing settings separate during profiling.
+- At full scale, encoding and indexing can exceed the laptop's practical capacity. Record reference host resources and distinguish laptop measurements from reference-host measurements.
+- Keep HERB out of the follow-up pending counsel's assessment of the intended use. IBM explicitly lists the original Granite embedding family under Apache 2.0. Review this publisher evidence against the exact model revision before admitting Granite. [Creative Commons guidance](https://creativecommons.org/faq/#does-my-use-violate-the-noncommercial-clause-of-the-licenses) · [IBM Granite Embedding release documentation](https://github.com/ibm-granite/granite-embedding-models/blob/main/README_r1.md)
+
+## 7. Impact
+**Repos touched:** `memondemand`. This extends the CPU-only retrieval pilot in `specs/001-cpu-retrieval-pilot`. The pilot artifacts remain the baseline record.
+
+**Constitution check:** The laptop phase uses local CPU inference. Final retrieval serving is measured on a reference CPU. The follow-up teacher is an offline reference on supplied, self-managed GPU hardware. All model revisions must meet the license guardrail. Every returned evidence unit carries source ID, span and version hash, with citation and permission checks repeated at scale.
+
+**Cost / performance / security notes:** Report observed runtime, memory, index size, and the cost method. Use only supplied reference hosts. Paid provisioning requires separate authorization. Run the teacher and other model stages through locally controlled inference.
+
+## 8. Cross-repo contract (only if classification is `api`)
+N/A, internal.
+
+## 9. Out of scope
+Production deployment, hosted model inference, paid hardware procurement, and HERB use without a favorable licensing review.
+
+## 10. Open questions
+_None for starting the laptop phase. Reference host access is required before its measurements can run._

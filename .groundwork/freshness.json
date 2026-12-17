@@ -1,0 +1,56 @@
+{
+  "AGENTS.md": {
+    "at": "2026-12-17T10:17:29+0000",
+    "by": "karuturihemanth@gmail.com",
+    "epoch": 1797502649,
+    "hash": "da75b782febcac5c",
+    "snapshot": {
+      "signals": {
+        "pyproject.toml": "096e8f9f76d0e72a"
+      }
+    }
+  },
+  "ARCHITECTURE.md": {
+    "at": "2026-12-17T10:54:55+0000",
+    "by": "karuturihemanth@gmail.com",
+    "epoch": 1797504895,
+    "hash": "85648315c12fd911",
+    "snapshot": {
+      "layout": {
+        "mode": "\"standard\"",
+        "profile": "\"cli\"",
+        "root": "\".\""
+      },
+      "rfcs": [
+        "RFC-0001-cpu-retrieval-pilot",
+        "RFC-0002-retrieval-benchmark-scale"
+      ],
+      "signals": {
+        "pyproject.toml": "096e8f9f76d0e72a"
+      },
+      "toplevel": [
+        "config",
+        "connectors",
+        "core",
+        "entrypoints",
+        "prompts",
+        "runs",
+        "tests"
+      ]
+    }
+  },
+  "CONSTITUTION.md": {
+    "at": "2026-12-17T09:57:28+0000",
+    "by": "karuturihemanth@gmail.com",
+    "epoch": 1797501448,
+    "hash": "cc588eb0e75bd2a0",
+    "snapshot": {}
+  },
+  "PROJECT.md": {
+    "at": "2026-12-17T09:57:28+0000",
+    "by": "karuturihemanth@gmail.com",
+    "epoch": 1797501448,
+    "hash": "5b23cc56f6caafa6",
+    "snapshot": {}
+  }
+}

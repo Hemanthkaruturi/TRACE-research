@@ -1,0 +1,1 @@
+- 2026-12-17 09:57 (karuturihemanth@gmail.com): Awaiting Hemanth’s approval of the CPU-only retrieval pilot RFC. Foundation docs and Python development environment are ready. No dataset or model weights downloaded and no benchmark run. After approval, write the spec, plan, tasks and evals for the approved scope.
