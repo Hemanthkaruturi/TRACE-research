@@ -17,7 +17,7 @@ from connectors.llm.local import LocalChat
 from connectors.results.scale_report import write_json, write_jsonl
 from connectors.search.scale_models import GLiNER, ProfileReranker, ProfileSettings, ScaleEncoder
 from connectors.search.scale_reference import ReferenceModels, ReferenceSearch, Tier
-from core.retrieval.corpus import stable_order
+from core.retrieval.corpus import Document, stable_order
 from core.retrieval.routing import RoutingCard
 from core.retrieval.scale import Cohort, drop_ambiguous, teacher_panel, without_sources
 
@@ -97,31 +97,10 @@ def reference_cpu(
         required = frozenset(
             key for question in cohort.exposed + cohort.holdout for key in question.gold
         )
-        gold = [doc for doc in complete if doc.id in required]
-        rest = sorted(
-            (doc for doc in complete if doc.id not in required),
-            key=lambda doc: stable_order(SEED, doc.id),
-        )
-        ordered = gold + rest
-        tiers = []
-        count = 0
-        goal = iter(SCALE_TARGETS)
-        threshold = next(goal, None)
-        for left in range(0, len(ordered), 128):
-            batch = raw.encode_batch(
-                [doc.text for doc in ordered[left : left + 128]], add_special_tokens=False
-            )
-            for i, encoding in enumerate(batch, left + 1):
-                count += len(encoding.ids)
-                if threshold is not None and count >= threshold and i >= len(gold):
-                    tiers.append(Tier(f"{threshold // 1_000_000}M", count, ordered[:i]))
-                    threshold = next(goal, None)
-            if threshold is None and not include_full:
-                break
-        if threshold is not None:
-            raise ValueError(f"The full pinned corpus did not reach {threshold:,} tokens")
-        if include_full:
-            tiers.append(Tier("full", count, ordered))
+        tiers = _tiers(complete, required, raw, include_full)
+        # Only the tier documents are needed from here; the rest of the corpus would crowd
+        # the gist model out of memory on the laptop.
+        del complete
         write_json(
             directory / "tiers.json",
             {
@@ -182,3 +161,34 @@ def reference_cpu(
         payload["teacher_panel_rows"] = len(panel_output)
     finally:
         chat.close()
+
+
+def _tiers(
+    complete: list[Document], required: frozenset[str], raw: Tokenizer, include_full: bool
+) -> list[Tier]:
+    gold = [doc for doc in complete if doc.id in required]
+    rest = sorted(
+        (doc for doc in complete if doc.id not in required),
+        key=lambda doc: stable_order(SEED, doc.id),
+    )
+    ordered = gold + rest
+    tiers = []
+    count = 0
+    goal = iter(SCALE_TARGETS)
+    threshold = next(goal, None)
+    for left in range(0, len(ordered), 128):
+        batch = raw.encode_batch(
+            [doc.text for doc in ordered[left : left + 128]], add_special_tokens=False
+        )
+        for i, encoding in enumerate(batch, left + 1):
+            count += len(encoding.ids)
+            if threshold is not None and count >= threshold and i >= len(gold):
+                tiers.append(Tier(f"{threshold // 1_000_000}M", count, ordered[:i]))
+                threshold = next(goal, None)
+        if threshold is None and not include_full:
+            break
+    if threshold is not None:
+        raise ValueError(f"The full pinned corpus did not reach {threshold:,} tokens")
+    if include_full:
+        tiers.append(Tier("full", count, ordered))
+    return tiers
