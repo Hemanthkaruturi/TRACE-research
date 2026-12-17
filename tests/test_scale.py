@@ -11,7 +11,15 @@ from connectors.llm.teacher_run import run_hosted_panel, run_panel
 from core.retrieval.annotations import alias_matches, orgforge_questions, parse_dates
 from core.retrieval.corpus import Document, Question, make_tiers, unitize
 from core.retrieval.routing import RoutingCard, card_aliases, evidence_by_source, promote_cards
-from core.retrieval.scale import cohort_summary, evaluate, interval, partition, teacher_panel
+from core.retrieval.scale import (
+    cohort_summary,
+    drop_ambiguous,
+    evaluate,
+    interval,
+    partition,
+    teacher_panel,
+    without_sources,
+)
 from core.retrieval.scoring import Hit
 from core.retrieval.teacher import allowed_teacher_ids
 from tests.test_scoring import offsets
@@ -254,3 +262,19 @@ def test_openrouter_key_missing_fails_with_reason(
         openrouter_key(tmp_path / ".env")
     (tmp_path / ".env").write_text('OPENROUTER_API_KEY="from-file"\n')
     assert openrouter_key(tmp_path / ".env") == "from-file"
+
+
+def test_ambiguous_source_ids_are_dropped_with_their_questions() -> None:
+    docs = [
+        Document("a", "Page", "confluence", "one"),
+        Document("a", "Record", "hubspot", "two"),
+        Document("b", "Note", "jira", "three"),
+    ]
+    kept, ambiguous = drop_ambiguous(docs)
+    assert [doc.id for doc in kept] == ["b"]
+    assert ambiguous == {"a"}
+    questions = [
+        Question("q1", "?", "simple", frozenset({"a", "b"})),
+        Question("q2", "?", "simple", frozenset({"b"})),
+    ]
+    assert [q.id for q in without_sources(questions, ambiguous)] == ["q2"]

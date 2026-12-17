@@ -21,6 +21,20 @@ class Cohort:
     holdout: list[Question]
 
 
+def drop_ambiguous(docs: Sequence[Document]) -> tuple[list[Document], frozenset[str]]:
+    """Remove every document whose source ID the release assigns to more than one document.
+
+    A citation to such an ID cannot be resolved to one source, so neither copy is kept.
+    """
+    counts = Counter(doc.id for doc in docs)
+    ambiguous = frozenset(key for key, total in counts.items() if total > 1)
+    return [doc for doc in docs if doc.id not in ambiguous], ambiguous
+
+
+def without_sources(questions: Sequence[Question], ids: frozenset[str]) -> list[Question]:
+    return [question for question in questions if not question.gold & ids]
+
+
 def partition(questions: Sequence[Question], exposed_ids: Sequence[str]) -> Cohort:
     known = {question.id for question in questions}
     exposed = set(exposed_ids)

@@ -19,7 +19,7 @@ from connectors.search.scale_models import GLiNER, ProfileReranker, ProfileSetti
 from connectors.search.scale_reference import ReferenceModels, ReferenceSearch, Tier
 from core.retrieval.corpus import stable_order
 from core.retrieval.routing import RoutingCard
-from core.retrieval.scale import Cohort, teacher_panel
+from core.retrieval.scale import Cohort, drop_ambiguous, teacher_panel, without_sources
 
 LOG = logging.getLogger(__name__)
 
@@ -85,9 +85,15 @@ def reference_cpu(
     panel_output: list[dict[str, object]] = []
     payload["comparisons"] = all_results
     try:
-        complete = list(documents(document_path))
-        if len({doc.id for doc in complete}) != len(complete):
-            raise ValueError("The full corpus contains duplicate source IDs")
+        complete, ambiguous = drop_ambiguous(list(documents(document_path)))
+        # The panel was preregistered on the full holdout; derive it before excluding questions.
+        panel = without_sources(teacher_panel(cohort.holdout, SEED + 4, 40), ambiguous)
+        excluded = [q.id for q in cohort.exposed + cohort.holdout if q.gold & ambiguous]
+        cohort = Cohort(
+            without_sources(cohort.exposed, ambiguous), without_sources(cohort.holdout, ambiguous)
+        )
+        payload["ambiguous_source_ids"] = sorted(ambiguous)
+        payload["questions_excluded_for_ambiguous_evidence"] = excluded
         required = frozenset(
             key for question in cohort.exposed + cohort.holdout for key in question.gold
         )
@@ -123,7 +129,6 @@ def reference_cpu(
                 for tier in tiers
             },
         )
-        panel = teacher_panel(cohort.holdout, SEED + 4, 40)
         with (directory / "routing-cards.jsonl").open("a") as card_out:
 
             def checkpoint(_name: str, card: RoutingCard) -> None:
