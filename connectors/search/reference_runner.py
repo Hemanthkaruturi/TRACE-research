@@ -33,6 +33,7 @@ def reference_cpu(
     diagnostic_results: Path,
     embedding: str,
     include_full: bool,
+    gist_workers: int,
     payload: dict[str, object],
     publish: Callable[[str], None],
 ) -> None:
@@ -76,9 +77,13 @@ def reference_cpu(
         chat = LocalChat(gist_port, fetch(GIST, GIST.assets[0], cache))
     except ValueError as error:
         raise ValueError(f"Reference gist endpoint verification failed: {error}") from error
-    payload["gist_runtime"] = {"build": chat.runtime, "sha256": chat.weights_sha256}
+    payload["gist_runtime"] = {
+        "build": chat.runtime,
+        "sha256": chat.weights_sha256,
+        "parallel_requests": gist_workers,
+    }
     encoder_set = ReferenceModels(
-        {"bge-micro": original, embedding: stronger}, reranker, settings, gliner, chat
+        {"bge-micro": original, embedding: stronger}, reranker, settings, gliner, chat, gist_workers
     )
     all_results: list[dict[str, object]] = []
     all_examples: list[dict[str, object]] = []

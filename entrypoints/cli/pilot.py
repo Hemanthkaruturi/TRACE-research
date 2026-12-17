@@ -18,6 +18,7 @@ class ScaleOptions:
     embedding: str
     teacher: str
     skip_full: bool
+    gist_parallel: int
 
 
 def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> int:
@@ -38,7 +39,12 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
     parser.add_argument(
         "--skip-full", action="store_true", help="Stop the reference tiers after 20M tokens"
     )
+    parser.add_argument(
+        "--gist-parallel", type=int, default=1, help="Concurrent requests to the gist server"
+    )
     args = parser.parse_args()
+    if args.gist_parallel < 1:
+        parser.error("--gist-parallel must be at least 1")
     directory: Path = args.output
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     try:
@@ -56,6 +62,7 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
                     args.embedding,
                     args.teacher,
                     args.skip_full,
+                    args.gist_parallel,
                 )
             )
         return run(directory)

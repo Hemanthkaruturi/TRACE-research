@@ -1,5 +1,6 @@
 import logging
 from collections.abc import Callable, Iterator, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter, process_time
@@ -66,6 +67,14 @@ class ReferenceModels:
     rerank_settings: ProfileSettings
     fields: GLiNER
     gist: LocalChat
+    gist_workers: int
+
+
+_GIST_CHUNK = 256
+
+
+def _card_text(doc: Document) -> str:
+    return doc.title + "\n" + doc.text
 
 
 @dataclass(frozen=True)
@@ -95,42 +104,50 @@ class ReferenceSearch:
         self.cards: dict[tuple[str, str], RoutingCard] = {}
         self.card_costs: dict[tuple[str, str], IndexBuild] = {}
 
-    def _cards(
+    def routing_cards(
         self, docs: Sequence[Document], grouped: dict[str, list[int]]
     ) -> tuple[list[RoutingCard], IndexBuild]:
-        cards = []
+        pending = [
+            doc for doc in docs if doc.id in grouped and (doc.id, doc.version) not in self.cards
+        ]
+        for left in range(0, len(pending), _GIST_CHUNK):
+            self._build_cards(pending[left : left + _GIST_CHUNK])
+        cards = [self.cards[(doc.id, doc.version)] for doc in docs if doc.id in grouped]
         build = IndexBuild(0, 0, 0)
-        for doc in docs:
-            if doc.id not in grouped:
-                continue
-            key = (doc.id, doc.version)
-            if key not in self.cards:
-                start, cpu = perf_counter(), process_time()
-                text = doc.title + "\n" + doc.text
-                fields = self.models.fields.extract(text)
-                metadata = (
-                    doc.source,
-                    *sorted(parse_dates(text[:3500])),
-                    *(item.text for item in fields if item.label in {"date", "project"}),
-                )
-                gist = self.models.gist.gist(text)
-                self.cards[key] = RoutingCard(
-                    doc.id,
-                    doc.version,
-                    doc.title,
-                    metadata,
-                    gist,
-                    tuple(
-                        sorted(
-                            {field.text for field in fields if field.label in {"person", "company"}}
-                        )
-                    ),
-                )
-                self.checkpoint("cards", self.cards[key])
-                self.card_costs[key] = IndexBuild(perf_counter() - start, process_time() - cpu, 0)
-            cards.append(self.cards[key])
-            build += self.card_costs[key]
+        for card in cards:
+            build += self.card_costs[(card.source_id, card.version)]
         return cards, build
+
+    def _build_cards(self, chunk: Sequence[Document]) -> None:
+        started = perf_counter()
+        with ThreadPoolExecutor(self.models.gist_workers) as pool:
+            gists = list(pool.map(lambda doc: self.models.gist.gist(_card_text(doc)), chunk))
+        # Parallel gists have no per-card wall time; each card carries an equal share.
+        gist_share = (perf_counter() - started) / len(chunk)
+        for doc, gist in zip(chunk, gists, strict=True):
+            start, cpu = perf_counter(), process_time()
+            text = _card_text(doc)
+            fields = self.models.fields.extract(text)
+            metadata = (
+                doc.source,
+                *sorted(parse_dates(text[:3500])),
+                *(item.text for item in fields if item.label in {"date", "project"}),
+            )
+            key = (doc.id, doc.version)
+            self.cards[key] = RoutingCard(
+                doc.id,
+                doc.version,
+                doc.title,
+                metadata,
+                gist,
+                tuple(
+                    sorted({field.text for field in fields if field.label in {"person", "company"}})
+                ),
+            )
+            self.checkpoint("cards", self.cards[key])
+            self.card_costs[key] = IndexBuild(
+                perf_counter() - start + gist_share, process_time() - cpu, 0
+            )
 
     def measure_tier(
         self, tier: Tier, cohort: Cohort, folder: Path, panel_ids: frozenset[str]
@@ -235,7 +252,7 @@ class ReferenceSearch:
         measured = evaluate(cohort.holdout, units, sources, cross.rank, panel_ids)
         yield result(cross, measured), measured
 
-        cards, build_cards = self._cards(tier.docs, grouped)
+        cards, build_cards = self.routing_cards(tier.docs, grouped)
         aliases = card_aliases(cards)
         trained = None
         for name, gist, entities in (

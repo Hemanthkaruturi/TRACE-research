@@ -249,6 +249,7 @@ def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
                     options.diagnostic_results,
                     options.embedding,
                     not options.skip_full,
+                    options.gist_parallel,
                     run.payload,
                     run.publish,
                 )

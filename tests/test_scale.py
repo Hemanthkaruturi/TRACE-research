@@ -1,6 +1,8 @@
 import json
 import socket
+import threading
 from pathlib import Path
+from typing import Any, cast
 
 import httpx
 import pytest
@@ -8,6 +10,8 @@ import pytest
 from config.teachers import TEACHERS, openrouter_key
 from connectors.corpus.raw_files import raw_fixtures
 from connectors.llm.teacher_run import run_hosted_panel, run_panel
+from connectors.search.scale_models import Entity
+from connectors.search.scale_reference import ReferenceModels, ReferenceSearch
 from core.retrieval.annotations import alias_matches, orgforge_questions, parse_dates
 from core.retrieval.corpus import Document, Question, make_tiers, unitize
 from core.retrieval.routing import RoutingCard, card_aliases, evidence_by_source, promote_cards
@@ -278,3 +282,42 @@ def test_ambiguous_source_ids_are_dropped_with_their_questions() -> None:
         Question("q2", "?", "simple", frozenset({"b"})),
     ]
     assert [q.id for q in without_sources(questions, ambiguous)] == ["q2"]
+
+
+class _ParallelGist:
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.active = self.peak = 0
+        self.seen: list[str] = []
+
+    def gist(self, text: str) -> str:
+        with self.lock:
+            self.active += 1
+            self.peak = max(self.peak, self.active)
+            self.seen.append(text)
+        threading.Event().wait(0.002)
+        with self.lock:
+            self.active -= 1
+        return "gist of " + text.split("\n")[0]
+
+
+class _Fields:
+    def extract(self, text: str) -> list[Entity]:
+        return [Entity("person", "Ada", 0, 3)]
+
+
+def test_routing_cards_gist_in_parallel_and_keep_document_order() -> None:
+    gist = _ParallelGist()
+    models = ReferenceModels(
+        {}, cast("Any", None), cast("Any", None), cast("Any", _Fields()), cast("Any", gist), 4
+    )
+    search = ReferenceSearch(models, lambda text: [], lambda _name, _card: None)
+    docs = [Document(f"d{index}", f"T{index}", "jira", "body") for index in range(300)]
+    grouped = {doc.id: [0] for doc in docs if doc.id != "d7"}
+    cards, build = search.routing_cards(docs, grouped)
+    assert [card.source_id for card in cards] == [doc.id for doc in docs if doc.id != "d7"]
+    assert cards[0].gist == "gist of T0" and cards[0].entities == ("Ada",)
+    assert len(gist.seen) == 299 and gist.peak > 1
+    assert build.elapsed > 0
+    again, _ = search.routing_cards(docs[:10], grouped)
+    assert len(gist.seen) == 299 and again == cards[:9]
