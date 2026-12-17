@@ -50,6 +50,7 @@ from core.retrieval.corpus import (
 from core.retrieval.scoring import Hit, reciprocal_rank
 from core.retrieval.stages import access_check, annotation_proxies, stage_status
 from entrypoints.cli.pilot import main
+from main import run_scale
 
 LOG = logging.getLogger(__name__)
 CACHE = Path(".pilot-cache")
@@ -380,4 +381,4 @@ def run(directory: Path) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(run))
+    raise SystemExit(main(run, lambda options: run_scale(options, _git_head())))

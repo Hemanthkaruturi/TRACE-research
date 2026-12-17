@@ -1,0 +1,240 @@
+from collections import Counter, defaultdict
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
+from statistics import fmean
+from time import perf_counter, process_time
+from typing import Literal
+
+import numpy as np
+from numpy.typing import NDArray
+
+from core.retrieval.benchmark import IndexBuild, Ranker, percentile95, serving_cost
+from core.retrieval.corpus import Document, Question, Unit, stable_order
+from core.retrieval.scoring import Hit, ndcg, pack, rank_documents, recall
+
+type Statistic = Literal["mean", "p95"]
+
+
+@dataclass(frozen=True)
+class Cohort:
+    exposed: list[Question]
+    holdout: list[Question]
+
+
+def partition(questions: Sequence[Question], exposed_ids: Sequence[str]) -> Cohort:
+    known = {question.id for question in questions}
+    exposed = set(exposed_ids)
+    if len(known) != len(questions) or len(exposed) != len(exposed_ids):
+        raise ValueError("Duplicate question IDs in the corpus or pilot split")
+    if not exposed or exposed == known or not exposed <= known:
+        raise ValueError("The pilot split must identify a nonempty subset of the pinned questions")
+    return Cohort(
+        [question for question in questions if question.id in exposed],
+        [question for question in questions if question.id not in exposed],
+    )
+
+
+def question_group(question: Question) -> tuple[str, int]:
+    return question.category, min(len(question.gold), 2)
+
+
+def teacher_panel(questions: Sequence[Question], seed: int, limit: int) -> list[Question]:
+    groups: dict[tuple[str, int], list[Question]] = defaultdict(list)
+    for question in sorted(questions, key=lambda item: stable_order(seed, item.id)):
+        groups[question_group(question)].append(question)
+    panel: list[Question] = []
+    for rank in range(max((len(group) for group in groups.values()), default=0)):
+        panel.extend(groups[key][rank] for key in sorted(groups) if rank < len(groups[key]))
+        if len(panel) >= limit:
+            break
+    return panel[:limit]
+
+
+def cohort_summary(questions: Sequence[Question], available: frozenset[str]) -> dict[str, object]:
+    missing = set().union(*(question.gold - available for question in questions))
+    return {
+        "questions": len(questions),
+        "labeled": sum(bool(question.gold) for question in questions),
+        "unlabeled": sum(not question.gold for question in questions),
+        "categories": dict(sorted(Counter(question.category for question in questions).items())),
+        "document_counts": dict(
+            sorted(Counter(len(question.gold) for question in questions).items())
+        ),
+        "matched_document_ids": len({key for q in questions for key in q.gold if key in available}),
+        "unresolved_document_ids": sorted(missing),
+    }
+
+
+def _estimate(values: Sequence[float], statistic: Statistic) -> float:
+    return fmean(values) if statistic == "mean" else percentile95(values)
+
+
+def interval(
+    values: Mapping[str, float],
+    seed: int,
+    repeat: int = 1000,
+    statistic: Statistic = "mean",
+    paired: Mapping[str, float] | None = None,
+) -> dict[str, float | int | None]:
+    if paired is not None and set(paired) != set(values):
+        raise ValueError("Paired confidence intervals require identical question IDs")
+    if not values:
+        return {"n": 0, "value": None, "low": None, "high": None}
+    if repeat < 40:
+        raise ValueError("At least 40 bootstrap replicates are needed")
+    keys = sorted(values)
+    first = [values[key] for key in keys]
+    second = [paired[key] for key in keys] if paired is not None else None
+    picks = np.random.default_rng(seed).integers(0, len(keys), size=(repeat, len(keys)))
+    tail = (95 * len(keys) + 99) // 100 - 1
+
+    def sampled(series: list[float]) -> NDArray[np.float64]:
+        matrix = np.asarray(series, dtype=np.float64)[picks]
+        if statistic == "mean":
+            return matrix.mean(axis=1, dtype=np.float64)
+        return np.partition(matrix, tail, axis=1)[:, tail]
+
+    estimates = sampled(first)
+    if second is not None:
+        estimates -= sampled(second)
+    estimates.sort()
+    point = _estimate(first, statistic)
+    if second is not None:
+        point -= _estimate(second, statistic)
+    return {
+        "n": len(keys),
+        "value": point,
+        "low": float(estimates[int(0.025 * (repeat - 1))]),
+        "high": float(estimates[int(0.975 * (repeat - 1))]),
+    }
+
+
+def retrieval_quality(
+    question: Question, ranking: Sequence[Hit], units: Sequence[Unit]
+) -> dict[str, float]:
+    if not question.gold:
+        return {}
+    sources = rank_documents(ranking, units)
+    at_budget = rank_documents(pack(ranking, units, 8000), units)
+    return {
+        "recall20": recall(sources, question.gold, 20),
+        "recall50": recall(sources, question.gold, 50),
+        "recall100": recall(sources, question.gold, 100),
+        "recall8k": recall(at_budget, question.gold, len(at_budget)),
+        "ndcg10": ndcg(sources, question.gold, 10),
+        "precision10": len(question.gold.intersection(sources[:10])) / 10,
+    }
+
+
+@dataclass
+class ScaleMeasurements:
+    metrics: dict[str, dict[str, float]] = field(default_factory=dict)
+    examples: list[dict[str, object]] = field(default_factory=list)
+    audit: Counter[str] = field(default_factory=Counter)
+    candidates: dict[str, list[Hit]] = field(default_factory=dict)
+
+
+def evaluate(
+    questions: Sequence[Question],
+    units: Sequence[Unit],
+    docs: Mapping[str, Document],
+    rank: Ranker,
+    panel_ids: frozenset[str] = frozenset(),
+) -> ScaleMeasurements:
+    result = ScaleMeasurements()
+    groups = [group for group, _ in Counter(doc.source for doc in docs.values()).most_common(3)]
+    audited: set[int] = set()
+    for question in questions:
+        begin, cpu = perf_counter(), process_time()
+        hits = rank(question.text)
+        packed = pack(hits, units, 8000)
+        metrics = {
+            "wall_ms": (perf_counter() - begin) * 1000,
+            "cpu_s": process_time() - cpu,
+        }
+        metrics.update(retrieval_quality(question, hits, units))
+        result.metrics[question.id] = metrics
+        if question.id in panel_ids:
+            result.candidates[question.id] = packed
+        for hit in hits:
+            if hit.index in audited:
+                continue
+            audited.add(hit.index)
+            unit = units[hit.index]
+            result.audit["unique_unit_citations_checked"] += 1
+            result.audit["invalid_citations"] += not unit.resolves(docs[unit.source_id])
+        for group in groups:
+            visible = [hit for hit in hits if docs[units[hit.index].source_id].source == group]
+            returned = pack(visible, units, 8000)
+            result.audit["query_personas"] += 1
+            result.audit["returned_units"] += len(returned)
+            result.audit["unauthorized_units"] += sum(
+                docs[units[hit.index].source_id].source != group for hit in returned
+            )
+        if len(result.examples) < 6 and packed:
+            unit = units[packed[0].index]
+            result.examples.append(
+                {
+                    "question_id": question.id,
+                    "source_id": unit.source_id,
+                    "start": unit.start,
+                    "end": unit.end,
+                    "version": unit.version,
+                    "evidence": unit.evidence,
+                }
+            )
+    return result
+
+
+def summarize(
+    observations: ScaleMeasurements,
+    questions: Sequence[Question],
+    seed: int,
+    baseline: ScaleMeasurements | None = None,
+) -> dict[str, object]:
+    summaries: dict[str, object] = {}
+    groups = {"all": list(questions)}
+    for question in questions:
+        category, count = question_group(question)
+        groups.setdefault(f"type/{category}", []).append(question)
+        groups.setdefault(f"evidence/{count if count < 2 else '2+'}", []).append(question)
+    for group, items in groups.items():
+        ids = {question.id for question in items}
+        metrics: dict[str, object] = {}
+        for name in (
+            "recall20",
+            "recall50",
+            "recall100",
+            "recall8k",
+            "ndcg10",
+            "precision10",
+            "wall_ms",
+        ):
+            measured = {
+                key: row[name]
+                for key, row in observations.metrics.items()
+                if key in ids and name in row
+            }
+            statistic: Statistic = "p95" if name == "wall_ms" else "mean"
+            metrics[name] = interval(measured, seed, statistic=statistic)
+            if baseline is not None:
+                original = {key: baseline.metrics[key][name] for key in measured}
+                metrics[f"delta_{name}"] = interval(
+                    measured, seed, statistic=statistic, paired=original
+                )
+        summaries[group] = metrics
+    return summaries
+
+
+def resource_metrics(
+    measured: ScaleMeasurements, build: IndexBuild, tokens: int, rate: float
+) -> dict[str, float | int]:
+    seconds = sum(row["cpu_s"] for row in measured.metrics.values())
+    return {
+        "cpu_seconds": seconds,
+        "index_bytes": build.bytes,
+        "build_elapsed_s": build.elapsed,
+        "build_cpu_s": build.cpu,
+        "index_usd_per_1m_tokens": build.cpu * rate * 1e6 / max(1, tokens),
+        "usd_per_1k_queries": serving_cost(seconds, len(measured.metrics), rate),
+    }

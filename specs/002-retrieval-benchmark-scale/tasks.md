@@ -8,7 +8,7 @@ created: 2026-12-17
 
 # Tasks: Context retrieval benchmark at scale
 
-- [ ] **T001** — Add phase dispatch, cohort verification, scoring intervals, and a revisioned report.
+- [~] **T001** — Add phase dispatch, cohort verification, scoring intervals, and a revisioned report.
   - **Files:** `app.py`, `main.py`, `entrypoints/cli/pilot.py`, `core/retrieval/scale.py`, `connectors/results/scale_report.py`, `tests/test_scale.py`.
   - **Done when:** E1, E2, and E8 pass under pytest and the laptop command.
   - **Covers:** FR-1, FR-2, FR-8

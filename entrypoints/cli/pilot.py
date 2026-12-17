@@ -1,16 +1,47 @@
 import argparse
 import logging
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
 
-def main(run: Callable[[Path], int]) -> int:
+@dataclass(frozen=True)
+class ScaleOptions:
+    phase: str
+    output: Path
+    pilot_splits: Path
+    panel: Path | None
+    gist_port: int | None
+    teacher_port: int | None
+    model_manifest: Path | None
+
+
+def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> int:
     parser = argparse.ArgumentParser(description="Run the CPU context retrieval pilot.")
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--benchmark", choices=("pilot", "scale"), default="pilot")
+    parser.add_argument("--phase", choices=("laptop", "reference", "teacher"), default="laptop")
+    parser.add_argument("--pilot-splits", type=Path, default=Path("runs/pilot/splits.json"))
+    parser.add_argument("--panel", type=Path)
+    parser.add_argument("--gist-port", type=int)
+    parser.add_argument("--teacher-port", type=int)
+    parser.add_argument("--model-manifest", type=Path)
     args = parser.parse_args()
     directory: Path = args.output
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     try:
+        if args.benchmark == "scale":
+            return scale(
+                ScaleOptions(
+                    args.phase,
+                    directory,
+                    args.pilot_splits,
+                    args.panel,
+                    args.gist_port,
+                    args.teacher_port,
+                    args.model_manifest,
+                )
+            )
         return run(directory)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Pilot failed: {error}\n")

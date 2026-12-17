@@ -1,0 +1,113 @@
+import json
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from typing import cast
+
+
+def write_text(path: Path, text: str) -> None:
+    with NamedTemporaryFile(dir=path.parent, mode="w", encoding="utf-8", delete=False) as handle:
+        temporary = Path(handle.name)
+        handle.write(text)
+    try:
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def write_json(path: Path, data: object) -> None:
+    write_text(path, json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+
+
+def write_jsonl(path: Path, data: list[dict[str, object]]) -> None:
+    write_text(
+        path, "".join(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n" for row in data)
+    )
+
+
+def read_pilot_split(path: Path) -> list[str]:
+    field = json.loads(path.read_text())["EnterpriseRAG-Bench"]
+    values = field["dev"] + field["test"]
+    if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
+        raise ValueError("Expected question IDs in the pilot split manifest")
+    return cast("list[str]", values)
+
+
+def _summary(data: object, key: str) -> str:
+    if not isinstance(data, dict) or not isinstance(data.get(key), dict):
+        return "—"
+    item = data[key]
+    value = item.get("value")
+    low = item.get("low")
+    high = item.get("high")
+    if not all(isinstance(v, int | float) for v in (value, low, high)):
+        return "—"
+    if key in {"wall_ms", "added_ms"}:
+        return f"{value:.1f} [{low:.1f}, {high:.1f}]"
+    return f"{value:.1%} [{low:.1%}, {high:.1%}]"
+
+
+def publish(directory: Path, payload: dict[str, object]) -> None:
+    write_json(directory / "results.json", payload)
+    cohorts = cast("dict[str, dict[str, object]]", payload.get("cohorts", {}))
+    stages = cast("dict[str, dict[str, object]]", payload["stages"])
+    lines = [
+        f"# Scale benchmark — {payload['phase']}",
+        "",
+        f"Run status: **{payload['status']}**. Code commit `{payload['git_commit']}`.",
+        "",
+        "## Question accounting",
+        "",
+    ]
+    for label, cohort in cohorts.items():
+        lines.append(
+            f"- **{label}** · {cohort['questions']} questions, {cohort['labeled']} with document "
+            f"labels, {cohort['unlabeled']} without, "
+            f"{len(cast('list[str]', cohort['unresolved_document_ids']))} unresolved source IDs."
+        )
+    lines.extend(["", "## Measurements and prerequisites", ""])
+    for key, stage in stages.items():
+        lines.append(f"- **{key}** · {stage['status']}. {stage['detail']}")
+    comparisons = cast("list[dict[str, object]]", payload.get("comparisons", []))
+    if comparisons:
+        lines.extend(
+            [
+                "",
+                "## Retrieval comparisons",
+                "",
+                "Values in brackets are 95% bootstrap intervals. Recall is document recall at an "
+                "8,000-token evidence budget. Query latency uses the p95 in milliseconds.",
+                "",
+                "| Cohort | Variant | Recall at 8K | nDCG@10 | Query p95 (ms) |",
+                "| --- | --- | ---: | ---: | ---: |",
+            ]
+        )
+        for row in comparisons:
+            metrics = row["metrics"]
+            lines.append(
+                f"| {row['cohort']} | {row['variant']} | {_summary(metrics, 'recall8k')} | "
+                f"{_summary(metrics, 'ndcg10')} | {_summary(metrics, 'wall_ms')} |"
+            )
+    profiles = cast("list[dict[str, object]]", payload.get("reranker_profiles", []))
+    if profiles:
+        lines.extend(
+            [
+                "",
+                "## Top-50 reranker profiles",
+                "",
+                "| Setting | Queries | Added p95 (ms) | nDCG@10 | Meets quality and latency gate |",
+                "| --- | ---: | ---: | ---: | --- |",
+            ]
+        )
+        for row in profiles:
+            lines.append(
+                f"| {row['setting']} | {row['queries']} | {_summary(row, 'added_ms')} | "
+                f"{_summary(row, 'ndcg10')} | {row['gate']} |"
+            )
+    lines.extend(
+        [
+            "",
+            "Per-query observations, settings, and license records are in "
+            "[results.json](results.json).",
+        ]
+    )
+    write_text(directory / "report.md", "\n".join(lines) + "\n")
