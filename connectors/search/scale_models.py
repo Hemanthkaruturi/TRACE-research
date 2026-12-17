@@ -172,6 +172,17 @@ class GLiNER:
         self.tokenizer = Tokenizer.from_file(str(tokenizer))
         self.session = _session(graph, threads)
 
+    def _encode(
+        self, prefix: list[str], words: list[re.Match[str]]
+    ) -> tuple[Encoding, dict[int, int]]:
+        tokens = prefix + [word.group().lower() for word in words]
+        encoded = self.tokenizer.encode(tokens, is_pretokenized=True, add_special_tokens=False)
+        positions: dict[int, int] = {}
+        for index, position in enumerate(encoded.word_ids):
+            if position is not None:
+                positions.setdefault(position, index)
+        return encoded, positions
+
     def extract(
         self,
         text: str,
@@ -186,12 +197,14 @@ class GLiNER:
             field_indices.append(len(prefix))
             prefix.extend(("[E]", *label.split()))
         prefix.extend((")", ")", "[SEP_TEXT]"))
-        tokens = prefix + [word.group().lower() for word in words]
-        encoded = self.tokenizer.encode(tokens, is_pretokenized=True, add_special_tokens=False)
-        positions: dict[int, int] = {}
-        for index, position in enumerate(encoded.word_ids):
-            if position is not None:
-                positions.setdefault(position, index)
+        encoded, positions = self._encode(prefix, words)
+        # Control characters such as NUL tokenize to nothing and would have no position.
+        kept = [word for index, word in enumerate(words) if len(prefix) + index in positions]
+        if len(kept) != len(words):
+            words = kept
+            if not words:
+                return []
+            encoded, positions = self._encode(prefix, words)
         width = 8
         spans = [
             (start, end) if end < len(words) else (0, 0)

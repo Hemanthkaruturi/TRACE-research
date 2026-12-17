@@ -5,12 +5,15 @@ from pathlib import Path
 from typing import Any, cast
 
 import httpx
+import numpy as np
 import pytest
+from tokenizers import Regex, Tokenizer, normalizers
+from tokenizers.models import WordLevel
 
 from config.teachers import TEACHERS, openrouter_key
 from connectors.corpus.raw_files import raw_fixtures
 from connectors.llm.teacher_run import run_hosted_panel, run_panel
-from connectors.search.scale_models import Entity
+from connectors.search.scale_models import Entity, GLiNER
 from connectors.search.scale_reference import ReferenceModels, ReferenceSearch
 from core.retrieval.annotations import alias_matches, orgforge_questions, parse_dates
 from core.retrieval.corpus import Document, Question, make_tiers, unitize
@@ -321,3 +324,24 @@ def test_routing_cards_gist_in_parallel_and_keep_document_order() -> None:
     assert build.elapsed > 0
     again, _ = search.routing_cards(docs[:10], grouped)
     assert len(gist.seen) == 299 and again == cards[:9]
+
+
+class _Session:
+    def run(self, _outputs: None, inputs: dict[str, Any]) -> list[Any]:
+        words = len(inputs["text_positions"])
+        scores = np.zeros((1, 4, words, 8))
+        scores[0, 0, words - 1, 0] = 0.9
+        return [scores]
+
+
+def test_gliner_skips_words_that_tokenize_to_nothing() -> None:
+    vocab = {"[UNK]": 0, "ada": 1, "met": 2}
+    tokenizer = Tokenizer(WordLevel(vocab, "[UNK]"))
+    tokenizer.normalizer = normalizers.Replace(Regex("[\\x00-\\x08]"), "")
+    model = GLiNER.__new__(GLiNER)
+    model.tokenizer = tokenizer
+    model.session = cast("Any", _Session())
+    text = "met \x00 \x02 Ada"
+    found = model.extract(text)
+    assert [(entity.label, entity.text) for entity in found] == [("person", "Ada")]
+    assert text[found[0].start : found[0].end] == "Ada"

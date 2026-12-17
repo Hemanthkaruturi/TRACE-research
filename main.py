@@ -267,7 +267,7 @@ def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
             run.stage("Reference retrieval", "measured", f"Completed matched CPU runs for {scope}.")
             run.publish("reference CPU measured; teacher pending")
     except (KeyError, OSError, ValueError, httpx.HTTPError) as error:
-        run.stage("Inputs", "failed", str(error))
+        run.stage("Inputs", "failed", f"{type(error).__name__}: {error}")
         run.publish("failed")
         raise
     return 0

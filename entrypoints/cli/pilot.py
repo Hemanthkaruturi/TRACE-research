@@ -67,4 +67,4 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
             )
         return run(directory)
     except (OSError, ValueError, KeyError) as error:
-        parser.exit(1, f"Pilot failed: {error}\n")
+        parser.exit(1, f"Pilot failed: {type(error).__name__}: {error}\n")
