@@ -1,5 +1,7 @@
 import pytest
 
+from connectors.corpus.raw_files import raw_fixtures
+from core.retrieval.annotations import alias_matches, orgforge_questions, parse_dates
 from core.retrieval.corpus import Document, Question, make_tiers, unitize
 from core.retrieval.scale import cohort_summary, evaluate, interval, partition, teacher_panel
 from core.retrieval.scoring import Hit
@@ -55,3 +57,40 @@ def test_nested_tiers_and_deduplicated_retrieval() -> None:
     assert result.metrics["q"]["precision10"] == pytest.approx(0.1)
     assert result.metrics["q"]["recall8k"] == 1
     assert result.audit["invalid_citations"] == result.audit["unauthorized_units"] == 0
+
+
+def test_raw_parser_and_timestamp_fixture(tmp_path) -> None:
+    entries = raw_fixtures(tmp_path)
+    assert {entry["format"] for entry in entries} == {"txt", "html", "eml", "pdf"}
+    assert all(entry["span_resolves"] for entry in entries)
+    assert parse_dates("2026-04-11T19:32:00Z and May 2, 2026. Invalid 2026-50-02.") == {
+        "2026-04-11",
+        "2026-05-02",
+    }
+    assert alias_matches("Global Logistics Services", "GLS", acronym=True)
+    assert not alias_matches("Thomas Hale", "Martin Hale", acronym=True)
+
+
+def test_orgforge_evidence_maps_to_original_sources() -> None:
+    records = [
+        {
+            "doc_id": "event-1",
+            "title": "Status update",
+            "body": "Alice recorded a status update.",
+            "day": 6,
+            "actors": ["Alice"],
+            "doc_type": "event",
+        },
+        {
+            "doc_id": "event-2",
+            "title": "Status update",
+            "body": "Alice confirmed a status update.",
+            "day": 6,
+            "actors": ["Alice"],
+            "doc_type": "event",
+        },
+    ]
+    generated, docs = orgforge_questions(records, 1, 300)
+    assert len(generated) == 1
+    assert generated[0].gold == docs.keys() == {"event-1", "event-2"}
+    assert "simulation day 6" in generated[0].text

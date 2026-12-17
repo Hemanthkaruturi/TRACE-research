@@ -1,4 +1,5 @@
 import json
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import cast
@@ -18,9 +19,10 @@ def write_json(path: Path, data: object) -> None:
     write_text(path, json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
 
 
-def write_jsonl(path: Path, data: list[dict[str, object]]) -> None:
+def write_jsonl(path: Path, data: Sequence[Mapping[str, object]]) -> None:
     write_text(
-        path, "".join(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n" for row in data)
+        path,
+        "".join(json.dumps(dict(row), ensure_ascii=False, allow_nan=False) + "\n" for row in data),
     )
 
 
