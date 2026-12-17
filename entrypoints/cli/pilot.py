@@ -16,6 +16,8 @@ class ScaleOptions:
     model_manifest: Path | None
     diagnostic_results: Path
     embedding: str
+    teacher: str
+    skip_full: bool
 
 
 def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> int:
@@ -32,6 +34,10 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
         "--diagnostic-results", type=Path, default=Path("runs/scale-laptop/results.json")
     )
     parser.add_argument("--embedding", choices=("granite", "qwen"), default="granite")
+    parser.add_argument("--teacher", choices=("openrouter", "local"), default="openrouter")
+    parser.add_argument(
+        "--skip-full", action="store_true", help="Stop the reference tiers after 20M tokens"
+    )
     args = parser.parse_args()
     directory: Path = args.output
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
@@ -48,6 +54,8 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
                     args.model_manifest,
                     args.diagnostic_results,
                     args.embedding,
+                    args.teacher,
+                    args.skip_full,
                 )
             )
         return run(directory)

@@ -30,6 +30,7 @@ Extend the laptop pilot with a comparison of BM25 and a small-model routing-card
 | --- | --- | --- | --- |
 | 1 | Where should the follow-up run? | Begin on the laptop. Use supplied reference CPU and GPU hosts for the final comparison and teacher run. | Confirmed |
 | 2 | How should it relate to the pilot? | Extend the pilot. Preserve its artifacts and use them for comparison. | Confirmed |
+| 3 | How should the teacher run without a supplied GPU? | Through OpenRouter with Hemanth's API key, capped at US$10 for the teacher stage. Larger models are welcome because the teacher serves only this evaluation, not the product. | Confirmed 2026-12-17; amends §4, §7 and §9 |
 
 ### Read-back
 - **Confirmed:** Hemanth requested a matched scale comparison, stronger licensed embeddings, reranker profiling, additive routing cards with LambdaMART navigation, a teacher reference, larger OrgForge coverage, confidence intervals, and Git revision tracking.
@@ -42,7 +43,7 @@ Extend the laptop pilot with a comparison of BM25 and a small-model routing-card
 - At 10M, 20M and the full corpus, compare BM25, dense retrieval, hybrid retrieval, reranking, the original clustering baseline, and the routing-card hierarchy. Compare on matched questions, citation rules, and budgets. Keep the original evidence units searchable when adding cards that contain fields, gists, and resolved entities. Compare heuristic and LambdaMART navigation and measure ablations that remove cards, gists, or entity resolution.
 - Compare stronger licensed embeddings with the original dense model. Investigate Granite and Qwen3-Embedding-0.6B. Profile the reranker on fixed candidate sets, separating tokenization, padding, and inference time. Re-measure top-50 latency and ranking quality before making a retention decision.
 - Test parsing on raw files. Evaluate date extraction and GLiNER2 against usable field annotations and test entity resolution with labeled aliases beyond capitalization. Generate several hundred OrgForge questions with independently checkable evidence labels. Report the denominator and bootstrap confidence intervals, including paired intervals for differences between methods.
-- Run an offline teacher on a fixed, stratified panel of held-out questions using a supplied GPU. Verify the selected checkpoint, license and GPU capacity before use. Test Qwen3.5-35B-A3B as a candidate. Record Git commits, exact model and dataset revisions, hardware, and resource use for every benchmark stage.
+- Run an offline teacher on a fixed, stratified panel of held-out questions. Run a teacher set through OpenRouter, with a pinned provider per model and one US$10 spending cap for the whole teacher stage. The set is DeepSeek-V4-Pro and DeepSeek-V4-Flash (MIT), and Qwen3.5-397B-A17B and Qwen3.5-35B-A3B (Apache-2.0). Run them in that order, so the largest teacher is measured first if the cap is reached. Teacher outputs are evaluation references only and are never used to train or tune a product stage. The license gate checks each model at its pinned revision before use. Kimi K3 is excluded pending review of its custom license. At current list prices the full set costs about US$3 on the planned panel. Record the provider, quantization and model identifiers that OpenRouter reports, and label the results as a hosted reference whose weights were not verified. Keep the supplied-GPU path as an option that verifies the weights hash. Record Git commits, exact model and dataset revisions, hardware, and resource use for every benchmark stage.
 
 ## 5. Alternatives considered
 - Extending the small-tier comparison would resolve implementation questions while leaving scale and the intended hierarchy unevaluated.
@@ -59,15 +60,19 @@ Extend the laptop pilot with a comparison of BM25 and a small-model routing-card
 ## 7. Impact
 **Repos touched:** `memondemand`. This extends the CPU-only retrieval pilot in `specs/001-cpu-retrieval-pilot`. The pilot artifacts remain the baseline record.
 
-**Constitution check:** The laptop phase uses local CPU inference. Final retrieval serving is measured on a reference CPU. The follow-up teacher is an offline reference on supplied, self-managed GPU hardware. All model revisions must meet the license guardrail. Every returned evidence unit carries source ID, span and version hash, with citation and permission checks repeated at scale.
+**Constitution check:** The laptop phase uses local CPU inference. Final retrieval serving is measured on a reference CPU. The follow-up teacher is an offline reference, not part of the serving path. It runs through OpenRouter. The prompts contain only public benchmark text. All model revisions must meet the license guardrail. Every returned evidence unit carries source ID, span and version hash, with citation and permission checks repeated at scale.
 
-**Cost / performance / security notes:** Report observed runtime, memory, index size, and the cost method. Use only supplied reference hosts. Paid provisioning requires separate authorization. Run the teacher and other model stages through locally controlled inference.
+**Cost / performance / security notes:** Report observed runtime, memory, index size, and the cost method. Use only supplied reference hosts. Paid provisioning requires separate authorization. Run model stages other than the teacher through locally controlled inference. The teacher stage stops before any request whose worst-case cost would exceed US$10 in total. Read the OpenRouter key only from the environment. Never log or store it.
 
 ## 8. Cross-repo contract (only if classification is `api`)
 N/A, internal.
 
 ## 9. Out of scope
-Production deployment, hosted model inference, paid hardware procurement, and HERB use without a favorable licensing review.
+Production deployment, hosted model inference other than the OpenRouter teacher reference, paid hardware procurement, and HERB use without a favorable licensing review.
 
 ## 10. Open questions
 _None for starting the laptop phase. Reference host access is required before its measurements can run._
+
+## Changes
+
+- 2026-12-17: Teacher runs on OpenRouter under a US$10 cap with a larger licensed model set

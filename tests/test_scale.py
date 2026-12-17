@@ -1,11 +1,13 @@
+import json
 import socket
 from pathlib import Path
 
 import httpx
 import pytest
 
+from config.teachers import TEACHERS, openrouter_key
 from connectors.corpus.raw_files import raw_fixtures
-from connectors.llm.teacher_run import run_panel
+from connectors.llm.teacher_run import run_hosted_panel, run_panel
 from core.retrieval.annotations import alias_matches, orgforge_questions, parse_dates
 from core.retrieval.corpus import Document, Question, make_tiers, unitize
 from core.retrieval.routing import RoutingCard, card_aliases, evidence_by_source, promote_cards
@@ -169,3 +171,86 @@ def test_teacher_fails_closed_without_gpu_or_local_endpoint(tmp_path: Path) -> N
         closed_port = probe.getsockname()[1]
     with pytest.raises(httpx.ConnectError):
         next(run_panel(closed_port, weights, "reference GPU", panel))
+
+
+def _openrouter(cost: float, seen: list[dict[str, object]]) -> httpx.MockTransport:
+    def handle(request: httpx.Request) -> httpx.Response:
+        if request.method == "GET":
+            endpoint = {
+                "tag": "deepinfra/fp8",
+                "quantization": "fp8",
+                "pricing": {"prompt": "0.000001", "completion": "0.00001"},
+            }
+            return httpx.Response(200, json={"data": {"endpoints": [endpoint]}})
+        seen.append(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "provider": "DeepInfra",
+                "model": "served-model",
+                "usage": {"cost": cost, "prompt_tokens": 50, "completion_tokens": 5},
+                "choices": [{"message": {"content": '["b", "a"]'}}],
+            },
+        )
+
+    return httpx.MockTransport(handle)
+
+
+def _panel(path: Path, questions: int) -> Path:
+    rows = [
+        {
+            "tier": "10M",
+            "question_id": f"q{index}",
+            "category": "simple",
+            "question": "Which note?",
+            "candidates": [
+                {"source_id": "a", "evidence": "alpha"},
+                {"source_id": "b", "evidence": "beta"},
+            ],
+            "gold_source_ids": ["a"],
+            "cpu_variant_scores": {"BM25": {"recall20": 1.0, "ndcg10": 1.0}},
+        }
+        for index in range(questions)
+    ]
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    return path
+
+
+def test_openrouter_teacher_records_cost_provider_and_ranking(tmp_path: Path) -> None:
+    seen: list[dict[str, object]] = []
+    events = list(
+        run_hosted_panel("secret-key", _panel(tmp_path / "p.jsonl", 2), _openrouter(0.01, seen))
+    )
+    questions = [item for kind, item in events if kind == "question"]
+    runtimes = [item for kind, item in events if kind == "runtime"]
+    assert len(questions) == 2 * len(TEACHERS)
+    assert questions[0]["ranked_source_ids"] == ["b", "a"]
+    assert runtimes[0]["served_by"] == ["DeepInfra / served-model"]
+    assert runtimes[-1]["spent_usd_total"] == pytest.approx(0.01 * 2 * len(TEACHERS))
+    assert seen[0]["provider"] == {
+        "order": ["deepinfra/fp8"],
+        "allow_fallbacks": False,
+        "require_parameters": True,
+    }
+    assert "secret-key" not in json.dumps(events)
+
+
+def test_openrouter_teacher_stops_before_the_cap(tmp_path: Path) -> None:
+    seen: list[dict[str, object]] = []
+    events = list(
+        run_hosted_panel("secret-key", _panel(tmp_path / "p.jsonl", 3), _openrouter(9.999, seen))
+    )
+    kinds = [kind for kind, _ in events]
+    assert len(seen) == 1
+    assert kinds == ["question", "runtime", "stopped"]
+    assert "US$10.00" in str(events[-1][1]["reason"])
+
+
+def test_openrouter_key_missing_fails_with_reason(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    with pytest.raises(ValueError, match="OPENROUTER_API_KEY"):
+        openrouter_key(tmp_path / ".env")
+    (tmp_path / ".env").write_text('OPENROUTER_API_KEY="from-file"\n')
+    assert openrouter_key(tmp_path / ".env") == "from-file"

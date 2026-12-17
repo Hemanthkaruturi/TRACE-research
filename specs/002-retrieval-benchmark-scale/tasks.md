@@ -1,7 +1,7 @@
 ---
 id: 002-retrieval-benchmark-scale
 spec: spec.md
-spec_version: 61286ccd2971f34f8d2a1d3201ee5308a2d00788bf5252317de05c145e56c303
+spec_version: 228e4a0bf316a9874b8bf481a8238f67729955c004afc240ecda83574aa8d89b
 plan: plan.md
 created: 2026-12-17
 ---
@@ -20,7 +20,11 @@ created: 2026-12-17
   - **Files:** `main.py`, `connectors/search/`, `connectors/llm/`, `core/retrieval/scale.py`, `tests/`.
   - **Done when:** E3, E4, E7 and E9 pass with local fixtures before the host run.
   - **Covers:** FR-3, FR-4, FR-7
-- [ ] **T004** — Run the matched CPU reference tiers and the GPU teacher panel.
+- [x] **T005** — Add the capped OpenRouter teacher client.
+  - **Files:** `config/`, `connectors/llm/`, `main.py`, `entrypoints/cli/pilot.py`, `tests/`.
+  - **Done when:** E11 passes with a mocked OpenRouter response.
+  - **Covers:** FR-7
+- [ ] **T004** — Run the matched CPU reference tiers and the OpenRouter teacher panel.
   - **Files:** Local benchmark report and artifacts in the two phase directories.
   - **Done when:** E10 passes and every required reference cell has a recorded outcome.
   - **Covers:** FR-3, FR-4, FR-7, FR-8

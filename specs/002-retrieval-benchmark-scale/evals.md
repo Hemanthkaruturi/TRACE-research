@@ -1,7 +1,7 @@
 ---
 id: 002-retrieval-benchmark-scale
 spec: spec.md
-spec_version: 61286ccd2971f34f8d2a1d3201ee5308a2d00788bf5252317de05c145e56c303
+spec_version: 228e4a0bf316a9874b8bf481a8238f67729955c004afc240ecda83574aa8d89b
 status: not-run
 created: 2026-12-17
 ---
@@ -19,6 +19,7 @@ created: 2026-12-17
 | E7 | Teacher packet | A packet with one query and two cited documents | Referenced IDs can be scored, invented IDs are counted and excluded, and cohort ID is retained | AC-7 | `tests/test_scale.py` |
 | E8 | Bootstrap repeat | Two matched query score sets and a known seed | Interval repeats exactly. Identical variants produce zero-width difference intervals | AC-8 | `tests/test_scale.py` |
 | E9 | Required resources missing | A remote model URL or an unavailable local endpoint | The teacher fails closed with an explicit reason. Laptop results remain usable | AC-1, AC-7, guardrail: local licensed inference | `tests/test_scale.py` |
+| E11 | OpenRouter teacher cap and provenance | A mocked OpenRouter response with usage cost, a spent total near US$10, and a missing API key | Cost accumulates from reported usage. The stage stops before a request whose worst-case cost would pass the cap. Provider and model are recorded, a missing key fails with an explicit reason, and the key never appears in run files | AC-7, guardrail: hosted teacher only | `tests/test_scale.py` |
 | E10 | Reference execution | Supplied CPU with pinned corpus and supplied GPU with approved teacher | All three reference tiers, routing ablations and the teacher panel are measured. Budgets and held-out IDs match | AC-3, AC-4, AC-7, AC-8 | Spec §8 step 3 |
 
 ## Scenario catalogue (things real users will do that nobody wrote down)

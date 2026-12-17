@@ -20,23 +20,23 @@
     "changes": 0
   },
   "DECISIONS/RFC-0002-retrieval-benchmark-scale.md": {
-    "hash": "243b5763b5f88e1239ad5667dfe51eca5ffda93bc0979a91a9926be812eaeb5c",
+    "hash": "4484ec093ddd0ce516f26fb8b0e213779213dfb428287a6877f0539d3ab662f8",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-17T10:53:15+0000"
+        "at": "2026-12-17T11:32:15+0000"
       }
     ],
-    "changes": 0
+    "changes": 1
   },
   "specs/002-retrieval-benchmark-scale/spec.md": {
-    "hash": "61286ccd2971f34f8d2a1d3201ee5308a2d00788bf5252317de05c145e56c303",
+    "hash": "228e4a0bf316a9874b8bf481a8238f67729955c004afc240ecda83574aa8d89b",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-17T10:57:13+0000"
+        "at": "2026-12-17T11:32:15+0000"
       }
     ],
-    "changes": 0
+    "changes": 1
   }
 }

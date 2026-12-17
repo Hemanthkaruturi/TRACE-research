@@ -32,6 +32,7 @@ def reference_cpu(
     gist_port: int,
     diagnostic_results: Path,
     embedding: str,
+    include_full: bool,
     payload: dict[str, object],
     publish: Callable[[str], None],
 ) -> None:
@@ -109,9 +110,12 @@ def reference_cpu(
                 if threshold is not None and count >= threshold and i >= len(gold):
                     tiers.append(Tier(f"{threshold // 1_000_000}M", count, ordered[:i]))
                     threshold = next(goal, None)
+            if threshold is None and not include_full:
+                break
         if threshold is not None:
             raise ValueError(f"The full pinned corpus did not reach {threshold:,} tokens")
-        tiers.append(Tier("full", count, ordered))
+        if include_full:
+            tiers.append(Tier("full", count, ordered))
         write_json(
             directory / "tiers.json",
             {
