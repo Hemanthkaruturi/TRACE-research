@@ -1,10 +1,17 @@
+import socket
+from pathlib import Path
+
+import httpx
 import pytest
 
 from connectors.corpus.raw_files import raw_fixtures
+from connectors.llm.teacher_run import run_panel
 from core.retrieval.annotations import alias_matches, orgforge_questions, parse_dates
 from core.retrieval.corpus import Document, Question, make_tiers, unitize
+from core.retrieval.routing import RoutingCard, card_aliases, evidence_by_source, promote_cards
 from core.retrieval.scale import cohort_summary, evaluate, interval, partition, teacher_panel
 from core.retrieval.scoring import Hit
+from core.retrieval.teacher import allowed_teacher_ids
 from tests.test_scoring import offsets
 
 
@@ -59,7 +66,7 @@ def test_nested_tiers_and_deduplicated_retrieval() -> None:
     assert result.audit["invalid_citations"] == result.audit["unauthorized_units"] == 0
 
 
-def test_raw_parser_and_timestamp_fixture(tmp_path) -> None:
+def test_raw_parser_and_timestamp_fixture(tmp_path: Path) -> None:
     entries = raw_fixtures(tmp_path)
     assert {entry["format"] for entry in entries} == {"txt", "html", "eml", "pdf"}
     assert all(entry["span_resolves"] for entry in entries)
@@ -94,3 +101,71 @@ def test_orgforge_evidence_maps_to_original_sources() -> None:
     assert len(generated) == 1
     assert generated[0].gold == docs.keys() == {"event-1", "event-2"}
     assert "simulation day 6" in generated[0].text
+
+
+def test_routing_promotes_only_permitted_current_source_units() -> None:
+    public = Document("public", "Budget", "support", "Public billing guide")
+    restricted = Document("restricted", "Notes", "legal", "Restricted finance note")
+    units = unitize([public, restricted], offsets, size=100)
+    grouped = evidence_by_source(units)
+    cards = [
+        RoutingCard(public.id, public.version, public.title, ("support",), "Billing", ("GLS",)),
+        RoutingCard(
+            restricted.id,
+            restricted.version,
+            restricted.title,
+            (),
+            "Finance",
+            ("Global Logistics Services",),
+        ),
+        RoutingCard(public.id, "stale", "Stale note", (), "Closed", ()),
+    ]
+    aliases = card_aliases(cards)
+    assert cards[0].text(aliases).endswith("Billing")
+    assert "global logistics services" in cards[0].text(aliases)
+    assert cards[0].text(aliases, include_gist=False).endswith("global logistics services")
+    assert cards[0].text(aliases, resolve_entities=False).endswith("GLS\nBilling")
+    ranked = promote_cards(
+        [Hit(1, 1)],
+        [Hit(2, 3), Hit(1, 2), Hit(0, 1)],
+        cards,
+        units,
+        grouped,
+        lambda ids: [Hit(index, 0.5) for index in ids],
+        frozenset({public.id}),
+    )
+    assert [hit.index for hit in ranked] == [0]
+    assert units[0].resolves(public)
+    assert (
+        promote_cards(
+            [],
+            [Hit(2, 1)],
+            cards,
+            units,
+            grouped,
+            lambda ids: [Hit(index, 1) for index in ids],
+        )
+        == []
+    )
+
+
+def test_teacher_discards_invented_source_ids_and_keeps_order() -> None:
+    assert allowed_teacher_ids(
+        '["second", "invented", "first", "second"]', ["first", "second"]
+    ) == (["second", "first"], 1)
+    with pytest.raises(ValueError, match="JSON array"):
+        allowed_teacher_ids('{"source": "first"}', ["first"])
+
+
+def test_teacher_fails_closed_without_gpu_or_local_endpoint(tmp_path: Path) -> None:
+    weights = tmp_path / "teacher.gguf"
+    weights.write_bytes(b"weights")
+    panel = tmp_path / "panel.jsonl"
+    panel.write_text("")
+    with pytest.raises(ValueError, match="supplied GPU"):
+        next(run_panel(8080, weights, " ", panel))
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        closed_port = probe.getsockname()[1]
+    with pytest.raises(httpx.ConnectError):
+        next(run_panel(closed_port, weights, "reference GPU", panel))

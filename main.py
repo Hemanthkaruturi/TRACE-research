@@ -2,8 +2,6 @@ import json
 import logging
 import platform
 import re
-import resource
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, cast
 
@@ -18,6 +16,8 @@ from config.scale_sources import (
     LAPTOP_DIAGNOSTIC_TOKENS,
     LAPTOP_PROFILE_QUERIES,
     QWEN_EMBED,
+    TEACHER,
+    TEACHER_GGUF,
 )
 from config.sources import CPU_THREADS, ENCODER, ONYX, ORG, RERANKER, SEED, Release
 from connectors.corpus.raw_files import raw_fixtures
@@ -31,8 +31,10 @@ from connectors.corpus.releases import (
 )
 from connectors.corpus.scale_inputs import scale_license
 from connectors.llm.local import LocalChat
-from connectors.results.scale_report import publish, read_pilot_split, write_json, write_jsonl
+from connectors.llm.teacher_run import record_panel
+from connectors.results.scale_report import ScaleRun, read_pilot_split, write_json, write_jsonl
 from connectors.search.lexical import Lexical
+from connectors.search.reference_runner import reference_cpu
 from connectors.search.scale_diagnostics import encoder_screen, profile_bench
 from connectors.search.scale_models import GLiNER, ScaleEncoder
 from core.retrieval.annotations import (
@@ -48,21 +50,6 @@ from entrypoints.cli.pilot import ScaleOptions
 
 CACHE = Path(".pilot-cache")
 LOG = logging.getLogger(__name__)
-
-
-@dataclass
-class ScaleRun:
-    payload: dict[str, object]
-    stages: dict[str, dict[str, object]]
-    directory: Path
-
-    def stage(self, name: str, status: str, detail: str) -> None:
-        self.stages[name] = {"status": status, "detail": detail}
-
-    def publish(self, status: str) -> None:
-        self.payload["status"] = status
-        self.payload["peak_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        publish(self.directory, self.payload)
 
 
 def _cohorts(run: ScaleRun, pilot_splits: Path, q_rows: list[Question], doc_path: Path) -> Cohort:
@@ -357,6 +344,29 @@ def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
         "Offline teacher", "pending", "Requires a benchmark candidate panel and supplied GPU."
     )
     try:
+        if options.phase == "teacher":
+            if (
+                options.teacher_port is None
+                or options.panel is None
+                or options.model_manifest is None
+            ):
+                raise ValueError(
+                    "The teacher phase needs --teacher-port, --panel and --model-manifest"
+                )
+            _register(run, TEACHER)
+            _register(run, TEACHER_GGUF)
+            record_panel(
+                options.teacher_port,
+                options.model_manifest,
+                options.panel,
+                options.output,
+                run.payload,
+                run.publish,
+            )
+            run.stage("Reference retrieval", "imported", "Read the frozen CPU candidate panel.")
+            run.stage("Offline teacher", "measured", "Scored the matched CPU candidate panel.")
+            run.publish("teacher reference measured")
+            return 0
         run.payload["licenses"] = [license_record(ONYX, CACHE)]
         question_path = fetch(ONYX, ONYX.assets[0], CACHE)
         document_path = fetch(ONYX, ONYX.assets[1], CACHE)
@@ -366,7 +376,30 @@ def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
                 _laptop(run, cohort, document_path, options)
             run.publish("laptop measured; reference pending")
         else:
-            run.publish("reference configuration pending")
+            if options.gist_port is None:
+                raise ValueError("Reference CPU runs require the verified loopback gist endpoint")
+            with threadpool_limits(limits=16):
+                reference_cpu(
+                    options.output,
+                    CACHE,
+                    document_path,
+                    cohort,
+                    options.gist_port,
+                    options.diagnostic_results,
+                    options.embedding,
+                    run.payload,
+                    run.publish,
+                )
+            measured = cast("list[dict[str, object]]", run.payload["comparisons"])
+            audit_fields = ("invalid_citations", "unauthorized_units")
+            if any(
+                cast("dict[str, int]", row["audit"])[key]
+                for row in measured
+                for key in audit_fields
+            ):
+                raise ValueError("Reference citation or access audit failed")
+            run.stage("Reference retrieval", "measured", "Completed all matched CPU tiers.")
+            run.publish("reference CPU measured; teacher pending")
     except (KeyError, OSError, ValueError, httpx.HTTPError) as error:
         run.stage("Inputs", "failed", str(error))
         run.publish("failed")

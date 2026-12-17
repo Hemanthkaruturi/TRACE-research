@@ -1,8 +1,25 @@
 import json
+import resource
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import cast
+
+
+@dataclass
+class ScaleRun:
+    payload: dict[str, object]
+    stages: dict[str, dict[str, object]]
+    directory: Path
+
+    def stage(self, name: str, status: str, detail: str) -> None:
+        self.stages[name] = {"status": status, "detail": detail}
+
+    def publish(self, status: str) -> None:
+        self.payload["status"] = status
+        self.payload["peak_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        publish(self.directory, self.payload)
 
 
 def write_text(path: Path, text: str) -> None:

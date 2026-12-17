@@ -12,11 +12,11 @@ created: 2026-12-17
   - **Files:** `app.py`, `main.py`, `entrypoints/cli/pilot.py`, `core/retrieval/scale.py`, `connectors/results/scale_report.py`, `tests/test_scale.py`.
   - **Done when:** E1, E2, and E8 pass under pytest and the laptop command.
   - **Covers:** FR-1, FR-2, FR-8
-- [~] **T002** — Run laptop model, parser, and annotation diagnostics.
+- [x] **T002** — Run laptop model, parser, and annotation diagnostics.
   - **Files:** `config/scale_sources.py`, `connectors/search/`, `connectors/corpus/`, `core/retrieval/annotations.py`, `main.py`, `tests/`, `pyproject.toml`, `uv.lock`.
   - **Done when:** E5 and E6 have numerical laptop results or a recorded model gate.
   - **Covers:** FR-5, FR-6
-- [ ] **T003** — Wire the routing-card variants and the offline teacher panel.
+- [x] **T003** — Wire the routing-card variants and the offline teacher panel.
   - **Files:** `main.py`, `connectors/search/`, `connectors/llm/`, `core/retrieval/scale.py`, `tests/`.
   - **Done when:** E3, E4, E7 and E9 pass with local fixtures before the host run.
   - **Covers:** FR-3, FR-4, FR-7

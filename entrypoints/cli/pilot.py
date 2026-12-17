@@ -14,6 +14,8 @@ class ScaleOptions:
     gist_port: int | None
     teacher_port: int | None
     model_manifest: Path | None
+    diagnostic_results: Path
+    embedding: str
 
 
 def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> int:
@@ -26,6 +28,10 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
     parser.add_argument("--gist-port", type=int)
     parser.add_argument("--teacher-port", type=int)
     parser.add_argument("--model-manifest", type=Path)
+    parser.add_argument(
+        "--diagnostic-results", type=Path, default=Path("runs/scale-laptop/results.json")
+    )
+    parser.add_argument("--embedding", choices=("granite", "qwen"), default="granite")
     args = parser.parse_args()
     directory: Path = args.output
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
@@ -40,6 +46,8 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
                     args.gist_port,
                     args.teacher_port,
                     args.model_manifest,
+                    args.diagnostic_results,
+                    args.embedding,
                 )
             )
         return run(directory)

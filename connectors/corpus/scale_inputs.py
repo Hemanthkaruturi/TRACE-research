@@ -5,8 +5,32 @@ import httpx
 
 from config.scale_sources import PUBLISHERS, PublisherEvidence
 from config.sources import Release
-from connectors.corpus.releases import fetch, license_record
-from connectors.results.scale_report import write_text
+from connectors.corpus.releases import fetch, license_record, questions, rows
+from connectors.results.scale_report import read_pilot_split, write_text
+from core.retrieval.scale import Cohort, cohort_summary, partition
+
+
+def benchmark_cohorts(
+    pilot_splits: Path, question_file: Path, document_file: Path
+) -> tuple[Cohort, dict[str, dict[str, object]], list[str]]:
+    all_questions = questions(question_file)
+    cohort = partition(all_questions, read_pilot_split(pilot_splits))
+    if (len(cohort.exposed), len(cohort.holdout)) != (100, 400):
+        raise ValueError("The pinned scale benchmark expects 100 exposed and 400 unseen questions")
+    remaining = set().union(*(question.gold for question in all_questions))
+    mapped: set[str] = set()
+    for row in rows(document_file, ["doc_id"]):
+        doc_id = row["doc_id"]
+        if isinstance(doc_id, str) and doc_id in remaining:
+            mapped.add(doc_id)
+            remaining.remove(doc_id)
+        if not remaining:
+            break
+    summary = {
+        label: cohort_summary(group, frozenset(mapped))
+        for label, group in (("original sample", cohort.exposed), ("fresh holdout", cohort.holdout))
+    }
+    return cohort, summary, sorted(remaining)
 
 
 def _evidence(url: str, path: Path) -> str:

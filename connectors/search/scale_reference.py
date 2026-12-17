@@ -1,0 +1,291 @@
+import logging
+from collections.abc import Callable, Iterator, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from time import perf_counter, process_time
+
+import numpy as np
+from numpy.lib.format import open_memmap
+
+from config.sources import SEED, USD_PER_CPU_SECOND
+from connectors.llm.local import LocalChat
+from connectors.search.hierarchy import Hierarchy, Promotion
+from connectors.search.lexical import Lexical
+from connectors.search.scale_models import (
+    GLiNER,
+    ProfileReranker,
+    ProfileSettings,
+    ScaleEncoder,
+    Vectors,
+)
+from core.retrieval.annotations import parse_dates
+from core.retrieval.benchmark import IndexBuild, Ranker
+from core.retrieval.corpus import Document, Offsets, unitize
+from core.retrieval.routing import RoutingCard, card_aliases, evidence_by_source, promote_cards
+from core.retrieval.scale import (
+    Cohort,
+    ScaleMeasurements,
+    evaluate,
+    resource_metrics,
+    retrieval_quality,
+    summarize,
+)
+from core.retrieval.scoring import Hit, reciprocal_rank
+
+LOG = logging.getLogger(__name__)
+
+
+def _top(matrix: Vectors, vector: Vectors, limit: int = 256) -> list[Hit]:
+    scores = matrix @ vector
+    if len(scores) > limit:
+        threshold = np.partition(scores, len(scores) - limit)[len(scores) - limit]
+        above = np.flatnonzero(scores > threshold)
+        ties = np.flatnonzero(scores == threshold)[: limit - len(above)]
+        ids = np.concatenate((above, ties))
+    else:
+        ids = np.arange(len(scores))
+    return [
+        Hit(int(index), float(scores[index]))
+        for index in sorted(ids, key=lambda item: (-scores[item], item))
+    ]
+
+
+def _matrix(texts: Sequence[str], encoder: ScaleEncoder, path: Path) -> tuple[Vectors, IndexBuild]:
+    start, cpu = perf_counter(), process_time()
+    matrix = open_memmap(path, mode="w+", dtype=np.float32, shape=(len(texts), encoder.width))
+    for left in range(0, len(texts), 128):
+        matrix[left : left + 128] = encoder.embed(texts[left : left + 128])
+    matrix.flush()
+    return matrix, IndexBuild(perf_counter() - start, process_time() - cpu, path.stat().st_size)
+
+
+@dataclass(frozen=True)
+class ReferenceModels:
+    encoders: dict[str, ScaleEncoder]
+    reranker: ProfileReranker
+    rerank_settings: ProfileSettings
+    fields: GLiNER
+    gist: LocalChat
+
+
+@dataclass(frozen=True)
+class Tier:
+    label: str
+    tokens: int
+    docs: list[Document]
+
+
+@dataclass(frozen=True)
+class Variant:
+    name: str
+    rank: Ranker
+    build: IndexBuild
+
+
+class ReferenceSearch:
+    def __init__(
+        self,
+        models: ReferenceModels,
+        offsets: Offsets,
+        checkpoint: Callable[[str, RoutingCard], None],
+    ) -> None:
+        self.models = models
+        self.offsets = offsets
+        self.checkpoint = checkpoint
+        self.cards: dict[tuple[str, str], RoutingCard] = {}
+        self.card_costs: dict[tuple[str, str], IndexBuild] = {}
+
+    def _cards(
+        self, docs: Sequence[Document], grouped: dict[str, list[int]]
+    ) -> tuple[list[RoutingCard], IndexBuild]:
+        cards = []
+        build = IndexBuild(0, 0, 0)
+        for doc in docs:
+            if doc.id not in grouped:
+                continue
+            key = (doc.id, doc.version)
+            if key not in self.cards:
+                start, cpu = perf_counter(), process_time()
+                text = doc.title + "\n" + doc.text
+                fields = self.models.fields.extract(text)
+                metadata = (
+                    doc.source,
+                    *sorted(parse_dates(text[:3500])),
+                    *(item.text for item in fields if item.label in {"date", "project"}),
+                )
+                gist = self.models.gist.gist(text)
+                self.cards[key] = RoutingCard(
+                    doc.id,
+                    doc.version,
+                    doc.title,
+                    metadata,
+                    gist,
+                    tuple(
+                        sorted(
+                            {field.text for field in fields if field.label in {"person", "company"}}
+                        )
+                    ),
+                )
+                self.checkpoint("cards", self.cards[key])
+                self.card_costs[key] = IndexBuild(perf_counter() - start, process_time() - cpu, 0)
+            cards.append(self.cards[key])
+            build += self.card_costs[key]
+        return cards, build
+
+    def measure_tier(
+        self, tier: Tier, cohort: Cohort, folder: Path, panel_ids: frozenset[str]
+    ) -> Iterator[tuple[dict[str, object], ScaleMeasurements]]:
+        folder.mkdir(parents=True, exist_ok=False)
+        sources = {doc.id: doc for doc in tier.docs}
+        units = unitize(tier.docs, self.offsets)
+        grouped = evidence_by_source(units)
+        start, cpu = perf_counter(), process_time()
+        lexical = Lexical(units, folder / "bm25")
+        original_build = IndexBuild(perf_counter() - start, process_time() - cpu, lexical.bytes)
+        original = evaluate(cohort.holdout, units, sources, lexical.rank, panel_ids)
+
+        def result(variant: Variant, measured: ScaleMeasurements) -> dict[str, object]:
+            summaries = summarize(measured, cohort.holdout, SEED, original)
+            return {
+                "cohort": tier.label,
+                "corpus_tokens": tier.tokens,
+                "documents": len(tier.docs),
+                "variant": variant.name,
+                "metrics": summaries["all"],
+                "slices": summaries,
+                "audit": dict(measured.audit),
+                "per_query": measured.metrics,
+                "resources": resource_metrics(
+                    measured, variant.build, tier.tokens, USD_PER_CPU_SECOND
+                ),
+                "teacher_candidates": {
+                    qid: [
+                        {
+                            "source_id": unit.source_id,
+                            "version": unit.version,
+                            "start": unit.start,
+                            "end": unit.end,
+                            "evidence": unit.evidence,
+                        }
+                        for unit in [units[hit.index] for hit in hits[:24]]
+                    ]
+                    for qid, hits in measured.candidates.items()
+                },
+            }
+
+        yield result(Variant("BM25", lexical.rank, original_build), original), original
+        winning = None
+        original_dense: tuple[Vectors, ScaleEncoder, Variant] | None = None
+        texts = [unit.index_text for unit in units]
+        for label, encoder in self.models.encoders.items():
+            LOG.info("%s: building %s dense index", tier.label, label)
+            vectors, build = _matrix(texts, encoder, folder / f"{label}.npy")
+
+            def dense(
+                query: str, matrix: Vectors = vectors, model: ScaleEncoder = encoder
+            ) -> list[Hit]:
+                return _top(matrix, model.embed([query], query=True)[0])
+
+            def hybrid(query: str, find_dense: Ranker = dense) -> list[Hit]:
+                return reciprocal_rank(lexical.rank(query), find_dense(query))
+
+            dense_variant = Variant(f"dense / {label}", dense, build)
+            hybrid_variant = Variant(f"hybrid / {label}", hybrid, build + original_build)
+            development = [
+                retrieval_quality(q, hybrid(q.text), units).get("recall8k", 0.0)
+                for q in cohort.exposed
+                if q.gold
+            ]
+            value = sum(development) / max(1, len(development))
+            if winning is None or value > winning[0]:
+                winning = (value, label, vectors, encoder, hybrid_variant)
+            if label == "bge-micro":
+                original_dense = (vectors, encoder, hybrid_variant)
+            for variant in (dense_variant, hybrid_variant):
+                measured = evaluate(cohort.holdout, units, sources, variant.rank, panel_ids)
+                yield result(variant, measured), measured
+
+        if winning is None or original_dense is None:
+            raise ValueError(
+                "The reference comparison requires the pilot encoder and a selected encoder"
+            )
+        _, label, vectors, encoder, hybrid_variant = winning
+        legacy_matrix, legacy_encoder, prior = original_dense
+        start, cpu = perf_counter(), process_time()
+        legacy = Hierarchy(legacy_matrix, SEED)
+        legacy_build = prior.build + IndexBuild(
+            perf_counter() - start, process_time() - cpu, legacy.bytes
+        )
+        legacy_rank = Variant(
+            "original clustering baseline",
+            lambda query: legacy.expand(
+                prior.rank(query), legacy_encoder.embed([query], query=True)[0]
+            ),
+            legacy_build,
+        )
+        measured = evaluate(cohort.holdout, units, sources, legacy_rank.rank, panel_ids)
+        yield result(legacy_rank, measured), measured
+
+        def rerank(query: str) -> list[Hit]:
+            return self.models.reranker.score(
+                query, hybrid_variant.rank(query), units, self.models.rerank_settings
+            )[0]
+
+        cross = Variant(f"rerank top-50 / {label}", rerank, hybrid_variant.build)
+        measured = evaluate(cohort.holdout, units, sources, cross.rank, panel_ids)
+        yield result(cross, measured), measured
+
+        cards, build_cards = self._cards(tier.docs, grouped)
+        aliases = card_aliases(cards)
+        trained = None
+        for name, gist, entities in (
+            ("routing cards", True, True),
+            ("without gists", False, True),
+            ("unresolved entities", True, False),
+        ):
+            card_text = [card.text(aliases, gist, entities) for card in cards]
+            card_matrix, dense_cost = _matrix(
+                card_text, encoder, folder / f"{name.replace(' ', '-')}.npy"
+            )
+            start, cpu = perf_counter(), process_time()
+            hierarchy = Hierarchy(card_matrix, SEED)
+            build = (
+                hybrid_variant.build
+                + build_cards
+                + dense_cost
+                + IndexBuild(perf_counter() - start, process_time() - cpu, hierarchy.bytes)
+            )
+
+            def route(query: str, navigation: Hierarchy = hierarchy) -> list[Hit]:
+                vector = encoder.embed([query], query=True)[0]
+                routed = navigation.expand([], vector)
+
+                def score(ids: list[int]) -> list[Hit]:
+                    return [Hit(ids[hit.index], hit.score) for hit in _top(vectors[ids], vector)]
+
+                return promote_cards(
+                    hybrid_variant.rank(query), routed, cards, units, grouped, score
+                )
+
+            if name == "routing cards":
+                trained = Promotion(
+                    [(question, route(question.text)) for question in cohort.exposed], units, SEED
+                )
+                heuristic = Variant("routing cards / heuristic", route, build)
+                measured = evaluate(cohort.holdout, units, sources, heuristic.rank, panel_ids)
+                yield result(heuristic, measured), measured
+            if trained is None:
+                raise ValueError("Reference hierarchy promotion was not trained")
+
+            def learned(
+                query: str, model: Promotion = trained, router: Ranker = route
+            ) -> list[Hit]:
+                return model.rank(query, router(query), units)
+
+            variant = Variant(f"{name} / LambdaMART", learned, build)
+            measured = evaluate(cohort.holdout, units, sources, variant.rank, panel_ids)
+            row = result(variant, measured)
+            row["matched_flat_ablation"] = hybrid_variant.name
+            row["promotion_training_examples"] = trained.examples
+            row["card_sources"] = len(cards)
+            yield row, measured

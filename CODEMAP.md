@@ -7,7 +7,7 @@ Read this before searching the code: it says where each kind of code lives.
 
 **Layout:** standard (cli profile, root .)
 New code goes in its role folder; `groundwork.py layout` shows the rules.
-**Languages:** Python (37 files)
+**Languages:** Python (42 files)
 
 ## Folders
 
@@ -17,11 +17,11 @@ New code goes in its role folder; `groundwork.py layout` shows the rules.
 | `config` | config | 3 | Pinned release identifiers and pilot settings |
 | `connectors` | connectors | 1 | Adapters for data sources and local files |
 | `connectors/corpus` | connectors | 4 | Public release downloads, license checks, and corpus readers |
-| `connectors/llm` | connectors | 2 | the only code that talks to outside systems (LLMs, databases, HTTP APIs, queues, email), one folder per system |
+| `connectors/llm` | connectors | 3 | the only code that talks to outside systems (LLMs, databases, HTTP APIs, queues, email), one folder per system |
 | `connectors/results` | connectors | 3 | Report formatting and local artifact writing |
-| `connectors/search` | connectors | 7 | Tantivy, ONNX CPU inference, hierarchy, promotion, and stage comparisons |
+| `connectors/search` | connectors | 9 | Tantivy, ONNX CPU inference, hierarchy, promotion, and stage comparisons |
 | `core` | core | 1 | Benchmark algorithms and records |
-| `core/retrieval` | core | 7 | Sampling, evidence spans, scoring, packing, and access checks |
+| `core/retrieval` | core | 9 | Sampling, evidence spans, scoring, packing, and access checks |
 | `entrypoints` | entrypoints | 1 | User-facing command entry points |
 | `entrypoints/cli` | entrypoints | 2 | CLI argument handling and execution errors |
 

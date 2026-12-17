@@ -48,6 +48,15 @@ TEACHER = Release(
     (),
 )
 
+TEACHER_GGUF = Release(
+    "unsloth/Qwen3.5-35B-A3B-GGUF",
+    "bc014a17be43adabd7066b7a86075ff935c6a4e2",
+    "Apache-2.0",
+    "model",
+    ("Qwen3.5-35B-A3B-Q4_K_M.gguf",),
+)
+TEACHER_GGUF_SHA256 = "3b46d1066bc91cc2d613e3bc22ce691dd77e6f0d33c9060690d24ce6de494375"
+
 _IBM = (
     "https://raw.githubusercontent.com/ibm-granite/granite-embedding-models/"
     "a9b8f1aba32be1e767e4b5198bbdff1314c4b6cc"
@@ -74,6 +83,13 @@ PUBLISHERS = {
         "gliner2-base-v1",
         f"{_FASTINO}/LICENSE",
         "Fastino",
+    ),
+    TEACHER_GGUF.name: PublisherEvidence(
+        TEACHER_GGUF,
+        f"{TEACHER.base}/README.md",
+        "Qwen3.5-35B-A3B",
+        f"{TEACHER.base}/LICENSE",
+        "Qwen",
     ),
 }
 
