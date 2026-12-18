@@ -7,5 +7,6 @@ ADR (`ADR-NNNN-slug.md`). Numbers never change or get reused.
 | --- | --- | --- | --- |
 | RFC-0001 | [CPU-only context retrieval pilot](RFC-0001-cpu-retrieval-pilot.md) | Implemented | Local benchmark on public enterprise samples |
 | RFC-0002 | [Context retrieval benchmark at scale](RFC-0002-retrieval-benchmark-scale.md) | Approved | Matched scale comparisons and a small-model routing hierarchy |
-| RFC-0003 | [Retrieval fixes, flat learned ranking and paraphrased questions](RFC-0003-retrieval-fixes-and-paraphrase.md) | Draft | Reranker and embedder fixes, flat LambdaMART, paraphrased questions on 10M and 20M |
-| RFC-0004 | [Product-brief retrieval track on the Aster 7 package](RFC-0004-product-brief-retrieval-track.md) | Draft | Second track: conflicts, staleness, codenames and contamination on generated product files |
+| RFC-0003 | [Retrieval fixes, flat learned ranking and paraphrased questions](RFC-0003-retrieval-fixes-and-paraphrase.md) | Approved | Reranker and embedder fixes, flat LambdaMART, paraphrased questions on 10M and 20M |
+| RFC-0004 | [Product-brief retrieval track on the Aster 7 package](RFC-0004-product-brief-retrieval-track.md) | Approved | Second track: conflicts, staleness, codenames and contamination on generated product files |
+| RFC-0005 | [Alias graph built at ingestion](RFC-0005-alias-graph.md) | Draft | Codenames, model names, SKUs and shorthand mapped to products, measured on both tracks |
