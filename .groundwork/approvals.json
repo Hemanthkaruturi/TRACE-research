@@ -60,14 +60,14 @@
     "changes": 4
   },
   "DECISIONS/RFC-0004-product-brief-retrieval-track.md": {
-    "hash": "88cf064d7adce15c0f1e792a8b80c6dd87238c872c7298c7c511cb4f52a375f8",
+    "hash": "a0e21e38d29a848d765b83f789ef16fceeeb33e304622d085f8e31f686f36807",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-18T16:50:02+0000"
+        "at": "2026-12-18T18:43:58+0000"
       }
     ],
-    "changes": 5
+    "changes": 6
   },
   "specs/004-product-brief-retrieval/spec.md": {
     "hash": "f2e5cfa88afdbe3e8c5996f1af3878f89601951f4eafd795cb5d32243f7766d7",
