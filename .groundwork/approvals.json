@@ -88,5 +88,15 @@
       }
     ],
     "changes": 0
+  },
+  "specs/005-cross-domain-confirmation/spec.md": {
+    "hash": "87daa2674c5b3dae6bf66a4f201f67415530e5532cca533cb1befccc2587a41f",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-18T19:00:06+0000"
+      }
+    ],
+    "changes": 0
   }
 }
