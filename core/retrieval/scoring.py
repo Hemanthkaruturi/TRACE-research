@@ -81,3 +81,19 @@ def diverse(hits: Sequence[Hit], units: Sequence[Unit]) -> list[Hit]:
             similarity = len(best_terms & candidate) / max(1, len(best_terms | candidate))
             penalty[item.index] = max(penalty[item.index], similarity)
     return ranked + list(hits[100:])
+
+
+def best_passages(
+    ranking: Sequence[Hit], units: Sequence[Unit], limit: int
+) -> tuple[list[Hit], list[Hit]]:
+    """Split a ranking into each document's first-ranked unit, up to `limit` documents,
+    and every other hit in its original order."""
+    best: list[Hit] = []
+    seen: set[str] = set()
+    for hit in ranking:
+        source = units[hit.index].source_id
+        if source not in seen and len(best) < limit:
+            seen.add(source)
+            best.append(hit)
+    chosen = {hit.index for hit in best}
+    return best, [hit for hit in ranking if hit.index not in chosen]

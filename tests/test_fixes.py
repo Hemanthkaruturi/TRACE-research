@@ -1,19 +1,36 @@
 import json
-from collections.abc import Callable
+import re
+from collections.abc import Callable, Sequence
+from dataclasses import asdict
+from pathlib import Path
+from typing import cast
 
 import httpx
+import numpy as np
 import pytest
 
+from connectors.corpus.baseline import QuestionSets, baseline_cards, read_baseline
 from connectors.llm.paraphrase_run import ParaphraseItem, paraphrase
-from core.retrieval.corpus import Question
+from connectors.search.fixes_reference import FixesModels, TierRun, TierSuite, Variant
+from connectors.search.flat_ranker import FEATURES, DocumentFacts, FlatRanker, flat_features
+from connectors.search.scale_models import ProfileReranker, ProfileSettings, ScaleEncoder
+from core.retrieval.benchmark import IndexBuild
+from core.retrieval.corpus import Document, Question, Unit
 from core.retrieval.overlap import (
-    paired_difference,
     shared_fraction,
     shared_words,
     tercile_cuts,
     third,
 )
-from core.retrieval.scale import ScaleMeasurements, summarize
+from core.retrieval.routing import RoutingCard
+from core.retrieval.scale import (
+    Cohort,
+    ScaleMeasurements,
+    fixes_outcome,
+    paired_difference,
+    summarize,
+)
+from core.retrieval.scoring import Hit, best_passages
 
 
 def test_shared_words_and_fixed_thirds() -> None:
@@ -140,3 +157,211 @@ def test_paraphrase_stops_before_the_cap_and_keeps_the_key_out() -> None:
     assert summary["unresolved"] == ["q1", "q2"]
     assert summary["stopped"]
     assert "secret-key" not in json.dumps([rows, summary])
+
+
+def _units(sources: Sequence[str]) -> list[Unit]:
+    return [
+        Unit(n, source, 0, 5, "v1", f"note {source} {n}", f"note {source} {n}", 3)
+        for n, source in enumerate(sources)
+    ]
+
+
+def test_best_passage_per_document() -> None:
+    # E5: one unit per document, the first in rank order, at most 20 documents.
+    sources = ["A", "A", "B", "C", "A", *[f"D{n}" for n in range(22)]]
+    units = _units(sources)
+    ranking = [Hit(n, 1 / (n + 1)) for n in range(len(units))]
+    best, rest = best_passages(ranking, units, 20)
+    assert [units[hit.index].source_id for hit in best][:3] == ["A", "B", "C"]
+    assert len(best) == 20
+    assert len({units[hit.index].source_id for hit in best}) == 20
+    assert [hit.index for hit in rest][:2] == [1, 4]
+    assert len(best) + len(rest) == len(ranking)
+
+
+def _flat(cohort: Cohort) -> tuple[FlatRanker, list[Unit], DocumentFacts]:
+    sources = [f"d{n}" for n in range(8) for _ in range(2)]
+    units = _units(sources)
+    cards = {
+        f"d{n}": RoutingCard(
+            f"d{n}", "v1", "", ("slack", "2028-10-0" + str(n + 1)) if n else ("slack",), "", ()
+        )
+        for n in range(8)
+    }
+    facts = DocumentFacts.from_cards(
+        cards, {key: "slack" if int(key[1]) % 2 else "jira" for key in cards}
+    )
+
+    def lexical(query: str) -> list[Hit]:
+        shift = sum(map(ord, query)) % len(units)
+        order = [(n + shift) % len(units) for n in range(len(units))]
+        return [Hit(index, float(len(units) - rank)) for rank, index in enumerate(order)]
+
+    def dense(_query: str, ids: Sequence[int]) -> list[float]:
+        return [1.0 if units[i].source_id in {"d1", "d4"} else 0.0 for i in ids]
+
+    return FlatRanker(cohort, lexical, dense, units, facts, 7), units, facts
+
+
+def test_flat_ranker_trains_on_exposed_labels_only() -> None:
+    # E6
+    exposed = [
+        Question(f"e{n}", f"note question {n}", "basic", frozenset({"d1", "d4"})) for n in range(5)
+    ]
+    first = Cohort(exposed, [Question("h0", "note question h", "basic", frozenset({"d2"}))])
+    second = Cohort(exposed, [Question("h0", "note question h", "basic", frozenset({"d7"}))])
+    one, units, facts = _flat(first)
+    two, _, _ = _flat(second)
+    assert one.rank("note question h") == two.rank("note question h")
+    assert one.examples == 5 * 16
+    matrix = flat_features("note", [Hit(0, 2.0), Hit(4, 1.0)], [0.5, 0.1], units, facts)
+    assert matrix.shape == (2, len(FEATURES)) == (2, 6)
+    assert np.isnan(matrix[0, FEATURES.index("age_days")])
+    assert matrix[1, FEATURES.index("age_days")] == 5.0
+
+
+_TOPICS = ["kv cache", "quota", "billing", "latency", "gpu pool", "vpc deploy"]
+
+
+def _docs() -> list[Document]:
+    return [
+        Document(
+            f"d{n}",
+            f"note {n}",
+            ("slack", "jira", "gmail")[n % 3],
+            f"{_TOPICS[n % 6]} update {n} " + " ".join(f"word{n}x{k}" for k in range(40)),
+        )
+        for n in range(12)
+    ]
+
+
+def _cards(docs: Sequence[Document]) -> dict[str, RoutingCard]:
+    return {
+        doc.id: RoutingCard(
+            doc.id, doc.version, doc.title, (doc.source, "2028-10-01"), "a gist", ("Alan",)
+        )
+        for doc in docs
+    }
+
+
+def test_baseline_reuse_drops_gists(tmp_path: Path) -> None:
+    # E8: tiers, cohorts and fields come from the baseline; its gists are never used.
+    docs = _docs()
+    (tmp_path / "results.json").write_text(
+        json.dumps({"git_commit": "b8b6da9", "ambiguous_source_ids": ["dup"]})
+    )
+    (tmp_path / "splits.json").write_text(json.dumps({"exposed": ["e0", "e1"]}))
+    (tmp_path / "tiers.json").write_text(
+        json.dumps({"10M": {"tokens": 99, "source_ids": [doc.id for doc in docs]}})
+    )
+    (tmp_path / "routing-cards.jsonl").write_text(
+        "".join(json.dumps(asdict(card)) + "\n" for card in _cards(docs).values())
+    )
+    baseline = read_baseline(tmp_path)
+    assert (baseline.commit, baseline.exposed, baseline.ambiguous) == (
+        "b8b6da9",
+        ["e0", "e1"],
+        {"dup"},
+    )
+    assert baseline.tiers["10M"] == [doc.id for doc in docs]
+    cards = baseline_cards(baseline)
+    assert all(card.gist == "" for card in cards.values())
+    assert "a gist" not in cards["d0"].text({}, include_gist=True)
+
+
+class _Encoder:
+    width = 16
+
+    def embed(self, items: Sequence[str], query: bool = False) -> np.ndarray:
+        out = np.zeros((len(items), self.width), dtype=np.float32)
+        for row, text in enumerate(items):
+            for word in text.lower().split():
+                out[row, sum(map(ord, word)) % self.width] += 1.0
+        return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+
+
+class _Reranker:
+    def score(
+        self,
+        query: str,
+        candidates: Sequence[Hit],
+        units: Sequence[Unit],
+        settings: ProfileSettings,
+    ) -> tuple[list[Hit], dict[str, float]]:
+        return list(reversed(candidates[:50])) + list(candidates[50:]), {}
+
+
+def _run(tmp_path: Path) -> tuple[TierRun, FixesModels]:
+    docs = _docs()
+    suite = TierSuite(
+        "10M",
+        1000,
+        docs,
+        _cards(docs),
+        lambda text: [(m.start(), m.end()) for m in re.finditer(r"\S+", text)],
+        tmp_path / "10M",
+    )
+    exposed = [
+        Question(f"e{n}", f"{_TOPICS[n % 6]} update", "basic", frozenset({f"d{n}"}))
+        for n in range(6)
+    ]
+    original = [
+        Question(f"h{n}", f"{_TOPICS[n % 6]} news", "basic", frozenset({f"d{n + 6}"}))
+        for n in range(6)
+    ]
+    paraphrased = [
+        Question(q.id, q.text.replace("news", "change"), q.category, q.gold) for q in original[:5]
+    ]
+    thirds = {
+        "original": {q.id: "low" for q in original},
+        "paraphrased": {q.id: "mid" for q in paraphrased},
+    }
+    models = FixesModels(
+        cast("ScaleEncoder", _Encoder()),
+        cast("ScaleEncoder", _Encoder()),
+        cast("ProfileReranker", _Reranker()),
+        ProfileSettings(cap=128),
+    )
+    return TierRun(suite, QuestionSets(exposed, original, paraphrased, thirds)), models
+
+
+def test_failed_variant_is_a_failed_cell(tmp_path: Path) -> None:
+    # E9
+    tier, _ = _run(tmp_path)
+
+    def broken() -> Variant:
+        raise ValueError("index build ran out of disk")
+
+    rows = list(tier.attempt("dense / qwen3-0.6b", broken))
+    assert [row["question_set"] for row in rows] == ["original", "paraphrased"]
+    assert rows[0]["failed"] == "ValueError: index build ran out of disk"
+    ok = list(
+        tier.attempt("BM25", lambda: Variant("BM25", tier.suite.lexical.rank, IndexBuild(0, 0, 0)))
+    )
+    status, detail = fixes_outcome(ok + rows)
+    assert status == "incomplete" and "dense / qwen3-0.6b" in detail
+
+
+def test_every_variant_cites_and_respects_access_on_both_sets(tmp_path: Path) -> None:
+    # E10: the full tier suite on a fixture, with fake encoders and reranker.
+    tier, models = _run(tmp_path)
+    rules: dict[str, object] = {}
+    rows = list(tier.rows(models, rules))
+    assert not [row for row in rows if "failed" in row], [row.get("failed") for row in rows]
+    variants = {row["variant"] for row in rows}
+    assert {
+        "BM25",
+        "dense / qwen3-0.6b",
+        "flat LambdaMART over BM25 top-100",
+        "routing cards, fields only / LambdaMART",
+    } <= variants
+    assert any(name.startswith("rerank best passage top-20") for name in variants)
+    for row in rows:
+        audit = cast("dict[str, int]", row["audit"])
+        assert audit["invalid_citations"] == audit["unauthorized_units"] == 0
+        assert audit["unique_unit_citations_checked"] > 0
+    paraphrased = [row for row in rows if row["question_set"] == "paraphrased"]
+    assert all(row["paraphrase_minus_original"]["recall8k"]["n"] == 5 for row in paraphrased)  # type: ignore[index]
+    assert "overlap/low" in rows[0]["slices"]  # type: ignore[operator]
+    assert rules["10M"]["kept"] in {True, False}  # type: ignore[index]
+    assert rules["10M flat training examples"] > 0  # type: ignore[operator]

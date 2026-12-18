@@ -3,7 +3,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from statistics import fmean
 from time import perf_counter, process_time
-from typing import Literal
+from typing import Literal, cast
 
 import numpy as np
 from numpy.typing import NDArray
@@ -255,3 +255,45 @@ def resource_metrics(
         "index_usd_per_1m_tokens": build.cpu * rate * 1e6 / max(1, tokens),
         "usd_per_1k_queries": serving_cost(seconds, len(measured.metrics), rate),
     }
+
+
+def paired_difference(
+    changed: Mapping[str, float], original: Mapping[str, float], seed: int
+) -> dict[str, float | int | None]:
+    """Mean of changed minus original over the question IDs both sets measured."""
+    shared = sorted(changed.keys() & original.keys())
+    return interval(
+        {key: changed[key] for key in shared},
+        seed,
+        paired={key: original[key] for key in shared},
+    )
+
+
+def reranker_rule(
+    corrected: ScaleMeasurements, source: ScaleMeasurements, seed: int
+) -> dict[str, object]:
+    """RFC-0003 §4: at least 3 nDCG@10 points over the input ranking and under 60 ms added p95."""
+    gain = paired_difference(
+        {k: v["ndcg10"] for k, v in corrected.metrics.items() if "ndcg10" in v},
+        {k: v["ndcg10"] for k, v in source.metrics.items() if "ndcg10" in v},
+        seed,
+    )
+    added = percentile95([v["wall_ms"] for v in corrected.metrics.values()]) - percentile95(
+        [v["wall_ms"] for v in source.metrics.values()]
+    )
+    value = cast("float", gain["value"])
+    return {"ndcg10_gain": gain, "added_p95_ms": added, "kept": value >= 0.03 and added < 60}
+
+
+def fixes_outcome(rows: Sequence[Mapping[str, object]]) -> tuple[str, str]:
+    """Stage status for a finished run; an audit failure fails the whole run."""
+    for row in rows:
+        audit = cast("dict[str, int]", row.get("audit", {}))
+        if audit.get("invalid_citations") or audit.get("unauthorized_units"):
+            raise ValueError(
+                f"Citation or access audit failed for {row['cohort']} {row['variant']}"
+            )
+    failed = [f"{row['cohort']} {row['variant']}" for row in rows if "failed" in row]
+    if failed:
+        return "incomplete", "Failed cells: " + ", ".join(failed)
+    return "measured", "Measured every 10M and 20M cell."

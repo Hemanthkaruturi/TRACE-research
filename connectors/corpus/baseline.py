@@ -1,10 +1,10 @@
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 from connectors.corpus.releases import documents, rows
-from core.retrieval.corpus import Document
+from core.retrieval.corpus import Document, Question
 from core.retrieval.routing import RoutingCard
 
 
@@ -68,3 +68,29 @@ def baseline_cards(baseline: Baseline) -> dict[str, RoutingCard]:
                 tuple(row["entities"]),
             )
     return cards
+
+
+@dataclass(frozen=True)
+class QuestionSets:
+    exposed: list[Question]
+    original: list[Question]
+    paraphrased: list[Question]
+    thirds: dict[str, dict[str, str]]
+
+
+def read_paraphrases(
+    path: Path, holdout: Sequence[Question]
+) -> tuple[list[Question], dict[str, object]]:
+    """Holdout questions with the rewrites the checker passed; the rest are counted, not scored."""
+    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    by_id = {row["id"]: row for row in rows}
+    kept = [
+        Question(q.id, by_id[q.id]["rewrite"], q.category, q.gold)
+        for q in holdout
+        if by_id.get(q.id, {}).get("verdict") == "same"
+    ]
+    verdicts: dict[str, int] = {}
+    for row in rows:
+        verdicts[row["verdict"]] = verdicts.get(row["verdict"], 0) + 1
+    missing = sorted({q.id for q in holdout} - by_id.keys())
+    return kept, {"verdicts": verdicts, "scored": len(kept), "not_rewritten": missing}

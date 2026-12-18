@@ -36,7 +36,7 @@ from core.retrieval.scoring import Hit, reciprocal_rank
 LOG = logging.getLogger(__name__)
 
 
-def _top(matrix: Vectors, vector: Vectors, limit: int = 256) -> list[Hit]:
+def top_hits(matrix: Vectors, vector: Vectors, limit: int = 256) -> list[Hit]:
     scores = matrix @ vector
     if len(scores) > limit:
         threshold = np.partition(scores, len(scores) - limit)[len(scores) - limit]
@@ -51,7 +51,9 @@ def _top(matrix: Vectors, vector: Vectors, limit: int = 256) -> list[Hit]:
     ]
 
 
-def _matrix(texts: Sequence[str], encoder: ScaleEncoder, path: Path) -> tuple[Vectors, IndexBuild]:
+def build_matrix(
+    texts: Sequence[str], encoder: ScaleEncoder, path: Path
+) -> tuple[Vectors, IndexBuild]:
     start, cpu = perf_counter(), process_time()
     matrix = open_memmap(path, mode="w+", dtype=np.float32, shape=(len(texts), encoder.width))
     for left in range(0, len(texts), 128):
@@ -196,12 +198,12 @@ class ReferenceSearch:
         texts = [unit.index_text for unit in units]
         for label, encoder in self.models.encoders.items():
             LOG.info("%s: building %s dense index", tier.label, label)
-            vectors, build = _matrix(texts, encoder, folder / f"{label}.npy")
+            vectors, build = build_matrix(texts, encoder, folder / f"{label}.npy")
 
             def dense(
                 query: str, matrix: Vectors = vectors, model: ScaleEncoder = encoder
             ) -> list[Hit]:
-                return _top(matrix, model.embed([query], query=True)[0])
+                return top_hits(matrix, model.embed([query], query=True)[0])
 
             def hybrid(query: str, find_dense: Ranker = dense) -> list[Hit]:
                 return reciprocal_rank(lexical.rank(query), find_dense(query))
@@ -261,7 +263,7 @@ class ReferenceSearch:
             ("unresolved entities", True, False),
         ):
             card_text = [card.text(aliases, gist, entities) for card in cards]
-            card_matrix, dense_cost = _matrix(
+            card_matrix, dense_cost = build_matrix(
                 card_text, encoder, folder / f"{name.replace(' ', '-')}.npy"
             )
             start, cpu = perf_counter(), process_time()
@@ -278,7 +280,9 @@ class ReferenceSearch:
                 routed = navigation.expand([], vector)
 
                 def score(ids: list[int]) -> list[Hit]:
-                    return [Hit(ids[hit.index], hit.score) for hit in _top(vectors[ids], vector)]
+                    return [
+                        Hit(ids[hit.index], hit.score) for hit in top_hits(vectors[ids], vector)
+                    ]
 
                 return promote_cards(
                     hybrid_variant.rank(query), routed, cards, units, grouped, score

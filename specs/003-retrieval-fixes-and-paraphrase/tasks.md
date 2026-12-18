@@ -19,11 +19,11 @@ created: 2026-12-18
   - **Files:** `config/paraphrase.py`, `connectors/llm/paraphrase_run.py`, `main.py`, `entrypoints/cli/pilot.py`, `tests/test_fixes.py`
   - **Done when:** E2, E3 and E4 pass (`uv run pytest tests/test_fixes.py`)
   - **Covers:** FR-1, NFR-1
-- [ ] **T003** — Add best-passage reranking and the flat LambdaMART ranker.
+- [x] **T003** — Add best-passage reranking and the flat LambdaMART ranker.
   - **Files:** `connectors/search/flat_ranker.py`, `connectors/search/scale_models.py`, `tests/test_fixes.py`
   - **Done when:** E5 and E6 pass (`uv run pytest tests/test_fixes.py`)
   - **Covers:** FR-2, FR-3, NFR-3
-- [ ] **T004** — Add the fixes phase: baseline loading, variant suite, failed cells and report tables.
+- [x] **T004** — Add the fixes phase: baseline loading, variant suite, failed cells and report tables.
   - **Files:** `connectors/search/fixes_reference.py`, `connectors/results/scale_report.py`, `main.py`, `entrypoints/cli/pilot.py`, `tests/test_fixes.py`
   - **Done when:** E8, E9 and E10 pass (`uv run pytest tests/test_fixes.py`)
   - **Covers:** FR-2, FR-4, FR-5, FR-6, NFR-2

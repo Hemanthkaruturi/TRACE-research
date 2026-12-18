@@ -7,7 +7,7 @@ Read this before searching the code: it says where each kind of code lives.
 
 **Layout:** standard (cli profile, root .)
 New code goes in its role folder; `groundwork.py layout` shows the rules.
-**Languages:** Python (50 files)
+**Languages:** Python (52 files)
 
 ## Folders
 
@@ -19,7 +19,7 @@ New code goes in its role folder; `groundwork.py layout` shows the rules.
 | `connectors/corpus` | connectors | 6 | Public release downloads, license checks, and corpus readers |
 | `connectors/llm` | connectors | 5 | Loopback llama-server client and the offline teacher panel runner |
 | `connectors/results` | connectors | 3 | Report formatting and local artifact writing |
-| `connectors/search` | connectors | 9 | Tantivy, ONNX CPU inference, hierarchy, promotion, stage comparisons, and the reference CPU runner |
+| `connectors/search` | connectors | 11 | Tantivy, ONNX CPU inference, hierarchy, promotion, stage comparisons, and the reference CPU runner |
 | `core` | core | 1 | Benchmark algorithms and records |
 | `core/retrieval` | core | 10 | Sampling, evidence spans, scoring, packing, access checks, routing cards, and teacher output validation |
 | `entrypoints` | entrypoints | 1 | User-facing command entry points |

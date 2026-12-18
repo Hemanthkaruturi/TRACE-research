@@ -21,7 +21,12 @@ from config.scale_sources import (
 from config.sources import CPU_THREADS, ENCODER, ONYX, RERANKER, SEED, Release
 from config.teachers import TEACHERS, openrouter_key
 from connectors.corpus.annotation_runner import CACHE, annotate, register
-from connectors.corpus.baseline import gold_answers, read_baseline, select_documents
+from connectors.corpus.baseline import (
+    gold_answers,
+    read_baseline,
+    read_paraphrases,
+    select_documents,
+)
 from connectors.corpus.releases import (
     documents,
     fetch,
@@ -33,6 +38,7 @@ from connectors.llm.local import LocalChat
 from connectors.llm.paraphrase_run import ParaphraseItem, paraphrase
 from connectors.llm.teacher_run import local_events, record_panel, run_hosted_panel
 from connectors.results.scale_report import ScaleRun, read_pilot_split, write_json, write_jsonl
+from connectors.search.fixes_reference import fixes_cpu
 from connectors.search.lexical import Lexical
 from connectors.search.reference_runner import reference_cpu
 from connectors.search.scale_diagnostics import encoder_screen, profile_bench
@@ -42,6 +48,7 @@ from core.retrieval.overlap import shared_words
 from core.retrieval.scale import (
     Cohort,
     cohort_summary,
+    fixes_outcome,
     partition,
     teacher_panel,
     without_sources,
@@ -251,6 +258,31 @@ def _paraphrase(run: ScaleRun, options: ScaleOptions) -> None:
     )
 
 
+def _fixes(run: ScaleRun, options: ScaleOptions) -> None:
+    if options.baseline is None or options.paraphrases is None:
+        raise ValueError("The fixes phase needs --baseline and --paraphrases")
+    baseline = read_baseline(options.baseline)
+    cohort = partition(questions(fetch(ONYX, ONYX.assets[0], CACHE)), baseline.exposed)
+    cohort = Cohort(
+        without_sources(cohort.exposed, baseline.ambiguous),
+        without_sources(cohort.holdout, baseline.ambiguous),
+    )
+    paraphrased, counts = read_paraphrases(options.paraphrases, cohort.holdout)
+    run.payload["baseline_run"] = {"directory": str(baseline.directory), "commit": baseline.commit}
+    run.payload["paraphrased_questions"] = counts | {"source": str(options.paraphrases)}
+    with threadpool_limits(limits=16):
+        fixes_cpu(
+            options.output,
+            CACHE,
+            fetch(ONYX, ONYX.assets[1], CACHE),
+            baseline,
+            cohort,
+            paraphrased,
+            run.payload,
+            run.publish,
+        )
+
+
 def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
     if not git_commit:
         raise ValueError("A local Git commit is required for scored benchmark runs")
@@ -281,6 +313,15 @@ def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
                 str(stopped or "Rewrote and checked the holdout questions."),
             )
             run.publish("paraphrases written")
+            return 0
+        if options.phase == "fixes":
+            run.payload["licenses"] = [license_record(ONYX, CACHE)]
+            _fixes(run, options)
+            status, detail = fixes_outcome(
+                cast("list[dict[str, object]]", run.payload["comparisons"])
+            )
+            run.stage("Reference retrieval", status, detail)
+            run.publish(f"fixes {status}")
             return 0
         if options.phase == "teacher":
             _teacher(run, options)

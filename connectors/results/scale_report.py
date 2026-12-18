@@ -65,6 +65,67 @@ def _summary(data: object, key: str) -> str:
     return f"{value:.1%} [{low:.1%}, {high:.1%}]"
 
 
+def _follow_up_tables(
+    payload: Mapping[str, object], comparisons: Sequence[Mapping[str, object]]
+) -> list[str]:
+    """Overlap thirds, paraphrase differences and the reranker rule (spec 003 FR-5, FR-6)."""
+    measured = [row for row in comparisons if "slices" in row]
+    lines: list[str] = []
+    if "overlap_cuts" in payload:
+        low, high = cast("list[float]", payload["overlap_cuts"])
+        lines.extend(
+            [
+                "",
+                "## By question–document word overlap",
+                "",
+                f"Thirds of the original labelled questions: low below {low:.2f}, high from "
+                f"{high:.2f}. Paraphrases are binned with the same cut points. "
+                "Cells show recall at 8K / nDCG@10.",
+                "",
+                "| Cohort | Variant | Low | Mid | High |",
+                "| --- | --- | ---: | ---: | ---: |",
+            ]
+        )
+        for row in measured:
+            slices = cast("dict[str, dict[str, object]]", row["slices"])
+            cells = [
+                f"{_summary(slices.get(f'overlap/{name}'), 'recall8k')} / "
+                f"{_summary(slices.get(f'overlap/{name}'), 'ndcg10')}"
+                for name in ("low", "mid", "high")
+            ]
+            lines.append(f"| {row['cohort']} | {row['variant']} | {' | '.join(cells)} |")
+    deltas = [row for row in measured if "paraphrase_minus_original" in row]
+    if deltas:
+        lines.extend(
+            [
+                "",
+                "## Paraphrased minus original questions",
+                "",
+                "Paired by question ID over the rewrites that passed the check.",
+                "",
+                "| Tier | Variant | Recall at 8K | nDCG@10 |",
+                "| --- | --- | ---: | ---: |",
+            ]
+        )
+        for row in deltas:
+            change = row["paraphrase_minus_original"]
+            lines.append(
+                f"| {row['tier']} | {row['variant']} | {_summary(change, 'recall8k')} | "
+                f"{_summary(change, 'ndcg10')} |"
+            )
+    rules = cast("dict[str, object]", payload.get("reranker_rule", {}))
+    if rules:
+        lines.extend(["", "## Corrected reranker rule (RFC-0003 §4)", ""])
+        for tier, rule in rules.items():
+            if isinstance(rule, dict):
+                lines.append(
+                    f"- **{tier}** · input {rule['input']}; nDCG@10 gain "
+                    f"{_summary(rule, 'ndcg10_gain')}; added p95 {rule['added_p95_ms']:.1f} ms; "
+                    f"{'kept' if rule['kept'] else 'not kept'}."
+                )
+    return lines
+
+
 def publish(directory: Path, payload: dict[str, object]) -> None:
     write_json(directory / "results.json", payload)
     cohorts = cast("dict[str, dict[str, object]]", payload.get("cohorts", {}))
@@ -101,11 +162,17 @@ def publish(directory: Path, payload: dict[str, object]) -> None:
             ]
         )
         for row in comparisons:
+            if "failed" in row:
+                lines.append(
+                    f"| {row['cohort']} | {row['variant']} | failed: {row['failed']} | | |"
+                )
+                continue
             metrics = row["metrics"]
             lines.append(
                 f"| {row['cohort']} | {row['variant']} | {_summary(metrics, 'recall8k')} | "
                 f"{_summary(metrics, 'ndcg10')} | {_summary(metrics, 'wall_ms')} |"
             )
+        lines.extend(_follow_up_tables(payload, comparisons))
     profiles = cast("list[dict[str, object]]", payload.get("reranker_profiles", []))
     if profiles:
         lines.extend(
