@@ -1,6 +1,6 @@
 import json
 from collections import defaultdict
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from pathlib import Path
 from time import perf_counter
 from typing import Protocol, cast
@@ -52,15 +52,29 @@ def run_panel(port: int, weights: Path, gpu: str, panel: Path) -> Iterator[Event
         chat.close()
 
 
+def earlier_answers(path: Path) -> dict[tuple[str, str], dict[str, object]]:
+    """Answers from an interrupted run of the same pool, keyed by teacher and question.
+    Only answers given under the whole-pool instruction and without errors are kept."""
+    kept: dict[tuple[str, str], dict[str, object]] = {}
+    for line in path.read_text().splitlines():
+        row = json.loads(line)
+        if "teacher_named" in row and row["output_error"] is None:
+            kept[(str(row["teacher"]), str(row["question_id"]))] = row | {"reused_from": str(path)}
+    return kept
+
+
 def run_hosted_panel(
-    key: str, panel: Path, transport: httpx.BaseTransport | None = None
+    key: str,
+    panel: Path,
+    transport: httpx.BaseTransport | None = None,
+    earlier: Mapping[tuple[str, str], dict[str, object]] | None = None,
 ) -> Iterator[Event]:
     cap = SpendCap(TEACHER_BUDGET_USD)
     for teacher in TEACHERS:
         chat = OpenRouterChat(teacher, key, cap, transport)
         stopped: dict[str, object] | None = None
         try:
-            yield from score_panel(chat, teacher.release.name, panel)
+            yield from score_panel(chat, teacher.release.name, panel, earlier or {})
         except SpendCapError as reached:
             stopped = {"teacher": teacher.release.name, "reason": str(reached)}
         finally:
@@ -82,11 +96,21 @@ def run_hosted_panel(
             return
 
 
-def score_panel(chat: PanelChat, teacher: str, panel: Path) -> Iterator[Event]:
+def score_panel(
+    chat: PanelChat,
+    teacher: str,
+    panel: Path,
+    earlier: Mapping[tuple[str, str], dict[str, object]] | None = None,
+) -> Iterator[Event]:
     grouped: dict[str, list[dict[str, object]]] = defaultdict(list)
     with panel.open() as source:
         for line in source:
             row = json.loads(line)
+            reused = (earlier or {}).get((teacher, row["question_id"]))
+            if reused is not None:
+                grouped[row["tier"]].append(reused)
+                yield "question", reused
+                continue
             documents = row["candidates"]
             expected = frozenset(row["gold_source_ids"])
             prompt = {

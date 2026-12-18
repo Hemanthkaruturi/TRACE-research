@@ -23,6 +23,7 @@ class ScaleOptions:
     paraphrases: Path | None = None
     fixes_run: Path | None = None
     review: Path | None = None
+    reuse_answers: Path | None = None
 
 
 @dataclass(frozen=True)
@@ -59,6 +60,9 @@ def main(
     )
     parser.add_argument("--pilot-splits", type=Path, default=Path("runs/pilot/splits.json"))
     parser.add_argument("--panel", type=Path)
+    parser.add_argument(
+        "--reuse-answers", type=Path, help="Teacher answers from an interrupted run of the panel"
+    )
     parser.add_argument("--gist-port", type=int)
     parser.add_argument("--teacher-port", type=int)
     parser.add_argument("--model-manifest", type=Path)
@@ -125,6 +129,7 @@ def main(
                     args.paraphrases,
                     args.fixes_run,
                     args.review,
+                    args.reuse_answers,
                 )
             )
         return run(directory)

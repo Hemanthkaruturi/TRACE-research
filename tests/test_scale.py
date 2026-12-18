@@ -12,7 +12,7 @@ from tokenizers.models import WordLevel
 
 from config.teachers import TEACHERS, openrouter_key
 from connectors.corpus.raw_files import raw_fixtures
-from connectors.llm.teacher_run import run_hosted_panel, run_panel
+from connectors.llm.teacher_run import earlier_answers, run_hosted_panel, run_panel
 from connectors.search.scale_models import Entity, GLiNER
 from connectors.search.scale_reference import ReferenceModels, ReferenceSearch
 from core.retrieval.annotations import alias_matches, orgforge_questions, parse_dates
@@ -275,6 +275,23 @@ def test_openrouter_teacher_waits_out_rate_limits_and_timeouts(
     assert len(seen) == len(TEACHERS) + 2
     with pytest.raises(httpx.HTTPError):
         list(run_hosted_panel("secret-key", panel, _openrouter(0.01, [], limited=99)))
+
+
+def test_openrouter_teacher_reuses_answers_from_an_interrupted_run(tmp_path: Path) -> None:
+    panel = _panel(tmp_path / "p.jsonl", 2)
+    first: list[dict[str, object]] = []
+    answers = [item for kind, item in run_hosted_panel("k", panel, _openrouter(0.01, first))]
+    old = tmp_path / "answers.jsonl"
+    rows = [a for a in answers if isinstance(a, dict) and "question_id" in a]
+    rows[1]["output_error"] = "malformed"
+    old.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    seen: list[dict[str, object]] = []
+    events = list(run_hosted_panel("k", panel, _openrouter(0.01, seen), earlier_answers(old)))
+    questions = [item for kind, item in events if kind == "question"]
+    assert len(questions) == 2 * len(TEACHERS)
+    # Only the errored answer is asked again.
+    assert len(seen) == 1
+    assert questions[0]["reused_from"] == str(old)
 
 
 def test_openrouter_teacher_stops_before_the_cap(tmp_path: Path) -> None:

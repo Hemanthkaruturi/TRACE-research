@@ -35,7 +35,7 @@ from connectors.corpus.releases import (
 )
 from connectors.llm.local import LocalChat
 from connectors.llm.paraphrase_run import ParaphraseItem, paraphrase
-from connectors.llm.teacher_run import local_events, record_panel, run_hosted_panel
+from connectors.llm.teacher_run import earlier_answers, local_events, record_panel, run_hosted_panel
 from connectors.results.scale_report import (
     ScaleRun,
     read_pilot_split,
@@ -210,7 +210,9 @@ def _teacher(run: ScaleRun, options: ScaleOptions) -> None:
     if options.teacher == "openrouter":
         for teacher in TEACHERS:
             register(run, teacher.release)
-        events = run_hosted_panel(openrouter_key(), options.panel)
+        earlier = earlier_answers(options.reuse_answers) if options.reuse_answers else {}
+        run.payload["teacher_reused_answers"] = len(earlier)
+        events = run_hosted_panel(openrouter_key(), options.panel, earlier=earlier)
     else:
         if options.teacher_port is None or options.model_manifest is None:
             raise ValueError("The local teacher needs --teacher-port and --model-manifest")
