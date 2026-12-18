@@ -59,6 +59,11 @@ created: 2026-12-18
   - **Done when:** the report states USD per 1M indexed tokens on the GPU and on the c3 CPU host for the int8 and full-precision files, the paired quality check of int8 against full precision (and GPU int8 against CPU int8) on the 10M holdout questions, the run's environment, and the GPU VM is deleted
   - **Covers:** NFR-1
 
+- [ ] **T012** — Drop S9a and S9b; add document context to package units; run S8 and S3 + product match with context; rerun v2.1 standalone and haystack.
+  - **Files:** `core/retrieval/corpus.py`, `core/retrieval/expansion.py`, `config/product_brief.py`, `connectors/search/product_track.py`, `connectors/search/product_runner.py`, `tests/test_product_brief.py`
+  - **Done when:** E8 and E15 pass, then E9 and E10 rerun on v2.1
+  - **Covers:** FR-3, FR-4, NFR-4
+
 ## Verification
 - [ ] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
 - [ ] **T901** — every FR in the spec maps to at least one completed task
