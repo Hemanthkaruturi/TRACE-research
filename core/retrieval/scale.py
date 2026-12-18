@@ -205,6 +205,7 @@ def summarize(
     questions: Sequence[Question],
     seed: int,
     baseline: ScaleMeasurements | None = None,
+    thirds: Mapping[str, str] | None = None,
 ) -> dict[str, object]:
     summaries: dict[str, object] = {}
     groups = {"all": list(questions)}
@@ -212,6 +213,8 @@ def summarize(
         category, count = question_group(question)
         groups.setdefault(f"type/{category}", []).append(question)
         groups.setdefault(f"evidence/{count if count < 2 else '2+'}", []).append(question)
+        if thirds is not None and question.id in thirds:
+            groups.setdefault(f"overlap/{thirds[question.id]}", []).append(question)
     for group, items in groups.items():
         ids = {question.id for question in items}
         metrics: dict[str, object] = {}

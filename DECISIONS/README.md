@@ -7,3 +7,4 @@ ADR (`ADR-NNNN-slug.md`). Numbers never change or get reused.
 | --- | --- | --- | --- |
 | RFC-0001 | [CPU-only context retrieval pilot](RFC-0001-cpu-retrieval-pilot.md) | Implemented | Local benchmark on public enterprise samples |
 | RFC-0002 | [Context retrieval benchmark at scale](RFC-0002-retrieval-benchmark-scale.md) | Approved | Matched scale comparisons and a small-model routing hierarchy |
+| RFC-0003 | [Retrieval fixes, flat learned ranking and paraphrased questions](RFC-0003-retrieval-fixes-and-paraphrase.md) | Draft | Reranker and embedder fixes, flat LambdaMART, paraphrased questions on 10M and 20M |

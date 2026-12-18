@@ -7,21 +7,21 @@ Read this before searching the code: it says where each kind of code lives.
 
 **Layout:** standard (cli profile, root .)
 New code goes in its role folder; `groundwork.py layout` shows the rules.
-**Languages:** Python (45 files)
+**Languages:** Python (50 files)
 
 ## Folders
 
 | Folder | Role | Code files | Holds |
 | --- | --- | --- | --- |
 | `.` | wiring | 2 | Pilot assembly, corpus selection, and run sequencing |
-| `config` | config | 4 | Pinned release identifiers and pilot settings |
+| `config` | config | 5 | Pinned release identifiers and pilot settings |
 | `connectors` | connectors | 1 | Adapters for data sources and local files |
-| `connectors/corpus` | connectors | 5 | Public release downloads, license checks, and corpus readers |
-| `connectors/llm` | connectors | 4 | Loopback llama-server client and the offline teacher panel runner |
+| `connectors/corpus` | connectors | 6 | Public release downloads, license checks, and corpus readers |
+| `connectors/llm` | connectors | 5 | Loopback llama-server client and the offline teacher panel runner |
 | `connectors/results` | connectors | 3 | Report formatting and local artifact writing |
 | `connectors/search` | connectors | 9 | Tantivy, ONNX CPU inference, hierarchy, promotion, stage comparisons, and the reference CPU runner |
 | `core` | core | 1 | Benchmark algorithms and records |
-| `core/retrieval` | core | 9 | Sampling, evidence spans, scoring, packing, access checks, routing cards, and teacher output validation |
+| `core/retrieval` | core | 10 | Sampling, evidence spans, scoring, packing, access checks, routing cards, and teacher output validation |
 | `entrypoints` | entrypoints | 1 | User-facing command entry points |
 | `entrypoints/cli` | entrypoints | 2 | CLI argument handling and execution errors |
 
@@ -29,7 +29,7 @@ New code goes in its role folder; `groundwork.py layout` shows the rules.
 
 | Kind | Library | Called from |
 | --- | --- | --- |
-| http | httpx | `connectors/corpus/annotation_runner.py`, `connectors/corpus/releases.py`, `connectors/corpus/scale_inputs.py`, `connectors/llm/local.py`, `connectors/llm/openrouter.py` (+2 more) |
+| http | httpx | `connectors/corpus/annotation_runner.py`, `connectors/corpus/releases.py`, `connectors/corpus/scale_inputs.py`, `connectors/llm/local.py`, `connectors/llm/openrouter.py` (+3 more) |
 
 ## Settings (where environment variables are read)
 
@@ -44,7 +44,7 @@ Secrets: read from environment variables; locally from `.env` (git-ignored); nam
 
 ## Tests
 
-- `tests` (4 files)
+- `tests` (5 files)
 
 ## Notes
 

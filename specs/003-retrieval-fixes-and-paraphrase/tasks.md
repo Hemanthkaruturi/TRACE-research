@@ -1,0 +1,40 @@
+---
+id: 003-retrieval-fixes-and-paraphrase
+spec: spec.md
+spec_version: 4c38fb739763b218cefd6a0faa14385e367d9d8b373d470c7d373498427d5625
+plan: plan.md
+created: 2026-12-18
+---
+
+# Tasks: Retrieval fixes, flat learned ranking and paraphrased questions
+
+> One task = one reviewable change, ordered so the suite stays green after each.
+> `[P]` marks tasks on disjoint files. Legend: `[ ]` not started · `[~]` in progress · `[x]` done.
+
+- [x] **T001** — Add overlap words, tercile cuts and paired question-set differences.
+  - **Files:** `core/retrieval/overlap.py`, `core/retrieval/scale.py`, `tests/test_fixes.py`
+  - **Done when:** E1 and E7 pass (`uv run pytest tests/test_fixes.py`)
+  - **Covers:** FR-1, FR-5
+- [x] **T002** — Add the capped paraphrase and check stage with its phase.
+  - **Files:** `config/paraphrase.py`, `connectors/llm/paraphrase_run.py`, `main.py`, `entrypoints/cli/pilot.py`, `tests/test_fixes.py`
+  - **Done when:** E2, E3 and E4 pass (`uv run pytest tests/test_fixes.py`)
+  - **Covers:** FR-1, NFR-1
+- [ ] **T003** — Add best-passage reranking and the flat LambdaMART ranker.
+  - **Files:** `connectors/search/flat_ranker.py`, `connectors/search/scale_models.py`, `tests/test_fixes.py`
+  - **Done when:** E5 and E6 pass (`uv run pytest tests/test_fixes.py`)
+  - **Covers:** FR-2, FR-3, NFR-3
+- [ ] **T004** — Add the fixes phase: baseline loading, variant suite, failed cells and report tables.
+  - **Files:** `connectors/search/fixes_reference.py`, `connectors/results/scale_report.py`, `main.py`, `entrypoints/cli/pilot.py`, `tests/test_fixes.py`
+  - **Done when:** E8, E9 and E10 pass (`uv run pytest tests/test_fixes.py`)
+  - **Covers:** FR-2, FR-4, FR-5, FR-6, NFR-2
+- [ ] **T005** — Run the paraphrase stage and the 10M and 20M fixes suite on the reference host.
+  - **Files:** run directories only
+  - **Done when:** E11 is checked by hand (spec §8)
+  - **Covers:** FR-1, FR-2, FR-5, FR-6, NFR-2
+
+## Verification
+- [ ] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
+- [ ] **T901** — every FR in the spec maps to at least one completed task
+- [ ] **T902** — the spec's manual-test section was run by hand and matches
+  - **Waiting on:** Hemanth (review of the 40 rewrites)
+- [ ] **T903** — foundation docs (ARCHITECTURE/AGENTS/CONTRACTS/PROJECT) updated or explicitly unchanged; `groundwork.py fresh` is clean

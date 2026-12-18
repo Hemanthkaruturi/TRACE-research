@@ -38,5 +38,25 @@
       }
     ],
     "changes": 1
+  },
+  "DECISIONS/RFC-0003-retrieval-fixes-and-paraphrase.md": {
+    "hash": "d7be0e61cf84abdb887a3dc938f296df9732f1c7f5be79b045d201dec593518e",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-18T03:06:41+0000"
+      }
+    ],
+    "changes": 0
+  },
+  "specs/003-retrieval-fixes-and-paraphrase/spec.md": {
+    "hash": "4c38fb739763b218cefd6a0faa14385e367d9d8b373d470c7d373498427d5625",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-18T03:09:37+0000"
+      }
+    ],
+    "changes": 0
   }
 }

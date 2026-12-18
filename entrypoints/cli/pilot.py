@@ -19,13 +19,19 @@ class ScaleOptions:
     teacher: str
     skip_full: bool
     gist_parallel: int
+    baseline: Path | None = None
+    paraphrases: Path | None = None
 
 
 def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> int:
     parser = argparse.ArgumentParser(description="Run the CPU context retrieval pilot.")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--benchmark", choices=("pilot", "scale"), default="pilot")
-    parser.add_argument("--phase", choices=("laptop", "reference", "teacher"), default="laptop")
+    parser.add_argument(
+        "--phase",
+        choices=("laptop", "reference", "teacher", "paraphrase", "fixes"),
+        default="laptop",
+    )
     parser.add_argument("--pilot-splits", type=Path, default=Path("runs/pilot/splits.json"))
     parser.add_argument("--panel", type=Path)
     parser.add_argument("--gist-port", type=int)
@@ -42,7 +48,17 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
     parser.add_argument(
         "--gist-parallel", type=int, default=1, help="Concurrent requests to the gist server"
     )
+    parser.add_argument(
+        "--baseline", type=Path, help="RFC-0002 reference run directory to reuse tiers from"
+    )
+    parser.add_argument(
+        "--paraphrases", type=Path, help="paraphrases.jsonl from the paraphrase phase"
+    )
     args = parser.parse_args()
+    if args.phase in {"paraphrase", "fixes"} and args.baseline is None:
+        parser.error(f"--phase {args.phase} needs --baseline")
+    if args.phase == "fixes" and args.paraphrases is None:
+        parser.error("--phase fixes needs --paraphrases")
     if args.gist_parallel < 1:
         parser.error("--gist-parallel must be at least 1")
     directory: Path = args.output
@@ -63,6 +79,8 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
                     args.teacher,
                     args.skip_full,
                     args.gist_parallel,
+                    args.baseline,
+                    args.paraphrases,
                 )
             )
         return run(directory)

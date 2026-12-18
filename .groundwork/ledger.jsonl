@@ -13,3 +13,5 @@
 {"ts": "2026-12-17T10:53:49+0000", "event": "created", "ref": "002-retrieval-benchmark-scale", "by": "karuturihemanth@gmail.com"}
 {"ts": "2026-12-17T10:54:54+0000", "event": "requested", "ref": "002-retrieval-benchmark-scale", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"], "text": "From the approved scale benchmark proposal"}
 {"ts": "2026-12-17T10:54:54+0000", "event": "owner", "ref": "002-retrieval-benchmark-scale", "by": "karuturihemanth@gmail.com", "via": "codex", "who": ["Hemanth"]}
+{"ts": "2026-12-18T03:05:11+0000", "event": "created", "ref": "RFC-0003-retrieval-fixes-and-paraphrase", "by": "karuturihemanth@gmail.com"}
+{"ts": "2026-12-18T03:06:47+0000", "event": "created", "ref": "003-retrieval-fixes-and-paraphrase", "by": "karuturihemanth@gmail.com"}

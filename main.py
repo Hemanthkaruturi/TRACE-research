@@ -1,3 +1,4 @@
+import json
 import logging
 import platform
 from pathlib import Path
@@ -7,6 +8,7 @@ import httpx
 from threadpoolctl import threadpool_limits
 from tokenizers import Tokenizer
 
+from config.paraphrase import CHECKER, REWRITER
 from config.scale_sources import (
     GIST,
     GRANITE,
@@ -19,6 +21,7 @@ from config.scale_sources import (
 from config.sources import CPU_THREADS, ENCODER, ONYX, RERANKER, SEED, Release
 from config.teachers import TEACHERS, openrouter_key
 from connectors.corpus.annotation_runner import CACHE, annotate, register
+from connectors.corpus.baseline import gold_answers, read_baseline, select_documents
 from connectors.corpus.releases import (
     documents,
     fetch,
@@ -27,6 +30,7 @@ from connectors.corpus.releases import (
     rows,
 )
 from connectors.llm.local import LocalChat
+from connectors.llm.paraphrase_run import ParaphraseItem, paraphrase
 from connectors.llm.teacher_run import local_events, record_panel, run_hosted_panel
 from connectors.results.scale_report import ScaleRun, read_pilot_split, write_json, write_jsonl
 from connectors.search.lexical import Lexical
@@ -34,7 +38,14 @@ from connectors.search.reference_runner import reference_cpu
 from connectors.search.scale_diagnostics import encoder_screen, profile_bench
 from connectors.search.scale_models import ScaleEncoder
 from core.retrieval.corpus import Question, make_tiers, select_pool, unitize
-from core.retrieval.scale import Cohort, cohort_summary, partition, teacher_panel
+from core.retrieval.overlap import shared_words
+from core.retrieval.scale import (
+    Cohort,
+    cohort_summary,
+    partition,
+    teacher_panel,
+    without_sources,
+)
 from entrypoints.cli.pilot import ScaleOptions
 
 LOG = logging.getLogger(__name__)
@@ -197,6 +208,49 @@ def _teacher(run: ScaleRun, options: ScaleOptions) -> None:
     record_panel(events, options.output, run.payload, run.publish)
 
 
+def _paraphrase(run: ScaleRun, options: ScaleOptions) -> None:
+    if options.baseline is None:
+        raise ValueError("The paraphrase phase needs --baseline")
+    baseline = read_baseline(options.baseline)
+    register(run, REWRITER.release)
+    register(run, CHECKER.release)
+    question_path = fetch(ONYX, ONYX.assets[0], CACHE)
+    cohort = partition(questions(question_path), baseline.exposed)
+    holdout = without_sources(cohort.holdout, baseline.ambiguous)
+    gold = select_documents(
+        fetch(ONYX, ONYX.assets[1], CACHE), {key for q in holdout for key in q.gold}
+    )
+    answers = gold_answers(question_path)
+    items = [
+        ParaphraseItem(
+            q.id,
+            q.text,
+            shared_words(q.text, [gold[key].title + "\n" + gold[key].text for key in q.gold]),
+            answers[q.id],
+        )
+        for q in holdout
+    ]
+    run.payload["baseline_run"] = {"directory": str(baseline.directory), "commit": baseline.commit}
+    written: dict[str, dict[str, object]] = {}
+    with (options.output / "paraphrases.jsonl").open("w") as out:
+
+        def write(row: dict[str, object]) -> None:
+            written[str(row["id"])] = row
+            out.write(json.dumps(row, ensure_ascii=False) + "\n")
+            out.flush()
+
+        summary = paraphrase(items, openrouter_key(), write, SEED)
+    run.payload["paraphrase"] = summary
+    review = cast("list[str]", summary["review_ids"])
+    write_jsonl(
+        options.output / "review-sample.jsonl",
+        [
+            {key: written[qid].get(key) for key in ("id", "original", "rewrite")} | {"decision": ""}
+            for qid in review
+        ],
+    )
+
+
 def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
     if not git_commit:
         raise ValueError("A local Git commit is required for scored benchmark runs")
@@ -218,6 +272,16 @@ def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
         "Offline teacher", "pending", "Requires a benchmark candidate panel and supplied GPU."
     )
     try:
+        if options.phase == "paraphrase":
+            _paraphrase(run, options)
+            stopped = run.payload["paraphrase"]["stopped"]  # type: ignore[index]
+            run.stage(
+                "Paraphrased questions",
+                "stopped at spending cap" if stopped else "measured",
+                str(stopped or "Rewrote and checked the holdout questions."),
+            )
+            run.publish("paraphrases written")
+            return 0
         if options.phase == "teacher":
             _teacher(run, options)
             run.stage("Reference retrieval", "imported", "Read the frozen CPU candidate panel.")
