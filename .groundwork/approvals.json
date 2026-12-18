@@ -78,5 +78,15 @@
       }
     ],
     "changes": 9
+  },
+  "DECISIONS/RFC-0006-cross-domain-confirmation.md": {
+    "hash": "0438966ef3f56813f20e1debed9f0994ea7d13890516f5c060e7b18962f13f03",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-18T18:46:58+0000"
+      }
+    ],
+    "changes": 0
   }
 }

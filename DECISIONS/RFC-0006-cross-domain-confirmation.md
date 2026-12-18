@@ -1,17 +1,18 @@
 ---
 id: RFC-0006
 title: Cross-domain confirmation of the default retriever
-status: draft
+status: approved
 classification: internal
 signoffs_required: 1
 approvers: [Hemanth]
 requested_by: Hemanth
 request_source: "Cross-domain confirmation plan for the default retriever" (Hemanth, 2026-12-18) and the review of it
 owner: Hemanth
-supersedes: []
+supersedes: [RFC-0005]
 related_rfcs: [RFC-0003, RFC-0004, RFC-0005]
 author: karuturihemanth@gmail.com
 created: 2026-12-18
+approved_by: [karuturihemanth@gmail.com]
 ---
 
 # RFC-0006 — Cross-domain confirmation of the default retriever
@@ -52,32 +53,40 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 | 2 | What stays out of the default? | Heading-path context, the cross-encoder reranker, routing cards and the hierarchy, acronym expansion, flat LambdaMART and the product-match feature. Any can return later with a fresh test. | Confirmed |
 | 3 | Is anything tuned per domain? | No. Splitting rules, fusion weights, model, dimensions, budget and alias rules are frozen. A missing parser for a new format is written once, generically, and recorded. | Confirmed |
 | 4 | Which systems run? | Five in every domain: S1 BM25, S1t BM25 with title context, S7t hybrid Qwen3 with title context, S8t S7t with the alias graph, and C1 BM25 with 256-token windows. No new systems. | Confirmed (Hemanth, 2026-12-18) |
-| 5 | Which datasets? | EnterpriseRAG-Bench (10M and 20M) and Aster 7 v2.1; MultiHop-RAG; LegalBench-RAG; an in-house set on SEC 10-K filings; BEIR NQ; and BEIR SciFact, NFCorpus, FiQA, ArguAna and TREC-COVID. Each passes the licence gate first; anything non-commercial is excluded and anything unclear is escalated. FinanceBench, MS MARCO, TREC-NEWS, Robust04, BioASQ and HERB are excluded. | Confirmed; licence verdicts in §7 change the list |
+| 5 | Which datasets? | EnterpriseRAG-Bench (10M and 20M) and Aster 7 v2.1; MultiHop-RAG; LegalBench-RAG; an in-house set on SEC 10-K filings; BEIR NQ; and BEIR SciFact, NFCorpus, FiQA, ArguAna and TREC-COVID. Each passes the licence gate first; anything non-commercial is excluded and anything unclear is escalated. FinanceBench, MS MARCO, TREC-NEWS, Robust04, BioASQ and HERB are excluded. After the licence check: PrivacyQA, NFCorpus, FiQA and TREC-COVID are dropped. MultiHop-RAG waits on legal review; if it is not cleared, the news domain is English Wikinews with blind questions only. | Confirmed (Hemanth, 2026-12-18); verdicts in §7 |
 | 6 | Which wordings? | Original questions everywhere. Paraphrases where questions copy document wording, generated once with the existing pipeline and its tightened check, keeping all names; a person reviews a 40-question sample per domain, and only accepted paraphrases count. Target: at most 4 rejects in 40. | Confirmed |
 | 7 | Blind questions? | Per domain, someone who has not read the documents writes 20–30 questions from a realistic task, and a second person labels the evidence. At least 150 across the six domains. | Confirmed; staffing open (§10) |
 | 8 | Which metrics? | Primary: recall at an 8,000-token budget. Secondary: recall at 2,000, nDCG@10 and each dataset's published metric. Where the data allows: current recall, all values found, contamination. Always: p50 and p95 on the c3 host, indexing cost on the L4, citation validity and access control, and the two crowding diagnostics for every system and domain. | Confirmed (Hemanth, 2026-12-18) |
 | 9 | Which statistics and decision rule? | Paired differences against S1 per domain, 95% bootstrap intervals over 10,000 resamples of questions, improved and worsened counts. A clear loss is an interval entirely below zero; a warning is a point estimate below −2 with an interval including zero. Wins are Holm-adjusted; losses never are. Decision rule as in §4. | Confirmed |
 | 10 | What does crowding analysis add? | Distinct files per question and the largest single-file share of the 8K budget, for every system and domain. Two generic fixes are candidates for a later round only: drop a level-1 heading that repeats the title, and cap any one file's share of the budget. | Confirmed (Hemanth, 2026-12-18) |
-| 11 | Can the frozen commit be 1a54f7b? | No: the generalised alias graph, the dataset loaders and GPU indexing in runs are new code. The freeze is the commit that closes setup, before any result; 1a54f7b stays the Aster reference. | Proposed; §10 |
-| 12 | Are S1 and S1t different today? | No. Every unit's index text already starts with its document's title in the current code, so BM25 already has title context. Proposed: S1 and C1 index the unit's text alone; S1t, S7t and S8t add the title. | Proposed; §10 |
-| 13 | Is EnterpriseRAG-Bench already run for this design? | No. Its runs used 256-token windows and none of the generalised aliases. Proposed: rerun it through the same ingestion path as every other domain; the RFC-0003 numbers stay as history. | Proposed; §10 |
-| 14 | How do local aliases ("the Company", a surname) work, when a query belongs to no document? | Proposed: at ingestion, a unit in the document that defines a local alias gets the full name added to its index text, inside that document only. Global aliases (codenames, tickers) expand the query as now. | Proposed; §10 |
-| 15 | What title does a unit get when its dataset has none? | Proposed: none. An identifier that is not a name (a BEIR document ID such as "4983") is not a title, so the unit carries no prefix. A real title or a file name follows the existing rule. | Proposed; §10 |
-| 16 | Are 10-K filings PDFs? | EDGAR serves 10-K filings as HTML (inline XBRL), rarely as PDF. Proposed: read the filing as published, which needs one generic HTML parser, and report it as the domain's parser test. | Proposed; §10 |
-| 17 | How are blind questions labelled over large corpora? | Proposed: the labeller judges the pooled top results of all five systems at the 8K budget, plus anything they find by their own search. The pool bias is stated in the report. | Proposed; §10 |
-| 18 | Are all questions run in the large sets? | Proposed: a seeded sample of at most 500 answerable questions per dataset, fixed before any result, to bound run time; smaller sets run whole. | Proposed; §10 |
-| 19 | Where is indexing done? | On one L4 GPU, full precision. The GPU check found full precision and int8 equal on quality (hybrid recall −0.0 [−0.1, 0.1]). Queries stay on the c3 CPU host. The constitution's CPU rule needs an amendment for GPU-indexed results. | Tension; §7, §10 |
+| 11 | Can the frozen commit be 1a54f7b? | No: the generalised alias graph, the dataset loaders and GPU indexing in runs are new code. The freeze is the commit that closes setup, before any result; 1a54f7b stays the Aster reference. | Confirmed (Hemanth, 2026-12-18) |
+| 12 | Are S1 and S1t different today? | No. Every unit's index text already starts with its document's title in the current code, so BM25 already has title context. Proposed: S1 and C1 index the unit's text alone; S1t, S7t and S8t add the title. | Confirmed (Hemanth, 2026-12-18) |
+| 13 | Is EnterpriseRAG-Bench already run for this design? | No. Its runs used 256-token windows and none of the generalised aliases. Proposed: rerun it through the same ingestion path as every other domain; the RFC-0003 numbers stay as history. | Confirmed (Hemanth, 2026-12-18) |
+| 14 | How do local aliases ("the Company", a surname) work, when a query belongs to no document? | Proposed: at ingestion, a unit in the document that defines a local alias gets the full name added to its index text, inside that document only. Global aliases (codenames, tickers) expand the query as now. | Confirmed (Hemanth, 2026-12-18) |
+| 15 | What title does a unit get when its dataset has none? | A dataset's own title field when it is not empty (BEIR NQ has Wikipedia titles); otherwise none. A document ID is never a title. A file name follows the existing rule. | Confirmed (Hemanth, 2026-12-18) |
+| 16 | Are 10-K filings PDFs? | EDGAR serves 10-K filings as HTML (inline XBRL), rarely as PDF. Proposed: read the filing as published, which needs one generic HTML parser, and report it as the domain's parser test. | Confirmed (Hemanth, 2026-12-18) |
+| 17 | How are blind questions labelled over large corpora? | The labeller judges a pool: the five systems' results within the 8K budget, BM25's top 20, and the labeller's own searches. The pool bias is stated in the report. | Confirmed (Hemanth, 2026-12-18) |
+| 18 | Are all questions run in the large sets? | Proposed: a seeded sample of at most 500 answerable questions per dataset, fixed before any result, to bound run time; smaller sets run whole. | Confirmed (Hemanth, 2026-12-18) |
+| 19 | Where is indexing done? | On one L4 GPU, full precision. The GPU check found full precision and int8 equal on quality (hybrid recall −0.0 [−0.1, 0.1]). Queries stay on the c3 CPU host. The constitution is amended: queries run on CPU; indexing may use a GPU; CPU indexing must remain supported for self-hosting. | Confirmed (Hemanth, 2026-12-18); Doc update |
+| 20 | What are the spending caps? | GCP US$30 and OpenRouter US$10, open-weight models only. | Confirmed (Hemanth, 2026-12-18) |
+| 21 | What happens to RFC-0005? | RFC-0006 supersedes it, and its open questions are answered here (rows 22–24). | Confirmed (Hemanth, 2026-12-18) |
+| 22 | (RFC-0005) Rules only, or an LLM proposing edges? | Rules only: the plan allows no LLM calls at ingestion for this step. | Confirmed by the plan's text |
+| 23 | (RFC-0005) Where do SKUs and shorthand come from for measurement? | No new package. Only alias kinds the corpora hold are measured; the report counts aliases per kind and per domain, and kinds no corpus holds are reported as untested. | Confirmed by the plan's text |
+| 24 | (RFC-0005) Do acronyms count as aliases on EnterpriseRAG-Bench? | A short form in brackets after a name ("single sign-on (SSO)") is an alias under the bracket rule. Glossary-wide acronym expansion (the dropped S9a) is not. | Confirmed by the plan's text |
+| 25 | Who writes and labels the blind questions, and who writes the SEC questions? | Writers, labellers and the SEC author are named by Hemanth before G0. A labeller never labels questions they wrote. | Confirmed (Hemanth, 2026-12-18); names to follow |
+| 26 | Which languages? | English only this round. | Confirmed (Hemanth, 2026-12-18) |
+| 27 | What identifies us to EDGAR? | A User-Agent with the company name and a role mailbox, given by Hemanth. No EDGAR download runs before it is set. | Confirmed (Hemanth, 2026-12-18); value to follow |
 
 ### Read-back
-- **Confirmed:** rows 1–10.
-- **Tensions:** row 19. The constitution requires local CPU inference, and GPU-built vectors in benchmark results go beyond RFC-0004's cost measurement.
-- **Open decisions:** rows 11–19, plus staffing and scope in §10.
+- **Confirmed:** rows 1–27.
+- **Tensions:** None; row 19's amendment settles the constitution conflict.
+- **Open decisions:** None. The writers' names and the EDGAR User-Agent are G0 inputs.
 - **Docs to update after approval:**
-  - CONSTITUTION.md (the inference rule, if amended)
+  - CONSTITUTION.md (the inference rule, row 19)
   - ARCHITECTURE.md (domain loaders, alias graph, GPU indexing)
   - CODEMAP.md
   - the licence register in `config/sources.py`
-  - RFC-0005 (superseded or narrowed, §10)
+  - RFC-0005 (status superseded by this RFC)
 
 ## 4. Proposal
 - **Phases and gates** (about five weeks for one developer, with part-time help for blind questions from day one):
@@ -95,6 +104,11 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
   - a ticker next to a company name.
 
   Codenames and tickers are global. Contract definitions and surnames are local to their document. Not allowed: hand-written lists, external knowledge bases at query time, and LLM calls at ingestion.
+
+  From RFC-0005, kept:
+  - Every alias keeps its kind and the file and span that state it.
+  - An alias that maps to more than one name is not expanded and is listed in the report.
+  - Lineage ("Aster 6" before "Aster 7") is not an alias and is never expanded.
 - **Decision rule, fixed before any run:**
   1. **S8t becomes the default** if all of these hold:
      - no domain shows a clear loss against S1 on recall at 8K, for original, paraphrased or blind questions;
@@ -133,7 +147,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 - the report sections above
 
 **Constitution check:**
-- *Local CPU inference.* Queries, BM25 and the dense query encoder stay on the c3 CPU host. Document embedding runs on a GPU, which the rule as written does not allow. Proposed amendment: "Queries run on CPU. Document indexing may run on a GPU when the run records the host, weights and environment." It needs Hemanth's deliberate approval (§10).
+- *Local CPU inference.* Queries, BM25 and the dense query encoder stay on the c3 CPU host. Document embedding runs on a GPU, which the rule as written does not allow, so the constitution is amended (Hemanth, 2026-12-18): "Queries run on CPU. Document indexing may run on a GPU; CPU indexing must remain supported for self-hosting. A run records its host, weights and environment." CPU indexing stays covered by the existing code and tests.
 - *Licences.* Every dataset is checked for commercial use before download and registered with its revision.
 - *Licence check, 2026-12-18,* from the datasets' own licence pages, cards and papers; nothing downloaded. Revisions are those read on that date.
   - **Usable:**
@@ -146,16 +160,17 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
     - FinanceBench: CC BY-NC 4.0.
     - FiQA-2018: its site is quoted as allowing non-commercial use only.
     - TREC-COVID: CORD-19 is licensed for text and data mining only, with mixed per-article copyright.
-  - **Escalated:**
-    - MultiHop-RAG: the authors' release is ODC-BY, but the news article text is from third-party publishers and no statement covers its copyright.
+  - **Dropped by Hemanth:**
     - PrivacyQA: no data licence; the repository's MIT file is copied code boilerplate.
     - NFCorpus: "free to use for academic purposes", other uses by permission of NutritionFacts.org.
+  - **Pending legal review:** MultiHop-RAG. The authors' release is ODC-BY, but the news text is from third-party publishers and no statement covers its copyright.
+  - **Fallback for news, usable:** English Wikinews. Text from 25 September 2005 to 15 December 2024 is CC BY 2.5, later text CC BY 4.0, and earlier text public domain (en.wikinews.org/wiki/Wikinews:Copyright). Images are excluded, since their copyright varies. Wikinews is closed and read-only; its dumps are on dumps.wikimedia.org.
   - **Effects:**
     - The `BeIR/*` cards all say CC BY-SA 4.0 and contradict the original sources, so the register cites the originals.
-    - LegalBench-RAG runs on CUAD, ContractNLI and MAUD unless PrivacyQA is cleared.
-    - The specialist domain shrinks to SciFact and ArguAna unless NFCorpus is cleared.
-    - The news domain has no dataset unless MultiHop-RAG's article text is cleared.
-    - EDGAR asks automated clients for a User-Agent naming a company and a contact address. That has to come from Hemanth, and is used only for EDGAR.
+    - LegalBench-RAG runs on CUAD, ContractNLI and MAUD.
+    - The specialist domain is SciFact and ArguAna.
+    - The news domain is MultiHop-RAG if legal clears it, otherwise Wikinews with blind questions only. G0 records which.
+    - EDGAR asks automated clients for a User-Agent naming a company and a contact address (row 27). It is used only for EDGAR.
 - *Citations.* Every unit keeps its source, span and version hash. Citation validity is reported per domain. Access-control checks run where the data has permissions (EnterpriseRAG-Bench, Aster 7) and are marked not applicable elsewhere.
 - *Test questions separate from tuning.* Nothing is tuned; the run spec is committed before any result.
 
@@ -163,7 +178,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 - **Indexing:** about 400M tokens, mostly BEIR NQ. At $0.023 per 1M tokens on the L4 that is about $10, plus host time.
 - **Queries** on the c3 host: a few dollars.
 - **Paraphrases** on OpenRouter: about $5. The key has $2.29 left of its earlier $10 cap.
-- **Proposed caps:** GCP US$30, OpenRouter US$10. Every VM is deleted after its run.
+- **Caps:** GCP US$30; OpenRouter US$10, open-weight models only. Every VM is deleted after its run.
 - **People's time** for blind questions and labels is the main cost and needs its own budget (§10).
 - **Data:** SEC filings are fetched with a generic client name and EDGAR's published rate limit. No personal data is collected.
 
@@ -175,15 +190,8 @@ N/A, internal.
 - Per-domain tuning of any setting.
 - Real customer data.
 - The full-corpus run, parked earlier; it becomes its own RFC.
-- Multilingual documents, unless §10 adds a domain.
+- Non-English documents.
 - LLM calls at query time or at alias extraction.
 
 ## 10. Open questions
-- [NEEDS CLARIFICATION: Confirm rows 11–18 as proposed (freeze commit, S1 without title, EnterpriseRAG-Bench rerun, local aliases, no title from IDs, 10-K as HTML, pooled labelling, 500-question samples).]
-- [NEEDS CLARIFICATION: Amend the constitution so document indexing may run on a GPU (row 19)?]
-- [NEEDS CLARIFICATION: Approve the caps: GCP US$30 and OpenRouter US$10 for this RFC?]
-- [NEEDS CLARIFICATION: Does RFC-0006 supersede the RFC-0005 draft, whose product-only alias graph it generalises?]
-- [NEEDS CLARIFICATION: Who writes and labels the blind questions, with how many hours; and who writes the 60–100 SEC questions?]
-- [NEEDS CLARIFICATION: Are non-English documents in scope for the first product version? If yes, a multilingual domain is added.]
-- [NEEDS CLARIFICATION: Escalated licences (§7). Is MultiHop-RAG's news text acceptable for internal benchmarking, or is another news set needed? Is PrivacyQA dropped from LegalBench-RAG, and NFCorpus from the specialist domain?]
-- [NEEDS CLARIFICATION: Which company name and contact address go in the User-Agent for EDGAR downloads?]
+_None._

@@ -1,7 +1,7 @@
 ---
 id: RFC-0005
 title: Alias graph built at ingestion
-status: draft
+status: superseded
 classification: internal
 signoffs_required: 1
 approvers: [Hemanth]
