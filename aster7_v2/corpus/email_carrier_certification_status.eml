@@ -1,0 +1,20 @@
+From: Leo Brandt <leo.brandt@halden.example>
+To: marta.kowalski@halden.example
+Cc: tomasz.nowak@halden.example
+Date: Mon, 30 Nov 2026 19:03:44 +0000
+Subject: Carrier certification status - first pass results
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Marta,
+
+Northstar Wireless and Bluepeak Mobile both failed the first certification pass on VoLTE handover and emergency-call routing. Fixes are in firmware build 7.0.41. Retest slots are booked; expect results in about two weeks.
+
+The other carriers passed. Detailed logs are in the RF share under /cert/2026-11.
+Recommendation: plan for a one-week slip of announcement and GA.
+
+--
+Leo Brandt
+RF and Carrier Certification
+Halden Mobile | 400 Harbour Street, Floor 5
+CONFIDENTIAL: This message and any attachments are intended only for the named recipients. If you received it in error, please delete it and tell the sender.
