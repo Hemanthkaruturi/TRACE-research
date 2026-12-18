@@ -11,6 +11,7 @@ import pytest
 
 from connectors.corpus.baseline import QuestionSets, baseline_cards, read_baseline
 from connectors.llm.paraphrase_run import ParaphraseItem, paraphrase
+from connectors.results.scale_report import review_fixes_run
 from connectors.search.fixes_reference import FixesModels, TierRun, TierSuite, Variant
 from connectors.search.flat_ranker import FEATURES, DocumentFacts, FlatRanker, flat_features
 from connectors.search.scale_models import ProfileReranker, ProfileSettings, ScaleEncoder
@@ -482,3 +483,54 @@ def test_dense_probes_report_size_prefix_and_cap(tmp_path: Path) -> None:
     assert {row["question_set"] for row in rows} == {"original"}
     assert all(row["probe"]["passages_cut"] == 0 for row in rows)  # type: ignore[index]
     assert all("delta_recall8k" in row["metrics"] for row in rows)  # type: ignore[operator]
+
+
+def test_review_splits_paraphrased_results_into_accepted_and_unreviewed(tmp_path: Path) -> None:
+    # E14: accepted q1-q3, rejected q4, unreviewed q5-q6; measurements are not changed.
+    def row(question_set: str, variant: str, value: float) -> dict[str, object]:
+        ids = [f"q{n}" for n in range(1, 7)]
+        return {
+            "cohort": f"10M / {question_set}",
+            "tier": "10M",
+            "question_set": question_set,
+            "variant": variant,
+            "metrics": {},
+            "per_query": {qid: {"recall8k": value, "ndcg10": value / 2} for qid in ids},
+        }
+
+    rows = [
+        row("original", "BM25", 1.0),
+        row("paraphrased", "BM25", 0.5),
+        row("original", "hybrid", 1.0),
+        row("paraphrased", "hybrid", 0.75),
+    ]
+    run = tmp_path / "fixes"
+    run.mkdir()
+    payload = {"phase": "fixes", "status": "done", "git_commit": "abc", "stages": {}}
+    (run / "results.json").write_text(json.dumps(payload | {"comparisons": rows}))
+    decisions = tmp_path / "decisions.jsonl"
+    decisions.write_text(
+        "".join(
+            json.dumps({"id": qid, "decision": verdict}) + "\n"
+            for qid, verdict in (
+                ("q1", "accept"),
+                ("q2", "accept"),
+                ("q3", "accept"),
+                ("q4", "reject"),
+            )
+        )
+    )
+    review_fixes_run(run, decisions, tmp_path / "out", 7)
+    result = json.loads((tmp_path / "out" / "results.json").read_text())
+    assert result["comparisons"] == rows
+    subsets = {(s["variant"], s["subset"]): s for s in result["reviewed_paraphrases"]["subsets"]}
+    hybrid = subsets[("hybrid", "accepted")]
+    assert (hybrid["n"], subsets[("hybrid", "unreviewed")]["n"]) == (3, 2)
+    assert hybrid["recall8k"]["value"] == pytest.approx(0.75)
+    assert hybrid["minus_original"]["recall8k"]["value"] == pytest.approx(-0.25)
+    assert hybrid["minus_bm25"]["ndcg10"]["value"] == pytest.approx(0.125)
+    report = (tmp_path / "out" / "report.md").read_text()
+    assert "## Paraphrases accepted in review" in report and "### Unreviewed" in report
+    with pytest.raises(ValueError, match="accept or reject"):
+        decisions.write_text(json.dumps({"id": "q1", "decision": "maybe"}) + "\n")
+        review_fixes_run(run, decisions, tmp_path / "again", 7)

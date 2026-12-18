@@ -40,7 +40,7 @@ created: 2026-12-18
   - **Done when:** E11 is checked by hand (spec §8)
   - **Covers:** FR-1, FR-2, FR-5, FR-6, FR-7, NFR-2
 
-- [ ] **T008** — Report paraphrased results on the rewrites accepted in review, and the unreviewed rest separately.
+- [x] **T008** — Report paraphrased results on the rewrites accepted in review, and the unreviewed rest separately.
   - **Files:** `core/retrieval/scale.py`, `connectors/results/scale_report.py`, `main.py`, `entrypoints/cli/pilot.py`, `tests/test_fixes.py`
   - **Done when:** E14 passes (`uv run pytest tests/test_fixes.py`)
   - **Covers:** FR-8

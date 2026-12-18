@@ -6,6 +6,8 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import cast
 
+from core.retrieval.scale import reviewed_subsets
+
 
 @dataclass
 class ScaleRun:
@@ -113,6 +115,7 @@ def _follow_up_tables(
                 f"| {row['tier']} | {row['variant']} | {_summary(change, 'recall8k')} | "
                 f"{_summary(change, 'ndcg10')} |"
             )
+    lines.extend(_reviewed_tables(payload))
     rules = cast("dict[str, object]", payload.get("reranker_rule", {}))
     if rules:
         lines.extend(["", "## Corrected reranker rule (RFC-0003 §4)", ""])
@@ -124,6 +127,69 @@ def _follow_up_tables(
                     f"{'kept' if rule['kept'] else 'not kept'}."
                 )
     return lines
+
+
+def _reviewed_tables(payload: Mapping[str, object]) -> list[str]:
+    """Paraphrased results on the rewrites accepted in review, then the unreviewed rest."""
+    review = cast("dict[str, object] | None", payload.get("reviewed_paraphrases"))
+    if not review:
+        return []
+    lines = [
+        "",
+        "## Paraphrases accepted in review",
+        "",
+        f"Decisions from `{review['source']}`: {review['accepted']} accepted and "
+        f"{review['rejected']} rejected. Decisions rest on the accepted table; the unreviewed "
+        "table holds the other rewrites that passed the check and is provisional. Cells show "
+        "the value, then paired differences against the original wording and against BM25.",
+    ]
+    subsets = cast("list[dict[str, object]]", review["subsets"])
+    for label in ("accepted", "unreviewed"):
+        lines += [
+            "",
+            f"### {label.capitalize()}",
+            "",
+            "| Tier | Variant | n | Recall at 8K | − original | − BM25 "
+            "| nDCG@10 | − original | − BM25 |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+        for entry in (item for item in subsets if item["subset"] == label):
+            cells = [
+                cell
+                for metric in ("recall8k", "ndcg10")
+                for cell in (
+                    _summary(entry, metric),
+                    _summary(entry["minus_original"], metric),
+                    _summary(entry["minus_bm25"], metric),
+                )
+            ]
+            lines.append(
+                f"| {entry['tier']} | {entry['variant']} | {entry['n']} | {' | '.join(cells)} |"
+            )
+    return lines
+
+
+def review_fixes_run(fixes_run: Path, decisions: Path, output: Path, seed: int) -> None:
+    """Rewrite a finished fixes run's report with Hemanth's review decisions (FR-8)."""
+    payload = json.loads((fixes_run / "results.json").read_text())
+    chosen: dict[str, set[str]] = {"accept": set(), "reject": set()}
+    for line in decisions.read_text().splitlines():
+        row = json.loads(line)
+        if row["decision"] not in chosen:
+            raise ValueError(f"{row['id']}: decision must be accept or reject")
+        chosen[row["decision"]].add(row["id"])
+    rows = cast("list[dict[str, object]]", payload["comparisons"])
+    payload["reviewed_paraphrases"] = {
+        "source": str(decisions),
+        "accepted": len(chosen["accept"]),
+        "rejected": len(chosen["reject"]),
+        "subsets": reviewed_subsets(
+            rows, frozenset(chosen["accept"]), frozenset(chosen["reject"]), seed
+        ),
+    }
+    payload["reviewed_from"] = str(fixes_run)
+    output.mkdir(parents=True, exist_ok=False)
+    publish(output, payload)
 
 
 def publish(directory: Path, payload: dict[str, object]) -> None:

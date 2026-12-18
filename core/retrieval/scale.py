@@ -315,3 +315,43 @@ def fixes_outcome(rows: Sequence[Mapping[str, object]]) -> tuple[str, str]:
     if failed:
         return "incomplete", "Failed cells: " + ", ".join(failed)
     return "measured", "Measured every 10M and 20M cell."
+
+
+def reviewed_subsets(
+    rows: Sequence[Mapping[str, object]],
+    accepted: frozenset[str],
+    rejected: frozenset[str],
+    seed: int,
+) -> list[dict[str, object]]:
+    """Paraphrased results on the rewrites accepted in review, and on the unreviewed rest
+    (spec 003 FR-8). Rejected rewrites are in neither."""
+    measured = {
+        (row["tier"], row["question_set"], row["variant"]): cast(
+            "dict[str, dict[str, float]]", row["per_query"]
+        )
+        for row in rows
+        if "per_query" in row
+    }
+    subsets: list[dict[str, object]] = []
+    for (tier, question_set, variant), per_query in measured.items():
+        if question_set != "paraphrased":
+            continue
+        original = measured.get((tier, "original", variant), {})
+        bm25 = measured.get((tier, "paraphrased", "BM25"), {})
+        for label in ("accepted", "unreviewed"):
+            ids = [
+                qid
+                for qid in per_query
+                if (qid in accepted) == (label == "accepted") and qid not in rejected
+            ]
+            entry: dict[str, object] = {"tier": tier, "variant": variant, "subset": label}
+            entry["n"] = len(ids)
+            differences: dict[str, dict[str, object]] = {"minus_original": {}, "minus_bm25": {}}
+            for metric in ("recall8k", "ndcg10"):
+                values = {qid: per_query[qid][metric] for qid in ids if metric in per_query[qid]}
+                entry[metric] = interval(values, seed)
+                for name, other in (("minus_original", original), ("minus_bm25", bm25)):
+                    paired = {qid: other[qid][metric] for qid in values if qid in other}
+                    differences[name][metric] = paired_difference(values, paired, seed)
+            subsets.append(entry | differences)
+    return subsets

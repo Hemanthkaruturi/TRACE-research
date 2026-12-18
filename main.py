@@ -37,7 +37,13 @@ from connectors.corpus.releases import (
 from connectors.llm.local import LocalChat
 from connectors.llm.paraphrase_run import ParaphraseItem, paraphrase
 from connectors.llm.teacher_run import local_events, record_panel, run_hosted_panel
-from connectors.results.scale_report import ScaleRun, read_pilot_split, write_json, write_jsonl
+from connectors.results.scale_report import (
+    ScaleRun,
+    read_pilot_split,
+    review_fixes_run,
+    write_json,
+    write_jsonl,
+)
 from connectors.search.fixes_reference import fixes_cpu
 from connectors.search.lexical import Lexical
 from connectors.search.reference_runner import reference_cpu
@@ -286,6 +292,9 @@ def _fixes(run: ScaleRun, options: ScaleOptions) -> None:
 def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
     if not git_commit:
         raise ValueError("A local Git commit is required for scored benchmark runs")
+    if options.phase == "review" and options.fixes_run and options.review:
+        review_fixes_run(options.fixes_run, options.review, options.output, SEED)
+        return 0
     options.output.mkdir(parents=True, exist_ok=False)
     stages: dict[str, dict[str, object]] = {}
     run = ScaleRun(

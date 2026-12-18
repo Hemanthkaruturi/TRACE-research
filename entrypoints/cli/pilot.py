@@ -21,6 +21,8 @@ class ScaleOptions:
     gist_parallel: int
     baseline: Path | None = None
     paraphrases: Path | None = None
+    fixes_run: Path | None = None
+    review: Path | None = None
 
 
 @dataclass(frozen=True)
@@ -42,7 +44,16 @@ def main(
     parser.add_argument("--benchmark", choices=("pilot", "scale", "product"), default="pilot")
     parser.add_argument(
         "--phase",
-        choices=("laptop", "reference", "teacher", "paraphrase", "fixes", "standalone", "haystack"),
+        choices=(
+            "laptop",
+            "reference",
+            "teacher",
+            "paraphrase",
+            "fixes",
+            "review",
+            "standalone",
+            "haystack",
+        ),
         default="laptop",
     )
     parser.add_argument("--pilot-splits", type=Path, default=Path("runs/pilot/splits.json"))
@@ -67,6 +78,8 @@ def main(
     parser.add_argument(
         "--paraphrases", type=Path, help="paraphrases.jsonl from the paraphrase phase"
     )
+    parser.add_argument("--fixes-run", type=Path, help="Finished fixes run to rewrite with review")
+    parser.add_argument("--review", type=Path, help="Review decisions JSONL (accept or reject)")
     parser.add_argument("--package", default="aster7_v2", help="Product-brief package folder")
     parser.add_argument(
         "--vectors", type=Path, help="RFC-0003 fixes run whose 10M bge-micro vectors to reuse"
@@ -75,6 +88,8 @@ def main(
     product_phases = {"standalone", "haystack"}
     if (args.benchmark == "product") != (args.phase in product_phases):
         parser.error("--phase standalone and haystack belong to --benchmark product, and only them")
+    if args.phase == "review" and (args.fixes_run is None or args.review is None):
+        parser.error("--phase review needs --fixes-run and --review")
     if args.phase == "haystack" and args.baseline is None:
         parser.error("--phase haystack needs --baseline")
     if args.phase in {"paraphrase", "fixes"} and args.baseline is None:
@@ -107,6 +122,8 @@ def main(
                     args.gist_parallel,
                     args.baseline,
                     args.paraphrases,
+                    args.fixes_run,
+                    args.review,
                 )
             )
         return run(directory)
