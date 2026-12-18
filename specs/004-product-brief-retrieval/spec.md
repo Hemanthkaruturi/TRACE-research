@@ -55,7 +55,7 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
   - current recall
   - conflict coverage and all values found
   - contamination: the share of answerable questions that return any `must_not` file within the budget
-  - false confidence on the questions that cannot be answered
+  - false confidence on the questions that cannot be answered, listed per question but not used for decisions: with the method's threshold, top scores barely separate answerable from unanswerable questions, and 3 negatives are too few to measure
 
   Each comes with a 95% bootstrap interval, paired differences against S1 with intervals, and counts of questions improved and made worse. Slices are by evidence status, file type, question category and trap type.
 - **FR-6**: Set tuned settings and the false-confidence threshold by 2-fold cross-fitting. Fit on the odd-numbered questions and score the even, then swap and pool, so every system is scored on all 59 questions. Both wordings of a question stay in the same fold. The threshold is set per mode and per run, never carried across modes.
@@ -64,6 +64,7 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
   - USD per 1,000 queries
   - p50 and p95 latency
 - **FR-8**: Write the report in the order of Hemanth's reporting template. The main result is as RFC-0004 §2 states. Each conclusion follows the method document's decision rules, read through the paired intervals against S1.
+- **FR-10**: Every run MUST record the SHA-256 of the package's question file next to the corpus hash, so results show which question and paraphrase revision they used.
 - **FR-9**: Register the package in the licence register as an internal generated dataset, with its content hash.
 
 ## 5. Non-functional requirements
@@ -79,6 +80,7 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
 - **AC-4**: Given cross-fitting, when tuned systems are scored, then no question's score depends on a setting fitted on that question or its other wording, and each threshold is recorded with its mode, run and fold. (covers FR-6, NFR-3)
 - **AC-5**: Given the codename dictionary built at ingest, when it is written, then it maps K1, K2, K3 and Kestrel to their product names, each with the file that states it. (covers FR-3)
 - **AC-6**: Given the report, when it is written, then it follows the template order and shows unit lengths per source, cost and latency. (covers FR-7, FR-8)
+- **AC-8**: Given a run, when it completes, then its results and report state the question file's hash. (covers FR-10)
 - **AC-7**: Given the licence register, when the track runs, then the package is listed as an internal generated dataset whose content hash matches the files ingested. (covers FR-9)
 
 ## 7. Failure behaviour
@@ -97,3 +99,4 @@ As RFC-0004 §9.
 
 ## Changes
 - 2026-12-18: FR-5 contamination uses the package scorer's definition (share of answerable questions returning any `must_not` file), as the method document states.
+- 2026-12-18: False confidence is listed but is not a decision metric. Hemanth is regenerating the v2 paraphrases so they keep product and model names, and runs record the question file's hash (FR-10).

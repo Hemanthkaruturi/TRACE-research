@@ -52,6 +52,7 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
   It trains only on the labelled questions of the original 100-question sample. The report records the training size and the date coverage.
 - **FR-4**: The default pipeline MUST build no gists and resolve no entities. Field extraction for routing cards MAY reuse the fields recorded in the RFC-0002 run, with that run named as their source.
 - **FR-5**: Every report MUST split the labelled questions into thirds by shared content-word fraction, using cut points fixed from the original questions. It shows recall at the 8K budget and nDCG@10 for each third, variant and question set, with 95% intervals. Paired intervals compare paraphrased with original questions, and each variant with BM25.
+- **FR-8**: Given Hemanth's review decisions for a sample of rewrites, the report MUST show each variant's paraphrased recall at 8K and nDCG@10 on the accepted rewrites only, with 95% intervals and paired differences against the same questions in original wording and against BM25. These accepted-only results are the ones decisions rest on. The rest of the checker-passed rewrites are reported separately and labelled unreviewed. A finished run's report can be rewritten with the decisions without rerunning retrieval.
 - **FR-6**: Each variant MUST keep the reporting of RFC-0002 spec 002 FR-3 and FR-8, which covers metrics, latency, build and serving cost, the citation and access audits, and provenance. The report states whether the corrected reranker meets the rule in RFC-0003 §4.
 
 - **FR-7**: On the 10M tier only, the reference stage MUST also run bge-micro dense retrieval with 128-, 256- and 384-token passages carrying their document's title and source type, and 256-token passages carrying the title only, each read in full by the encoder. The report shows each probe's difference from the RFC-0002 dense setting and the share of passages longer than the encoder cap. The probe runs on the original holdout questions, is reported next to the RFC-0002 dense setting, and is not used to choose any other variant.
@@ -68,6 +69,7 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
 - **AC-4**: Given a reference run, when it completes, then no gist or entity-resolution step ran and the field source is recorded. (covers FR-4)
 - **AC-5**: Given per-query results, when the report is written, then the overlap thirds, their cut points, the paired paraphrase-minus-original differences and the reranker rule outcome appear for each variant and tier. (covers FR-5, FR-6)
 
+- **AC-7**: Given a finished fixes run and a decisions file with accepted and rejected IDs, when the report is rewritten, then it has an accepted-only table per tier and variant and an unreviewed table, rejected rewrites appear in neither, and the run's measurements are unchanged. (covers FR-8)
 - **AC-6**: Given the 10M tier, when the reference stage completes, then the four passage probes have results or failed cells, with their passage size, prefix and encoder cap recorded. (covers FR-7)
 
 ## 7. Failure behaviour
@@ -91,3 +93,4 @@ As RFC-0003 §9.
 - 2026-12-18: FR-7 dense probe; stricter FR-1 paraphrase rules
 - 2026-12-18: Add the 10M dense passage-size and prefix probe (RFC-0003 §3 row 7)
 - 2026-12-18: Stricter paraphrase rules and a fresh review (RFC-0003 §3 row 8)
+- 2026-12-18: FR-8: decisions rest on the rewrites Hemanth accepted in review; the second review rejected 12 of 40, so the checker-passed rest is reported separately as unreviewed.

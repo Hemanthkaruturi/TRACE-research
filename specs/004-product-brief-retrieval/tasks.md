@@ -36,6 +36,11 @@ created: 2026-12-18
   - **Done when:** E10 passes (spec §8 step 3)
   - **Covers:** FR-2, NFR-2
 
+- [ ] **T007** — Record the question file's hash and label false confidence as not a decision metric; rerun both modes on the regenerated paraphrases.
+  - **Files:** `connectors/corpus/product_package.py`, `connectors/search/product_runner.py`, `connectors/results/product_report.py`, `tests/test_product_brief.py`
+  - **Done when:** E11 passes (`uv run pytest tests/test_product_brief.py`), then E9 and E10 rerun on the new package
+  - **Covers:** FR-5, FR-10
+
 ## Verification
 - [ ] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
 - [ ] **T901** — every FR in the spec maps to at least one completed task

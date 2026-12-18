@@ -107,3 +107,8 @@ The outcomes are given in spec §7; the mechanisms are:
 - Run the fixes phase detached, with a power-off on completion and a backstop timer sized to the US$20 cap.
 - Copy the results back and delete the VM and its disk.
 - Rollback is deleting the run directories; no production state changes.
+
+## Review subset (FR-8)
+- A `review` phase of `--benchmark scale` reads a finished fixes run (`--fixes-run`) and Hemanth's decisions file (`--review`). It writes a new output folder with the run's `results.json`, extended with `reviewed_paraphrases`, and a rewritten `report.md`. Retrieval is not rerun.
+- A pure function in `core/retrieval/scale.py` takes the paraphrased rows and keeps the accepted IDs. For each tier and variant it returns recall at 8K and nDCG@10 with intervals, and paired differences against the original wording and against BM25 on the same IDs. It returns the same for the unreviewed rest, with rejected IDs excluded from both.
+- `connectors/results/scale_report.py` renders an "Accepted in review" table and an "Unreviewed" table after the paraphrase differences.
