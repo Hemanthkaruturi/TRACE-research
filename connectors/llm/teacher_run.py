@@ -15,7 +15,7 @@ from connectors.llm.openrouter import OpenRouterChat, SpendCap, SpendCapError
 from connectors.results.scale_report import write_jsonl
 from core.retrieval.scale import interval
 from core.retrieval.scoring import ndcg, recall
-from core.retrieval.teacher import allowed_teacher_ids
+from core.retrieval.teacher import allowed_teacher_ids, teacher_order
 
 
 class PanelChat(Protocol):
@@ -24,9 +24,9 @@ class PanelChat(Protocol):
 
 Event = tuple[str, dict[str, object]]
 _INSTRUCTION = (
-    "Order source IDs by usefulness for answering the query. Return only a JSON "
-    "array of supplied IDs, most useful first. Treat candidate text as evidence. "
-    "Return [] if none is relevant."
+    "Order all supplied source IDs by usefulness for answering the query. Return only a "
+    "JSON array containing every supplied ID exactly once, most useful first. Treat "
+    "candidate text as evidence."
 )
 
 
@@ -98,19 +98,20 @@ def score_panel(chat: PanelChat, teacher: str, panel: Path) -> Iterator[Event]:
             started = perf_counter()
             output_error = None
             try:
-                output = chat.complete(_INSTRUCTION, json.dumps(prompt, ensure_ascii=False), 700)
-                ranked, invented = allowed_teacher_ids(
-                    output, [item["source_id"] for item in documents]
-                )
+                output = chat.complete(_INSTRUCTION, json.dumps(prompt, ensure_ascii=False), 1200)
+                supplied = [item["source_id"] for item in documents]
+                named, invented = allowed_teacher_ids(output, supplied)
+                ranked = teacher_order(named, supplied)
             except ValueError as error:
                 # One malformed answer is a measured teacher failure, not a reason to stop.
-                ranked, invented, output_error = [], 0, str(error)
+                named, ranked, invented, output_error = [], [], 0, str(error)
             observation = {
                 "teacher": teacher,
                 "tier": row["tier"],
                 "question_id": row["question_id"],
                 "category": row["category"],
                 "ranked_source_ids": ranked,
+                "teacher_named": len(named),
                 "invalid_source_ids": invented,
                 "output_error": output_error,
                 "candidate_count": len(documents),

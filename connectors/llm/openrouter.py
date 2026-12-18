@@ -1,9 +1,13 @@
+import time
+
 import httpx
 
 from config.teachers import OPENROUTER_URL, TEACHER_PROVIDER, HostedTeacher
 
 # A deliberately high token estimate per character, so the reservation is a worst case.
 _TOKENS_PER_CHAR = 0.5
+# Seconds to wait after successive 429 responses when no Retry-After header is sent.
+_RATE_LIMIT_WAITS = (5.0, 15.0, 30.0, 60.0, 120.0)
 
 
 class SpendCapError(Exception):
@@ -60,12 +64,24 @@ class OpenRouterChat:
             raise
         self.served: set[tuple[str, str]] = set()
 
+    def _post(self, payload: dict[str, object]) -> httpx.Response:
+        """Post a completion, waiting out rate limits; a request that is still limited after
+        the last wait raises, so the stage stops instead of skipping questions."""
+        response = self.client.post("/chat/completions", json=payload)
+        for wait in _RATE_LIMIT_WAITS:
+            if response.status_code != 429:
+                break
+            after = response.headers.get("retry-after", "")
+            time.sleep(float(after) if after.replace(".", "", 1).isdigit() else wait)
+            response = self.client.post("/chat/completions", json=payload)
+        response.raise_for_status()
+        return response
+
     def complete(self, instruction: str, text: str, limit: int) -> str:
         estimate = (len(instruction) + len(text)) * _TOKENS_PER_CHAR
         self.cap.check(estimate * self.prompt_price + limit * self.completion_price)
-        response = self.client.post(
-            "/chat/completions",
-            json={
+        response = self._post(
+            {
                 "model": self.teacher.route,
                 "temperature": 0,
                 "seed": 13,
@@ -80,9 +96,8 @@ class OpenRouterChat:
                     {"role": "system", "content": instruction},
                     {"role": "user", "content": text},
                 ],
-            },
+            }
         )
-        response.raise_for_status()
         body = response.json()
         usage = body["usage"]
         cost = usage.get("cost")

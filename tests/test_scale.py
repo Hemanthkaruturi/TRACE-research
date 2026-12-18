@@ -28,7 +28,7 @@ from core.retrieval.scale import (
     without_sources,
 )
 from core.retrieval.scoring import Hit
-from core.retrieval.teacher import allowed_teacher_ids
+from core.retrieval.teacher import allowed_teacher_ids, teacher_order
 from core.retrieval.teacher_pool import bm25_pools
 from tests.test_scoring import offsets
 
@@ -175,6 +175,12 @@ def test_teacher_discards_invented_source_ids_and_keeps_order() -> None:
         allowed_teacher_ids('{"source": "first"}', ["first"])
 
 
+def test_teacher_order_keeps_unnamed_candidates_in_supplied_order() -> None:
+    # A teacher that names only its top pick reorders the pool; it does not shrink it.
+    assert teacher_order(["c"], ["a", "b", "c", "d"]) == ["c", "a", "b", "d"]
+    assert teacher_order([], ["a", "b"]) == ["a", "b"]
+
+
 def test_teacher_fails_closed_without_gpu_or_local_endpoint(tmp_path: Path) -> None:
     weights = tmp_path / "teacher.gguf"
     weights.write_bytes(b"weights")
@@ -189,7 +195,9 @@ def test_teacher_fails_closed_without_gpu_or_local_endpoint(tmp_path: Path) -> N
         next(run_panel(closed_port, weights, "reference GPU", panel))
 
 
-def _openrouter(cost: float, seen: list[dict[str, object]]) -> httpx.MockTransport:
+def _openrouter(
+    cost: float, seen: list[dict[str, object]], limited: int = 0
+) -> httpx.MockTransport:
     def handle(request: httpx.Request) -> httpx.Response:
         if request.method == "GET":
             endpoint = {
@@ -199,6 +207,8 @@ def _openrouter(cost: float, seen: list[dict[str, object]]) -> httpx.MockTranspo
             }
             return httpx.Response(200, json={"data": {"endpoints": [endpoint]}})
         seen.append(json.loads(request.content))
+        if len(seen) <= limited:
+            return httpx.Response(429, headers={"retry-after": "0"})
         return httpx.Response(
             200,
             json={
@@ -249,6 +259,17 @@ def test_openrouter_teacher_records_cost_provider_and_ranking(tmp_path: Path) ->
         "require_parameters": True,
     }
     assert "secret-key" not in json.dumps(events)
+
+
+def test_openrouter_teacher_waits_out_rate_limits(tmp_path: Path) -> None:
+    seen: list[dict[str, object]] = []
+    panel = _panel(tmp_path / "p.jsonl", 1)
+    events = list(run_hosted_panel("secret-key", panel, _openrouter(0.01, seen, limited=2)))
+    questions = [item for kind, item in events if kind == "question"]
+    assert len(questions) == len(TEACHERS) and questions[0]["output_error"] is None
+    assert len(seen) == len(TEACHERS) + 2
+    with pytest.raises(httpx.HTTPStatusError, match="429"):
+        list(run_hosted_panel("secret-key", panel, _openrouter(0.01, [], limited=99)))
 
 
 def test_openrouter_teacher_stops_before_the_cap(tmp_path: Path) -> None:
