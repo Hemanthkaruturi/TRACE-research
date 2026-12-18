@@ -36,7 +36,7 @@ def best_system(rows: Sequence[Row]) -> str | None:
         row
         for row in rows
         if row["wording"] == "question_paraphrase"
-        and str(row["system"])[:2] in {"S2", "S3", "S4", "S5", "S6"}
+        and not str(row["system"]).startswith(("S1 ", "control"))
     ]
     if not candidates:
         return None
@@ -148,6 +148,66 @@ def _failures(row: Row) -> list[str]:
     return [*lines, ""]
 
 
+def _chat_slice(payload: Mapping[str, object]) -> list[str]:
+    """Share of the chat export's evidence found, per system, wording and budget (FR-11)."""
+    lines = [
+        "| System | Wording | " + " | ".join(f"{b:,} tokens" for b in sorted(BUDGETS)) + " |",
+        "| --- | --- |" + " ---: |" * len(BUDGETS),
+    ]
+    found: dict[tuple[str, str], dict[int, str]] = {}
+    count = 0
+    for row in cast(list[Row], payload["cells"]):
+        files = cast(Mapping[str, Mapping[str, Mapping[str, float]]], row["slices"])["file type"]
+        if "json" in files:
+            key = (str(row["system"]), _WORDING[str(row["wording"])])
+            found.setdefault(key, {})[cast(int, row["budget"])] = _number(files["json"]["found"])
+            count = int(files["json"]["n"])
+    for (system, wording), by_budget in sorted(found.items(), key=lambda item: item[0][::-1]):
+        cells = " | ".join(by_budget.get(b, "—") for b in sorted(BUDGETS))
+        lines.append(f"| {system} | {wording} | {cells} |")
+    return [f"Evidence items in the chat export: {count}.", "", *lines, ""]
+
+
+def _takeaways(payload: Mapping[str, object], rows: Sequence[Row]) -> list[str]:
+    """Each paired interval against S1 that excludes zero, then contamination (FR-11)."""
+    lines = [f"At {max(BUDGETS):,} tokens, {payload['mode']} mode.", ""]
+    for wording in ("question_paraphrase", "question"):
+        clear = []
+        for row in rows:
+            if row["wording"] != wording or str(row["system"]).startswith("S1 "):
+                continue
+            for name in _PRIMARY:
+                delta = cast(Mapping[str, float | None], _metric(row, name)["versus_bm25"])
+                low, high = delta.get("low"), delta.get("high")
+                if low is None or high is None or low <= 0 <= high:
+                    continue
+                better = (low > 0) != (name == "contamination")
+                clear.append(
+                    f"{row['system']}: {name.replace('_', ' ')} "
+                    f"{'better' if better else 'worse'} than BM25, "
+                    f"{_interval(cast(Mapping[str, object], delta))}"
+                )
+        lines.append(f"- **{_WORDING[wording].capitalize()} wording:**")
+        lines += [f"  - {item}" for item in clear] or ["  - No interval excludes zero."]
+    lowest = min(
+        rows,
+        key=lambda row: (
+            cast(
+                float,
+                cast(Mapping[str, object], _metric(row, "contamination")["interval"])["value"],
+            )
+            or 0.0
+        ),
+    )
+    level = cast(Mapping[str, object], _metric(lowest, "contamination")["interval"])
+    lines += [
+        f"- **Contamination:** lowest is {lowest['system']} "
+        f"({_WORDING[str(lowest['wording'])]}), {_interval(level)}.",
+        "",
+    ]
+    return lines
+
+
 def product_report(payload: Mapping[str, object]) -> str:
     mode = str(payload["mode"])
     package = cast(Mapping[str, object], payload["package"])
@@ -196,11 +256,13 @@ def product_report(payload: Mapping[str, object]) -> str:
     lines += [
         "## 4. Slices",
         "",
-        f"Paraphrased wording at {top:,} tokens; S1 and the best system ({best}).",
+        f"Paraphrased wording at {top:,} tokens; S1 and the system with the highest "
+        f"paraphrased current recall ({best}).",
         "",
     ]
     for row in chosen:
         lines += _slices(row)
+    lines += ["### Chat export", "", *_chat_slice(payload)]
     lines += [
         "## 5. Negatives",
         "",
@@ -270,7 +332,6 @@ def product_report(payload: Mapping[str, object]) -> str:
         "",
         "## 9. Takeaways and open questions",
         "",
-        "Written after review of the tables above.",
-        "",
+        *_takeaways(payload, rows),
     ]
     return "\n".join(lines)

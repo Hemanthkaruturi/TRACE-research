@@ -11,7 +11,7 @@ import pytest
 
 from config.sources import ProductPackage
 from connectors.corpus.product_package import corpus_hash, file_blocks, read_package
-from connectors.results.product_report import product_report
+from connectors.results.product_report import best_system, product_report
 from connectors.search.product_runner import run_mode, standalone
 from connectors.search.product_track import ProductModels
 from connectors.search.scale_models import GLiNER, ProfileReranker, ScaleEncoder
@@ -475,6 +475,9 @@ def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -
     assert "false confidence is not a decision metric" in report
     headings = [line for line in report.splitlines() if line.startswith("## ")]
     assert [h.split(".")[0] for h in headings] == [f"## {n}" for n in range(1, 10)]
+    # E12: the chat export has its own slice table, and section 9 is written from the data.
+    assert "### Chat export" in report
+    assert "- **Paraphrase wording:**" in report.split("## 9.")[1]
     assert "Unit lengths (tokens) per source" in report and "| table-aware | docx |" in report
 
 
@@ -487,3 +490,22 @@ def test_runs_record_the_question_file_hash(tmp_path: Path) -> None:
     path.write_text(path.read_text().replace("original Q01", "original Q01?"))
     second = read_package(tmp_path, entry).questions_sha256
     assert len(first) == 64 and first != second
+
+
+def test_best_system_considers_every_tested_system_but_not_s1_or_controls() -> None:
+    # E12: S7 leads paraphrased current recall; a control and S1 score higher but don't count.
+    def row(system: str, value: float, wording: str = "question_paraphrase") -> dict[str, object]:
+        return {
+            "system": system,
+            "wording": wording,
+            "metrics": {"current_recall": {"interval": {"value": value}}},
+        }
+
+    rows = [
+        row("S1 BM25", 0.99),
+        row("S5 routing cards", 0.75),
+        row("S7 hybrid, Qwen3-0.6B", 0.78),
+        row("control: S6, hand-written dictionary (upper bound)", 0.95),
+        row("S8 S6 + S7", 0.99, "question"),
+    ]
+    assert best_system(rows) == "S7 hybrid, Qwen3-0.6B"
