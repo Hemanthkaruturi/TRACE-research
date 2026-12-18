@@ -6,7 +6,7 @@ from config.teachers import OPENROUTER_URL, TEACHER_PROVIDER, HostedTeacher
 
 # A deliberately high token estimate per character, so the reservation is a worst case.
 _TOKENS_PER_CHAR = 0.5
-# Seconds to wait after successive 429 responses when no Retry-After header is sent.
+# Seconds to wait after successive 429 responses (without Retry-After) or dropped connections.
 _RATE_LIMIT_WAITS = (5.0, 15.0, 30.0, 60.0, 120.0)
 
 
@@ -65,14 +65,20 @@ class OpenRouterChat:
         self.served: set[tuple[str, str]] = set()
 
     def _post(self, payload: dict[str, object]) -> httpx.Response:
-        """Post a completion, waiting out rate limits; a request that is still limited after
-        the last wait raises, so the stage stops instead of skipping questions."""
-        response = self.client.post("/chat/completions", json=payload)
+        """Post a completion, waiting out rate limits and dropped connections; a request that
+        still fails after the last wait raises, so the stage stops instead of skipping questions."""
         for wait in _RATE_LIMIT_WAITS:
+            try:
+                response = self.client.post("/chat/completions", json=payload)
+            except httpx.TransportError:
+                # A stalled or dropped connection is retried like a rate limit.
+                time.sleep(wait)
+                continue
             if response.status_code != 429:
                 break
             after = response.headers.get("retry-after", "")
             time.sleep(float(after) if after.replace(".", "", 1).isdigit() else wait)
+        else:
             response = self.client.post("/chat/completions", json=payload)
         response.raise_for_status()
         return response

@@ -208,6 +208,8 @@ def _openrouter(
             return httpx.Response(200, json={"data": {"endpoints": [endpoint]}})
         seen.append(json.loads(request.content))
         if len(seen) <= limited:
+            if len(seen) % 2:
+                raise httpx.ReadTimeout("stalled", request=request)
             return httpx.Response(429, headers={"retry-after": "0"})
         return httpx.Response(
             200,
@@ -261,14 +263,17 @@ def test_openrouter_teacher_records_cost_provider_and_ranking(tmp_path: Path) ->
     assert "secret-key" not in json.dumps(events)
 
 
-def test_openrouter_teacher_waits_out_rate_limits(tmp_path: Path) -> None:
+def test_openrouter_teacher_waits_out_rate_limits_and_timeouts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("connectors.llm.openrouter._RATE_LIMIT_WAITS", (0.0,) * 5)
     seen: list[dict[str, object]] = []
     panel = _panel(tmp_path / "p.jsonl", 1)
     events = list(run_hosted_panel("secret-key", panel, _openrouter(0.01, seen, limited=2)))
     questions = [item for kind, item in events if kind == "question"]
     assert len(questions) == len(TEACHERS) and questions[0]["output_error"] is None
     assert len(seen) == len(TEACHERS) + 2
-    with pytest.raises(httpx.HTTPStatusError, match="429"):
+    with pytest.raises(httpx.HTTPError):
         list(run_hosted_panel("secret-key", panel, _openrouter(0.01, [], limited=99)))
 
 
