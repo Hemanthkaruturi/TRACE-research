@@ -68,5 +68,15 @@
       }
     ],
     "changes": 1
+  },
+  "specs/004-product-brief-retrieval/spec.md": {
+    "hash": "c487dbd86ea612980095409469a7f806a0a8e6318886124e1a1eb1934726944d",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-18T04:35:33+0000"
+      }
+    ],
+    "changes": 0
   }
 }
