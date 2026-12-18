@@ -115,6 +115,7 @@ The paraphrased haystack run is the main result.
 - **Standalone runs** take minutes on the laptop (about 145,000 tokens).
 - **Haystack runs** reuse the 10M tier on the reference host. Their compute falls within the RFC-0003 host budget if run in the same session, and otherwise under a separate cap Hemanth sets at the time.
 - **No hosted models.** The track itself calls none; the paraphrased wording is part of the package.
+- **GPU indexing cost (amended 2026-12-18).** Qwen3-0.6B indexing is also timed on one self-managed GCP L4 GPU, spot, as an offline cost measurement: USD per 1M indexed tokens against the c3 CPU host. Serving and every quality result stay on the CPU. Cap: US$5.
 - **Reporting:** index size, build time, USD per 1M indexed tokens, USD per 1,000 queries, and p50 and p95 latency.
 
 ## 8. Cross-repo contract (only if classification is `api`)
@@ -136,3 +137,4 @@ _None._
 
 ## Changes
 - 2026-12-18: Version 2 of the package (`aster7_v2/`) becomes primary, with v1 as a standalone regression check (row 13); question counts and per-question points updated.
+- 2026-12-18: Systems added after the first results: S7 (hybrid with Qwen3-0.6B), S8 (S6 + S7), S9 (S6 + acronym and attribute expansion built at ingestion) and S3 with a product-match feature, aimed at contamination. Qwen3 indexing cost is measured on one GCP L4 GPU under a US$5 cap, as an offline cost measurement only (Hemanth)

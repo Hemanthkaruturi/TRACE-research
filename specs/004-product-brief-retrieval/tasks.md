@@ -46,6 +46,19 @@ created: 2026-12-18
   - **Done when:** E2 and E8 pass (`uv run pytest tests/test_product_brief.py`), then E9 and E10 run on v2.1
   - **Covers:** FR-1, FR-3, NFR-2
 
+- [ ] **T009** — Report fixes: best system over all tested systems, chat-slice table, data-written takeaways.
+  - **Files:** `connectors/results/product_report.py`, `tests/test_product_brief.py`
+  - **Done when:** E12 passes
+  - **Covers:** FR-11
+- [ ] **T010** — S8, S9 with ingest-built acronym and attribute expansion, S3 + product match, and selective S7; rerun v2.1 standalone and haystack.
+  - **Files:** `core/retrieval/expansion.py`, `config/product_brief.py`, `connectors/search/product_track.py`, `connectors/search/flat_ranker.py`, `tests/test_product_brief.py`
+  - **Done when:** E13 and E8 pass, then E9 and E10 rerun on v2.1
+  - **Covers:** FR-3, FR-4, NFR-3
+- [ ] **T011** — Measure Qwen3-0.6B indexing on one L4 GPU under the US$5 cap.
+  - **Files:** `connectors/search/gpu_cost.py`, `entrypoints/cli/pilot.py`
+  - **Done when:** the report states USD per 1M indexed tokens on the GPU and on the c3 CPU host, and the GPU VM is deleted
+  - **Covers:** NFR-1
+
 ## Verification
 - [ ] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
 - [ ] **T901** — every FR in the spec maps to at least one completed task

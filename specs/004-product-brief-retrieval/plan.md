@@ -124,3 +124,11 @@ New phases only. The 10M and 20M tracks and their results are unchanged (NFR-4).
 - S7 comes after S6 so S1–S6 keep their numbers. Haystack mode loads `<vectors>/10M/{bge-micro,qwen3-0.6b}.npy`, both from the fixes run, keyed by unit; a missing file stops the run before indexing.
 - The JSON reader gives each message its channel as its header, so `table_units` makes one unit per message, indexed with the channel, as for table rows.
 - Laptop haystack: the 10M Qwen3 vectors are copied from the VM's finished 10M tier; latency is reported as a placeholder.
+
+## Amendment (2026-12-18): S8, S9, product match, selective S7, report fixes, GPU cost
+- **S8.** `suite.hybrid` over BM25 and Qwen3 dense, both given `book.expand(query)`.
+- **S9.** A new `core/retrieval/expansion.py` builds an acronym map at ingest from glossary lines ("EOS: end of sale", "EOS - end of sale") and "long form (ACRO)" / "ACRO (long form)" patterns, keeping an acronym only when it has one long form. `config/product_brief.py` holds a short generic attribute synonym list, written from general product vocabulary. The query adds the long form of each acronym it contains, the acronym of each long form, and the synonyms of each attribute word. The terms used per question go into the run file, and the report lists the dictionary.
+- **Product match.** `flat_features` gets one more column: +1 when the unit names the question's product (by model name or codename), −1 when it names only another product, 0 when it names none. S3 + product match trains with it; S3 stays as is.
+- **Selective S7.** The dense side scores only units from md, pptx, json, eml and txt files; other units get no dense rank, so fusion leaves them to BM25. Embedded tokens are reported as a share.
+- **Report (FR-11).** `best_system` takes every tested system except S1 and the controls. A chat-slice table per system at 2K and 8K. Section 9 lists each interval that excludes zero, per mode and wording, then contamination and the chat slice.
+- **GPU cost.** A spot `g2-standard-4` (one L4) in a zone with quota, with the same ONNX model on the CUDA execution provider, embedding the 10M tier units. It records wall time and the hourly price, then is deleted. The CPU figure comes from the fixes run.
