@@ -137,4 +137,4 @@ _None._
 
 ## Changes
 - 2026-12-18: Version 2 of the package (`aster7_v2/`) becomes primary, with v1 as a standalone regression check (row 13); question counts and per-question points updated.
-- 2026-12-18: Systems added after the first results: S7 (hybrid with Qwen3-0.6B), S8 (S6 + S7), S9 (S6 + acronym and attribute expansion built at ingestion) and S3 with a product-match feature, aimed at contamination. Qwen3 indexing cost is measured on one GCP L4 GPU under a US$5 cap, as an offline cost measurement only (Hemanth)
+- 2026-12-18: Systems added after the first results: S7 (hybrid with Qwen3-0.6B), S8 (S6 + S7), S9a (S6 + acronyms and model shorthand built at ingestion, including glossary definitions), S9b (S9a + a config synonym list, an upper bound only, since it was written after the evidence had been read) and S3 with a product-match feature, aimed at contamination. Qwen3 indexing cost is measured on one GCP L4 GPU under a US$5 cap, as an offline cost measurement only (Hemanth)

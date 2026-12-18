@@ -63,11 +63,13 @@ class Mode:
 @dataclass(frozen=True)
 class Names:
     """What ingestion learned about product names: the codename book, the hand-written
-    control, S9's expansion and the product-match feature."""
+    control, S9a's ingest-built expansion, S9b's (with the config synonyms) and the
+    product-match feature."""
 
     book: CodenameBook
     hand: CodenameBook
-    expansion: Expansion
+    ingest: Expansion
+    with_synonyms: Expansion
     matcher: ProductMatch
 
 
@@ -186,8 +188,8 @@ def systems(
         units,
     )
     yield System(
-        "S9 S6 + acronym and attribute expansion",
-        fixed(lambda query: lexical(names.expansion.expand(query)), suite.lexical_build),
+        "S9a S6 + ingest-built acronyms and model shorthand",
+        fixed(lambda query: lexical(names.ingest.expand(query)), suite.lexical_build),
         units,
     )
 
@@ -225,6 +227,11 @@ def systems(
         "control: BM25, 256-token windows",
         fixed(windows.lexical.rank, windows.lexical_build),
         windows.units,
+    )
+    yield System(
+        "control: S9b, S9a + config synonym list (upper bound)",
+        fixed(lambda query: lexical(names.with_synonyms.expand(query)), suite.lexical_build),
+        units,
     )
     yield System(
         "control: S6, hand-written dictionary (upper bound)",

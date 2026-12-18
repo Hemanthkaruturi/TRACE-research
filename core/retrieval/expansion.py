@@ -10,7 +10,12 @@ from core.retrieval.codenames import CodenameBook
 
 _LONG_THEN_SHORT = re.compile(r"\b((?:[A-Za-z][\w-]*\s){1,5})\(([A-Z][A-Z0-9]{1,6})\)")
 _SHORT_THEN_LONG = re.compile(r"\b([A-Z][A-Z0-9]{1,6})\s\(([A-Za-z][\w -]{3,60})\)")
-_GLOSSARY = re.compile(r"^\s*([A-Z][A-Z0-9]{1,6})\s*[:=–-]\s+([A-Za-z][\w -]{3,60})$", re.M)
+# "GA: general availability. EOS: end of sale." A term opens a line or follows the end of
+# a sentence, and its definition runs to the next full stop, semicolon or line end.
+_GLOSSARY = re.compile(
+    r"(?:^|(?<=[.;]\s))([A-Z][A-Z0-9]{1,6})\s*[:=]\s+([A-Za-z][\w -]{2,60}?)(?=[.;](?:\s|$)|$)",
+    re.M,
+)
 _MODEL = re.compile(r"^([A-Za-z])\w*\s+(\d+)(\s.*)?$")
 _MODEL_ROOT = re.compile(r"^[a-z]\w*\s\d+$")
 
@@ -46,7 +51,7 @@ def _mentions(text: str, term: str) -> bool:
 
 def _initials_fit(short: str, long: str) -> bool:
     """An acronym fits a long form when the long form's initials start the acronym."""
-    initials = "".join(word[0] for word in re.findall(r"[A-Za-z][\w-]*", long)).lower()
+    initials = "".join(word[0] for word in re.findall(r"[A-Za-z]\w*", long)).lower()
     return len(initials) >= 2 and short.lower().startswith(initials)
 
 

@@ -9,10 +9,9 @@ HAND_CODENAMES = {
     "K3": "Aster 7 Pro Max",
     "Heron": "Aster 6",
 }
-# Generic product-attribute and lifecycle vocabulary for S9 (spec 004 FR-3). Each group lists
-# words used for the same thing. Written from general product-management vocabulary, not
-# from this package; it was written after the Slack evidence had been read, so the report
-# says so. Corpus-specific terms belong only in an upper-bound control.
+# Attribute and lifecycle synonyms for the S9b control (spec 004 FR-4). Each group lists words
+# used for the same thing. It was written after the chat evidence had been read, so S9b is
+# reported only as an upper bound; S9a uses ingest-built terms alone.
 ATTRIBUTE_SYNONYMS = (
     ("display", "screen", "panel"),
     ("memory", "ram"),

@@ -455,8 +455,8 @@ def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -
     cells = cast("list[dict[str, object]]", payload["cells"])
     failed = cast("list[dict[str, str]]", payload["failed_cells"])
     names = {str(c["system"]) for c in cells} | {c["system"] for c in failed}
-    assert len(names) == 13
-    for prefix in ("S7 hybrid, Qwen3", "S8 ", "S9 ", "S3 + product match", "S7, notes"):
+    assert len(names) == 14
+    for prefix in ("S7 hybrid, Qwen3", "S8 ", "S9a ", "control: S9b", "S3 + product match"):
         assert any(name.startswith(prefix) for name in names), prefix
     assert {c["wording"] for c in cells} == {"question", "question_paraphrase"}
     assert all(c["failed"].startswith("ValueError") for c in failed)
@@ -520,11 +520,17 @@ def test_expansion_comes_from_the_files_and_the_generic_list(tmp_path: Path) -> 
     texts = [
         "The phone enters engineering validation (EVT) next week.",
         "Owner: Priya (PM).",
-        "EOS: end of sale",
+        "Appendix C. GA: general availability. EOS: end of sale. SKU: stock-keeping unit.",
+        "- Aster 6 EOS: retail wants it on shelves until June",
         "CAP (camera app) and the camera access policy (CAP) disagree.",
     ]
     found = acronyms(texts)
-    assert found == {"EVT": "engineering validation", "EOS": "end of sale"}
+    assert found == {
+        "EVT": "engineering validation",
+        "GA": "general availability",
+        "EOS": "end of sale",
+        "SKU": "stock-keeping unit",
+    }
     book = CodenameBook(
         {
             "K3": Codename("K3", "Aster 7 Pro Max", ("prd.docx",)),
@@ -533,8 +539,10 @@ def test_expansion_comes_from_the_files_and_the_generic_list(tmp_path: Path) -> 
         },
         (),
     )
-    expansion = build_expansion(texts, book, [("display", "screen", "panel")])
-    expanded = expansion.expand("What is the display size of the Aster 7 Pro Max at EOS?")
+    question = "What is the display size of the Aster 7 Pro Max at EOS?"
+    ingest = build_expansion(texts, book, ()).expand(question)
+    assert "end of sale" in ingest and "A7 Pro Max" in ingest and "screen" not in ingest
+    expanded = build_expansion(texts, book, [("display", "screen", "panel")]).expand(question)
     for term in ("K3", "A7 Pro Max", "screen", "panel", "end of sale"):
         assert term in expanded, term
     assert not re.search(r"A7 Pro(?! Max)", expanded) and " K2" not in expanded

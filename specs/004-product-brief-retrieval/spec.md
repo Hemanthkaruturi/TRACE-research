@@ -49,13 +49,13 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
   - S6: BM25 with query expansion from a codename dictionary built at ingest. The dictionary is built from statements such as "Aster 7 Pro Max (codename K3)" in the package's files.
   - S7: hybrid of BM25 and Qwen3-0.6B passages at 384 dimensions, the strongest general candidate from RFC-0003. In haystack mode it reuses the fixes run's 10M Qwen3 vectors.
   - S8: S6's codename-expanded query sent to both sides of S7's hybrid
-  - S9: S6 plus acronym and attribute expansion built at ingestion. Acronyms come from glossary lines and "X (Y)" patterns in the package's files. Attribute synonyms come from a small generic list in config, written without reference to this corpus. Neither uses questions or gold evidence. The report lists every expansion term used.
+  - S9a: S6 plus expansion built only at ingestion: model shorthand derived from product names ("Aster 6" → "A6"), and acronyms the files define, from "long form (ACRO)", "ACRO (long form)" and glossary "ACRO: definition." patterns, each passing an initials check and kept only with a single long form. It uses no questions, gold evidence or hand-written list. The report lists every term.
   - S3 + product match: S3 with one more LambdaMART feature, whether a unit names the question's product, another product, or none, using the codename dictionary and model names. Its target is contamination.
   - S7, notes, decks and chat only: S7 with dense vectors only for md, pptx, json, eml and txt files, the rest BM25 only. It is measured for quality against full S7, with embedded tokens as a share of the corpus.
 - **FR-4**: Run these controls, each labelled an upper bound where it uses a hand-written list:
   - BM25 over 256-token windows, the 10M track's splitting
   - S6 with a hand-written codename dictionary, labelled an upper bound
-  - S9 with a hand-written list of this corpus's acronyms and synonyms, if one is made
+  - S9b: S9a plus the attribute synonym list in config, labelled an upper bound, because the list was written after the chat evidence had been read
 - **FR-5**: Score with the package's matching rule, which takes an allowed file and the anchor as whole words, and count the evidence budget in tokens of the 10M track's tokenizer. Report at 2K and 8K budgets:
   - evidence recall
   - current recall
@@ -85,14 +85,14 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
 
 ## 6. Acceptance criteria
 - **AC-1**: Given a package, when ingest completes, then every unit has a file, span and content hash; no unit comes from `eval/` or the README; parser failures are counted per file type; and table rows keep their label and column headers. (covers FR-1)
-- **AC-2**: Given v2, when the track completes, then S1–S9, S3 + product match, the selective S7 and the controls have results, or an explicit failed cell, for both modes and both wordings, on all 59 questions. (covers FR-2, FR-3, FR-4)
+- **AC-2**: Given v2, when the track completes, then S1–S8, S9a, S3 + product match, the selective S7 and the controls have results, or an explicit failed cell, for both modes and both wordings, on all 59 questions. (covers FR-2, FR-3, FR-4)
 - **AC-3**: Given a run, when it is scored, then every FR-5 metric has a 95% interval, a paired difference against S1 and improved/worse counts, at 2K and 8K. The budget is counted in tokenizer tokens. (covers FR-5)
 - **AC-4**: Given cross-fitting, when tuned systems are scored, then no question's score depends on a setting fitted on that question or its other wording, and each threshold is recorded with its mode, run and fold. (covers FR-6, NFR-3)
 - **AC-5**: Given the codename dictionary built at ingest, when it is written, then it maps K1, K2, K3 and Kestrel to their product names, each with the file that states it. (covers FR-3)
 - **AC-6**: Given the report, when it is written, then it follows the template order and shows unit lengths per source, cost and latency. (covers FR-7, FR-8)
 - **AC-8**: Given a run, when it completes, then its results and report state the question file's hash. (covers FR-10)
 - **AC-9**: Given a run with S7 ahead on paraphrased current recall, when the report is written, then its slices compare against S7, the chat slice has its own table, and section 9 lists each system whose interval against S1 excludes zero. (covers FR-11)
-- **AC-10**: Given ingest, when S9's expansion is built, then every acronym and synonym used comes from the package's files or the generic config list, never from questions or gold evidence, and the report lists them. (covers FR-3, NFR-3)
+- **AC-10**: Given ingest, when S9a's expansion is built, then every term comes from the package's files (glossary, parenthesis patterns and product names), never from questions, gold evidence or a hand-written list, and the report lists them; S9b's extra terms are labelled an upper bound. (covers FR-3, NFR-3)
 - **AC-7**: Given the licence register, when the track runs, then the package is listed as an internal generated dataset whose content hash matches the files ingested. (covers FR-9)
 
 ## 7. Failure behaviour
@@ -115,3 +115,4 @@ As RFC-0004 §9.
 - 2026-12-18: Runs use `aster7_v2.1/`: v2's corpus unchanged, with paraphrases that keep product and model names and eight originals that now name the product. v2 paraphrased results are superseded.
 - 2026-12-18: S7 hybrid with Qwen3-0.6B is added. A chat message is its own unit, with its channel, as the package's extract.py reads it. A laptop haystack run counts for quality, with latency as a placeholder until the reference host run.
 - 2026-12-18: S8, S9, S3 with product match and a notes, decks and chat-only S7 are added; report fixes (FR-11); Qwen3 GPU indexing cost measured offline under a US$5 cap.
+- 2026-12-18: S9 is split. S9a uses only ingest-built terms, including glossary "ACRO: definition." lines such as the PRD's Appendix C. S9b adds the config synonym list and is an upper-bound control (Hemanth).

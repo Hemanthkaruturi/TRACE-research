@@ -263,12 +263,17 @@ def run_mode(
         "hand_written": HAND_CODENAMES,
     }
     texts = [block.text for blocks in package.blocks.values() for block in blocks]
-    expansion = build_expansion(texts, book, ATTRIBUTE_SYNONYMS)
-    names = Names(book, _hand(), expansion, product_match(book))
+    ingest = build_expansion(texts, book, ())
+    names = Names(
+        book,
+        _hand(),
+        ingest,
+        build_expansion(texts, book, ATTRIBUTE_SYNONYMS),
+        product_match(book),
+    )
     payload["expansion"] = {
-        "groups": [list(group) for group in expansion.groups],
-        "generic_list_note": "written from general product vocabulary, after the chat "
-        "evidence had been read",
+        "ingest_built": [list(group) for group in ingest.groups],
+        "config_synonyms_upper_bound": [list(group) for group in ATTRIBUTE_SYNONYMS],
     }
     own = [unit for unit in mode.units if unit.source_id in package_files(package)]
     payload["selective_embedding"] = {
