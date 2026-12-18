@@ -40,3 +40,8 @@ Use pytest with small licensed fixtures for provenance, disjoint membership, dat
 
 ## 7. Rollout and rollback
 Create local commits for the baseline and scored follow-up code and record both revisions. Install with `uv sync --locked`. Run the laptop command in spec §8. On the supplied CPU use `uv run python app.py --benchmark scale --phase reference --pilot-splits runs/pilot/splits.json --output runs/scale-reference`. For the teacher use `uv run python app.py --benchmark scale --phase teacher --teacher openrouter --panel runs/scale-reference/teacher-panel.jsonl --output runs/scale-teacher`, or the loopback form on a supplied GPU. Copy the pinned pilot split and teacher panel to the respective supplied hosts. Run all phases into fresh directories. (FR-1, FR-7, FR-8)
+
+## Teacher amendment (2026-12-18, FR-7)
+- `teacher-pools` phase (laptop, CPU): rebuild the 10M BM25 index from the baseline run's units, rank every kept labelled holdout question, and write one row per question with BM25's top 24 documents, each shown by its best-scoring 256-token unit, and BM25's per-query scores on that order (recall@20, nDCG@10).
+- `teacher` phase reads those rows with the existing panel scorer and cap; the comparison is teacher minus BM25 on the same pool, paired by question ID. Each teacher's record keeps the pinned revision, route, `deepinfra/fp8` pin, reported provider and quantization, and cumulative spend.
+- Gold documents outside BM25's top 24 stay counted as misses for both, so the comparison measures reordering only.

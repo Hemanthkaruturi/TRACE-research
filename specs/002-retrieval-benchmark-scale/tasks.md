@@ -29,6 +29,11 @@ created: 2026-12-17
   - **Done when:** E10 passes and every required reference cell has a recorded outcome.
   - **Covers:** FR-3, FR-4, FR-7, FR-8
 
+- [ ] **T006** — Build BM25 candidate pools for every labelled 10M holdout question and run the open-weight teacher set on them, paired against BM25.
+  - **Files:** `core/retrieval/scale.py`, `connectors/search/teacher_pools.py`, `main.py`, `entrypoints/cli/pilot.py`, `tests/test_scale.py`
+  - **Done when:** E12 passes (`uv run pytest tests/test_scale.py`), then the teacher stage finishes or stops at the cap
+  - **Covers:** FR-7, NFR-1
+
 ## Verification
 - [ ] **T900** — `groundwork.py verify` passes.
 - [ ] **T901** — Every functional requirement maps to a completed task.
