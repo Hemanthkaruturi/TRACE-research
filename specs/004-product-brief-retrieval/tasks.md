@@ -1,7 +1,7 @@
 ---
 id: 004-product-brief-retrieval
 spec: spec.md
-spec_version: 18c8018f3d3ed6d7eb7c55d5fe0010031f3ff40fa969a93a2264604e93161102
+spec_version: f2e5cfa88afdbe3e8c5996f1af3878f89601951f4eafd795cb5d32243f7766d7
 plan: plan.md
 created: 2026-12-18
 ---
@@ -50,11 +50,11 @@ created: 2026-12-18
   - **Files:** `connectors/results/product_report.py`, `tests/test_product_brief.py`
   - **Done when:** E12 passes
   - **Covers:** FR-11
-- [ ] **T010** — S8, S9 with ingest-built acronym and attribute expansion, S3 + product match, and selective S7; rerun v2.1 standalone and haystack.
+- [x] **T010** — S8, S9 with ingest-built acronym and attribute expansion, S3 + product match, and selective S7; rerun v2.1 standalone and haystack.
   - **Files:** `core/retrieval/expansion.py`, `config/product_brief.py`, `connectors/search/product_track.py`, `connectors/search/flat_ranker.py`, `tests/test_product_brief.py`
   - **Done when:** E13 and E8 pass, then E9 and E10 rerun on v2.1
   - **Covers:** FR-3, FR-4, NFR-3
-- [ ] **T011** — Measure Qwen3-0.6B indexing on one L4 GPU under the US$5 cap.
+- [x] **T011** — Measure Qwen3-0.6B indexing on one L4 GPU under the US$5 cap.
   - **Files:** `connectors/search/gpu_cost.py`, `connectors/results/environment.py`, `entrypoints/cli/pilot.py`
   - **Done when:** the report states USD per 1M indexed tokens on the GPU and on the c3 CPU host for the int8 and full-precision files, the paired quality check of int8 against full precision (and GPU int8 against CPU int8) on the 10M holdout questions, the run's environment, and the GPU VM is deleted
   - **Covers:** NFR-1

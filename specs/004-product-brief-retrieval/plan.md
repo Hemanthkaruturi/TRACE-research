@@ -1,7 +1,7 @@
 ---
 id: 004-product-brief-retrieval
 spec: spec.md
-spec_version: 18c8018f3d3ed6d7eb7c55d5fe0010031f3ff40fa969a93a2264604e93161102
+spec_version: f2e5cfa88afdbe3e8c5996f1af3878f89601951f4eafd795cb5d32243f7766d7
 created: 2026-12-18
 ---
 
