@@ -10,8 +10,8 @@ owner: Hemanth
 implemented_by: []
 support: []
 extends: []
-depends_on: [003-retrieval-fixes-and-paraphrase]
-builds_against: []
+depends_on: []
+builds_against: [003-retrieval-fixes-and-paraphrase]
 amends: []
 approved_by: [karuturihemanth@gmail.com]
 ---
