@@ -11,7 +11,7 @@ created: 2026-12-18
 > One task = one reviewable change, ordered so the suite stays green after each.
 > `[P]` marks tasks on disjoint files. Legend: `[ ]` not started · `[~]` in progress · `[x]` done.
 
-- [ ] **T001** — Add the package reader, table-aware units and the licence entries.
+- [x] **T001** — Add the package reader, table-aware units and the licence entries.
   - **Files:** `connectors/corpus/product_package.py`, `core/retrieval/corpus.py`, `config/sources.py`, `config/product_brief.py`, `pyproject.toml`, `uv.lock`, `tests/test_product_brief.py`
   - **Done when:** E1, E2 and E3 pass (`uv run pytest tests/test_product_brief.py`)
   - **Covers:** FR-1, FR-9

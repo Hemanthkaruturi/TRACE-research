@@ -1,12 +1,17 @@
+import importlib.util
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
+from config.sources import ProductPackage
+from connectors.corpus.product_package import corpus_hash, file_blocks, read_package
 from core.retrieval.codenames import codenames
-from core.retrieval.corpus import Document
+from core.retrieval.corpus import Document, table_units
 from core.retrieval.product_brief import (
     Evidence,
     PackageQuestion,
@@ -16,6 +21,7 @@ from core.retrieval.product_brief import (
     failure_category,
     false_confidence_threshold,
     folds,
+    has_anchor,
     per_metric,
     score_question,
 )
@@ -241,3 +247,129 @@ def test_codename_dictionary_and_expansion() -> None:
     assert book.expand("Pro Max display size") == "Pro Max display size"
     assert book.expand("Aster 7 Pro Max display") == "Aster 7 Pro Max display K3"
     assert book.expand("K3 panel") == "K3 panel Aster 7 Pro Max"
+
+
+def _pdf_bytes(lines: list[str]) -> bytes:
+    """A one-page PDF with one text line per entry."""
+    text = " ".join(f"({line}) Tj T*" for line in lines)
+    stream = f"BT /F1 12 Tf 14 TL 72 720 Td {text} ET".encode()
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
+        b"/Resources << /Font << /F1 5 0 R >> >> >>",
+        b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    out, offsets = b"%PDF-1.4\n", []
+    for number, body in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += f"{number} 0 obj\n".encode() + body + b"\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
+    out += b"".join(f"{offset:010d} 00000 n \n".encode() for offset in offsets)
+    out += f"trailer << /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF".encode()
+    return out
+
+
+def _package(root: Path) -> Path:
+    from docx import Document as WordDocument
+    from openpyxl import Workbook
+    from pptx import Presentation
+    from pptx.util import Inches
+
+    corpus = root / "pkg" / "corpus"
+    corpus.mkdir(parents=True)
+    word = WordDocument()
+    word.add_paragraph("Aster 7 lineup: Aster 7 Pro Max (codename K3).")
+    word.add_paragraph("")
+    table = word.add_table(rows=2, cols=4)
+    for row, cells in zip(
+        table.rows,
+        [("Spec", "Aster 7", "Pro", "Pro Max"), ("RAM", "8GB", "12GB", "16GB")],
+        strict=True,
+    ):
+        for cell, value in zip(row.cells, cells, strict=True):
+            cell.text = value
+    word.save(str(corpus / "prd.docx"))
+    deck = Presentation()
+    slide = deck.slides.add_slide(deck.slide_layouts[5])
+    slide.shapes.title.text = "Launch"  # type: ignore[union-attr]
+    grid = slide.shapes.add_table(2, 2, Inches(1), Inches(2), Inches(4), Inches(1)).table
+    for r, cells in enumerate([("Spec", "Value"), ("Screen size", "6.7 inch")]):
+        for c, value in enumerate(cells):
+            grid.cell(r, c).text = value
+    slide.notes_slide.notes_text_frame.text = "Speaker: say 6.7"  # type: ignore[union-attr]
+    deck.save(str(corpus / "deck.pptx"))
+    book = Workbook()
+    sheet = book.active
+    assert sheet is not None
+    for row in (("Claim", "Status"), ("IP68", "approved"), (None, "pending")):
+        sheet.append(row)
+    book.save(corpus / "claims.xlsx")
+    (corpus / "brief.pdf").write_bytes(_pdf_bytes(["Codename Heron", "Charger: no"]))
+    (corpus / "sheet.csv").write_text("param,K1,K3\nRAM,8,16\n")
+    (corpus / "mail.eml").write_text(
+        "Subject: Dates moved\nDate: Mon, 01 Dec 2026 10:00:00 +0000\nFrom: a@example.com\n"
+        "Content-Type: text/plain\n\nLaunch moves to March.\n\n> earlier: February\n"
+    )
+    (corpus / "chat.json").write_text(
+        json.dumps({"messages": [{"ts": "10:00", "user": "ravi", "text": "K3 panel 6.78"}]})
+    )
+    (corpus / "notes.md").write_text("# Review\n\n- vendor swap\n- deck still says 6.7\n")
+    (root / "pkg" / "eval").mkdir()
+    (root / "pkg" / "eval" / "questions.jsonl").write_text(json.dumps(_RAW[0]) + "\n")
+    (root / "pkg" / "README.md").write_text("Answers: RAM 8GB")
+    return corpus
+
+
+def _words(text: str) -> list[tuple[int, int]]:
+    return [(m.start(), m.end()) for m in re.finditer(r"\S+", text)]
+
+
+def test_blocks_match_the_reference_extractor_and_units_resolve(tmp_path: Path) -> None:
+    # E1: every file type reads as the reference extractor does; eval/ and README stay out.
+    corpus = _package(tmp_path)
+    extractor = _extractor()
+    for path in sorted(corpus.iterdir()):
+        assert [block.text for block in file_blocks(path)] == extractor.units(str(path)), path
+    entry = ProductPackage("fixture", "pkg", corpus_hash(corpus))
+    package = read_package(tmp_path, entry)
+    assert sorted(doc.id for doc in package.documents) == sorted(p.name for p in corpus.iterdir())
+    assert (package.failures, [q.id for q in package.questions]) == ({}, ["Q01"])
+    sources = {doc.id: doc for doc in package.documents}
+    units = table_units(package.documents, package.blocks, _words)
+    assert all(unit.resolves(sources[unit.source_id]) for unit in units)
+    assert not any("Answers" in unit.index_text for unit in units)
+
+
+def test_table_rows_keep_their_header_and_long_text_is_windowed(tmp_path: Path) -> None:
+    # E2: a row is one unit indexed with its header; a 600-word paragraph is cut at 256.
+    corpus = _package(tmp_path)
+    (corpus / "long.md").write_text(" ".join(f"w{n}" for n in range(600)))
+    package = read_package(tmp_path, ProductPackage("fixture", "pkg", corpus_hash(corpus)))
+    units = table_units(package.documents, package.blocks, _words)
+    row = next(u for u in units if u.evidence == "RAM | 8GB | 12GB | 16GB")
+    assert row.index_text == "prd.docx\nSpec | Aster 7 | Pro | Pro Max\nRAM | 8GB | 12GB | 16GB"
+    assert has_anchor("RAM | 8GB | 12GB | 16GB", row.evidence)
+    assert [u.tokens for u in units if u.source_id == "long.md"] == [256, 256, 88]
+    assert any(u.evidence.startswith("Aster 7 lineup") for u in units)
+
+
+def test_broken_files_are_counted_and_a_changed_package_is_refused(tmp_path: Path) -> None:
+    # E3: one corrupt xlsx is a failure for its type; a hash mismatch stops before indexing.
+    corpus = _package(tmp_path)
+    (corpus / "broken.xlsx").write_bytes(b"not a zip")
+    package = read_package(tmp_path, ProductPackage("fixture", "pkg", corpus_hash(corpus)))
+    assert (package.failures, package.failed_files) == ({"xlsx": 1}, ["broken.xlsx"])
+    assert len(package.documents) == 8
+    with pytest.raises(ValueError, match="does not match"):
+        read_package(tmp_path, ProductPackage("fixture", "pkg", "0" * 64))
+
+
+def _extractor() -> ModuleType:
+    spec = importlib.util.spec_from_file_location("v2_extract", _SCORER.parent / "extract.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module

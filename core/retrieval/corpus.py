@@ -1,8 +1,8 @@
 import heapq
 import re
 from collections import defaultdict
-from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass, field
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from hashlib import sha256
 
 type Offsets = Callable[[str], list[tuple[int, int]]]
@@ -158,6 +158,81 @@ def unitize(
                     right - left,
                 )
             )
+    return units
+
+
+@dataclass(frozen=True)
+class Block:
+    """A parsed piece of a file; a table row carries its table's header row."""
+
+    text: str
+    header: str | None = None
+
+
+def _windows(source: Document, start: int, end: int, offsets: Offsets, size: int) -> list[Unit]:
+    """Units over source.text[start:end], cut into windows of at most size tokens."""
+    piece = source.text[start:end]
+    spans = offsets(piece)
+    units = []
+    for left, right in _ranges(spans, piece, size, False):
+        first, last = start + spans[left][0], start + spans[right - 1][1]
+        evidence = source.text[first:last]
+        units.append(
+            Unit(
+                0,
+                source.id,
+                first,
+                last,
+                source.version,
+                evidence,
+                f"{source.title}\n{evidence}",
+                right - left,
+            )
+        )
+    return units
+
+
+def _document_units(
+    source: Document, blocks: Sequence[Block], offsets: Offsets, size: int
+) -> list[Unit]:
+    made: list[Unit] = []
+    span: tuple[int, int] | None = None
+    packed = 0
+    position = 0
+    for block in blocks:
+        start, end = position, position + len(block.text)
+        position = end + 2
+        tokens = len(offsets(block.text))
+        if block.header is not None or (span and packed + tokens > size):
+            if span:
+                made += _windows(source, *span, offsets, size)
+            span, packed = None, 0
+        if block.header is not None:
+            index_text = f"{source.title}\n{block.header}\n{block.text}"
+            made.append(
+                Unit(0, source.id, start, end, source.version, block.text, index_text, tokens)
+            )
+            continue
+        span = (span[0], end) if span else (start, end)
+        packed += tokens
+    if span:
+        made += _windows(source, *span, offsets, size)
+    return made
+
+
+def table_units(
+    documents: Iterable[Document],
+    blocks: Mapping[str, Sequence[Block]],
+    offsets: Offsets,
+    size: int = 256,
+) -> list[Unit]:
+    """Table-aware units (spec 004 FR-1). A table row is one unit, indexed with its header
+    row; other blocks are packed in order up to size tokens without splitting one, and a
+    longer block is windowed. A document's text is its blocks joined by blank lines."""
+    units: list[Unit] = []
+    for source in documents:
+        for unit in _document_units(source, blocks[source.id], offsets, size):
+            units.append(replace(unit, index=len(units)))
     return units
 
 
