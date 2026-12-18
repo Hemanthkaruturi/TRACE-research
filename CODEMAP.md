@@ -19,12 +19,12 @@ New code goes in its role folder; `groundwork.py layout` shows the rules.
 | `connectors/corpus` | connectors | 10 | Public release downloads, license checks, and corpus readers |
 | `connectors/llm` | connectors | 5 | Loopback llama-server client and the offline teacher panel runner |
 | `connectors/results` | connectors | 7 | Report formatting and local artifact writing |
-| `connectors/search` | connectors | 18 | Tantivy, ONNX CPU inference, hierarchy, promotion, stage comparisons, and the reference CPU runner |
+| `connectors/search` | connectors | 18 | Tantivy, ONNX CPU and GPU inference, hierarchy, promotion, stage comparisons, the reference CPU runner and the cross-domain runner |
 | `core` | core | 1 | Benchmark algorithms and records |
 | `core/retrieval` | core | 18 | Sampling, evidence spans, scoring, packing, access checks, routing cards, and teacher output validation |
 | `entrypoints` | entrypoints | 1 | User-facing command entry points |
 | `entrypoints/cli` | entrypoints | 2 | CLI argument handling and execution errors |
-| `runs/product-haystack-v21-1a54f7b-c3` | no role | 1 | [TODO: what this folder holds] |
+| `runs/product-haystack-v21-1a54f7b-c3` | no role | 1 | Run output (git-ignored) with its heading-context failure analysis script |
 
 ## Outside systems (where they are called)
 
