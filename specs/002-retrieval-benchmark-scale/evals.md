@@ -1,7 +1,7 @@
 ---
 id: 002-retrieval-benchmark-scale
 spec: spec.md
-spec_version: 228e4a0bf316a9874b8bf481a8238f67729955c004afc240ecda83574aa8d89b
+spec_version: 1ae36c43eb89b62c95fccf621760c941c5a24d092f635554117afdb9602d42aa
 status: not-run
 created: 2026-12-17
 ---
