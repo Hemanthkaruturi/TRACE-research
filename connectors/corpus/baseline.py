@@ -3,8 +3,10 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from tokenizers import Tokenizer
+
 from connectors.corpus.releases import documents, rows
-from core.retrieval.corpus import Document, Question
+from core.retrieval.corpus import Document, Question, Unit, unitize
 from core.retrieval.routing import RoutingCard
 
 
@@ -94,3 +96,15 @@ def read_paraphrases(
         verdicts[row["verdict"]] = verdicts.get(row["verdict"], 0) + 1
     missing = sorted({q.id for q in holdout} - by_id.keys())
     return kept, {"verdicts": verdicts, "scored": len(kept), "not_rewritten": missing}
+
+
+def tier_units(baseline: Baseline, document_path: Path, tokenizer: Path, tier: str) -> list[Unit]:
+    """A baseline tier's 256-token units, split exactly as in the baseline run."""
+    raw = Tokenizer.from_file(str(tokenizer))
+    raw.no_padding()
+    raw.no_truncation()
+    docs = select_documents(document_path, baseline.tiers[tier])
+    return unitize(
+        [docs[key] for key in baseline.tiers[tier]],
+        lambda text: raw.encode(text, add_special_tokens=False).offsets,
+    )

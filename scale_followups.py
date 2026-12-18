@@ -4,12 +4,14 @@ from pathlib import Path
 
 from threadpoolctl import threadpool_limits
 
+from config.scale_sources import QWEN_EMBED
 from config.sources import ENCODER, ONYX
 from connectors.corpus.annotation_runner import CACHE
-from connectors.corpus.baseline import Baseline, read_baseline, read_paraphrases
+from connectors.corpus.baseline import Baseline, read_baseline, read_paraphrases, tier_units
 from connectors.corpus.releases import fetch, questions
 from connectors.results.scale_report import ScaleRun
 from connectors.search.fixes_reference import fixes_cpu
+from connectors.search.gpu_cost import time_indexing
 from connectors.search.teacher_pools import teacher_pools
 from core.retrieval.scale import Cohort, partition, without_sources
 from entrypoints.cli.pilot import ScaleOptions
@@ -57,3 +59,25 @@ def run_fixes(run: ScaleRun, options: ScaleOptions) -> None:
             run.payload,
             run.publish,
         )
+
+
+def run_gpu_cost(run: ScaleRun, options: ScaleOptions) -> None:
+    """Qwen3-0.6B indexing time on CUDA for the int8 file the CPU runs used and the full
+    file, over the baseline's 10M units (spec 004 T011)."""
+    if options.baseline is None or options.usd_per_hour is None:
+        raise ValueError("The gpu-cost phase needs --baseline and --usd-per-hour")
+    baseline = read_baseline(options.baseline)
+    units = tier_units(
+        baseline,
+        fetch(ONYX, ONYX.assets[1], CACHE),
+        fetch(ENCODER, ENCODER.assets[0], CACHE),
+        "10M",
+    )
+    tokenizer = fetch(QWEN_EMBED, "tokenizer.json", CACHE)
+    full = fetch(QWEN_EMBED, "onnx/model.onnx", CACHE)
+    fetch(QWEN_EMBED, "onnx/model.onnx_data", CACHE)  # read by ONNX Runtime from full's folder
+    quantized = fetch(QWEN_EMBED, QWEN_EMBED.assets[1], CACHE)
+    run.payload["gpu_indexing"] = [
+        time_indexing(units, weights, tokenizer, options.usd_per_hour)
+        for weights in (quantized, full)
+    ]

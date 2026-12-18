@@ -58,7 +58,7 @@ from core.retrieval.scale import (
     without_sources,
 )
 from entrypoints.cli.pilot import ScaleOptions
-from scale_followups import run_fixes, run_teacher_pools
+from scale_followups import run_fixes, run_gpu_cost, run_teacher_pools
 
 LOG = logging.getLogger(__name__)
 
@@ -298,6 +298,11 @@ def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
                 str(stopped or "Rewrote and checked the holdout questions."),
             )
             run.publish("paraphrases written")
+            return 0
+        if options.phase == "gpu-cost":
+            run_gpu_cost(run, options)
+            run.stage("Reference retrieval", "imported", "Timed Qwen3-0.6B indexing on a GPU.")
+            run.publish("GPU indexing measured")
             return 0
         if options.phase == "teacher-pools":
             run_teacher_pools(run, options)

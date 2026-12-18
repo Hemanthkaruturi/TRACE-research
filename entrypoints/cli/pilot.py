@@ -24,6 +24,7 @@ class ScaleOptions:
     fixes_run: Path | None = None
     review: Path | None = None
     reuse_answers: Path | None = None
+    usd_per_hour: float | None = None
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,7 @@ def main(
             "reference",
             "teacher",
             "teacher-pools",
+            "gpu-cost",
             "paraphrase",
             "fixes",
             "review",
@@ -60,6 +62,7 @@ def main(
     )
     parser.add_argument("--pilot-splits", type=Path, default=Path("runs/pilot/splits.json"))
     parser.add_argument("--panel", type=Path)
+    parser.add_argument("--usd-per-hour", type=float, help="Host price for the gpu-cost phase")
     parser.add_argument(
         "--reuse-answers", type=Path, help="Teacher answers from an interrupted run of the panel"
     )
@@ -130,6 +133,7 @@ def main(
                     args.fixes_run,
                     args.review,
                     args.reuse_answers,
+                    args.usd_per_hour,
                 )
             )
         return run(directory)

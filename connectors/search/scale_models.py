@@ -16,11 +16,16 @@ from core.retrieval.scoring import Hit
 type Vectors = NDArray[np.float32]
 
 
-def _session(path: Path, threads: int) -> ort.InferenceSession:
+def _session(path: Path, threads: int, device: str = "cpu") -> ort.InferenceSession:
     options = ort.SessionOptions()
     options.intra_op_num_threads = threads
     options.inter_op_num_threads = 1
-    return ort.InferenceSession(str(path), sess_options=options, providers=["CPUExecutionProvider"])
+    provider = {"cpu": "CPUExecutionProvider", "cuda": "CUDAExecutionProvider"}[device]
+    session = ort.InferenceSession(str(path), sess_options=options, providers=[provider])
+    # ONNX Runtime falls back to the CPU when CUDA is missing; a GPU timing must not.
+    if session.get_providers()[0] != provider:
+        raise ValueError(f"{provider} is not available; got {session.get_providers()}")
+    return session
 
 
 class ScaleEncoder:
@@ -32,6 +37,8 @@ class ScaleEncoder:
         pooling: Literal["mean", "cls", "last"],
         width: int = 384,
         cap: int = 272,
+        batch: int = 16,
+        device: str = "cpu",
     ) -> None:
         self.tokenizer = Tokenizer.from_file(str(tokenizer))
         pad = self.tokenizer.token_to_id("<|endoftext|>")
@@ -40,7 +47,8 @@ class ScaleEncoder:
         self.tokenizer.enable_padding(pad_id=pad)
         self.tokenizer.enable_truncation(max_length=cap)
         self.cap = cap
-        self.session = _session(weights, threads)
+        self.session = _session(weights, threads, device)
+        self.batch = batch
         self.inputs = {item.name for item in self.session.get_inputs()}
         self.pooling = pooling
         self.width = width
@@ -51,8 +59,8 @@ class ScaleEncoder:
 
     def embed(self, items: Sequence[str], query: bool = False) -> Vectors:
         output = np.empty((len(items), self.width), dtype=np.float32)
-        for start in range(0, len(items), 16):
-            batch = list(items[start : start + 16])
+        for start in range(0, len(items), self.batch):
+            batch = list(items[start : start + self.batch])
             if query and self.pooling == "last":
                 batch = [
                     "Instruct: Given a search query, retrieve relevant passages that answer "

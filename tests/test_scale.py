@@ -13,7 +13,7 @@ from tokenizers.models import WordLevel
 from config.teachers import TEACHERS, openrouter_key
 from connectors.corpus.raw_files import raw_fixtures
 from connectors.llm.teacher_run import earlier_answers, run_hosted_panel, run_panel
-from connectors.search.scale_models import Entity, GLiNER
+from connectors.search.scale_models import Entity, GLiNER, _session
 from connectors.search.scale_reference import ReferenceModels, ReferenceSearch
 from core.retrieval.annotations import alias_matches, orgforge_questions, parse_dates
 from core.retrieval.corpus import Document, Question, Unit, make_tiers, unitize
@@ -409,3 +409,20 @@ def test_bm25_pools_keep_bm25_order_and_count_missing_gold_as_a_miss() -> None:
     scores = cast("dict[str, dict[str, float]]", pools[1]["cpu_variant_scores"])["BM25"]
     assert scores["recall20"] == pytest.approx(0.5)
     assert scores["ndcg10"] < 1.0
+
+
+def test_cuda_encoder_refuses_a_silent_cpu_fallback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A GPU timing that ONNX Runtime quietly ran on the CPU would understate GPU speed.
+    class Fallback:
+        def __init__(self, *_args: object, **_kwargs: object) -> None:
+            pass
+
+        def get_providers(self) -> list[str]:
+            return ["CPUExecutionProvider"]
+
+    monkeypatch.setattr("connectors.search.scale_models.ort.InferenceSession", Fallback)
+    with pytest.raises(ValueError, match="CUDAExecutionProvider is not available"):
+        _session(tmp_path / "model.onnx", 1, "cuda")
+    assert isinstance(_session(tmp_path / "model.onnx", 1), Fallback)
