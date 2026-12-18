@@ -67,6 +67,9 @@ created: 2026-12-18
 ## Verification
 - [x] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
 - [x] **T901** — every FR in the spec maps to at least one completed task
-- [ ] **T902** — the spec's manual-test section was run by hand and matches
-  - **Waiting on:** Hemanth (run manual test)
+- [x] **T902** — the spec's manual-test section was run by hand and matches
+  - **Done by:** Hemanth, 2026-12-18
+  - **Step 1 (2026-12-18):** S1 at 8K, original wording, against the package's BM25 smoke test: evidence recall 83.0 vs 82, current 82.9 vs 79, contamination 21.4 vs 20, all values 64.7 vs 76. The all-values gap is two conflict questions, Q36 and Q41, and both trace to ranking against the budget: Q36's "K0 (Lite) is under evaluation" ranks 131 with the budget ending at 130; Q41's "38 languages at launch" ranks 99 with the budget ending at 95. Our matcher and the package's find every anchor at the same ranks, so anchor matching, file names and normalisation are ruled out. The smoke test never fills 8K (characters / 4 and shorter units keep all 200 results inside). Gap accepted (Hemanth).
+  - **Step 2 (2026-12-18):** all 12 codenames traced to the package's own statements (PRD title lines, PRD codename statements, the roadmap's codename column).
+  - **Step 3 (2026-12-18, Hemanth):** in runs/product-haystack-v21-1a54f7b-c3/report.md, section 2 gives paired differences against S1 BM25 on every row; section 5's false-confidence thresholds are set per mode (BM25, Q56, original wording: 22.283 in haystack against 14.381 standalone); section 8 shows 0 invalid citations and 0 unauthorised units on every row.
 - [x] **T903** — foundation docs (ARCHITECTURE/AGENTS/CONTRACTS/PROJECT) updated or explicitly unchanged; `groundwork.py fresh` is clean

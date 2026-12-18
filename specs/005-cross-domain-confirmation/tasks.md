@@ -54,6 +54,7 @@ created: 2026-12-18
   - **Files:** connectors/results/confirmation_report.py, entrypoints/cli/pilot.py, main.py, tests/test_confirmation.py
   - **Done when:** E11 passes; `groundwork.py verify` passes; codemap regenerated
   - **Covers:** FR-11
+  - **Carried warning (Hemanth, 2026-12-18):** list in the warnings section, and track across domains, Aster 7 v2.1's S8 with title context against S8 at 8K on paraphrases: evidence recall −5.9 [−12.8, 0.4] while current recall rose +5.3 [0.0, 13.2] (runs/product-haystack-v21-1a54f7b-c3).
 - [ ] **T011** — Laptop dry run: SciFact and ArguAna, all five systems, CPU indexing
   - **Files:** none (run folder)
   - **Done when:** spec §8 steps 2–4 done by hand; the run's report has every section
