@@ -14,6 +14,7 @@ from config.sources import ENCODER, RERANKER, SEED, USD_PER_CPU_SECOND
 from connectors.corpus.baseline import Baseline, QuestionSets, baseline_cards, select_documents
 from connectors.corpus.releases import fetch
 from connectors.corpus.scale_inputs import scale_license
+from connectors.search.dense_probe import FAILURES, dense_probes
 from connectors.search.flat_ranker import DocumentFacts, FlatRanker
 from connectors.search.hierarchy import Hierarchy, Promotion
 from connectors.search.lexical import Lexical
@@ -40,7 +41,6 @@ TIERS = ("10M", "20M")
 # A 256-token passage, its title and a typical query fit within 320 tokens (RFC-0003 §4).
 BEST_PASSAGE = ProfileSettings(cap=320, batch=20, bucket=True, threads=16)
 BEST_PASSAGE_DOCUMENTS = 20
-FAILURES = (ValueError, RuntimeError, OSError, MemoryError)
 
 
 @dataclass(frozen=True)
@@ -64,6 +64,7 @@ class TierSuite:
         folder.mkdir(parents=True, exist_ok=False)
         self.tier, self.tokens, self.folder, self.reused = tier, tokens, folder, reused
         self.sources = {doc.id: doc for doc in docs}
+        self.offsets = offsets
         self.units = unitize(docs, offsets)
         self.grouped = evidence_by_source(self.units)
         start, cpu = perf_counter(), process_time()
@@ -156,6 +157,7 @@ class FixesModels:
     large: ScaleEncoder
     reranker: ProfileReranker
     baseline_rerank: ProfileSettings
+    small_with_cap: Callable[[int], ScaleEncoder]
 
 
 class TierRun:
@@ -233,6 +235,17 @@ class TierRun:
         yield from self.attempt(
             "dense / bge-micro", lambda: Variant("dense / bge-micro", small_dense, small_build)
         )
+        if suite.tier == "10M" and "original" in self.last:
+            yield from dense_probes(
+                list(suite.sources.values()),
+                suite.offsets,
+                self.sets.original,
+                self.last["original"],
+                self.sets.thirds["original"],
+                models.small_with_cap,
+                suite.folder,
+                suite.tokens,
+            )
         yield from self.attempt(
             "hybrid / bge-micro", lambda: Variant("hybrid / bge-micro", *hybrids["bge-micro"])
         )
@@ -346,6 +359,9 @@ def fixes_cpu(
             threads,
         ),
         ProfileSettings(**baseline_results["rerank_settings"]),
+        lambda cap: ScaleEncoder(
+            fetch(ENCODER, ENCODER.assets[1], cache), tokenizer_path, threads, "mean", cap=cap
+        ),
     )
     payload["rerank_settings"] = {
         "RFC-0002": asdict(models.baseline_rerank),

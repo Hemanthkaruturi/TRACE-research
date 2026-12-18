@@ -43,7 +43,7 @@ created: 2026-12-18
   - Training uses only the labelled development questions; the hyperparameters are those of `Promotion`.
 - **Dense passage probe (FR-7):**
   - On 10M only, the tier documents are unitized again at 128, 256 and 384 tokens, with the title-and-source prefix the unitizer already supports for fields cards.
-  - A bge-micro encoder is opened per probe with its truncation cap at the passage size plus 48 tokens, below its 512-token limit.
+  - A bge-micro encoder is opened per probe with its truncation cap at its full 512 tokens. A 48-token allowance still cut 3–10 passages per probe on 1,500 real 10M documents, because of long titles.
   - Each probe is a dense-only variant evaluated on the original questions. No BM25, no reuse cache, and no effect on the winner choice.
 - **Reporting (FR-5, FR-6):** the existing scale report is extended with an overlap-third slice and a paraphrased-minus-original paired difference per variant. Bootstrap, audits, resources and provenance reuse the RFC-0002 code.
 

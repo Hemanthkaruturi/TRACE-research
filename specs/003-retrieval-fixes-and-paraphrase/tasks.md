@@ -31,7 +31,7 @@ created: 2026-12-18
   - **Files:** `core/retrieval/overlap.py`, `connectors/llm/paraphrase_run.py`, `tests/test_fixes.py`
   - **Done when:** E13 passes (`uv run pytest tests/test_fixes.py`) and Hemanth's fresh review of 40 is recorded
   - **Covers:** FR-1
-- [ ] **T006** — Add the 10M dense passage-size and prefix probe.
+- [x] **T006** — Add the 10M dense passage-size and prefix probe.
   - **Files:** `connectors/search/fixes_reference.py`, `connectors/search/scale_models.py`, `tests/test_fixes.py`
   - **Done when:** E12 passes (`uv run pytest tests/test_fixes.py`)
   - **Covers:** FR-7

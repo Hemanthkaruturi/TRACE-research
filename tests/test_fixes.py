@@ -280,6 +280,10 @@ def test_baseline_reuse_drops_gists(tmp_path: Path) -> None:
 
 class _Encoder:
     width = 16
+    cap = 272
+
+    def cut(self, items: Sequence[str]) -> int:
+        return 0
 
     def embed(self, items: Sequence[str], query: bool = False) -> np.ndarray:
         out = np.zeros((len(items), self.width), dtype=np.float32)
@@ -331,6 +335,7 @@ def _run(tmp_path: Path) -> tuple[TierRun, FixesModels]:
         cast("ScaleEncoder", _Encoder()),
         cast("ProfileReranker", _Reranker()),
         ProfileSettings(cap=128),
+        lambda cap: cast("ScaleEncoder", _Encoder()),
     )
     return TierRun(suite, QuestionSets(exposed, original, paraphrased, thirds)), models
 
@@ -459,3 +464,18 @@ def test_too_close_rewrites_are_rejected_without_a_check() -> None:
     prompt = seen[0]["messages"][1]["content"]  # type: ignore[index]
     assert "Keep verbatim: Dedicated, PLG-led, Private, Redwood" in prompt
     assert prompt.endswith("Avoid: adoption, enterprise")
+
+
+def test_dense_probes_report_size_prefix_and_cap(tmp_path: Path) -> None:
+    # E12: four probes on the original questions only, each passage read in full.
+    tier, models = _run(tmp_path)
+    rows = [row for row in tier.rows(models, {}) if "probe" in row]
+    assert [(row["probe"]["passage_tokens"], row["probe"]["prefix"]) for row in rows] == [  # type: ignore[index]
+        (128, "title + source"),
+        (256, "title + source"),
+        (384, "title + source"),
+        (256, "title only, uncut"),
+    ]
+    assert {row["question_set"] for row in rows} == {"original"}
+    assert all(row["probe"]["passages_cut"] == 0 for row in rows)  # type: ignore[index]
+    assert all("delta_recall8k" in row["metrics"] for row in rows)  # type: ignore[operator]

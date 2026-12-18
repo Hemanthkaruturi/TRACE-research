@@ -31,17 +31,23 @@ class ScaleEncoder:
         threads: int,
         pooling: Literal["mean", "cls", "last"],
         width: int = 384,
+        cap: int = 272,
     ) -> None:
         self.tokenizer = Tokenizer.from_file(str(tokenizer))
         pad = self.tokenizer.token_to_id("<|endoftext|>")
         if pad is None:
             pad = self.tokenizer.token_to_id("[PAD]") or 0
         self.tokenizer.enable_padding(pad_id=pad)
-        self.tokenizer.enable_truncation(max_length=272)
+        self.tokenizer.enable_truncation(max_length=cap)
+        self.cap = cap
         self.session = _session(weights, threads)
         self.inputs = {item.name for item in self.session.get_inputs()}
         self.pooling = pooling
         self.width = width
+
+    def cut(self, items: Sequence[str]) -> int:
+        """How many of the texts are longer than the encoder's cap."""
+        return sum(bool(item.overflowing) for item in self.tokenizer.encode_batch(list(items)))
 
     def embed(self, items: Sequence[str], query: bool = False) -> Vectors:
         output = np.empty((len(items), self.width), dtype=np.float32)
