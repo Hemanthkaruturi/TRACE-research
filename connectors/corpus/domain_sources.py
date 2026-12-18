@@ -1,11 +1,18 @@
 """Downloads for the cross-domain confirmation, refused for anything the licence register does
 not clear (spec 005 FR-13)."""
 
+import json
+from collections import Counter
+from dataclasses import dataclass, field
 from hashlib import sha256
 from pathlib import Path
 
+from config.confirmation import QUESTION_SAMPLE, SEED
 from config.domains import REGISTER, DomainSource
-from connectors.corpus.releases import download
+from connectors.corpus.releases import download, rows
+from connectors.corpus.web_text import PlainText, plain_text
+from core.retrieval.corpus import Block, Document, stable_order
+from core.retrieval.domain_scoring import DomainQuestion, Gold
 
 
 def cleared(name: str) -> DomainSource:
@@ -41,3 +48,89 @@ def fetch_source(name: str, asset: str, cache: Path, headers: dict[str, str] | N
         return target
     base = f"https://huggingface.co/datasets/{entry.name}/resolve/{entry.revision}"
     return download(f"{base}/{asset}?download=true", target, headers)
+
+
+@dataclass
+class Domain:
+    """One dataset read through the upload path: documents with their parsed blocks, and its
+    questions, with every question left out and why (spec 005 FR-5, eval E16)."""
+
+    name: str
+    documents: list[Document]
+    blocks: dict[str, list[Block]]
+    questions: list[DomainQuestion]
+    excluded: dict[str, str] = field(default_factory=dict)
+    parse_failures: Counter[str] = field(default_factory=Counter)
+
+
+def sampled(questions: list[DomainQuestion], limit: int = QUESTION_SAMPLE) -> list[DomainQuestion]:
+    """At most limit questions, the same ones on every run (seeded order by question ID)."""
+    ordered = sorted(questions, key=lambda question: stable_order(SEED, question.id))
+    return sorted(ordered[:limit], key=lambda question: question.id)
+
+
+def _plain_document(doc_id: str, title: str, raw: str, domain: Domain) -> PlainText:
+    parsed = plain_text(raw)
+    domain.documents.append(Document(doc_id, title, domain.name, parsed.text))
+    domain.blocks[doc_id] = parsed.blocks
+    return parsed
+
+
+def beir(name: str, cache: Path) -> Domain:
+    """A BEIR dataset: passages with their title field (empty stays empty, FR-2), the test
+    queries, and qrels above zero as whole-passage evidence."""
+    domain = Domain(name, [], {}, [])
+    corpus = fetch_source(name, "corpus/corpus-00000-of-00001.parquet", cache)
+    for row in rows(corpus, ["_id", "title", "text"]):
+        _plain_document(str(row["_id"]), str(row["title"] or ""), str(row["text"] or ""), domain)
+    known = set(domain.blocks)
+    texts = {
+        str(row["_id"]): str(row["text"])
+        for row in rows(fetch_source(name, "queries/queries-00000-of-00001.parquet", cache))
+    }
+    gold: dict[str, list[Gold]] = {}
+    qrels = fetch_source(f"{name}-qrels", "test.tsv", cache).read_text().splitlines()[1:]
+    for line in qrels:
+        query, passage, grade = line.split("\t")
+        if int(grade) > 0:
+            gold.setdefault(query, []).append(Gold(passage))
+    for query, items in gold.items():
+        kept = tuple(item for item in items if item.document in known)
+        if query not in texts or not kept:
+            domain.excluded[query] = "no query text" if query not in texts else "evidence missing"
+            continue
+        own = query if query in known else None
+        domain.questions.append(DomainQuestion(query, texts[query], kept, own))
+    domain.questions = sampled(domain.questions)
+    return domain
+
+
+def legalbench(root: Path, sources: tuple[str, ...]) -> Domain:
+    """LegalBench-RAG from its unpacked archive: corpus/<source>/... text files and
+    benchmarks/<source>.json, for the cleared sources only; snippet spans are mapped onto the
+    parsed text."""
+    domain = Domain("LegalBench-RAG", [], {}, [])
+    parsed: dict[str, PlainText] = {}
+    for source in sources:
+        for path in sorted((root / "corpus" / source).rglob("*.txt")):
+            doc_id = path.relative_to(root / "corpus").as_posix()
+            raw = path.read_text(encoding="utf-8", errors="replace")
+            parsed[doc_id] = _plain_document(doc_id, path.name, raw, domain)
+        tests = json.loads((root / "benchmarks" / f"{source}.json").read_text())["tests"]
+        for number, test in enumerate(tests):
+            qid = f"{source}-{number:05d}"
+            gold = []
+            for snippet in test["snippets"]:
+                text = parsed.get(snippet["file_path"])
+                if text is None:
+                    continue
+                start, end = snippet["span"]
+                gold.append(
+                    Gold(snippet["file_path"], text.at(start), text.at(max(start, end - 1)) + 1)
+                )
+            if len(gold) < len(test["snippets"]):
+                domain.excluded[qid] = "evidence missing"
+                continue
+            domain.questions.append(DomainQuestion(qid, test["query"], tuple(gold)))
+    domain.questions = sampled(domain.questions)
+    return domain

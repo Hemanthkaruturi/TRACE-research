@@ -1,0 +1,190 @@
+"""The five frozen systems over one domain (spec 005 FR-4, FR-8, NFR-1).
+
+Units are built once per context rule: S1 and C1 index the text alone, S1t and S7t add the
+title, and S8t adds the local aliases' full names too. Qwen vectors are built on whatever device
+the encoder runs on and saved with a hash of each unit's index text, so a CPU host reuses the
+GPU host's vectors only for units whose text is unchanged (eval E17).
+"""
+
+import json
+import logging
+from collections import Counter
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, replace
+from hashlib import sha256
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+
+from config.confirmation import BUDGETS, WINDOW_TOKENS
+from connectors.corpus.domain_sources import Domain
+from connectors.search.fixes_reference import TierSuite
+from connectors.search.product_track import same_text_vectors
+from connectors.search.scale_models import ScaleEncoder
+from connectors.search.scale_reference import ReusedVectors, UnitKey
+from core.retrieval.aliases import AliasGraph, alias_graph
+from core.retrieval.context import no_frame, title_frame
+from core.retrieval.corpus import Offsets, Unit, indexed, table_units, unitize
+from core.retrieval.domain_scoring import DomainQuestion, scored
+from core.retrieval.scoring import Hit
+
+LOG = logging.getLogger(__name__)
+QWEN = "qwen3-0.6b"
+type Ranker = Callable[[str], list[Hit]]
+
+
+@dataclass(frozen=True)
+class Built:
+    name: str
+    rank: Ranker
+    units: list[Unit]
+
+
+def _key(unit: Unit) -> UnitKey:
+    return (unit.source_id, unit.version, unit.start, unit.end)
+
+
+def _text_hash(unit: Unit) -> str:
+    return sha256(unit.index_text.encode()).hexdigest()
+
+
+def save_vectors(folder: Path, units: Sequence[Unit], matrix: np.ndarray) -> None:
+    """Vectors with each unit's span and index-text hash, for another host to reuse."""
+    np.save(folder / "vectors.npy", np.asarray(matrix, dtype=np.float32))
+    keys = [[*_key(unit), _text_hash(unit)] for unit in units]
+    (folder / "vectors-keys.json").write_text(json.dumps(keys))
+
+
+def saved_vectors(folder: Path, units: Sequence[Unit]) -> ReusedVectors:
+    """The saved vectors of units whose span and index text are both unchanged."""
+    if not (folder / "vectors.npy").is_file():
+        return ReusedVectors()
+    matrix = np.load(folder / "vectors.npy")
+    wanted = {(*_key(unit), _text_hash(unit)) for unit in units}
+    found = {}
+    for row, item in enumerate(json.loads((folder / "vectors-keys.json").read_text())):
+        source, version, start, end, digest = item
+        if (source, version, start, end, digest) in wanted:
+            found[(source, version, start, end)] = matrix[row]
+    return ReusedVectors(found)
+
+
+def aliased(units: Sequence[Unit], graph: AliasGraph) -> list[Unit]:
+    """Units whose text uses a local alias get the alias's full name in their index text."""
+    return [
+        replace(unit, index_text=indexed(unit.index_text, " ; ".join(names)))
+        if (names := graph.local_names(unit.source_id, unit.evidence))
+        else unit
+        for unit in units
+    ]
+
+
+def _suite(
+    domain: Domain,
+    folder: Path,
+    units: list[Unit],
+    offsets: Offsets,
+    label: str,
+    reused: dict[str, ReusedVectors],
+) -> TierSuite:
+    tokens = sum(unit.tokens for unit in units)
+    return TierSuite(
+        domain.name, tokens, domain.documents, {}, offsets, folder / label, reused, units
+    )
+
+
+def _dense(suite: TierSuite, encoder: ScaleEncoder, folder: Path) -> Ranker:
+    matrix, _, rank = suite.dense(QWEN, encoder)
+    save_vectors(folder, suite.units, matrix)
+    return rank
+
+
+def build_systems(
+    domain: Domain,
+    encoder: ScaleEncoder,
+    offsets: Offsets,
+    folder: Path,
+    graph: AliasGraph,
+    vectors_from: Path | None = None,
+) -> list[Built]:
+    """vectors_from is a finished run folder (the GPU host's) whose vectors are reused."""
+    source = vectors_from or folder
+    plain = table_units(domain.documents, domain.blocks, offsets, frame=no_frame)
+    titled = table_units(domain.documents, domain.blocks, offsets, frame=title_frame)
+    with_aliases = aliased(titled, graph)
+    windows = unitize(domain.documents, offsets, size=WINDOW_TOKENS, frame=no_frame)
+    s1 = _suite(domain, folder, plain, offsets, "s1", {})
+    title_vectors = {QWEN: saved_vectors(source / "s7t", titled)}
+    s7 = _suite(domain, folder, titled, offsets, "s7t", title_vectors)
+    s7_dense = _dense(s7, encoder, folder / "s7t")
+    # Title units' vectors serve alias units whose text the aliases left unchanged.
+    unchanged = same_text_vectors(title_vectors, titled, with_aliases)[QWEN]
+    saved = saved_vectors(source / "s8t", with_aliases)
+    merged = {QWEN: ReusedVectors({**unchanged.vectors, **saved.vectors})}
+    s8 = _suite(domain, folder, with_aliases, offsets, "s8t", merged)
+    s8_dense = _dense(s8, encoder, folder / "s8t")
+    c1 = _suite(domain, folder, windows, offsets, "c1", {})
+    return [
+        Built("S1", s1.lexical.rank, s1.units),
+        Built("S1t", s7.lexical.rank, s7.units),
+        Built("S7t", s7.hybrid(s7_dense), s7.units),
+        Built("S8t", lambda query: s8.hybrid(s8_dense)(graph.expand(query)), s8.units),
+        Built("C1", c1.lexical.rank, c1.units),
+    ]
+
+
+def _ranked(system: Built, question: DomainQuestion) -> tuple[list[Unit], float]:
+    begin = perf_counter()
+    hits = system.rank(question.text)
+    elapsed = (perf_counter() - begin) * 1000
+    units = [system.units[hit.index] for hit in hits]
+    return [unit for unit in units if unit.source_id != question.own_document], elapsed
+
+
+def run_domain(
+    domain: Domain,
+    encoder: ScaleEncoder,
+    offsets: Offsets,
+    folder: Path,
+    vectors_from: Path | None = None,
+) -> dict[str, object]:
+    """Every system on every question at both budgets, with latency and the alias counts."""
+    folder.mkdir(parents=True, exist_ok=True)
+    graph = alias_graph(domain.documents)
+    systems = build_systems(domain, encoder, offsets, folder, graph, vectors_from)
+    cells: list[dict[str, object]] = []
+    for system in systems:
+        LOG.info("%s: running %s on %d questions", domain.name, system.name, len(domain.questions))
+        per_budget: dict[int, dict[str, dict[str, float]]] = {budget: {} for budget in BUDGETS}
+        times = []
+        with (folder / f"{system.name.lower()}.jsonl").open("w") as returned:
+            for question in domain.questions:
+                units, elapsed = _ranked(system, question)
+                times.append(elapsed)
+                for budget in BUDGETS:
+                    per_budget[budget][question.id] = scored(question, units, budget)
+                kept = [[u.source_id, u.start, u.end, u.tokens] for u in units[:256]]
+                returned.write(json.dumps({"qid": question.id, "units": kept}) + "\n")
+        for budget, scores in per_budget.items():
+            cells.append(
+                {
+                    "system": system.name,
+                    "budget": budget,
+                    "per_question": scores,
+                    "p50_ms": float(np.percentile(times, 50)),
+                    "p95_ms": float(np.percentile(times, 95)),
+                    "units": len(system.units),
+                }
+            )
+    return {
+        "domain": domain.name,
+        "documents": len(domain.documents),
+        "questions": len(domain.questions),
+        "excluded": dict(Counter(domain.excluded.values())),
+        "parse_failures": dict(domain.parse_failures),
+        "aliases": dict(Counter(item.kind for item in graph.aliases)),
+        "ambiguous_aliases": len(graph.ambiguous),
+        "lineage_links": len(graph.lineage),
+        "cells": cells,
+    }

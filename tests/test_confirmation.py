@@ -1,18 +1,26 @@
 """Spec 005 evals (specs/005-cross-domain-confirmation/evals.md)."""
 
 import re
+from collections.abc import Sequence
 from pathlib import Path
+from typing import cast
 
 import httpx
+import numpy as np
 import pytest
 
 from config.domains import REGISTER
 from connectors.corpus import domain_sources
+from connectors.corpus.domain_sources import sampled
 from connectors.corpus.web_text import html_blocks
+from connectors.search.domain_runner import run_domain
+from connectors.search.scale_models import ScaleEncoder
 from core.retrieval.aliases import AliasGraph, alias_graph
 from core.retrieval.confirmation import Comparison, compare, decide, domain_average, holm
 from core.retrieval.context import no_frame, title_frame
-from core.retrieval.corpus import Document, table_units, unitize
+from core.retrieval.corpus import Block, Document, Unit, table_units, unitize
+from core.retrieval.domain_scoring import DomainQuestion, Gold, scored
+from tests.test_fixes import _Encoder
 
 
 def _no_network(*args: object, **kwargs: object) -> None:
@@ -21,7 +29,7 @@ def _no_network(*args: object, **kwargs: object) -> None:
 
 @pytest.mark.parametrize(
     "name",
-    ["not-registered/dataset", "BeIR/fiqa", "yixuantt/MultiHopRAG", "BeIR/scifact"],
+    ["not-registered/dataset", "BeIR/fiqa", "yixuantt/MultiHopRAG", "LegalBench-RAG: CUAD"],
 )
 def test_e12_uncleared_sources_are_refused_before_any_request(
     name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
@@ -245,3 +253,105 @@ def test_e15_paired_bootstrap_and_domain_average() -> None:
         {"a": {"q": 0.1, "r": 0.1}, "b": {"q": 0.3, "r": 0.3}}, 1, 500
     )
     assert (value, low, high) == pytest.approx((20.0, 20.0, 20.0))
+
+
+class _CountingEncoder(_Encoder):
+    def __init__(self) -> None:
+        self.documents: list[str] = []
+
+    def embed(self, items: Sequence[str], query: bool = False) -> np.ndarray:
+        if not query:
+            self.documents += items
+        return super().embed(items, query)
+
+
+def _unit(source: str, tokens: int, start: int = 0) -> Unit:
+    return Unit(0, source, start, start + 10, "v", "text", "text", tokens)
+
+
+def test_e7_crowding_diagnostics() -> None:
+    question = DomainQuestion("q", "query", (Gold("b"),))
+    ranked = [_unit("a", 5000), _unit("b", 2000), _unit("c", 1000), _unit("d", 900)]
+    assert scored(question, ranked, 8000) == {
+        "recall": 1.0,
+        "distinct_files": 3.0,
+        "top_file_share": 0.625,
+    }
+    spans = DomainQuestion("q", "query", (Gold("a", 100, 120), Gold("a", 5, 8)))
+    assert scored(spans, [_unit("a", 10)], 8000)["recall"] == 0.5
+
+
+def test_e9_samples_are_seeded() -> None:
+    questions = [DomainQuestion(f"q{i:04d}", "x", (Gold("d"),)) for i in range(1200)]
+    first, second = sampled(questions), sampled(list(reversed(questions)))
+    assert len(first) == 500 and first == second
+
+
+def _fixture_beir(folder: Path) -> dict[str, Path]:
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    corpus = folder / "corpus.parquet"
+    pq.write_table(
+        pa.table(
+            {
+                "_id": ["p1", "p2", "q3"],
+                "title": ["Bone health", "", "Arguments"],
+                "text": [
+                    "Vitamin D lowers fracture risk.",
+                    "Calcium intake.",
+                    "Q3 is itself a document.",
+                ],
+            }
+        ),
+        corpus,
+    )
+    queries = folder / "queries.parquet"
+    pq.write_table(
+        pa.table({"_id": ["q1", "q2", "q3"], "text": ["vitamin d", "zinc", "q3 text"]}), queries
+    )
+    qrels = folder / "test.tsv"
+    qrels.write_text(
+        "query-id\tcorpus-id\tscore\nq1\tp1\t1\nq2\tmissing\t1\nq3\tp2\t1\nq1\tp2\t0\n"
+    )
+    return {
+        "corpus/corpus-00000-of-00001.parquet": corpus,
+        "queries/queries-00000-of-00001.parquet": queries,
+        "test.tsv": qrels,
+    }
+
+
+def test_e16_missing_evidence_is_excluded_with_its_reason(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = _fixture_beir(tmp_path)
+    monkeypatch.setattr(domain_sources, "fetch_source", lambda name, asset, cache: files[asset])
+    domain = domain_sources.beir("BeIR/scifact", tmp_path)
+    assert [q.id for q in domain.questions] == ["q1", "q3"]
+    assert domain.excluded == {"q2": "evidence missing"}
+    assert domain.questions[0].gold == (Gold("p1"),)
+    assert domain.questions[1].own_document == "q3"
+    assert [doc.title for doc in domain.documents] == ["Bone health", "", "Arguments"]
+
+
+def test_e17_vectors_are_reused_only_for_unchanged_text(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = _fixture_beir(tmp_path)
+    monkeypatch.setattr(domain_sources, "fetch_source", lambda name, asset, cache: files[asset])
+    domain = domain_sources.beir("BeIR/scifact", tmp_path)
+    first = _CountingEncoder()
+    result = run_domain(domain, cast(ScaleEncoder, first), _offsets, tmp_path / "gpu")
+    assert {cell["system"] for cell in result["cells"]} == {"S1", "S1t", "S7t", "S8t", "C1"}
+    assert first.documents
+    reuse = _CountingEncoder()
+    run_domain(domain, cast(ScaleEncoder, reuse), _offsets, tmp_path / "cpu", tmp_path / "gpu")
+    assert reuse.documents == []
+    domain.documents[0] = Document(
+        "p1", "Bone health", "beir", "Vitamin D lowers hip fracture risk."
+    )
+    domain.blocks["p1"] = [Block("Vitamin D lowers hip fracture risk.")]
+    changed = _CountingEncoder()
+    run_domain(domain, cast(ScaleEncoder, changed), _offsets, tmp_path / "cpu2", tmp_path / "gpu")
+    # Embedded once for S7t; S8t's unit has the same text, so it reuses that vector.
+    assert changed.documents == ["Bone health\nVitamin D lowers hip fracture risk."]

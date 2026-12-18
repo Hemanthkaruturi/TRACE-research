@@ -23,6 +23,7 @@ from config.sources import (
     USD_PER_CPU_SECOND,
     Release,
 )
+from confirmation_track import run_confirmation
 from connectors.corpus.releases import documents, fetch, license_record, org_annotations, questions
 from connectors.results.report import write_report
 from connectors.search.experiments import diagnostics as run_diagnostics
@@ -387,5 +388,6 @@ if __name__ == "__main__":
             run,
             lambda options: run_scale(options, _git_head()),
             lambda options: run_product(options, _git_head()),
+            lambda options: run_confirmation(options, _git_head()),
         )
     )

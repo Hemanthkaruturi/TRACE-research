@@ -2,8 +2,10 @@
 header, as the office readers give them. EDGAR files 10-K filings as inline-XBRL HTML."""
 
 import re
+from dataclasses import dataclass
 from html.parser import HTMLParser
 
+from core.retrieval.context import text_outline
 from core.retrieval.corpus import Block
 
 _SKIPPED = {"script", "style", "head", "noscript", "template", "ix:header"}
@@ -93,3 +95,43 @@ def html_blocks(html: str) -> list[Block]:
     reader.close()
     reader._flush()
     return reader.blocks
+
+
+_PARAGRAPH_BREAK = re.compile(r"\n[ \t]*\n\s*")
+
+
+@dataclass(frozen=True)
+class PlainText:
+    """A plain-text file split at blank lines. Its document text is the blocks joined by blank
+    lines, as table_units expects; at() maps a character offset in the raw file onto it, so
+    span-labelled evidence (LegalBench-RAG) keeps pointing at the same words."""
+
+    blocks: list[Block]
+    raw_starts: list[int]
+
+    @property
+    def text(self) -> str:
+        return "\n\n".join(block.text for block in self.blocks)
+
+    def at(self, raw: int) -> int:
+        """The parsed offset of raw; an offset in a removed gap moves to the next block."""
+        base = 0
+        for block, start in zip(self.blocks, self.raw_starts, strict=True):
+            if raw < start + len(block.text):
+                return base + max(0, raw - start)
+            base += len(block.text) + 2
+        return max(0, base - 2)
+
+
+def plain_text(raw: str) -> PlainText:
+    blocks, starts, position = [], [], 0
+    for cut in [*_PARAGRAPH_BREAK.finditer(raw), None]:
+        end = cut.start() if cut else len(raw)
+        piece = raw[position:end]
+        if piece.strip():
+            lead = len(piece) - len(piece.lstrip())
+            text = piece.strip()
+            blocks.append(Block(text, outline=text_outline(text)))
+            starts.append(position + lead)
+        position = cut.end() if cut else len(raw)
+    return PlainText(blocks, starts)

@@ -1,8 +1,9 @@
 """The licence register for the cross-domain confirmation (spec 005 FR-13, RFC-0006 §7).
 
 Verdicts come from the datasets' own licence pages, read on 2026-12-18. A source is
-downloaded only when its verdict is usable and its revision is pinned; revisions are set at
-G0 (T012), so until then every loader refuses.
+downloaded only when its verdict is usable and its revision is pinned. BEIR revisions were
+pinned on 2026-12-18 for the dry run (T011); the rest are set at G0 (T012), and until then
+their loaders refuse.
 """
 
 from dataclasses import dataclass
@@ -40,6 +41,7 @@ REGISTER = (
         "usable",
         _BEIR_PAPER,
         reason="share-alike applies to anything derived from the corpus",
+        revision="b7253e6c379163d024ddb1d6948152a91a2e3b46",
     ),
     DomainSource(
         "BeIR/scifact",
@@ -48,6 +50,7 @@ REGISTER = (
         "usable",
         "https://github.com/allenai/scifact/blob/master/LICENSE.md",
         reason="the original licence is taken over the BEIR paper's CC BY-NC 2.0",
+        revision="b3b5335604bf5ee3c4447671af975ea25143d4f5",
     ),
     DomainSource(
         "BeIR/arguana",
@@ -55,6 +58,34 @@ REGISTER = (
         "CC BY 4.0",
         "usable",
         "https://zenodo.org/records/3973258",
+        revision="9bcf8fc0320c4e3860e25b8b85fa205fcdd7078f",
+    ),
+    DomainSource(
+        "BeIR/nq-qrels",
+        "general knowledge",
+        "CC BY-SA 3.0",
+        "usable",
+        "https://huggingface.co/datasets/BeIR/nq-qrels",
+        revision="519acd4e48bb3e5da22b2b888ce36c614f4f2bc9",
+        reason="relevance labels for BeIR/nq, under its licence",
+    ),
+    DomainSource(
+        "BeIR/scifact-qrels",
+        "specialist",
+        "CC BY 4.0 (claims), ODC-By 1.0 (abstracts)",
+        "usable",
+        "https://huggingface.co/datasets/BeIR/scifact-qrels",
+        revision="2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029",
+        reason="relevance labels for BeIR/scifact, under its licence",
+    ),
+    DomainSource(
+        "BeIR/arguana-qrels",
+        "specialist",
+        "CC BY 4.0",
+        "usable",
+        "https://huggingface.co/datasets/BeIR/arguana-qrels",
+        revision="ae5468c6f1c198109a8af5f0d4dc58bd18b6fea7",
+        reason="relevance labels for BeIR/arguana, under its licence",
     ),
     DomainSource(
         "LegalBench-RAG: CUAD",

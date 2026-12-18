@@ -36,14 +36,27 @@ class ProductOptions:
     vectors: Path | None
 
 
+@dataclass(frozen=True)
+class ConfirmationOptions:
+    """Spec 005: one domain through the five frozen systems."""
+
+    output: Path
+    domain: str
+    device: str
+    vectors_from: Path | None
+
+
 def main(
     run: Callable[[Path], int],
     scale: Callable[[ScaleOptions], int],
     product: Callable[[ProductOptions], int],
+    confirmation: Callable[[ConfirmationOptions], int] | None = None,
 ) -> int:
     parser = argparse.ArgumentParser(description="Run the CPU context retrieval pilot.")
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--benchmark", choices=("pilot", "scale", "product"), default="pilot")
+    parser.add_argument(
+        "--benchmark", choices=("pilot", "scale", "product", "confirmation"), default="pilot"
+    )
     parser.add_argument(
         "--phase",
         choices=(
@@ -57,6 +70,7 @@ def main(
             "review",
             "standalone",
             "haystack",
+            "domain",
         ),
         default="laptop",
     )
@@ -89,10 +103,17 @@ def main(
     parser.add_argument("--fixes-run", type=Path, help="Finished fixes run to rewrite with review")
     parser.add_argument("--review", type=Path, help="Review decisions JSONL (accept or reject)")
     parser.add_argument("--package", default="aster7_v2.1", help="Product-brief package folder")
+    parser.add_argument("--domain", help="Dataset name in config/domains.py, for --phase domain")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--vectors-from", type=Path, help="Domain run whose Qwen vectors to reuse")
     parser.add_argument(
         "--vectors", type=Path, help="RFC-0003 fixes run whose 10M bge-micro vectors to reuse"
     )
     args = parser.parse_args()
+    if (args.benchmark == "confirmation") != (args.phase == "domain"):
+        parser.error("--phase domain belongs to --benchmark confirmation, and only it")
+    if args.phase == "domain" and (args.domain is None or confirmation is None):
+        parser.error("--phase domain needs --domain")
     product_phases = {"standalone", "haystack"}
     if (args.benchmark == "product") != (args.phase in product_phases):
         parser.error("--phase standalone and haystack belong to --benchmark product, and only them")
@@ -109,6 +130,10 @@ def main(
     directory: Path = args.output
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     try:
+        if args.benchmark == "confirmation" and confirmation is not None:
+            return confirmation(
+                ConfirmationOptions(directory, args.domain, args.device, args.vectors_from)
+            )
         if args.benchmark == "product":
             return product(
                 ProductOptions(args.phase, directory, args.package, args.baseline, args.vectors)

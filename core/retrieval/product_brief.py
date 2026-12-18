@@ -8,7 +8,7 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, Protocol
 
 import numpy as np
 
@@ -103,9 +103,14 @@ def has_anchor(anchor: str, text: str) -> bool:
     return re.search(pattern, normalise(text)) is not None
 
 
-def within_budget(results: Sequence[Returned], budget: int) -> list[Returned]:
+class Sized(Protocol):
+    @property
+    def tokens(self) -> float: ...
+
+
+def within_budget[T: Sized](results: Sequence[T], budget: int) -> list[T]:
     """Results in rank order until the budget is spent; the first result always counts."""
-    kept: list[Returned] = []
+    kept: list[T] = []
     used = 0.0
     for result in results:
         used += result.tokens

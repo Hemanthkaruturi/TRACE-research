@@ -1,0 +1,78 @@
+"""Wiring for the cross-domain confirmation (spec 005): load one domain, run the five frozen
+systems, and write the run record."""
+
+import json
+import platform
+from dataclasses import asdict
+from time import perf_counter
+
+from threadpoolctl import threadpool_limits
+from tokenizers import Tokenizer
+
+from config.confirmation import SEED
+from config.scale_sources import QWEN_EMBED
+from config.sources import ENCODER
+from connectors.corpus.annotation_runner import CACHE
+from connectors.corpus.domain_sources import Domain, beir, cleared
+from connectors.corpus.releases import fetch
+from connectors.results.environment import run_environment
+from connectors.search.domain_runner import run_domain
+from connectors.search.product_runner import THREADS
+from connectors.search.scale_models import ScaleEncoder
+from entrypoints.cli.pilot import ConfirmationOptions
+
+# The frozen default indexes with full precision (RFC-0006 §3 row 19); the GPU batches more.
+GPU_BATCH = 64
+
+
+def _domain(name: str) -> Domain:
+    if name.startswith("BeIR/"):
+        return beir(name, CACHE)
+    raise ValueError(f"No loader for {name} yet")
+
+
+def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> int:
+    if not git_commit:
+        raise ValueError("A local Git commit is required for scored benchmark runs")
+    entry = cleared(options.domain)
+    options.output.mkdir(parents=True, exist_ok=False)
+    raw = Tokenizer.from_file(str(fetch(ENCODER, ENCODER.assets[0], CACHE)))
+    raw.no_padding()
+    raw.no_truncation()
+
+    def offsets(text: str) -> list[tuple[int, int]]:
+        spans: list[tuple[int, int]] = raw.encode(text, add_special_tokens=False).offsets
+        return spans
+
+    weights = fetch(QWEN_EMBED, "onnx/model.onnx", CACHE)
+    fetch(QWEN_EMBED, "onnx/model.onnx_data", CACHE)  # read by ONNX Runtime from weights' folder
+    batch = GPU_BATCH if options.device == "cuda" else 16
+    encoder = ScaleEncoder(
+        weights,
+        fetch(QWEN_EMBED, "tokenizer.json", CACHE),
+        THREADS,
+        "last",
+        batch=batch,
+        device=options.device,
+    )
+    begin = perf_counter()
+    domain = _domain(options.domain)
+    with threadpool_limits(limits=THREADS):
+        result = run_domain(
+            domain, encoder, offsets, options.output / "domain", options.vectors_from
+        )
+    payload = {
+        "phase": "confirmation domain",
+        "git_commit": git_commit,
+        "hardware": platform.platform(),
+        "device": options.device,
+        "environment": run_environment(),
+        "seed": SEED,
+        "register": asdict(entry),
+        "weights": f"{QWEN_EMBED.name}@{QWEN_EMBED.revision}/onnx/model.onnx",
+        "vectors_from": str(options.vectors_from) if options.vectors_from else None,
+        "wall_seconds": perf_counter() - begin,
+        **result,
+    }
+    (options.output / "results.json").write_text(json.dumps(payload, indent=1))
+    return 0

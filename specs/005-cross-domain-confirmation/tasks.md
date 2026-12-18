@@ -34,11 +34,11 @@ created: 2026-12-18
   - **Files:** core/retrieval/confirmation.py, config/confirmation.py, tests/test_confirmation.py
   - **Done when:** E4, E15 pass (`uv run pytest tests/test_confirmation.py`)
   - **Covers:** FR-9, FR-10
-- [ ] **T006** — Dataset loaders and seeded samples
+- [x] **T006** — Dataset loaders and seeded samples
   - **Files:** connectors/corpus/domain_sources.py, tests/test_confirmation.py
   - **Done when:** E9, E16 pass with local fixture files (`uv run pytest tests/test_confirmation.py`)
   - **Covers:** FR-1, FR-5
-- [ ] **T007** — Five-system domain runner with GPU or CPU indexing and crowding diagnostics
+- [x] **T007** — Five-system domain runner with GPU or CPU indexing and crowding diagnostics
   - **Files:** connectors/search/domain_runner.py, core/retrieval/product_brief.py, tests/test_confirmation.py
   - **Done when:** E7, E17 pass (`uv run pytest tests/test_confirmation.py`)
   - **Covers:** FR-4, FR-8
