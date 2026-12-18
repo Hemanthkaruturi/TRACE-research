@@ -1,7 +1,7 @@
 ---
 id: 004-product-brief-retrieval
 spec: spec.md
-spec_version: de3e402e0e8b5fe5ae9209fd4eb116017ed3f227fe0ff84ced216a1737ce38a1
+spec_version: b296f97bd839dc75bda736985f59973545d9b541b784d3127ec302b4e718c66c
 plan: plan.md
 created: 2026-12-18
 ---
@@ -46,7 +46,7 @@ created: 2026-12-18
   - **Done when:** E2 and E8 pass (`uv run pytest tests/test_product_brief.py`), then E9 and E10 run on v2.1
   - **Covers:** FR-1, FR-3, NFR-2
 
-- [ ] **T009** — Report fixes: best system over all tested systems, chat-slice table, data-written takeaways.
+- [x] **T009** — Report fixes: best system over all tested systems, chat-slice table, data-written takeaways.
   - **Files:** `connectors/results/product_report.py`, `tests/test_product_brief.py`
   - **Done when:** E12 passes
   - **Covers:** FR-11
