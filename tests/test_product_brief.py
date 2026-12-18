@@ -29,6 +29,7 @@ from core.retrieval.product_brief import (
     has_anchor,
     per_metric,
     score_question,
+    trap_type,
 )
 from tests.test_fixes import _Encoder, _Reranker
 
@@ -209,7 +210,11 @@ def test_missed_items_get_the_first_failure_rule_that_holds() -> None:
     assert failure_category(item, "q", {"prd.docx": "RAM"}, {}, ranked, 60) == "parsing"
     assert failure_category(item, "q", text, {"prd.docx": ["RAM"]}, ranked, 60) == "unitization"
     units = {"prd.docx": ["K1 RAM | 8GB"]}
-    assert failure_category(item, "memory?", text, units, ranked, 60) == "codename gap"
+    assert failure_category(item, "Aster 7 memory?", text, units, ranked, 60) == "codename gap"
+    assert trap_type("Copy of PRD_Aster7_Family_v1.2.docx") == "duplicate"
+    assert trap_type("PRD_Aster7_Family_v1.2.docx") == "Aster 7 lineup PRD"
+    # A question naming no product has a vocabulary gap, not a codename gap.
+    assert failure_category(item, "memory?", text, units, ranked, 40) == "vocabulary gap"
     units = {"prd.docx": ["RAM | 8GB"]}
     assert failure_category(item, "memory?", text, units, ranked, 60) == "budget crowding"
     assert failure_category(item, "memory?", text, units, ranked, 40) == "vocabulary gap"

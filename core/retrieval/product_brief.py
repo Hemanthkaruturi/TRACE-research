@@ -21,6 +21,8 @@ METRICS = ("evidence_recall", "current_recall", "conflict_coverage", "all_values
 LOWER_IS_BETTER = frozenset({"contamination", "false_confidence"})
 THRESHOLD_PERCENTILE = 10
 CODENAME_TOKENS = re.compile(r"(?<![a-z0-9])(k[0-3]|kestrel|heron)(?![a-z0-9])")
+# A codename gap needs a question that names the product, as the method document defines it.
+PRODUCT_NAMES = re.compile(r"(?<![a-z0-9])aster \d")
 _SEPARATORS = re.compile(r"[|,;\t]")
 _SPACES = re.compile(r"\s+")
 _GROUPS = {
@@ -38,6 +40,7 @@ _GROUPS = {
 }
 _TRAPS = (
     ("copy of", "duplicate"),
+    ("prd_aster7", "Aster 7 lineup PRD"),
     ("aster6", "previous generation"),
     ("orion", "tablet"),
     ("slate", "laptop"),
@@ -204,8 +207,11 @@ def failure_category(
     ]
     if not holding:
         return "unitization"
-    if not CODENAME_TOKENS.search(normalise(question)) and any(
-        CODENAME_TOKENS.search(normalise(text)) for text in holding
+    asked = normalise(question)
+    if (
+        PRODUCT_NAMES.search(asked)
+        and not CODENAME_TOKENS.search(asked)
+        and any(CODENAME_TOKENS.search(normalise(text)) for text in holding)
     ):
         return "codename gap"
     used = 0.0
