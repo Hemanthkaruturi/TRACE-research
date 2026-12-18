@@ -50,14 +50,14 @@
     "changes": 4
   },
   "specs/003-retrieval-fixes-and-paraphrase/spec.md": {
-    "hash": "25ddc9bc68cffc3dbc9b4e0faaa5bad167808bfd1350708077cae5ba7de5482d",
+    "hash": "32cda95bf927ec344c9c2ad0610e57615c82161ce3120dc00e53cabb1b01b076",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-18T03:40:26+0000"
+        "at": "2026-12-18T06:54:03+0000"
       }
     ],
-    "changes": 3
+    "changes": 4
   },
   "DECISIONS/RFC-0004-product-brief-retrieval-track.md": {
     "hash": "bdb2fa47ac5dfbaa6ceda31205e682a5d41dc751f2c2e2fd805b4680bf620df5",
