@@ -1,34 +1,43 @@
 {
   "AGENTS.md": {
-    "at": "2026-12-17T11:34:57+0000",
+    "at": "2026-12-18T05:25:36+0000",
     "by": "karuturihemanth@gmail.com",
-    "epoch": 1797507297,
-    "hash": "da75b782febcac5c",
+    "epoch": 1797571536,
+    "hash": "004c5d3c8accdacb",
     "snapshot": {
       "signals": {
-        "pyproject.toml": "8d0b8bdc2a72b7a1"
+        "aster7/requirements.txt": "2dda245cc60bb6d9",
+        "aster7_v2/requirements.txt": "8ad9ff881b635c7a",
+        "pyproject.toml": "37e6ca1e59f5c052"
       }
     }
   },
   "ARCHITECTURE.md": {
-    "at": "2026-12-17T11:34:51+0000",
+    "at": "2026-12-18T05:25:27+0000",
     "by": "karuturihemanth@gmail.com",
-    "epoch": 1797507291,
-    "hash": "b514c27e86fbc085",
+    "epoch": 1797571527,
+    "hash": "e3ae156d416ca7db",
     "snapshot": {
       "layout": {
+        "generated": "[\"aster7\", \"aster7_v2\"]",
         "mode": "\"standard\"",
         "profile": "\"cli\"",
         "root": "\".\""
       },
       "rfcs": [
         "RFC-0001-cpu-retrieval-pilot",
-        "RFC-0002-retrieval-benchmark-scale"
+        "RFC-0002-retrieval-benchmark-scale",
+        "RFC-0003-retrieval-fixes-and-paraphrase",
+        "RFC-0004-product-brief-retrieval-track"
       ],
       "signals": {
-        "pyproject.toml": "8d0b8bdc2a72b7a1"
+        "aster7/requirements.txt": "2dda245cc60bb6d9",
+        "aster7_v2/requirements.txt": "8ad9ff881b635c7a",
+        "pyproject.toml": "37e6ca1e59f5c052"
       },
       "toplevel": [
+        "aster7",
+        "aster7_v2",
         "config",
         "connectors",
         "core",

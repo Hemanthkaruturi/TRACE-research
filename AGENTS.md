@@ -22,6 +22,7 @@ where new code goes next to code of the same kind and copies its patterns.
 
 ## Conventions
 Follow the CLI layout in `CODEMAP.md`. Keep dataset and model access in connectors. Keep scoring independent of file and network access. Record the source revision for every downloaded dataset and model.
+`aster7/` and `aster7_v2/` are generated product-brief packages. Change them only through their generator scripts, then run their validator. They are excluded from lint, types and tests, and their `requirements.txt` pins the parser versions the project also uses.
 
 ## Code quality
 Run `groundwork.py verify` after every change (it runs the commands below) and fix what fails. Never weaken a rule,
