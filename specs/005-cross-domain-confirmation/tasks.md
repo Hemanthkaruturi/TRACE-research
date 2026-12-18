@@ -14,23 +14,23 @@ created: 2026-12-18
 > "Done when" names the proof — the eval ids and the command that runs them — never the behaviour again (the spec owns that).
 
 ## Build (laptop)
-- [ ] **T001** — Licence register for the domains, and refusal without an entry
+- [x] **T001** — Licence register for the domains, and refusal without an entry
   - **Files:** config/sources.py, config/domains.py, connectors/corpus/domain_sources.py, tests/test_confirmation.py
   - **Done when:** E12 passes (`uv run pytest tests/test_confirmation.py`)
   - **Covers:** FR-13
-- [ ] **T002** [P] — Title rule from the dataset's title field, and the no-title frame for S1 and C1
+- [x] **T002** [P] — Title rule from the dataset's title field, and the no-title frame for S1 and C1
   - **Files:** core/retrieval/context.py, tests/test_confirmation.py
   - **Done when:** E1, E3 pass; spec 004's tests still pass (`uv run pytest`)
   - **Covers:** FR-2, FR-4
-- [ ] **T003** [P] — HTML and plain-text readers
+- [x] **T003** [P] — HTML and plain-text readers
   - **Files:** connectors/corpus/web_text.py, tests/test_confirmation.py
   - **Done when:** E8, E13 pass (`uv run pytest tests/test_confirmation.py`)
   - **Covers:** FR-1
-- [ ] **T004** [P] — Generalised alias graph
+- [x] **T004** [P] — Generalised alias graph
   - **Files:** core/retrieval/aliases.py, tests/test_confirmation.py
   - **Done when:** E2, E14 pass (`uv run pytest tests/test_confirmation.py`)
   - **Covers:** FR-3
-- [ ] **T005** [P] — Confirmation statistics and the decision rule
+- [x] **T005** [P] — Confirmation statistics and the decision rule
   - **Files:** core/retrieval/confirmation.py, config/confirmation.py, tests/test_confirmation.py
   - **Done when:** E4, E15 pass (`uv run pytest tests/test_confirmation.py`)
   - **Covers:** FR-9, FR-10

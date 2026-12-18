@@ -132,6 +132,12 @@ def _ranges(
 type Frame = Callable[[Document, int], str]
 
 
+def indexed(context: str, text: str) -> str:
+    """A unit's index text: its context, then its text. Empty context, such as a missing title
+    (spec 005 FR-2) or S1's none, adds nothing."""
+    return f"{context}\n{text}" if context else text
+
+
 def unitize(
     documents: Iterable[Document],
     offsets: Offsets,
@@ -161,7 +167,7 @@ def unitize(
                     end,
                     source.version,
                     evidence,
-                    f"{prefix if frame is None else frame(source, start)}\n{evidence}",
+                    indexed(prefix if frame is None else frame(source, start), evidence),
                     right - left,
                 )
             )
@@ -199,7 +205,7 @@ def _windows(
                 last,
                 source.version,
                 evidence,
-                f"{source.title if frame is None else frame(source, first)}\n{evidence}",
+                indexed(source.title if frame is None else frame(source, first), evidence),
                 right - left,
             )
         )
@@ -223,7 +229,7 @@ def _document_units(
             span, packed = None, 0
         if block.header is not None:
             prefix = source.title if frame is None else frame(source, start)
-            index_text = f"{prefix}\n{block.header}\n{block.text}"
+            index_text = indexed(prefix, f"{block.header}\n{block.text}")
             made.append(
                 Unit(0, source.id, start, end, source.version, block.text, index_text, tokens)
             )

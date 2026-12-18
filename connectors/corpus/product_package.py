@@ -24,6 +24,7 @@ from pypdf import PageObject, PdfReader
 from pypdf.errors import PdfReadError
 
 from config.sources import ProductPackage
+from connectors.corpus.web_text import html_blocks
 from core.retrieval.context import text_outline
 from core.retrieval.corpus import Block, Document
 from core.retrieval.product_brief import Evidence, PackageQuestion
@@ -220,6 +221,10 @@ def _eml(path: Path) -> list[Block]:
     return [Block(head, outline=subject), *_paragraphs(body.get_content(), _MAIL_PARTS)]
 
 
+def _html(path: Path) -> list[Block]:
+    return html_blocks(path.read_text(encoding="utf-8", errors="replace"))
+
+
 _READERS = {
     ".docx": _docx,
     ".pptx": _pptx,
@@ -227,6 +232,8 @@ _READERS = {
     ".csv": _csv,
     ".json": _json,
     ".eml": _eml,
+    ".html": _html,
+    ".htm": _html,
 }
 
 

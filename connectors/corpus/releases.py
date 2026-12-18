@@ -17,10 +17,14 @@ def fetch(release: Release, asset: str, cache: Path) -> Path:
     target = cache / release.name / release.revision / asset
     if target.is_file():
         return target
-    target.parent.mkdir(parents=True, exist_ok=True)
     if not release.base.startswith("https://huggingface.co/"):
         raise ValueError("Only pinned Hugging Face releases are supported")
-    url = f"{release.base}/{asset}?download=true"
+    return download(f"{release.base}/{asset}?download=true", target)
+
+
+def download(url: str, target: Path, headers: dict[str, str] | None = None) -> Path:
+    """Stream url to target through a temporary file, retrying twice; a 401 or 404 is final."""
+    target.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(3):
         temporary = None
         try:
@@ -30,7 +34,7 @@ def fetch(release: Release, asset: str, cache: Path) -> Path:
                     url,
                     timeout=60,
                     follow_redirects=True,
-                    headers={"Accept-Encoding": "identity"},
+                    headers={"Accept-Encoding": "identity", **(headers or {})},
                 ) as response,
                 NamedTemporaryFile(dir=target.parent, delete=False) as output,
             ):

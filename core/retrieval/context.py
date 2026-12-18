@@ -24,7 +24,8 @@ def readable_name(text: str) -> str:
 
 
 def readable_title(source: Document) -> str:
-    """A connector page's title as given; an uploaded file's name split into words."""
+    """A connector page's title as given; an uploaded file's name split into words. A dataset
+    with no title field gives "" (its loader never puts an ID in the title, spec 005 FR-2)."""
     if _FILE_NAME.search(source.title):
         return readable_name(_FILE_NAME.sub("", source.title))
     return source.title
@@ -70,6 +71,11 @@ def heading_path(outline: Sequence[Heading], start: int) -> list[str]:
 
 def title_frame(source: Document, _start: int) -> str:
     return readable_title(source)
+
+
+def no_frame(_source: Document, _start: int) -> str:
+    """No context: S1 and C1 index the unit's text alone (spec 005 FR-4)."""
+    return ""
 
 
 def heading_frame(outlines: Mapping[str, Sequence[Heading]]) -> Frame:
