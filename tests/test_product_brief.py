@@ -7,17 +7,20 @@ from pathlib import Path
 from types import ModuleType
 from typing import cast
 
+import numpy as np
 import pytest
 
 from config.sources import ProductPackage
 from connectors.corpus.product_package import corpus_hash, file_blocks, read_package
 from connectors.results.product_report import best_system, product_report
+from connectors.search.lexical import Lexical
 from connectors.search.product_runner import run_mode, standalone
-from connectors.search.product_track import ProductModels
+from connectors.search.product_track import ProductModels, same_text_vectors
 from connectors.search.scale_models import GLiNER, ProfileReranker, ScaleEncoder
+from connectors.search.scale_reference import ReusedVectors
 from core.retrieval.codenames import Codename, CodenameBook, codenames
-from core.retrieval.corpus import Document, table_units
-from core.retrieval.expansion import acronyms, build_expansion, product_match
+from core.retrieval.context import block_outline, heading_frame, text_outline, title_frame
+from core.retrieval.corpus import Block, Document, Unit, table_units, unitize
 from core.retrieval.product_brief import (
     Evidence,
     PackageQuestion,
@@ -32,6 +35,7 @@ from core.retrieval.product_brief import (
     score_question,
     trap_type,
 )
+from core.retrieval.product_match import product_match
 from tests.test_fixes import _Encoder, _Reranker
 
 _SCORER = Path(__file__).parents[1] / "aster7_v2" / "eval" / "score.py"
@@ -424,8 +428,8 @@ def _track_questions() -> list[dict[str, object]]:
 
 
 def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -> None:
-    # E8: S1-S9, S3 + product match, selective S7 and controls on both wordings; failures
-    # are cells; template order.
+    # E8: S1-S8, S3 + product match, selective S7, the document-context systems and controls
+    # on both wordings; failures are cells; template order.
     corpus = _package(tmp_path)
     questions = tmp_path / "pkg" / "eval" / "questions.jsonl"
     questions.write_text("".join(json.dumps(q) + "\n" for q in _track_questions()))
@@ -455,8 +459,16 @@ def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -
     cells = cast("list[dict[str, object]]", payload["cells"])
     failed = cast("list[dict[str, str]]", payload["failed_cells"])
     names = {str(c["system"]) for c in cells} | {c["system"] for c in failed}
-    assert len(names) == 14
-    for prefix in ("S7 hybrid, Qwen3", "S8 ", "S9a ", "control: S9b", "S3 + product match"):
+    assert len(names) == 16
+    for prefix in (
+        "S7 hybrid, Qwen3",
+        "S8 S6 + S7",
+        "S8 with title context",
+        "S8 with title and heading context",
+        "S3 + product match",
+        "S3 + product match, with title context",
+        "S3 + product match, with title and heading context",
+    ):
         assert any(name.startswith(prefix) for name in names), prefix
     assert {c["wording"] for c in cells} == {"question", "question_paraphrase"}
     assert all(c["failed"].startswith("ValueError") for c in failed)
@@ -478,6 +490,11 @@ def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -
     assert "false confidence is not a decision metric" in report
     headings = [line for line in report.splitlines() if line.startswith("## ")]
     assert [h.split(".")[0] for h in headings] == [f"## {n}" for n in range(1, 10)]
+    context = report.split("### Document context", 1)[1].split("## 3.", 1)[0]
+    for variant in ("title", "title and heading"):
+        assert context.count(f"| S8 with {variant} context |") == 4
+        # The fixture is too small for LambdaMART, so the S3 systems are failed cells.
+        assert f"| S3 + product match, with {variant} context |" not in context
     # E12: the chat export has its own slice table, and section 9 is written from the data.
     assert "### Chat export" in report
     assert "- **Paraphrase wording:**" in report.split("## 9.")[1]
@@ -514,23 +531,9 @@ def test_best_system_considers_every_tested_system_but_not_s1_or_controls() -> N
     assert best_system(rows) == "S7 hybrid, Qwen3-0.6B"
 
 
-def test_expansion_comes_from_the_files_and_the_generic_list(tmp_path: Path) -> None:
-    # E13: acronyms come from the files' own definitions; an acronym with two long forms is
-    # dropped; roles such as "Priya (PM)" fail the initials check; model shorthand is derived.
-    texts = [
-        "The phone enters engineering validation (EVT) next week.",
-        "Owner: Priya (PM).",
-        "Appendix C. GA: general availability. EOS: end of sale. SKU: stock-keeping unit.",
-        "- Aster 6 EOS: retail wants it on shelves until June",
-        "CAP (camera app) and the camera access policy (CAP) disagree.",
-    ]
-    found = acronyms(texts)
-    assert found == {
-        "EVT": "engineering validation",
-        "GA": "general availability",
-        "EOS": "end of sale",
-        "SKU": "stock-keeping unit",
-    }
+def test_product_match_reads_names_codenames_and_shorthand() -> None:
+    # The S3 + product match feature: +1 for the question's product, -1 for only another, 0
+    # when either names none; "Aster 7 Pro" is not "Aster 7 Pro Max".
     book = CodenameBook(
         {
             "K3": Codename("K3", "Aster 7 Pro Max", ("prd.docx",)),
@@ -539,16 +542,85 @@ def test_expansion_comes_from_the_files_and_the_generic_list(tmp_path: Path) -> 
         },
         (),
     )
-    question = "What is the display size of the Aster 7 Pro Max at EOS?"
-    ingest = build_expansion(texts, book, ()).expand(question)
-    assert "end of sale" in ingest and "A7 Pro Max" in ingest and "screen" not in ingest
-    expanded = build_expansion(texts, book, [("display", "screen", "panel")]).expand(question)
-    for term in ("K3", "A7 Pro Max", "screen", "panel", "end of sale"):
-        assert term in expanded, term
-    assert not re.search(r"A7 Pro(?! Max)", expanded) and " K2" not in expanded
     matcher = product_match(book)
     question = "What is the display size of the Aster 7 Pro Max?"
     assert matcher.score(question, "K3 panel 6.78") == 1.0
     assert matcher.score(question, "Aster6_Product_Brief.pdf display 6.7") == -1.0
     assert matcher.score(question, "Aster 7 Pro: 6.3 inch") == -1.0
     assert matcher.score(question, "parental leave policy") == 0.0
+
+
+def test_document_context_follows_one_rule_for_every_unit(tmp_path: Path) -> None:
+    # E15: the title variant gives every unit its readable title and leaves a titled haystack
+    # page as it was; the heading variant adds the path parsers found (PDF font sizes, Word
+    # heading styles, Confluence hN.); evidence, spans and tokens never change.
+    from docx import Document as WordDocument
+    from reportlab.pdfgen import canvas
+
+    pdf = tmp_path / "Aster6_Product_Brief_2025.pdf"
+    page = canvas.Canvas(str(pdf))
+    for y, size, text in (
+        (760, 18, "Aster 6 Product Brief"),
+        (730, 14, "Specifications"),
+        (710, 10, "Display: 6.1 inch, refresh 120 Hz, peak 1600 nits."),
+        (695, 10, "Weight: 190 g with the standard aluminium frame and glass back."),
+    ):
+        page.setFont("Helvetica", size)
+        page.drawString(72, y, text)
+    page.save()
+    word = WordDocument()
+    word.add_heading("Appendix A", 2)
+    word.add_heading("Specifications", 3)
+    word.add_paragraph("RAM is 12 GB on the Pro.")
+    docx = tmp_path / "PRD_Aster7.docx"
+    word.save(str(docx))
+    blocks = {path.name: file_blocks(path) for path in (pdf, docx)}
+    assert [(level, text) for *_, level, text in block_outline(blocks[pdf.name])] == [
+        (1, "Aster 6 Product Brief"),
+        (2, "Specifications"),
+    ]
+    blocks["slack_kestrel-launch_export.json"] = [Block("We ship K3 on time.", "#kestrel-launch")]
+    docs = [
+        Document(name, name, "file", "\n\n".join(block.text for block in parts))
+        for name, parts in blocks.items()
+    ]
+    haystack = Document(
+        "h-1", "Quarterly plan", "confluence", "h2. Budget\nDisplay budget is flat."
+    )
+    outlines = {doc.id: block_outline(blocks[doc.id]) for doc in docs}
+    plain = [*table_units(docs, blocks, _words), *unitize([haystack], _words)]
+    titled = [
+        *table_units(docs, blocks, _words, frame=title_frame),
+        *unitize([haystack], _words, frame=title_frame),
+    ]
+    headed = [
+        *table_units(docs, blocks, _words, frame=heading_frame(outlines)),
+        *unitize([haystack], _words, frame=heading_frame({"h-1": text_outline(haystack.text)})),
+    ]
+    spans = [(u.source_id, u.start, u.end, u.evidence, u.tokens) for u in plain]
+    for framed in (titled, headed):
+        assert [(u.source_id, u.start, u.end, u.evidence, u.tokens) for u in framed] == spans
+    assert titled[0].index_text.startswith("Aster 6 Product Brief 2025\nAster 6 Product Brief")
+    assert titled[-1].index_text == plain[-1].index_text
+    assert headed[0].index_text.startswith(
+        "Aster 6 Product Brief 2025\nAster 6 Product Brief > Specifications\n"
+    )
+    prd = next(u for u in headed if u.source_id == docx.name)
+    assert prd.index_text.startswith("PRD Aster 7\nAppendix A > Specifications\n")
+    chat = next(u for u in headed if u.source_id.endswith(".json"))
+    assert chat.index_text == ("slack kestrel-launch export\n#kestrel-launch\nWe ship K3 on time.")
+    assert headed[-1].index_text.startswith("Quarterly plan\nBudget\n")
+    found = Lexical(titled, tmp_path / "bm25").rank("Aster 6 display")
+    assert titled[found[0].index].source_id == pdf.name
+
+
+def test_context_units_reuse_a_vector_only_for_unchanged_text() -> None:
+    # E15: a span whose index text the context changed is embedded again.
+    plain = [
+        Unit(0, "h-1", 0, 5, "v", "alpha", "Plan\nalpha", 1),
+        Unit(1, "h-2", 0, 4, "v", "beta", "Notes\nbeta", 1),
+    ]
+    framed = [plain[0], Unit(1, "h-2", 0, 4, "v", "beta", "Notes\nBudget\nbeta", 1)]
+    built = ReusedVectors({("h-1", "v", 0, 5): np.ones(2), ("h-2", "v", 0, 4): np.zeros(2)})
+    kept = same_text_vectors({"qwen3-0.6b": built}, plain, framed)["qwen3-0.6b"]
+    assert set(kept.vectors) == {("h-1", "v", 0, 5)}

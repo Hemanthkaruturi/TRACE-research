@@ -128,13 +128,20 @@ def _ranges(
         position = end
 
 
+# The text a unit is indexed after, from its document and its start offset.
+type Frame = Callable[[Document, int], str]
+
+
 def unitize(
     documents: Iterable[Document],
     offsets: Offsets,
     size: int = 256,
     structured: bool = False,
     card: str = "none",
+    frame: Frame | None = None,
 ) -> list[Unit]:
+    """Units of about size tokens; each is indexed after its frame's prefix when one is given
+    (spec 004 document context), else after the title and the card label."""
     units: list[Unit] = []
     for source in documents:
         spans = offsets(source.text)
@@ -154,7 +161,7 @@ def unitize(
                     end,
                     source.version,
                     evidence,
-                    f"{prefix}\n{evidence}",
+                    f"{prefix if frame is None else frame(source, start)}\n{evidence}",
                     right - left,
                 )
             )
@@ -168,10 +175,16 @@ class Block:
 
     text: str
     header: str | None = None
+    # Headings inside this block: start and end offsets from the block's start, level (1 is
+    # the top) and text.
+    outline: tuple[tuple[int, int, int, str], ...] = ()
 
 
-def _windows(source: Document, start: int, end: int, offsets: Offsets, size: int) -> list[Unit]:
-    """Units over source.text[start:end], cut into windows of at most size tokens."""
+def _windows(
+    source: Document, start: int, end: int, offsets: Offsets, size: int, frame: Frame | None
+) -> list[Unit]:
+    """Units over source.text[start:end], cut into windows of at most size tokens, each indexed
+    after its frame's prefix, or the document's title without one."""
     piece = source.text[start:end]
     spans = offsets(piece)
     units = []
@@ -186,7 +199,7 @@ def _windows(source: Document, start: int, end: int, offsets: Offsets, size: int
                 last,
                 source.version,
                 evidence,
-                f"{source.title}\n{evidence}",
+                f"{source.title if frame is None else frame(source, first)}\n{evidence}",
                 right - left,
             )
         )
@@ -194,7 +207,7 @@ def _windows(source: Document, start: int, end: int, offsets: Offsets, size: int
 
 
 def _document_units(
-    source: Document, blocks: Sequence[Block], offsets: Offsets, size: int
+    source: Document, blocks: Sequence[Block], offsets: Offsets, size: int, frame: Frame | None
 ) -> list[Unit]:
     made: list[Unit] = []
     span: tuple[int, int] | None = None
@@ -206,10 +219,11 @@ def _document_units(
         tokens = len(offsets(block.text))
         if block.header is not None or (span and packed + tokens > size):
             if span:
-                made += _windows(source, *span, offsets, size)
+                made += _windows(source, *span, offsets, size, frame)
             span, packed = None, 0
         if block.header is not None:
-            index_text = f"{source.title}\n{block.header}\n{block.text}"
+            prefix = source.title if frame is None else frame(source, start)
+            index_text = f"{prefix}\n{block.header}\n{block.text}"
             made.append(
                 Unit(0, source.id, start, end, source.version, block.text, index_text, tokens)
             )
@@ -217,7 +231,7 @@ def _document_units(
         span = (span[0], end) if span else (start, end)
         packed += tokens
     if span:
-        made += _windows(source, *span, offsets, size)
+        made += _windows(source, *span, offsets, size, frame)
     return made
 
 
@@ -226,14 +240,16 @@ def table_units(
     blocks: Mapping[str, Sequence[Block]],
     offsets: Offsets,
     size: int = 256,
+    frame: Frame | None = None,
 ) -> list[Unit]:
     """Table-aware units (spec 004 FR-1). A table row or chat message is one unit, indexed
     with its header row or channel; other blocks are packed in order up to size tokens
     without splitting one, and a longer block is windowed. A document's text is its blocks
-    joined by blank lines."""
+    joined by blank lines. Index text starts with the frame's prefix when given (spec 004
+    FR-3), else the title; evidence and spans are the same either way."""
     units: list[Unit] = []
     for source in documents:
-        for unit in _document_units(source, blocks[source.id], offsets, size):
+        for unit in _document_units(source, blocks[source.id], offsets, size, frame):
             units.append(replace(unit, index=len(units)))
     return units
 

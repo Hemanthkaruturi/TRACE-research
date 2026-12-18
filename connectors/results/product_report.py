@@ -80,6 +80,55 @@ def _main_table(rows: Sequence[Row], mode: str, budget: int) -> list[str]:
     return [*lines, ""]
 
 
+# Each document-context system and its counterpart without context (spec 004 FR-3).
+CONTEXT_PAIRS = tuple(
+    (f"{system} with {variant} context", plain)
+    for system, plain in (
+        ("S8", "S8 S6 + S7 (codename-expanded hybrid)"),
+        ("S3 + product match,", "S3 + product match"),
+    )
+    for variant in ("title", "title and heading")
+)
+
+
+def _context_table(payload: Mapping[str, object]) -> list[str]:
+    """Context minus no context, paired per question, for each primary metric."""
+    by_key = {
+        (row["system"], row["wording"], row["budget"]): row
+        for row in cast(list[Row], payload["cells"])
+    }
+    lines = [
+        "### Document context",
+        "",
+        "Each system with document context minus the same system without it, paired per "
+        "question. A drop in contamination is an improvement.",
+        "",
+        "| System | Wording | Budget | " + " | ".join(_PRIMARY) + " |",
+        "| --- | --- | ---: | " + " | ".join("---" for _ in _PRIMARY) + " |",
+    ]
+    for (framed, plain), wording, budget in (
+        (pair, wording, budget)
+        for pair in CONTEXT_PAIRS
+        for wording in _WORDING
+        for budget in sorted(BUDGETS, reverse=True)
+    ):
+        first, second = by_key.get((framed, wording, budget)), by_key.get((plain, wording, budget))
+        if not first or not second:
+            continue
+        cells = [
+            _interval(
+                paired_difference(
+                    cast(Mapping[str, Mapping[str, float]], first["per_question"]).get(name, {}),
+                    cast(Mapping[str, Mapping[str, float]], second["per_question"]).get(name, {}),
+                    SEED,
+                )
+            )
+            for name in _PRIMARY
+        ]
+        lines.append(f"| {framed} | {_WORDING[wording]} | {budget:,} | " + " | ".join(cells) + " |")
+    return [*lines, ""] if len(lines) > 6 else []
+
+
 def _wording_gap(rows: Sequence[Row]) -> list[str]:
     lines = [
         "| System | Current recall: original − paraphrase | All values: original − paraphrase |",
@@ -248,6 +297,7 @@ def product_report(payload: Mapping[str, object]) -> str:
     ]
     for budget in sorted(BUDGETS, reverse=True):
         lines += _main_table(_cells(payload, budget), mode, budget)
+    lines += _context_table(payload)
     failed = cast(list[Mapping[str, str]], payload.get("failed_cells", []))
     lines += [
         "Failed cells: "

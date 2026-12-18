@@ -11,7 +11,7 @@ from typing import cast
 import numpy as np
 from tokenizers import Tokenizer
 
-from config.product_brief import ATTRIBUTE_SYNONYMS, BUDGETS, HAND_CODENAMES
+from config.product_brief import BUDGETS, HAND_CODENAMES
 from config.scale_sources import GLINER, QWEN_EMBED
 from config.sources import ENCODER, RERANKER, SEED, USD_PER_CPU_SECOND
 from connectors.corpus.baseline import Baseline, baseline_cards, select_documents
@@ -34,8 +34,14 @@ from connectors.search.scale_models import GLiNER, ProfileReranker, ScaleEncoder
 from connectors.search.scale_reference import ReusedVectors, field_card
 from core.retrieval.benchmark import serving_cost
 from core.retrieval.codenames import Codename, CodenameBook, codenames
+from core.retrieval.context import (
+    block_outline,
+    heading_frame,
+    readable_title,
+    text_outline,
+    title_frame,
+)
 from core.retrieval.corpus import Offsets, Unit, table_units, unitize
-from core.retrieval.expansion import build_expansion, product_match
 from core.retrieval.product_brief import (
     METRICS,
     WORDINGS,
@@ -47,6 +53,7 @@ from core.retrieval.product_brief import (
     score_run,
     slices,
 )
+from core.retrieval.product_match import product_match
 
 LOG = logging.getLogger(__name__)
 THREADS = 16
@@ -77,9 +84,17 @@ def unit_lengths(units: Sequence[Unit], package_files: set[str]) -> dict[str, di
 def standalone(package: Package, offsets: Offsets, fields: GLiNER) -> Mode:
     docs = package.documents
     units = table_units(docs, package.blocks, offsets)
+    outlines = {doc.id: block_outline(package.blocks[doc.id]) for doc in docs}
+    framed = {
+        "title": table_units(docs, package.blocks, offsets, frame=title_frame),
+        "title and heading": table_units(
+            docs, package.blocks, offsets, frame=heading_frame(outlines)
+        ),
+    }
     windows = unitize(docs, offsets)
     cards = {doc.id: field_card(doc, fields) for doc in docs}
-    return Mode("standalone", docs, units, windows, cards, sum(u.tokens for u in windows))
+    tokens = sum(u.tokens for u in windows)
+    return Mode("standalone", docs, units, framed, windows, cards, tokens)
 
 
 def haystack(
@@ -94,6 +109,12 @@ def haystack(
     selected = select_documents(document_path, baseline.tiers["10M"])
     tier = [selected[key] for key in baseline.tiers["10M"]]
     tier_units = unitize(tier, offsets)
+    # The package's context rule, applied to the haystack pages too (spec 004 FR-3).
+    outlines = {doc.id: text_outline(doc.text) for doc in tier}
+    tier_framed = {
+        "title": unitize(tier, offsets, frame=title_frame),
+        "title and heading": unitize(tier, offsets, frame=heading_frame(outlines)),
+    }
     own = standalone(package, offsets, fields)
     cards = baseline_cards(baseline) | own.cards
     tokens = json.loads((baseline.directory / "tiers.json").read_text())["10M"]["tokens"]
@@ -111,6 +132,10 @@ def haystack(
         "haystack",
         [*tier, *package.documents],
         [*tier_units, *_reindexed(own.units, len(tier_units))],
+        {
+            variant: [*tier_framed[variant], *_reindexed(framed, len(tier_units))]
+            for variant, framed in own.framed.items()
+        },
         [*tier_units, *_reindexed(own.windows, len(tier_units))],
         cards,
         tokens + own.tokens,
@@ -262,18 +287,18 @@ def run_mode(
         "unparsed": [list(item) for item in book.unparsed],
         "hand_written": HAND_CODENAMES,
     }
-    texts = [block.text for blocks in package.blocks.values() for block in blocks]
-    ingest = build_expansion(texts, book, ())
-    names = Names(
-        book,
-        _hand(),
-        ingest,
-        build_expansion(texts, book, ATTRIBUTE_SYNONYMS),
-        product_match(book),
-    )
-    payload["expansion"] = {
-        "ingest_built": [list(group) for group in ingest.groups],
-        "config_synonyms_upper_bound": [list(group) for group in ATTRIBUTE_SYNONYMS],
+    names = Names(book, _hand(), product_match(book))
+    payload["document_context"] = {
+        "titles": {doc.id: readable_title(doc) for doc in package.documents},
+        "headings": {
+            doc.id: len(block_outline(package.blocks[doc.id])) for doc in package.documents
+        },
+        "units_with_new_text": {
+            variant: sum(
+                a.index_text != b.index_text for a, b in zip(mode.units, framed, strict=True)
+            )
+            for variant, framed in mode.framed.items()
+        },
     }
     own = [unit for unit in mode.units if unit.source_id in package_files(package)]
     payload["selective_embedding"] = {

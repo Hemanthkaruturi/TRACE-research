@@ -10,7 +10,7 @@ import logging
 import re
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from email import policy
 from email.parser import BytesParser
 from hashlib import sha256
@@ -20,10 +20,11 @@ from zipfile import BadZipFile
 from docx import Document as WordDocument
 from openpyxl import load_workbook
 from pptx import Presentation
-from pypdf import PdfReader
+from pypdf import PageObject, PdfReader
 from pypdf.errors import PdfReadError
 
 from config.sources import ProductPackage
+from core.retrieval.context import text_outline
 from core.retrieval.corpus import Block, Document
 from core.retrieval.product_brief import Evidence, PackageQuestion
 
@@ -67,12 +68,30 @@ def _rows(rows: Iterable[list[str]]) -> list[Block]:
 
 
 def _paragraphs(text: str, pattern: re.Pattern[str]) -> list[Block]:
-    return [Block(part) for part in pattern.split(text) if part.strip()]
+    return [Block(part, outline=text_outline(part)) for part in pattern.split(text) if part.strip()]
+
+
+def _heading(text: str, level: int) -> Block:
+    return Block(text, outline=((0, len(text), level, text.strip()),))
+
+
+def _style_level(name: str) -> int | None:
+    """Word's Title and Heading N styles; other styles are body text."""
+    if name == "Title":
+        return 1
+    match = re.fullmatch(r"Heading (\d)", name)
+    return int(match.group(1)) if match else None
 
 
 def _docx(path: Path) -> list[Block]:
     document = WordDocument(str(path))
-    blocks = [Block(p.text) for p in document.paragraphs if p.text.strip()]
+    blocks = []
+    for paragraph in document.paragraphs:
+        if paragraph.text.strip():
+            level = _style_level(paragraph.style.name if paragraph.style else "")
+            blocks.append(
+                Block(paragraph.text) if level is None else _heading(paragraph.text, level)
+            )
     for table in document.tables:
         blocks += _rows([cell.text for cell in row.cells] for row in table.rows)
     return blocks
@@ -81,10 +100,16 @@ def _docx(path: Path) -> list[Block]:
 def _pptx(path: Path) -> list[Block]:
     blocks: list[Block] = []
     for slide in Presentation(str(path)).slides:
+        title = slide.shapes.title
         for shape in slide.shapes:
             if shape.has_text_frame:
                 paragraphs = shape.text_frame.paragraphs
-                blocks += [Block(p.text) for p in paragraphs if p.text.strip()]
+                titled = title is not None and shape.shape_id == title.shape_id
+                blocks += [
+                    _heading(p.text, 1) if titled else Block(p.text)
+                    for p in paragraphs
+                    if p.text.strip()
+                ]
             if shape.has_table:
                 rows = shape.table.rows
                 blocks += _rows([cell.text for cell in row.cells] for row in rows)
@@ -98,16 +123,66 @@ def _xlsx(path: Path) -> list[Block]:
     blocks: list[Block] = []
     for sheet in load_workbook(path, read_only=True).worksheets:
         rows = sheet.iter_rows(values_only=True)
-        blocks += _rows(["" if value is None else str(value) for value in row] for row in rows)
+        found = _rows(["" if value is None else str(value) for value in row] for row in rows)
+        if found:
+            # The sheet name heads its rows.
+            found[0] = replace(found[0], outline=((0, 0, 1, sheet.title),))
+        blocks += found
     return blocks
 
 
 def _pdf(path: Path, pages: bool) -> list[Block]:
-    texts = [page.extract_text() or "" for page in PdfReader(path).pages]
+    texts, sized = [], []
+    for page in PdfReader(path).pages:
+        text, found = _sized_text(page)
+        texts.append(text)
+        sized.append(found)
+    levels = _pdf_levels(sized)
+    headings = [[(levels[size], text) for text, size in page if size in levels] for page in sized]
     if pages:
         # One unit per page: PDF tables come out one cell per line, so lines join in order.
-        return [Block(_LINES.sub(" ", text)) for text in texts]
-    return [Block(line) for text in texts for line in _PDF_LINES.split(text) if line.strip()]
+        blocks = []
+        for text, page_headings in zip(texts, headings, strict=True):
+            joined = _LINES.sub(" ", text)
+            outline = tuple(
+                (offset, offset + len(spaced), level, heading)
+                for level, heading in page_headings
+                if (offset := joined.find(spaced := _LINES.sub(" ", heading))) >= 0
+            )
+            blocks.append(Block(joined, outline=outline))
+        return blocks
+    by_text = {heading: level for page in headings for level, heading in page}
+    return [
+        _heading(line, by_text[line.strip()]) if line.strip() in by_text else Block(line)
+        for text in texts
+        for line in _PDF_LINES.split(text)
+        if line.strip()
+    ]
+
+
+def _sized_text(page: PageObject) -> tuple[str, list[tuple[str, float]]]:
+    """A page's text and each text run with its rendered font size."""
+    found: list[tuple[str, float]] = []
+
+    def visit(text: str, _cm: object, matrix: list[float], _font: object, size: float) -> None:
+        if text.strip():
+            found.append((text.strip(), round(size * (matrix[0] or 1), 1)))
+
+    return page.extract_text(visitor_text=visit) or "", found
+
+
+def _pdf_levels(pages: list[list[tuple[str, float]]]) -> dict[float, int]:
+    """Text set larger than the body (the size with the most characters) is a heading; the
+    largest size is level 1."""
+    weight: Counter[float] = Counter()
+    for page in pages:
+        for text, size in page:
+            weight[size] += len(text)
+    if not weight:
+        return {}
+    body = weight.most_common(1)[0][0]
+    larger = sorted((size for size in weight if size > body), reverse=True)
+    return {size: level for level, size in enumerate(larger, start=1)}
 
 
 def _csv(path: Path) -> list[Block]:
@@ -134,7 +209,15 @@ def _eml(path: Path) -> list[Block]:
     if body is None:
         raise ValueError("email has no plain-text body")
     head = f"Subject: {message['subject']} Date: {message['date']} From: {message['from']}"
-    return [Block(head), *_paragraphs(body.get_content(), _MAIL_PARTS)]
+    subject = (
+        (
+            len("Subject: "),
+            len("Subject: ") + len(str(message["subject"])),
+            1,
+            str(message["subject"]),
+        ),
+    )
+    return [Block(head, outline=subject), *_paragraphs(body.get_content(), _MAIL_PARTS)]
 
 
 _READERS = {
@@ -157,7 +240,17 @@ def file_blocks(path: Path, pdf_pages: bool = True) -> list[Block]:
         blocks = reader(path)
     else:
         blocks = _paragraphs(path.read_text(encoding="utf-8"), _PARAGRAPHS)
-    return [Block(b.text.strip(), b.header) for b in blocks if b.text.strip()]
+    return [_stripped(block) for block in blocks if block.text.strip()]
+
+
+def _stripped(block: Block) -> Block:
+    """Strip the text and move heading offsets by the whitespace removed from its start."""
+    cut = len(block.text) - len(block.text.lstrip())
+    outline = tuple(
+        (max(0, begin - cut), max(0, end - cut), level, text)
+        for begin, end, level, text in block.outline
+    )
+    return replace(block, text=block.text.strip(), outline=outline)
 
 
 def corpus_hash(folder: Path) -> str:

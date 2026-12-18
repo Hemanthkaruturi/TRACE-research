@@ -1,5 +1,5 @@
-"""The product-brief track (spec 004): S1-S6 and the controls over one corpus mode, scored
-by 2-fold cross-fitting on both wordings."""
+"""The product-brief track (spec 004): S1-S8, the variants and the controls over one corpus
+mode, scored by 2-fold cross-fitting on both wordings."""
 
 import logging
 from collections import Counter
@@ -12,14 +12,13 @@ import numpy as np
 
 from config.sources import SEED
 from connectors.search.fixes_reference import TierSuite
-from connectors.search.flat_ranker import FlatRanker, dense_scores
+from connectors.search.flat_ranker import DenseScores, FlatRanker, dense_scores
 from connectors.search.passage_rerank import BEST_PASSAGE, rerank_best_passages
 from connectors.search.scale_models import GLiNER, ProfileReranker, ScaleEncoder
 from connectors.search.scale_reference import ReusedVectors, top_hits
 from core.retrieval.benchmark import IndexBuild
 from core.retrieval.codenames import CodenameBook
 from core.retrieval.corpus import Document, Offsets, Question, Unit
-from core.retrieval.expansion import Expansion, ProductMatch
 from core.retrieval.product_brief import (
     PackageQuestion,
     Returned,
@@ -27,6 +26,7 @@ from core.retrieval.product_brief import (
     false_confidence_threshold,
     folds,
 )
+from core.retrieval.product_match import ProductMatch
 from core.retrieval.routing import RoutingCard
 from core.retrieval.scale import Cohort, audit_hits, persona_groups
 from core.retrieval.scoring import Hit
@@ -54,6 +54,8 @@ class Mode:
     name: str
     documents: list[Document]
     units: list[Unit]
+    # The same units under each document-context rule, keyed by variant.
+    framed: dict[str, list[Unit]]
     windows: list[Unit]
     cards: dict[str, RoutingCard]
     tokens: int
@@ -63,13 +65,10 @@ class Mode:
 @dataclass(frozen=True)
 class Names:
     """What ingestion learned about product names: the codename book, the hand-written
-    control, S9a's ingest-built expansion, S9b's (with the config synonyms) and the
-    product-match feature."""
+    control and the product-match feature."""
 
     book: CodenameBook
     hand: CodenameBook
-    ingest: Expansion
-    with_synonyms: Expansion
     matcher: ProductMatch
 
 
@@ -143,6 +142,11 @@ def systems(
     offsets: Offsets,
 ) -> Iterator[System]:
     reused = dict(mode.reused)
+    # The suite below records every vector it builds by span; the context units share those
+    # spans with different text, so they may reuse only the 10M tier's vectors.
+    tier_only = {
+        label: ReusedVectors(dict(item.vectors), item.build) for label, item in mode.reused.items()
+    }
     args = (mode.name, mode.tokens, mode.documents, mode.cards, offsets)
     suite = TierSuite(*args, folder / "table-aware", reused, mode.units)
     lexical, units = suite.lexical.rank, suite.units
@@ -187,27 +191,7 @@ def systems(
         fixed(lambda query: suite.hybrid(qwen)(expand(query)), with_qwen),
         units,
     )
-    yield System(
-        "S9a S6 + ingest-built acronyms and model shorthand",
-        fixed(lambda query: lexical(names.ingest.expand(query)), suite.lexical_build),
-        units,
-    )
-
-    def matched(training: list[Question]) -> tuple[Ranker, IndexBuild]:
-        cohort = Cohort(training, [])
-        score = names.matcher.score
-        ranker = FlatRanker(
-            cohort,
-            lexical,
-            scores,
-            units,
-            suite.facts,
-            SEED,
-            lambda query, unit: score(query, f"{unit.source_id}\n{unit.index_text}"),
-        )
-        return ranker.rank, both
-
-    yield System("S3 + product match", matched, units)
+    yield System("S3 + product match", _matched(suite, scores, names.matcher, both), units)
 
     # As if only these units had been embedded: search their vectors alone.
     kept = np.flatnonzero([embedded(unit) for unit in units])
@@ -222,6 +206,12 @@ def systems(
         fixed(suite.hybrid(selective), with_qwen),
         units,
     )
+    for variant, framed in mode.framed.items():
+        slug = variant.replace(" ", "-")
+        context = TierSuite(
+            *args, folder / slug, same_text_vectors(tier_only, mode.units, framed), framed
+        )
+        yield from _context_systems(context, f"{variant} context", models, names, expand)
     windows = TierSuite(*args, folder / "windows", {}, mode.windows)
     yield System(
         "control: BM25, 256-token windows",
@@ -229,15 +219,69 @@ def systems(
         windows.units,
     )
     yield System(
-        "control: S9b, S9a + config synonym list (upper bound)",
-        fixed(lambda query: lexical(names.with_synonyms.expand(query)), suite.lexical_build),
-        units,
-    )
-    yield System(
         "control: S6, hand-written dictionary (upper bound)",
         fixed(lambda query: lexical(names.hand.expand(query)), suite.lexical_build),
         units,
     )
+
+
+def same_text_vectors(
+    reused: dict[str, ReusedVectors], plain: Sequence[Unit], framed: Sequence[Unit]
+) -> dict[str, ReusedVectors]:
+    """Vectors only for spans whose index text the context left unchanged."""
+    same = {
+        (a.source_id, a.version, a.start, a.end)
+        for a, b in zip(plain, framed, strict=True)
+        if a.index_text == b.index_text
+    }
+    return {
+        label: ReusedVectors({k: v for k, v in item.vectors.items() if k in same}, item.build)
+        for label, item in reused.items()
+    }
+
+
+def _context_systems(
+    suite: TierSuite,
+    label: str,
+    models: ProductModels,
+    names: Names,
+    expand: Callable[[str], str],
+) -> Iterator[System]:
+    """S8 and S3 + product match over one document-context variant's units."""
+    _, qwen_build, qwen = suite.dense("qwen3-0.6b", models.qwen)
+    hybrid = suite.hybrid(qwen)
+    yield System(
+        f"S8 with {label}",
+        lambda _training: (
+            lambda query: hybrid(expand(query)),
+            qwen_build + suite.lexical_build,
+        ),
+        suite.units,
+    )
+    matrix, build, _ = suite.dense("bge-micro", models.encoder)
+    scores = dense_scores(models.encoder, matrix)
+    trainer = _matched(suite, scores, names.matcher, build + suite.lexical_build)
+    yield System(f"S3 + product match, with {label}", trainer, suite.units)
+
+
+def _matched(
+    suite: TierSuite, scores: DenseScores, matcher: ProductMatch, build: IndexBuild
+) -> Trainer:
+    """S3 with the product-match feature, read from each unit's file name and index text."""
+
+    def train(training: list[Question]) -> tuple[Ranker, IndexBuild]:
+        ranker = FlatRanker(
+            Cohort(training, []),
+            suite.lexical.rank,
+            scores,
+            suite.units,
+            suite.facts,
+            SEED,
+            lambda query, unit: matcher.score(query, f"{unit.source_id}\n{unit.index_text}"),
+        )
+        return ranker.rank, build
+
+    return train
 
 
 def run_system(
