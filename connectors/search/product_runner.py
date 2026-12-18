@@ -6,12 +6,13 @@ import re
 from collections.abc import Callable, Sequence
 from dataclasses import asdict, replace
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 from tokenizers import Tokenizer
 
 from config.product_brief import BUDGETS, HAND_CODENAMES
-from config.scale_sources import GLINER
+from config.scale_sources import GLINER, QWEN_EMBED
 from config.sources import ENCODER, RERANKER, SEED, USD_PER_CPU_SECOND
 from connectors.corpus.baseline import Baseline, baseline_cards, select_documents
 from connectors.corpus.product_package import Package
@@ -45,6 +46,8 @@ from core.retrieval.product_brief import (
 
 LOG = logging.getLogger(__name__)
 THREADS = 16
+# The 10M dense vectors a haystack run reuses from the fixes run, by model.
+DENSE_MODELS = ("bge-micro", "qwen3-0.6b")
 
 
 def _reindexed(units: Sequence[Unit], start: int) -> list[Unit]:
@@ -90,13 +93,16 @@ def haystack(
     own = standalone(package, offsets, fields)
     cards = baseline_cards(baseline) | own.cards
     tokens = json.loads((baseline.directory / "tiers.json").read_text())["10M"]["tokens"]
-    reused = None
-    if vectors is not None:
-        matrix = np.load(vectors / "10M" / "bge-micro.npy", mmap_mode="r")
+    reused: dict[str, ReusedVectors] = {}
+    keys = [(u.source_id, u.version, u.start, u.end) for u in tier_units]
+    for label in DENSE_MODELS if vectors is not None else ():
+        path = cast("Path", vectors) / "10M" / f"{label}.npy"
+        matrix = np.load(path, mmap_mode="r")
         if len(matrix) != len(tier_units):
-            raise ValueError(f"{vectors} holds {len(matrix)} vectors for {len(tier_units)} units")
-        keys = [(u.source_id, u.version, u.start, u.end) for u in tier_units]
-        reused = ReusedVectors({key: np.array(row) for key, row in zip(keys, matrix, strict=True)})
+            raise ValueError(f"{path} holds {len(matrix)} vectors for {len(tier_units)} units")
+        reused[label] = ReusedVectors(
+            {key: np.array(row) for key, row in zip(keys, matrix, strict=True)}
+        )
     return Mode(
         "haystack",
         [*tier, *package.documents],
@@ -203,6 +209,13 @@ def product_cpu(
 
     models = ProductModels(
         ScaleEncoder(fetch(ENCODER, ENCODER.assets[1], cache), tokenizer_path, THREADS, "mean"),
+        # As in the RFC-0003 fixes run: last-token pooling, cut to 384 dimensions.
+        ScaleEncoder(
+            fetch(QWEN_EMBED, QWEN_EMBED.assets[1], cache),
+            fetch(QWEN_EMBED, "tokenizer.json", cache),
+            THREADS,
+            "last",
+        ),
         ProfileReranker(
             fetch(RERANKER, RERANKER.assets[1], cache),
             fetch(RERANKER, RERANKER.assets[0], cache),
@@ -212,7 +225,9 @@ def product_cpu(
             fetch(GLINER, GLINER.assets[1], cache), fetch(GLINER, GLINER.assets[0], cache), THREADS
         ),
     )
-    payload["licenses"] = [scale_license(release, cache) for release in (ENCODER, RERANKER, GLINER)]
+    payload["licenses"] = [
+        scale_license(release, cache) for release in (ENCODER, QWEN_EMBED, RERANKER, GLINER)
+    ]
     payload["package"] = asdict(package.entry) | {
         "parser_failures": package.failures,
         "failed_files": package.failed_files,

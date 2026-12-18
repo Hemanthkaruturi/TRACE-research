@@ -41,6 +41,7 @@ FAILURES = (ValueError, RuntimeError, OSError, MemoryError)
 @dataclass(frozen=True)
 class ProductModels:
     encoder: ScaleEncoder
+    qwen: ScaleEncoder
     reranker: ProfileReranker
     fields: GLiNER
 
@@ -55,7 +56,7 @@ class Mode:
     windows: list[Unit]
     cards: dict[str, RoutingCard]
     tokens: int
-    reused: ReusedVectors | None = None
+    reused: dict[str, ReusedVectors] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -117,7 +118,7 @@ def systems(
     folder: Path,
     offsets: Offsets,
 ) -> Iterator[System]:
-    reused = {"bge-micro": mode.reused} if mode.reused else {}
+    reused = dict(mode.reused)
     args = (mode.name, mode.tokens, mode.documents, mode.cards, offsets)
     suite = TierSuite(*args, folder / "table-aware", reused, mode.units)
     lexical, units = suite.lexical.rank, suite.units
@@ -148,6 +149,12 @@ def systems(
     yield System(
         "S6 BM25 + codename expansion",
         fixed(lambda query: lexical(expand(query)), suite.lexical_build),
+        units,
+    )
+    _, qwen_build, qwen = suite.dense("qwen3-0.6b", models.qwen)
+    yield System(
+        "S7 hybrid, Qwen3-0.6B (384 dimensions)",
+        fixed(suite.hybrid(qwen), qwen_build + suite.lexical_build),
         units,
     )
     windows = TierSuite(*args, folder / "windows", {}, mode.windows)

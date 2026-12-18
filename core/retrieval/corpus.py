@@ -163,7 +163,8 @@ def unitize(
 
 @dataclass(frozen=True)
 class Block:
-    """A parsed piece of a file; a table row carries its table's header row."""
+    """A parsed piece of a file. A table row carries its table's header row and a chat
+    message its channel; either becomes a unit of its own, indexed with that header."""
 
     text: str
     header: str | None = None
@@ -226,9 +227,10 @@ def table_units(
     offsets: Offsets,
     size: int = 256,
 ) -> list[Unit]:
-    """Table-aware units (spec 004 FR-1). A table row is one unit, indexed with its header
-    row; other blocks are packed in order up to size tokens without splitting one, and a
-    longer block is windowed. A document's text is its blocks joined by blank lines."""
+    """Table-aware units (spec 004 FR-1). A table row or chat message is one unit, indexed
+    with its header row or channel; other blocks are packed in order up to size tokens
+    without splitting one, and a longer block is windowed. A document's text is its blocks
+    joined by blank lines."""
     units: list[Unit] = []
     for source in documents:
         for unit in _document_units(source, blocks[source.id], offsets, size):

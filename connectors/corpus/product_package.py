@@ -120,8 +120,11 @@ def _csv(path: Path) -> list[Block]:
 
 
 def _json(path: Path) -> list[Block]:
-    messages = json.loads(path.read_text())["messages"]
-    return [Block(f"{m['ts']} {m['user']}: {m['text']}") for m in messages]
+    # One unit per message, as the package's extract.py reads it: packing messages together
+    # buried each fact among unrelated chatter. The channel is indexed with every message.
+    export = json.loads(path.read_text())
+    channel = str(export.get("channel", ""))
+    return [Block(f"{m['ts']} {m['user']}: {m['text']}", channel) for m in export["messages"]]
 
 
 def _eml(path: Path) -> list[Block]:

@@ -47,6 +47,7 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
   - S4: hybrid with the RFC-0003 best-passage reranker over the top 20 documents
   - S5: routing cards with fields only, then LambdaMART
   - S6: BM25 with query expansion from a codename dictionary built at ingest. The dictionary is built from statements such as "Aster 7 Pro Max (codename K3)" in the package's files.
+  - S7: hybrid of BM25 and Qwen3-0.6B passages at 384 dimensions, the strongest general candidate from RFC-0003. In haystack mode it reuses the fixes run's 10M Qwen3 vectors.
 - **FR-4**: Run two controls:
   - BM25 over 256-token windows, the 10M track's splitting
   - S6 with a hand-written codename dictionary, labelled an upper bound
@@ -69,13 +70,13 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
 
 ## 5. Non-functional requirements
 - **NFR-1**: Retrieval and indexing stay on the CPU, and the track calls no hosted model.
-- **NFR-2**: Haystack runs use the reference host. Their cost counts against the RFC-0003 host budget if they run in the same session; otherwise Hemanth sets a separate cap before the run.
+- **NFR-2**: Haystack runs use the reference host for latency and cost. A haystack run on the laptop gives quality results, and its latency is labelled a placeholder. Their cost counts against the RFC-0003 host budget if they run in the same session; otherwise Hemanth sets a separate cap before the run.
 - **NFR-3**: No question, wording or gold evidence is used to fit a setting that is then scored on the same question.
 - **NFR-4**: The 10M track's units, indexes and results are not changed.
 
 ## 6. Acceptance criteria
 - **AC-1**: Given a package, when ingest completes, then every unit has a file, span and content hash; no unit comes from `eval/` or the README; parser failures are counted per file type; and table rows keep their label and column headers. (covers FR-1)
-- **AC-2**: Given v2, when the track completes, then S1–S6 and both controls have results, or an explicit failed cell, for both modes and both wordings, on all 59 questions. (covers FR-2, FR-3, FR-4)
+- **AC-2**: Given v2, when the track completes, then S1–S7 and both controls have results, or an explicit failed cell, for both modes and both wordings, on all 59 questions. (covers FR-2, FR-3, FR-4)
 - **AC-3**: Given a run, when it is scored, then every FR-5 metric has a 95% interval, a paired difference against S1 and improved/worse counts, at 2K and 8K. The budget is counted in tokenizer tokens. (covers FR-5)
 - **AC-4**: Given cross-fitting, when tuned systems are scored, then no question's score depends on a setting fitted on that question or its other wording, and each threshold is recorded with its mode, run and fold. (covers FR-6, NFR-3)
 - **AC-5**: Given the codename dictionary built at ingest, when it is written, then it maps K1, K2, K3 and Kestrel to their product names, each with the file that states it. (covers FR-3)
@@ -101,3 +102,4 @@ As RFC-0004 §9.
 - 2026-12-18: FR-5 contamination uses the package scorer's definition (share of answerable questions returning any `must_not` file), as the method document states.
 - 2026-12-18: False confidence is listed but is not a decision metric. Hemanth is regenerating the v2 paraphrases so they keep product and model names, and runs record the question file's hash (FR-10).
 - 2026-12-18: Runs use `aster7_v2.1/`: v2's corpus unchanged, with paraphrases that keep product and model names and eight originals that now name the product. v2 paraphrased results are superseded.
+- 2026-12-18: S7 hybrid with Qwen3-0.6B is added. A chat message is its own unit, with its channel, as the package's extract.py reads it. A laptop haystack run counts for quality, with latency as a placeholder until the reference host run.

@@ -325,7 +325,15 @@ def _package(root: Path) -> Path:
         "Content-Type: text/plain\n\nLaunch moves to March.\n\n> earlier: February\n"
     )
     (corpus / "chat.json").write_text(
-        json.dumps({"messages": [{"ts": "10:00", "user": "ravi", "text": "K3 panel 6.78"}]})
+        json.dumps(
+            {
+                "channel": "#kestrel-launch",
+                "messages": [
+                    {"ts": "10:00", "user": "ravi", "text": "K3 panel 6.78"},
+                    {"ts": "10:01", "user": "lena", "text": "lunch?"},
+                ],
+            }
+        )
     )
     (corpus / "notes.md").write_text("# Review\n\n- vendor swap\n- deck still says 6.7\n")
     (root / "pkg" / "eval").mkdir()
@@ -365,6 +373,10 @@ def test_table_rows_keep_their_header_and_long_text_is_windowed(tmp_path: Path) 
     assert has_anchor("RAM | 8GB | 12GB | 16GB", row.evidence)
     assert [u.tokens for u in units if u.source_id == "long.md"] == [256, 256, 88]
     assert any(u.evidence.startswith("Aster 7 lineup") for u in units)
+    # A chat message is a unit of its own, with its timestamp, author and channel.
+    chat = [u for u in units if u.source_id == "chat.json"]
+    assert [u.evidence for u in chat] == ["10:00 ravi: K3 panel 6.78", "10:01 lena: lunch?"]
+    assert chat[0].index_text == "chat.json\n#kestrel-launch\n10:00 ravi: K3 panel 6.78"
 
 
 def test_broken_files_are_counted_and_a_changed_package_is_refused(tmp_path: Path) -> None:
@@ -411,7 +423,7 @@ def _track_questions() -> list[dict[str, object]]:
 
 
 def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -> None:
-    # E8: S1-S6 and both controls on both wordings; failures are cells; template order.
+    # E8: S1-S7 and both controls on both wordings; failures are cells; template order.
     corpus = _package(tmp_path)
     questions = tmp_path / "pkg" / "eval" / "questions.jsonl"
     questions.write_text("".join(json.dumps(q) + "\n" for q in _track_questions()))
@@ -419,7 +431,10 @@ def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -
     fields = cast("GLiNER", _Fields())
     mode = standalone(package, _words, fields)
     models = ProductModels(
-        cast("ScaleEncoder", _Encoder()), cast("ProfileReranker", _Reranker()), fields
+        cast("ScaleEncoder", _Encoder()),
+        cast("ScaleEncoder", _Encoder()),
+        cast("ProfileReranker", _Reranker()),
+        fields,
     )
     payload: dict[str, object] = {
         "git_commit": "abc",
@@ -438,7 +453,8 @@ def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -
     cells = cast("list[dict[str, object]]", payload["cells"])
     failed = cast("list[dict[str, str]]", payload["failed_cells"])
     names = {str(c["system"]) for c in cells} | {c["system"] for c in failed}
-    assert len(names) == 8
+    assert len(names) == 9
+    assert any(name.startswith("S7 hybrid, Qwen3") for name in names)
     assert {c["wording"] for c in cells} == {"question", "question_paraphrase"}
     assert all(c["failed"].startswith("ValueError") for c in failed)
     runs = sorted((tmp_path / "out" / "runs").iterdir())

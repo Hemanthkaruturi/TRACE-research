@@ -41,6 +41,11 @@ created: 2026-12-18
   - **Done when:** E11 passes (`uv run pytest tests/test_product_brief.py`), then E9 and E10 rerun on the new package
   - **Covers:** FR-5, FR-10
 
+- [ ] **T008** — Add S7 hybrid with Qwen3-0.6B, make each chat message its own unit, and run v2.1 standalone and haystack.
+  - **Files:** `connectors/search/product_track.py`, `connectors/search/product_runner.py`, `connectors/corpus/product_package.py`, `core/retrieval/corpus.py`, `tests/test_product_brief.py`
+  - **Done when:** E2 and E8 pass (`uv run pytest tests/test_product_brief.py`), then E9 and E10 run on v2.1
+  - **Covers:** FR-1, FR-3, NFR-2
+
 ## Verification
 - [ ] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
 - [ ] **T901** — every FR in the spec maps to at least one completed task

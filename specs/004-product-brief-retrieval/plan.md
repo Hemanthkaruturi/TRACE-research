@@ -118,3 +118,9 @@ The run files can be read by the package's `eval/score.py` unchanged, so every n
 
 ## 7. Rollout and rollback
 New phases only. The 10M and 20M tracks and their results are unchanged (NFR-4). Rollback is removing the `product` benchmark choice.
+
+## Amendment (2026-12-18): v2.1, S7, chat units
+- `--package aster7_v2.1` is the default; its corpus hash equals v2's, and the run records the question file hash.
+- S7 comes after S6 so S1–S6 keep their numbers. Haystack mode loads `<vectors>/10M/{bge-micro,qwen3-0.6b}.npy`, both from the fixes run, keyed by unit; a missing file stops the run before indexing.
+- The JSON reader gives each message its channel as its header, so `table_units` makes one unit per message, indexed with the channel, as for table rows.
+- Laptop haystack: the 10M Qwen3 vectors are copied from the VM's finished 10M tier; latency is reported as a placeholder.
