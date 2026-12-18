@@ -60,13 +60,13 @@
     "changes": 3
   },
   "DECISIONS/RFC-0004-product-brief-retrieval-track.md": {
-    "hash": "a8a6f4b39bf47c0345dec4c444cd381f60eec4add5084742e14657145040421d",
+    "hash": "bdb2fa47ac5dfbaa6ceda31205e682a5d41dc751f2c2e2fd805b4680bf620df5",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-18T03:40:27+0000"
+        "at": "2026-12-18T04:35:23+0000"
       }
     ],
-    "changes": 0
+    "changes": 1
   }
 }

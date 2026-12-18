@@ -20,9 +20,9 @@ approved_by: [karuturihemanth@gmail.com]
 ## 1. Summary
 Add a second evaluation track next to the EnterpriseRAG-Bench runs. It measures whether retrieval returns every source that states a product fact, including stale and conflicting sources, while keeping wrong-product files out.
 
-The track uses Hemanth's generated Aster 7 package (`aster7/`: 20 files, 44 questions). It runs six systems in two corpus modes:
-- standalone (the 20 files alone)
-- haystack (the 20 files added to the RFC-0002 10M tier)
+The track uses Hemanth's generated Aster 7 package, version 2 (`aster7_v2/`: 51 files, about 145,000 tokens, 59 questions). Its facts are buried inside long documents. Version 1 (`aster7/`: 20 files, 44 questions, the same facts) stays as a small standalone regression check. The track runs six systems in two corpus modes:
+- standalone (the 51 files alone)
+- haystack (the 51 files added to the RFC-0002 10M tier)
 
 Each mode runs with original and paraphrased wording. Decisions rest on paired differences against BM25. The method is Hemanth's document "Product-brief retrieval evaluation: method and procedure", with the corrections agreed in §3.
 
@@ -46,18 +46,19 @@ The paraphrased haystack run is the main result.
 ## 3. Interview record
 | # | Question | Answer | Effect |
 | --- | --- | --- | --- |
-| 1 | Where does the package live, and how is it maintained? | In `aster7/`, excluded from lint, type checks and pytest. It changes only through its generator scripts followed by the validator. Parser versions are pinned in `aster7/requirements.txt`. | Confirmed. Done 2026-12-18: pinned versions give 222 units and reproduce the README baseline exactly. |
+| 1 | Where does the package live, and how is it maintained? | In `aster7_v2/` (and `aster7/` for v1), excluded from lint, type checks and pytest. It changes only through its generator scripts followed by the validator. Parser versions are pinned in each package's `requirements.txt`. | Confirmed. Done 2026-12-18: v1's pinned versions give 222 units and reproduce its README baseline. v2's give 7,126 units, 0 validator problems, and reproduce its README baseline to three decimals. |
 | 2 | How are documents split for this track? | Table-aware splitting, so a table row stays with its label and column headers, measured as a component. BM25 also runs once with the 10M track's 256-token windows as a control. The 10M track is unchanged. | Confirmed |
-| 3 | How are the 20 files read into the haystack? | With `aster7/eval/extract.py` as the reference parser, reported as a component, with parser failures recorded per file type. Docling may be tried later. | Confirmed |
+| 3 | How are the 51 files read into the haystack? | With `aster7_v2/eval/extract.py` as the reference parser, reported as a component, with parser failures recorded per file type. Docling may be tried later. | Confirmed |
 | 4 | What counts toward the evidence budget? | Real tokens from the 10M runs' tokenizer, everywhere, including the scorer. | Confirmed |
-| 5 | How are pass targets and statistics used? | Absolute targets stay proposals. Decisions rest on paired differences against BM25, with intervals and improved/worse counts. One question moves evidence recall and contamination by 2.4 points, current recall by 4.3, all values found by 7.7 and false confidence by 33. | Confirmed |
-| 6 | How are tuned systems scored without leakage? | 2-fold cross-fitting: tune on the odd questions and score the even, then swap and pool. Every system, BM25 included, is scored on all 44 questions, with all 13 conflict questions. | Confirmed. Replaces the doc's even-half reporting. |
+| 5 | How are pass targets and statistics used? | Absolute targets stay proposals. Decisions rest on paired differences against BM25, with intervals and improved/worse counts. In v2 one question moves evidence recall and contamination by 1.8 points, current recall by 2.6, all values found by 5.9 and false confidence by 33. | Confirmed |
+| 6 | How are tuned systems scored without leakage? | 2-fold cross-fitting: tune on the odd questions and score the even, then swap and pool. Every system, BM25 included, is scored on all 59 questions, with all 17 conflict questions. | Confirmed. Replaces the doc's even-half reporting. |
 | 7 | How is the false-confidence threshold set? | Per mode and per run, from the answerable questions in the tuning fold. Never carried across modes. | Confirmed. Replaces the doc's standalone threshold. |
 | 8 | Where does the codename dictionary come from? | Built automatically at ingestion from statements such as "Aster 7 Pro Max (codename K3)", which appear in the PRD and the draft PRD. The spec-sheet CSV uses only K1–K3. A hand-written dictionary, if run, is labelled an upper bound. | Confirmed |
 | 9 | What does the scorer need? | 95% intervals, a score per result, paired differences, improved/worse counts, slices by status, file type and trap type, and latency and cost fields. | Confirmed |
 | 10 | How is the package registered? | As an internal generated dataset in the licence register. | Confirmed |
 | 11 | Is the package committed? | Yes, `aster7/` is committed so scores can be reproduced from the exact files. | Confirmed 2026-12-18 |
 | 12 | Do mixed unit lengths bias BM25? | They can: short table rows may gain from length normalisation alone. Report unit lengths per source and keep the 256-window control. | Confirmed |
+| 13 | Which package version is primary? | v2. Long documents make splitting and the evidence budget matter, and standalone runs at 2K and 8K become meaningful, since 8K is about 5% of the corpus. v1 runs standalone only, as a regression check. | Confirmed 2026-12-18 |
 
 ### Read-back
 - **Confirmed:**
@@ -70,7 +71,7 @@ The paraphrased haystack run is the main result.
 
 ## 4. Proposal
 - **Ingest.**
-  - The 20 files are read with the reference parser at its pinned versions and split table-aware. Each unit keeps its file name, span and version, as in the 10M runs.
+  - The 51 files are read with the reference parser at its pinned versions and split table-aware. Each unit keeps its file name, span and version, as in the 10M runs.
   - In haystack mode the units are added to the RFC-0002 10M tier, which is indexed exactly as before.
   - Parser failures are counted per file type.
 - **Systems:**
@@ -91,14 +92,14 @@ The paraphrased haystack run is the main result.
 
 ## 5. Alternatives considered
 - **Use only EnterpriseRAG-Bench.** Its questions reuse document wording and have one right answer, so it cannot measure conflicts, staleness, codenames or contamination.
-- **Report tuned systems on the even half only.** That shrinks the conflict questions to 6 and stops BM25 and tuned systems from being compared on the same questions. Cross-fitting keeps all 44.
+- **Report tuned systems on the even half only.** That shrinks the conflict questions to 6 and stops BM25 and tuned systems from being compared on the same questions. Cross-fitting keeps all 59.
 - **Parse with Docling first.** That adds a dependency before the reference parser's failures are known. Kept as a later comparison.
 
 ## 6. Risks and objections
-- **The package is small, with 41 answerable questions and 13 conflicts.** Most differences under 5 points, and under about 15 points for all values found, will not be distinguishable. Decisions therefore need intervals that exclude zero, and absolute targets are not decision rules.
+- **The package is small, with 56 answerable questions and 17 conflicts.** Most differences under about 4 points, and under about 12 points for all values found, will not be distinguishable. Decisions therefore need intervals that exclude zero, and absolute targets are not decision rules.
 - **One author wrote both documents and questions,** which tends to make retrieval easier. The method document's extensions (blind questions, more products) address this; they are out of scope here.
 - **Generated text is cleaner than real team writing,** so parser results may overstate real-world performance. Parser failures are reported per file type.
-- **The 20 files are a tiny share of the 10M haystack.** Tier-level indexing statistics barely change. Indexing cost is reported for the combined corpus.
+- **The 51 files are about 1.4% of the 10M haystack.** Tier-level indexing statistics barely change. Indexing cost is reported for the combined corpus.
 - **Scoring the paraphrased wording leaks nothing into tuning,** because cross-fitting folds are by question, so both wordings of a question sit in the same fold.
 
 ## 7. Impact
@@ -111,7 +112,7 @@ The paraphrased haystack run is the main result.
 - Citation and access-control persona checks run on the haystack runs exactly as in the 10M runs.
 
 **Cost / performance / security notes:**
-- **Standalone runs** take minutes on the laptop.
+- **Standalone runs** take minutes on the laptop (about 145,000 tokens).
 - **Haystack runs** reuse the 10M tier on the reference host. Their compute falls within the RFC-0003 host budget if run in the same session, and otherwise under a separate cap Hemanth sets at the time.
 - **No hosted models.** The track itself calls none; the paraphrased wording is part of the package.
 - **Reporting:** index size, build time, USD per 1M indexed tokens, USD per 1,000 queries, and p50 and p95 latency.
@@ -132,3 +133,6 @@ N/A, internal.
 
 ## 10. Open questions
 _None._
+
+## Changes
+- 2026-12-18: Version 2 of the package (`aster7_v2/`) becomes primary, with v1 as a standalone regression check (row 13); question counts and per-question points updated.
