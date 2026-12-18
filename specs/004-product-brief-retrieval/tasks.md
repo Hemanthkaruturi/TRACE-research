@@ -31,17 +31,17 @@ created: 2026-12-18
   - **Files:** `runs/product-standalone-<commit>/`
   - **Done when:** E9 passes (spec §8 steps 1–2)
   - **Covers:** FR-2, FR-5, FR-8
-- [ ] **T006** — Run v2 haystack on the reference host after the RFC-0003 fixes phase.
+- [x] **T006** — Run v2 haystack on the reference host after the RFC-0003 fixes phase.
   - **Files:** `runs/product-haystack-<commit>/`
   - **Done when:** E10 passes (spec §8 step 3)
   - **Covers:** FR-2, NFR-2
 
-- [ ] **T007** — Record the question file's hash and label false confidence as not a decision metric; rerun both modes on the regenerated paraphrases.
+- [x] **T007** — Record the question file's hash and label false confidence as not a decision metric; rerun both modes on the regenerated paraphrases.
   - **Files:** `connectors/corpus/product_package.py`, `connectors/search/product_runner.py`, `connectors/results/product_report.py`, `tests/test_product_brief.py`
   - **Done when:** E11 passes (`uv run pytest tests/test_product_brief.py`), then E9 and E10 rerun on the new package
   - **Covers:** FR-5, FR-10
 
-- [ ] **T008** — Add S7 hybrid with Qwen3-0.6B, make each chat message its own unit, and run v2.1 standalone and haystack.
+- [x] **T008** — Add S7 hybrid with Qwen3-0.6B, make each chat message its own unit, and run v2.1 standalone and haystack.
   - **Files:** `connectors/search/product_track.py`, `connectors/search/product_runner.py`, `connectors/corpus/product_package.py`, `core/retrieval/corpus.py`, `tests/test_product_brief.py`
   - **Done when:** E2 and E8 pass (`uv run pytest tests/test_product_brief.py`), then E9 and E10 run on v2.1
   - **Covers:** FR-1, FR-3, NFR-2
@@ -65,8 +65,8 @@ created: 2026-12-18
   - **Covers:** FR-3, FR-4, NFR-4
 
 ## Verification
-- [ ] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
-- [ ] **T901** — every FR in the spec maps to at least one completed task
+- [x] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
+- [x] **T901** — every FR in the spec maps to at least one completed task
 - [ ] **T902** — the spec's manual-test section was run by hand and matches
   - **Waiting on:** Hemanth (run manual test)
 - [x] **T903** — foundation docs (ARCHITECTURE/AGENTS/CONTRACTS/PROJECT) updated or explicitly unchanged; `groundwork.py fresh` is clean
