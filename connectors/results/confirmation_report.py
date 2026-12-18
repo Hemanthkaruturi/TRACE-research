@@ -62,10 +62,10 @@ def _fmt(row: Comparison) -> str:
 
 
 def _usd_per_million(run: Run, usd_per_hour: float) -> float | None:
-    """Indexing cost of a run that embedded its own units (a run reusing vectors has none)."""
+    """Indexing cost of the run that embedded the units (this run, or the one it reused)."""
     costs = run.get("index_costs") or {}
     seconds, tokens = costs.get("s7t_seconds"), costs.get("s7t_tokens")
-    if not seconds or not tokens or run.get("vectors_from"):
+    if not seconds or not tokens:
         return None
     return float(seconds / 3600 * usd_per_hour / tokens * 1e6)
 
@@ -146,13 +146,14 @@ def _costs(runs: Sequence[Run], usd_per_hour: float) -> list[str]:
     lines.append("")
     for run in runs:
         cost = _usd_per_million(run, usd_per_hour)
+        device = run.get("index_device", run.get("device", "?"))
         index = (
-            f"${cost:.4f} per 1M tokens at ${usd_per_hour}/h"
+            f"${cost:.4f} per 1M tokens on {device} at ${usd_per_hour}/h"
             if cost is not None
-            else "vectors reused from another run"
+            else "no indexing time recorded"
         )
         lines.append(
-            f"- {run['domain']} on {run.get('device', '?')}: indexing {index}; "
+            f"- {run['domain']}, queries on {run.get('device', '?')}: indexing {index}; "
             f"wall time {run.get('wall_seconds', 0):.0f} s."
         )
     return lines

@@ -4,7 +4,9 @@ systems, and write the run record."""
 import json
 import platform
 from dataclasses import asdict
+from pathlib import Path
 from time import perf_counter
+from typing import Any
 
 from threadpoolctl import threadpool_limits
 from tokenizers import Tokenizer
@@ -33,9 +35,19 @@ def _domain(name: str) -> Domain:
     raise ValueError(f"No loader for {name} yet")
 
 
+def _with_index_costs(run: dict[str, Any]) -> dict[str, Any]:
+    """A run that reused another host's vectors is costed by the run that embedded them."""
+    if not run.get("vectors_from"):
+        return run
+    indexing = json.loads((Path(run["vectors_from"]).parent / "results.json").read_text())
+    return run | {"index_costs": indexing.get("index_costs"), "index_device": indexing["device"]}
+
+
 def write_report(options: ConfirmationOptions) -> int:
     """The report over finished domain runs (spec 005 FR-11)."""
-    runs = [json.loads((run / "results.json").read_text()) for run in options.runs]
+    runs = [
+        _with_index_costs(json.loads((run / "results.json").read_text())) for run in options.runs
+    ]
     options.output.mkdir(parents=True, exist_ok=True)
     report = confirmation_report(runs, options.usd_per_hour or 0.0)
     (options.output / "report.md").write_text(report)
