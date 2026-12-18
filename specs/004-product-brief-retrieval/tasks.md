@@ -6,21 +6,39 @@ plan: plan.md
 created: 2026-12-18
 ---
 
-# Tasks: Product Brief Retrieval
+# Tasks: Product-brief retrieval track on the Aster 7 package
 
 > One task = one reviewable change, ordered so the suite stays green after each.
 > `[P]` marks tasks on disjoint files. Legend: `[ ]` not started · `[~]` in progress · `[x]` done.
-> Mark a task `[x]` only after its "done when" is verified.
-> "Done when" names the proof — the eval ids and the command that runs them — never the behaviour again (the spec owns that).
 
-- [ ] **T001** — [TODO]
-  - **Files:** [TODO]
-  - **Done when:** [TODO: e.g. "E1, E4 pass (`npm test`)"]
-  - **Covers:** FR-1
+- [ ] **T001** — Add the package reader, table-aware units and the licence entries.
+  - **Files:** `connectors/corpus/product_package.py`, `core/retrieval/corpus.py`, `config/sources.py`, `config/product_brief.py`, `pyproject.toml`, `uv.lock`, `tests/test_product_brief.py`
+  - **Done when:** E1, E2 and E3 pass (`uv run pytest tests/test_product_brief.py`)
+  - **Covers:** FR-1, FR-9
+- [ ] **T002** [P] — Add the token-budget scorer, cross-fitting folds, threshold, slices and failure categories.
+  - **Files:** `core/retrieval/product_brief.py`, `tests/test_product_brief.py`
+  - **Done when:** E4, E5 and E6 pass (`uv run pytest tests/test_product_brief.py`)
+  - **Covers:** FR-5, FR-6, NFR-3
+- [ ] **T003** [P] — Add the codename dictionary and query expansion.
+  - **Files:** `core/retrieval/codenames.py`, `tests/test_product_brief.py`
+  - **Done when:** E7 passes (`uv run pytest tests/test_product_brief.py`)
+  - **Covers:** FR-3, FR-4
+- [ ] **T004** — Add the product track: systems, modes, controls, run files and report, with the standalone and haystack phases.
+  - **Files:** `connectors/search/product_track.py`, `connectors/search/fixes_reference.py`, `connectors/results/product_report.py`, `main.py`, `entrypoints/cli/pilot.py`, `tests/test_product_brief.py`
+  - **Done when:** E8 passes (`uv run pytest tests/test_product_brief.py`)
+  - **Covers:** FR-2, FR-3, FR-4, FR-7, FR-8, NFR-1, NFR-4
+- [ ] **T005** — Run v2 and v1 standalone on the laptop.
+  - **Files:** `runs/product-standalone-<commit>/`
+  - **Done when:** E9 passes (spec §8 steps 1–2)
+  - **Covers:** FR-2, FR-5, FR-8
+- [ ] **T006** — Run v2 haystack on the reference host after the RFC-0003 fixes phase.
+  - **Files:** `runs/product-haystack-<commit>/`
+  - **Done when:** E10 passes (spec §8 step 3)
+  - **Covers:** FR-2, NFR-2
 
 ## Verification
 - [ ] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
 - [ ] **T901** — every FR in the spec maps to at least one completed task
 - [ ] **T902** — the spec's manual-test section was run by hand and matches
-  - **Waiting on:** [TODO: owner (run manual test)]
+  - **Waiting on:** Hemanth (run manual test)
 - [ ] **T903** — foundation docs (ARCHITECTURE/AGENTS/CONTRACTS/PROJECT) updated or explicitly unchanged; `groundwork.py fresh` is clean

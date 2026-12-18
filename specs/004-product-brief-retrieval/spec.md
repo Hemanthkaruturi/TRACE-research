@@ -54,7 +54,7 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
   - evidence recall
   - current recall
   - conflict coverage and all values found
-  - contamination: the share of returned budget from `must_not` files
+  - contamination: the share of answerable questions that return any `must_not` file within the budget
   - false confidence on the questions that cannot be answered
 
   Each comes with a 95% bootstrap interval, paired differences against S1 with intervals, and counts of questions improved and made worse. Slices are by evidence status, file type, question category and trap type.
@@ -94,3 +94,6 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
 
 ## 9. Out of scope
 As RFC-0004 §9.
+
+## Changes
+- 2026-12-18: FR-5 contamination uses the package scorer's definition (share of answerable questions returning any `must_not` file), as the method document states.
