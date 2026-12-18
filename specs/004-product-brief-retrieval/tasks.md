@@ -23,8 +23,8 @@ created: 2026-12-18
   - **Files:** `core/retrieval/codenames.py`, `tests/test_product_brief.py`
   - **Done when:** E7 passes (`uv run pytest tests/test_product_brief.py`)
   - **Covers:** FR-3, FR-4
-- [ ] **T004** — Add the product track: systems, modes, controls, run files and report, with the standalone and haystack phases.
-  - **Files:** `connectors/search/product_track.py`, `connectors/search/fixes_reference.py`, `connectors/results/product_report.py`, `main.py`, `entrypoints/cli/pilot.py`, `tests/test_product_brief.py`
+- [x] **T004** — Add the product track: systems, modes, controls, run files and report, with the standalone and haystack phases.
+  - **Files:** `connectors/search/product_track.py`, `connectors/search/product_runner.py`, `connectors/search/passage_rerank.py`, `connectors/search/fixes_reference.py`, `connectors/results/product_report.py`, `brief_track.py`, `app.py`, `entrypoints/cli/pilot.py`, `tests/test_product_brief.py`
   - **Done when:** E8 passes (`uv run pytest tests/test_product_brief.py`)
   - **Covers:** FR-2, FR-3, FR-4, FR-7, FR-8, NFR-1, NFR-4
 - [ ] **T005** — Run v2 and v1 standalone on the laptop.

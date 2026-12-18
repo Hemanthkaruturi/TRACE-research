@@ -1,0 +1,271 @@
+"""Runs the product-brief track for one package and corpus mode (spec 004 FR-2-FR-7)."""
+
+import json
+import logging
+import re
+from collections.abc import Callable, Sequence
+from dataclasses import asdict, replace
+from pathlib import Path
+
+import numpy as np
+from tokenizers import Tokenizer
+
+from config.product_brief import BUDGETS, HAND_CODENAMES
+from config.scale_sources import GLINER
+from config.sources import ENCODER, RERANKER, SEED, USD_PER_CPU_SECOND
+from connectors.corpus.baseline import Baseline, baseline_cards, select_documents
+from connectors.corpus.product_package import Package
+from connectors.corpus.releases import fetch
+from connectors.corpus.scale_inputs import scale_license
+from connectors.search.product_track import (
+    FAILURES,
+    Mode,
+    ProductModels,
+    SystemRun,
+    latency,
+    run_system,
+    systems,
+)
+from connectors.search.scale_models import GLiNER, ProfileReranker, ScaleEncoder
+from connectors.search.scale_reference import ReusedVectors, field_card
+from core.retrieval.benchmark import serving_cost
+from core.retrieval.codenames import Codename, CodenameBook, codenames
+from core.retrieval.corpus import Offsets, Unit, table_units, unitize
+from core.retrieval.product_brief import (
+    METRICS,
+    WORDINGS,
+    Wording,
+    compare,
+    failures,
+    false_confidence,
+    per_metric,
+    score_run,
+    slices,
+)
+
+LOG = logging.getLogger(__name__)
+THREADS = 16
+
+
+def _reindexed(units: Sequence[Unit], start: int) -> list[Unit]:
+    return [replace(unit, index=start + n) for n, unit in enumerate(units)]
+
+
+def unit_lengths(units: Sequence[Unit], package_files: set[str]) -> dict[str, dict[str, float]]:
+    """Token-length percentiles per source: each package file type, and the haystack."""
+    groups: dict[str, list[int]] = {}
+    for unit in units:
+        kind = unit.source_id.rsplit(".", 1)[-1] if unit.source_id in package_files else "haystack"
+        groups.setdefault(kind, []).append(unit.tokens)
+    return {
+        kind: {"units": len(lengths)}
+        | {
+            f"p{q}": float(np.percentile(np.asarray(lengths, dtype=np.float64), q))
+            for q in (10, 50, 90, 100)
+        }
+        for kind, lengths in sorted(groups.items())
+    }
+
+
+def standalone(package: Package, offsets: Offsets, fields: GLiNER) -> Mode:
+    docs = package.documents
+    units = table_units(docs, package.blocks, offsets)
+    windows = unitize(docs, offsets)
+    cards = {doc.id: field_card(doc, fields) for doc in docs}
+    return Mode("standalone", docs, units, windows, cards, sum(u.tokens for u in windows))
+
+
+def haystack(
+    package: Package,
+    baseline: Baseline,
+    document_path: Path,
+    offsets: Offsets,
+    fields: GLiNER,
+    vectors: Path | None,
+) -> Mode:
+    """The package's files after the RFC-0002 10M tier, which is unitized as in that run."""
+    selected = select_documents(document_path, baseline.tiers["10M"])
+    tier = [selected[key] for key in baseline.tiers["10M"]]
+    tier_units = unitize(tier, offsets)
+    own = standalone(package, offsets, fields)
+    cards = baseline_cards(baseline) | own.cards
+    tokens = json.loads((baseline.directory / "tiers.json").read_text())["10M"]["tokens"]
+    reused = None
+    if vectors is not None:
+        matrix = np.load(vectors / "10M" / "bge-micro.npy", mmap_mode="r")
+        if len(matrix) != len(tier_units):
+            raise ValueError(f"{vectors} holds {len(matrix)} vectors for {len(tier_units)} units")
+        keys = [(u.source_id, u.version, u.start, u.end) for u in tier_units]
+        reused = ReusedVectors({key: np.array(row) for key, row in zip(keys, matrix, strict=True)})
+    return Mode(
+        "haystack",
+        [*tier, *package.documents],
+        [*tier_units, *_reindexed(own.units, len(tier_units))],
+        [*tier_units, *_reindexed(own.windows, len(tier_units))],
+        cards,
+        tokens + own.tokens,
+        reused,
+    )
+
+
+def _hand() -> CodenameBook:
+    names = {
+        code: Codename(code, product, ("hand-written",)) for code, product in HAND_CODENAMES.items()
+    }
+    return CodenameBook(names, ())
+
+
+def _run_file(path: Path, run: SystemRun, units: Sequence[Unit]) -> None:
+    with path.open("w") as handle:
+        for qid, answer in run.answers.items():
+            rows = [
+                {"file": kept.file, "text": kept.text, "score": kept.score}
+                for kept in run.returned(qid, units)
+            ]
+            handle.write(json.dumps({"qid": qid, "fold": answer.fold, "results": rows}) + "\n")
+
+
+def _cells(
+    package: Package,
+    mode: Mode,
+    runs: dict[tuple[str, Wording], SystemRun],
+    units: dict[str, Sequence[Unit]],
+) -> list[dict[str, object]]:
+    extracted = {doc.id: doc.text for doc in package.documents}
+    file_units: dict[str, list[str]] = {}
+    for unit in mode.units:
+        file_units.setdefault(unit.source_id, []).append(unit.evidence)
+    questions = package.questions
+    rows: list[dict[str, object]] = []
+    for budget in BUDGETS:
+        scored = {
+            key: score_run(
+                questions, {q: run.returned(q, units[key[0]]) for q in run.answers}, budget
+            )
+            for key, run in runs.items()
+        }
+        for (system, wording), run in runs.items():
+            table = per_metric(scored[(system, wording)].scores)
+            base = scored.get(("S1 BM25", wording))
+            reference = per_metric(base.scores) if base else {}
+            thresholds = {qid: answer.threshold for qid, answer in run.answers.items()}
+            cpu = sum(answer.cpu_s for answer in run.answers.values())
+            rows.append(
+                {
+                    "system": system,
+                    "mode": mode.name,
+                    "wording": wording,
+                    "budget": budget,
+                    "per_question": table,
+                    "metrics": {
+                        name: compare(table.get(name, {}), reference.get(name, {}), name, SEED)
+                        for name in METRICS
+                    },
+                    "negatives": false_confidence(questions, scored[(system, wording)], thresholds),
+                    "slices": slices(questions, scored[(system, wording)]),
+                    "failures": failures(
+                        questions, scored[(system, wording)], extracted, file_units, wording
+                    ),
+                    "latency": latency(run),
+                    "cost": {
+                        "index_bytes": run.build.bytes,
+                        "build_elapsed_s": run.build.elapsed,
+                        "index_usd_per_1m_tokens": run.build.cpu
+                        * USD_PER_CPU_SECOND
+                        * 1e6
+                        / max(1, mode.tokens),
+                        "usd_per_1k_queries": serving_cost(
+                            cpu, len(run.answers), USD_PER_CPU_SECOND
+                        ),
+                    },
+                    "audit": dict(run.audit),
+                }
+            )
+    return rows
+
+
+def product_cpu(
+    directory: Path,
+    cache: Path,
+    package: Package,
+    make_mode: Callable[[Offsets, GLiNER], Mode],
+    payload: dict[str, object],
+    publish: Callable[[str], None],
+) -> None:
+    tokenizer_path = fetch(ENCODER, ENCODER.assets[0], cache)
+    raw = Tokenizer.from_file(str(tokenizer_path))
+    raw.no_padding()
+    raw.no_truncation()
+
+    def offsets(text: str) -> list[tuple[int, int]]:
+        spans: list[tuple[int, int]] = raw.encode(text, add_special_tokens=False).offsets
+        return spans
+
+    models = ProductModels(
+        ScaleEncoder(fetch(ENCODER, ENCODER.assets[1], cache), tokenizer_path, THREADS, "mean"),
+        ProfileReranker(
+            fetch(RERANKER, RERANKER.assets[1], cache),
+            fetch(RERANKER, RERANKER.assets[0], cache),
+            THREADS,
+        ),
+        GLiNER(
+            fetch(GLINER, GLINER.assets[1], cache), fetch(GLINER, GLINER.assets[0], cache), THREADS
+        ),
+    )
+    payload["licenses"] = [scale_license(release, cache) for release in (ENCODER, RERANKER, GLINER)]
+    payload["package"] = asdict(package.entry) | {
+        "parser_failures": package.failures,
+        "failed_files": package.failed_files,
+    }
+    run_mode(
+        directory, package, make_mode(offsets, models.fields), models, offsets, payload, publish
+    )
+
+
+def run_mode(
+    directory: Path,
+    package: Package,
+    mode: Mode,
+    models: ProductModels,
+    offsets: Offsets,
+    payload: dict[str, object],
+    publish: Callable[[str], None],
+) -> None:
+    """Every system on both wordings over one corpus mode; scores, run files and failures."""
+    book = codenames(package.documents)
+    payload["codenames"] = {
+        "built": {code: asdict(item) for code, item in book.names.items()},
+        "unparsed": [list(item) for item in book.unparsed],
+        "hand_written": HAND_CODENAMES,
+    }
+    files = {doc.id for doc in package.documents}
+    payload["unit_lengths"] = {
+        "table-aware": unit_lengths(mode.units, files),
+        "256-token windows": unit_lengths(mode.windows, files),
+    }
+    docs = {doc.id: doc for doc in mode.documents}
+    runs: dict[tuple[str, Wording], SystemRun] = {}
+    units: dict[str, Sequence[Unit]] = {}
+    failed: list[dict[str, str]] = []
+    (directory / "runs").mkdir(parents=True)
+    for system in systems(mode, models, book, _hand(), directory / "index", offsets):
+        units[system.name] = system.units
+        for wording in WORDINGS:
+            try:
+                run = run_system(system, package.questions, wording, docs)
+            except FAILURES as error:
+                failed.append(
+                    {
+                        "system": system.name,
+                        "wording": wording,
+                        "failed": f"{type(error).__name__}: {error}",
+                    }
+                )
+                continue
+            runs[(system.name, wording)] = run
+            slug = re.sub(r"[^a-z0-9]+", "-", system.name.lower()).strip("-")
+            _run_file(directory / "runs" / f"{slug}-{mode.name}-{wording}.jsonl", run, system.units)
+            publish(f"product {mode.name}: {system.name} ({wording})")
+    payload["mode"] = mode.name
+    payload["failed_cells"] = failed
+    payload["cells"] = _cells(package, mode, runs, units)

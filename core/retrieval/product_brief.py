@@ -5,7 +5,7 @@ budget counts the tokens the caller measured for each returned unit, and result 
 """
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Literal
@@ -241,3 +241,109 @@ def compare(
         "improved": better,
         "worse": worse,
     }
+
+
+@dataclass(frozen=True)
+class Scored:
+    """One system, mode and wording at one budget, question by question."""
+
+    scores: dict[str, QuestionScore]
+    returned: dict[str, list[Returned]]
+    budget: int
+
+
+def score_run(
+    questions: Sequence[PackageQuestion], returned: Mapping[str, list[Returned]], budget: int
+) -> Scored:
+    scores = {q.id: score_question(q, returned.get(q.id, []), budget) for q in questions}
+    return Scored(scores, dict(returned), budget)
+
+
+def false_confidence(
+    questions: Sequence[PackageQuestion], scored: Scored, thresholds: Mapping[str, float]
+) -> list[dict[str, object]]:
+    """Each question that cannot be answered, its top-1 score and its fold's threshold."""
+    rows: list[dict[str, object]] = []
+    for q in questions:
+        if q.answerable:
+            continue
+        top = scored.scores[q.id].top_score
+        threshold = thresholds[q.id]
+        rows.append(
+            {
+                "id": q.id,
+                "top_score": top,
+                "threshold": threshold,
+                "false_confidence": top is not None and top > threshold,
+            }
+        )
+    return rows
+
+
+def _mean(values: Sequence[float]) -> float | None:
+    return sum(values) / len(values) if values else None
+
+
+def slices(questions: Sequence[PackageQuestion], scored: Scored) -> dict[str, dict[str, object]]:
+    """Question metrics by category group; evidence found by status and file type;
+    contamination by trap type."""
+    by_group: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    by_status: dict[str, list[float]] = defaultdict(list)
+    by_type: dict[str, list[float]] = defaultdict(list)
+    traps: Counter[str] = Counter()
+    answerable = [q for q in questions if q.answerable]
+    for q in answerable:
+        score = scored.scores[q.id]
+        for name, value in score.metrics.items():
+            by_group[category_group(q.category)][name].append(value)
+        for hit, item in zip(score.hits, q.evidence, strict=True):
+            by_status[status_group(item.status)].append(float(hit))
+            by_type[file_type(sorted(item.files)[0])].append(float(hit))
+        got = within_budget(scored.returned.get(q.id, []), scored.budget)
+        traps.update({trap_type(r.file) for r in got if r.file in q.must_not})
+    return {
+        "question group": {
+            group: {name: _mean(values) for name, values in metrics.items()}
+            | {"n": len(metrics["evidence_recall"])}
+            for group, metrics in sorted(by_group.items())
+        },
+        "evidence status": {
+            k: {"found": _mean(v), "n": len(v)} for k, v in sorted(by_status.items())
+        },
+        "file type": {k: {"found": _mean(v), "n": len(v)} for k, v in sorted(by_type.items())},
+        "trap type": {
+            k: {"questions": n, "share": n / len(answerable)} for k, n in sorted(traps.items())
+        },
+    }
+
+
+def failures(
+    questions: Sequence[PackageQuestion],
+    scored: Scored,
+    extracted: Mapping[str, str],
+    file_units: Mapping[str, Sequence[str]],
+    wording: Wording,
+) -> dict[str, dict[str, object]]:
+    """Counts per failure category, with up to two examples each (method document)."""
+    counts: Counter[str] = Counter()
+    examples: dict[str, list[str]] = defaultdict(list)
+    for q in questions:
+        if not q.answerable:
+            continue
+        ranked = scored.returned.get(q.id, [])
+        for hit, item in zip(scored.scores[q.id].hits, q.evidence, strict=True):
+            if hit:
+                continue
+            reason = failure_category(
+                item, q.wording(wording), extracted, file_units, ranked, scored.budget
+            )
+            counts[reason] += 1
+            if len(examples[reason]) < 2:
+                examples[reason].append(f"{q.id}: {sorted(item.files)[0]} :: {item.anchor}")
+        got = within_budget(ranked, scored.budget)
+        for trap in sorted({trap_type(r.file) for r in got if r.file in q.must_not}):
+            reason = f"contamination: {trap}"
+            counts[reason] += 1
+            if len(examples[reason]) < 2:
+                examples[reason].append(q.id)
+    return {k: {"count": counts[k], "examples": examples[k]} for k in sorted(counts)}

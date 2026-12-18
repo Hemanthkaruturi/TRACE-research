@@ -6,6 +6,7 @@ import numpy as np
 from lightgbm import LGBMRanker
 
 from connectors.search.models import Matrix
+from connectors.search.scale_models import ScaleEncoder, Vectors
 from core.retrieval.corpus import Unit, words
 from core.retrieval.routing import RoutingCard
 from core.retrieval.scale import Cohort
@@ -16,6 +17,16 @@ _SOURCE_COLUMN = FEATURES.index("source_type")
 CANDIDATES = 100
 
 type DenseScores = Callable[[str, Sequence[int]], Sequence[float]]
+
+
+def dense_scores(encoder: ScaleEncoder, matrix: Vectors) -> DenseScores:
+    """The dense similarity of a query to the given units, for the flat ranker's features."""
+
+    def score(query: str, ids: Sequence[int]) -> list[float]:
+        vector = encoder.embed([query], query=True)[0]
+        return [float(value) for value in np.asarray(matrix[list(ids)]) @ vector]
+
+    return score
 
 
 def _latest(card: RoutingCard) -> date | None:

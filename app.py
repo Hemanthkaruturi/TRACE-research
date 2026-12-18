@@ -9,6 +9,7 @@ from typing import cast
 from threadpoolctl import threadpool_limits
 from tokenizers import Tokenizer
 
+from brief_track import run_product
 from config.sources import (
     CPU_THREADS,
     ENCODER,
@@ -381,4 +382,10 @@ def run(directory: Path) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(run, lambda options: run_scale(options, _git_head())))
+    raise SystemExit(
+        main(
+            run,
+            lambda options: run_scale(options, _git_head()),
+            lambda options: run_product(options, _git_head()),
+        )
+    )

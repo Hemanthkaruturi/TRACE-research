@@ -99,6 +99,19 @@ def build_reusing(
     return matrix, IndexBuild(total.elapsed, total.cpu, path.stat().st_size)
 
 
+def field_card(doc: Document, fields: GLiNER, gist: str = "") -> RoutingCard:
+    """A routing card from GLiNER fields and parsed dates; the gist is optional."""
+    text = _card_text(doc)
+    found = fields.extract(text)
+    metadata = (
+        doc.source,
+        *sorted(parse_dates(text[:3500])),
+        *(item.text for item in found if item.label in {"date", "project"}),
+    )
+    people = {item.text for item in found if item.label in {"person", "company"}}
+    return RoutingCard(doc.id, doc.version, doc.title, metadata, gist, tuple(sorted(people)))
+
+
 @dataclass(frozen=True)
 class ReferenceModels:
     encoders: dict[str, ScaleEncoder]
@@ -165,24 +178,8 @@ class ReferenceSearch:
         gist_share = (perf_counter() - started) / len(chunk)
         for doc, gist in zip(chunk, gists, strict=True):
             start, cpu = perf_counter(), process_time()
-            text = _card_text(doc)
-            fields = self.models.fields.extract(text)
-            metadata = (
-                doc.source,
-                *sorted(parse_dates(text[:3500])),
-                *(item.text for item in fields if item.label in {"date", "project"}),
-            )
             key = (doc.id, doc.version)
-            self.cards[key] = RoutingCard(
-                doc.id,
-                doc.version,
-                doc.title,
-                metadata,
-                gist,
-                tuple(
-                    sorted({field.text for field in fields if field.label in {"person", "company"}})
-                ),
-            )
+            self.cards[key] = field_card(doc, self.models.fields, gist)
             self.checkpoint("cards", self.cards[key])
             self.card_costs[key] = IndexBuild(
                 perf_counter() - start + gist_share, process_time() - cpu, 0

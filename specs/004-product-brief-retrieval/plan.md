@@ -24,7 +24,7 @@ created: 2026-12-18
   - Haystack bge-micro vectors reuse the 10M vectors saved by the RFC-0003 fixes run (`<fixes run>/10M/bge-micro.npy`). Only the package units are embedded, and the reported build cost includes the reused part, as in `build_reusing`.
 - **Systems (FR-3, FR-4).**
   - `TierSuite` gains an optional unit list, so its BM25, dense, hybrid and fields-only card builders run unchanged over package or haystack units.
-  - S4 reuses the RFC-0003 best-passage reranker; `_rerank` becomes public as `rerank_best_passages`.
+  - S4 reuses the RFC-0003 best-passage reranker, which moves to `passage_rerank.py` as `rerank_best_passages`.
   - S3 reuses `FlatRanker`. S5 reuses `TierSuite.cards_variant`.
   - Package documents get routing cards from the same GLiNER field extraction and date parsing as RFC-0002, with an empty gist. Haystack documents reuse the RFC-0002 run's recorded cards, as in RFC-0003.
   - S6 and its control use a pure function. It adds a query's codenames, and the product names those codenames map to, to the BM25 query.
@@ -67,9 +67,13 @@ created: 2026-12-18
 | `connectors/corpus` | `product_package.py` (new) | Read package files into typed blocks and documents, count parser failures, check the content hash, read questions. (FR-1, FR-9) |
 | `connectors/search` | `fixes_reference.py` | `TierSuite` takes optional units; `_rerank` becomes public. (FR-3) |
 | `connectors/search` | `product_track.py` (new) | Build S1–S6 and the controls per mode, run cross-fitting, return per-question results. (FR-2–FR-6) |
+| `connectors/search` | `product_runner.py` (new) | Build the standalone and haystack modes, load models, score every cell, write run files. (FR-2, FR-5, FR-7) |
+| `connectors/search` | `passage_rerank.py` (new) | The best-passage reranker, moved out of `fixes_reference.py` so both tracks share it. (FR-3) |
+| `connectors/search` | `scale_reference.py`, `flat_ranker.py` | `field_card` and `dense_scores` become shared functions. (FR-3) |
+| `core/retrieval` | `scale.py` | The citation and persona audit becomes `audit_hits`, shared by both tracks. (FR-7) |
 | `connectors/results` | `product_report.py` (new) | Report in template order. (FR-7, FR-8) |
 | `config` | `product_brief.py` (new), `sources.py` | Budgets, folds, threshold percentile, hand-written dictionary; package licence entries. (FR-4, FR-9) |
-| `.` and `entrypoints/cli` | `main.py`, `pilot.py` | `product` benchmark with `standalone` and `haystack` phases. |
+| `.` and `entrypoints/cli` | `brief_track.py` (new), `app.py`, `pilot.py` | `product` benchmark with `standalone` and `haystack` phases. |
 | `tests` | `test_product_brief.py` (new) | Evals E1–E10. |
 
 The dependencies `python-docx==1.2.0`, `python-pptx==1.0.2`, `openpyxl==3.1.5` and `pypdf==6.17.0` are added with `uv add`, matching the package pins.

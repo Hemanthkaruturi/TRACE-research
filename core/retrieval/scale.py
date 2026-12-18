@@ -148,6 +148,38 @@ class ScaleMeasurements:
     candidates: dict[str, list[Hit]] = field(default_factory=dict)
 
 
+def persona_groups(docs: Mapping[str, Document]) -> list[str]:
+    """The three largest sources, each standing for a persona allowed to see only it."""
+    return [group for group, _ in Counter(doc.source for doc in docs.values()).most_common(3)]
+
+
+def audit_hits(
+    hits: Sequence[Hit],
+    units: Sequence[Unit],
+    docs: Mapping[str, Document],
+    groups: Sequence[str],
+    audited: set[int],
+    audit: Counter[str],
+) -> None:
+    """Check each newly returned unit's citation, and that every persona's packed results
+    hold only units it may see."""
+    for hit in hits:
+        if hit.index in audited:
+            continue
+        audited.add(hit.index)
+        unit = units[hit.index]
+        audit["unique_unit_citations_checked"] += 1
+        audit["invalid_citations"] += not unit.resolves(docs[unit.source_id])
+    for group in groups:
+        visible = [hit for hit in hits if docs[units[hit.index].source_id].source == group]
+        returned = pack(visible, units, 8000)
+        audit["query_personas"] += 1
+        audit["returned_units"] += len(returned)
+        audit["unauthorized_units"] += sum(
+            docs[units[hit.index].source_id].source != group for hit in returned
+        )
+
+
 def evaluate(
     questions: Sequence[Question],
     units: Sequence[Unit],
@@ -156,7 +188,7 @@ def evaluate(
     panel_ids: frozenset[str] = frozenset(),
 ) -> ScaleMeasurements:
     result = ScaleMeasurements()
-    groups = [group for group, _ in Counter(doc.source for doc in docs.values()).most_common(3)]
+    groups = persona_groups(docs)
     audited: set[int] = set()
     for question in questions:
         begin, cpu = perf_counter(), process_time()
@@ -170,21 +202,7 @@ def evaluate(
         result.metrics[question.id] = metrics
         if question.id in panel_ids:
             result.candidates[question.id] = packed
-        for hit in hits:
-            if hit.index in audited:
-                continue
-            audited.add(hit.index)
-            unit = units[hit.index]
-            result.audit["unique_unit_citations_checked"] += 1
-            result.audit["invalid_citations"] += not unit.resolves(docs[unit.source_id])
-        for group in groups:
-            visible = [hit for hit in hits if docs[units[hit.index].source_id].source == group]
-            returned = pack(visible, units, 8000)
-            result.audit["query_personas"] += 1
-            result.audit["returned_units"] += len(returned)
-            result.audit["unauthorized_units"] += sum(
-                docs[units[hit.index].source_id].source != group for hit in returned
-            )
+        audit_hits(hits, units, docs, groups, audited, result.audit)
         if len(result.examples) < 6 and packed:
             unit = units[packed[0].index]
             result.examples.append(

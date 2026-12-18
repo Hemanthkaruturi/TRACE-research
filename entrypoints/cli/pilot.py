@@ -23,13 +23,26 @@ class ScaleOptions:
     paraphrases: Path | None = None
 
 
-def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> int:
+@dataclass(frozen=True)
+class ProductOptions:
+    phase: str
+    output: Path
+    package: str
+    baseline: Path | None
+    vectors: Path | None
+
+
+def main(
+    run: Callable[[Path], int],
+    scale: Callable[[ScaleOptions], int],
+    product: Callable[[ProductOptions], int],
+) -> int:
     parser = argparse.ArgumentParser(description="Run the CPU context retrieval pilot.")
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--benchmark", choices=("pilot", "scale"), default="pilot")
+    parser.add_argument("--benchmark", choices=("pilot", "scale", "product"), default="pilot")
     parser.add_argument(
         "--phase",
-        choices=("laptop", "reference", "teacher", "paraphrase", "fixes"),
+        choices=("laptop", "reference", "teacher", "paraphrase", "fixes", "standalone", "haystack"),
         default="laptop",
     )
     parser.add_argument("--pilot-splits", type=Path, default=Path("runs/pilot/splits.json"))
@@ -54,7 +67,16 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
     parser.add_argument(
         "--paraphrases", type=Path, help="paraphrases.jsonl from the paraphrase phase"
     )
+    parser.add_argument("--package", default="aster7_v2", help="Product-brief package folder")
+    parser.add_argument(
+        "--vectors", type=Path, help="RFC-0003 fixes run whose 10M bge-micro vectors to reuse"
+    )
     args = parser.parse_args()
+    product_phases = {"standalone", "haystack"}
+    if (args.benchmark == "product") != (args.phase in product_phases):
+        parser.error("--phase standalone and haystack belong to --benchmark product, and only them")
+    if args.phase == "haystack" and args.baseline is None:
+        parser.error("--phase haystack needs --baseline")
     if args.phase in {"paraphrase", "fixes"} and args.baseline is None:
         parser.error(f"--phase {args.phase} needs --baseline")
     if args.phase == "fixes" and args.paraphrases is None:
@@ -64,6 +86,10 @@ def main(run: Callable[[Path], int], scale: Callable[[ScaleOptions], int]) -> in
     directory: Path = args.output
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     try:
+        if args.benchmark == "product":
+            return product(
+                ProductOptions(args.phase, directory, args.package, args.baseline, args.vectors)
+            )
         if args.benchmark == "scale":
             return scale(
                 ScaleOptions(

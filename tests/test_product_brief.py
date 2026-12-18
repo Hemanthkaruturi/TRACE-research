@@ -5,11 +5,16 @@ import subprocess
 import sys
 from pathlib import Path
 from types import ModuleType
+from typing import cast
 
 import pytest
 
 from config.sources import ProductPackage
 from connectors.corpus.product_package import corpus_hash, file_blocks, read_package
+from connectors.results.product_report import product_report
+from connectors.search.product_runner import run_mode, standalone
+from connectors.search.product_track import ProductModels
+from connectors.search.scale_models import GLiNER, ProfileReranker, ScaleEncoder
 from core.retrieval.codenames import codenames
 from core.retrieval.corpus import Document, table_units
 from core.retrieval.product_brief import (
@@ -25,6 +30,7 @@ from core.retrieval.product_brief import (
     per_metric,
     score_question,
 )
+from tests.test_fixes import _Encoder, _Reranker
 
 _SCORER = Path(__file__).parents[1] / "aster7_v2" / "eval" / "score.py"
 
@@ -373,3 +379,76 @@ def _extractor() -> ModuleType:
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+class _Fields:
+    def extract(self, text: str) -> list[object]:
+        return []
+
+
+def _track_questions() -> list[dict[str, object]]:
+    def ask(qid: str, anchor: str, file: str, answerable: bool = True) -> dict[str, object]:
+        evidence = [
+            {"files": [file], "anchor": anchor, "value": "", "variant": "", "status": "current"}
+        ]
+        raw = _question(qid, "spec", evidence if answerable else [], ("deck.pptx",), answerable)
+        raw["question"] = f"What is the {anchor}?"
+        raw["question_paraphrase"] = f"Tell me about {anchor.lower()}"
+        return raw
+
+    return [
+        ask("Q01", "RAM | 8GB | 12GB | 16GB", "prd.docx"),
+        ask("Q02", "Screen size", "deck.pptx"),
+        ask("Q03", "IP68", "claims.xlsx"),
+        ask("Q04", "vendor swap", "notes.md"),
+        ask("Q05", "unknown", "", answerable=False),
+    ]
+
+
+def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -> None:
+    # E8: S1-S6 and both controls on both wordings; failures are cells; template order.
+    corpus = _package(tmp_path)
+    questions = tmp_path / "pkg" / "eval" / "questions.jsonl"
+    questions.write_text("".join(json.dumps(q) + "\n" for q in _track_questions()))
+    package = read_package(tmp_path, ProductPackage("fixture", "pkg", corpus_hash(corpus)))
+    fields = cast("GLiNER", _Fields())
+    mode = standalone(package, _words, fields)
+    models = ProductModels(
+        cast("ScaleEncoder", _Encoder()), cast("ProfileReranker", _Reranker()), fields
+    )
+    payload: dict[str, object] = {
+        "git_commit": "abc",
+        "seed": 1,
+        "hardware": "test",
+        "licenses": [],
+        "package": {
+            "name": "fixture",
+            "folder": "pkg",
+            "corpus_sha256": "0" * 64,
+            "kind": "internal generated dataset",
+            "parser_failures": {},
+        },
+    }
+    run_mode(tmp_path / "out", package, mode, models, _words, payload, lambda _status: None)
+    cells = cast("list[dict[str, object]]", payload["cells"])
+    failed = cast("list[dict[str, str]]", payload["failed_cells"])
+    names = {str(c["system"]) for c in cells} | {c["system"] for c in failed}
+    assert len(names) == 8
+    assert {c["wording"] for c in cells} == {"question", "question_paraphrase"}
+    assert all(c["failed"].startswith("ValueError") for c in failed)
+    runs = sorted((tmp_path / "out" / "runs").iterdir())
+    assert len(runs) == 2 * len({str(c["system"]) for c in cells})
+    s1 = runs[[p.name for p in runs].index("s1-bm25-standalone-question.jsonl")]
+    scored = subprocess.run(  # noqa: S603 - fixed argv: this interpreter and the package scorer
+        [sys.executable, "-I", str(_SCORER), str(questions), str(s1), "--budget", "8000"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "ALL" in scored
+    audit = cast("dict[str, int]", cells[0]["audit"])
+    assert audit["invalid_citations"] == 0 and audit["unique_unit_citations_checked"] > 0
+    report = product_report(payload)
+    headings = [line for line in report.splitlines() if line.startswith("## ")]
+    assert [h.split(".")[0] for h in headings] == [f"## {n}" for n in range(1, 10)]
+    assert "Unit lengths (tokens) per source" in report and "| table-aware | docx |" in report

@@ -6,7 +6,6 @@ from pathlib import Path
 from time import perf_counter, process_time
 from typing import cast
 
-import numpy as np
 from tokenizers import Tokenizer
 
 from config.scale_sources import QWEN_EMBED
@@ -15,9 +14,10 @@ from connectors.corpus.baseline import Baseline, QuestionSets, baseline_cards, s
 from connectors.corpus.releases import fetch
 from connectors.corpus.scale_inputs import scale_license
 from connectors.search.dense_probe import FAILURES, dense_probes
-from connectors.search.flat_ranker import DocumentFacts, FlatRanker
+from connectors.search.flat_ranker import DocumentFacts, FlatRanker, dense_scores
 from connectors.search.hierarchy import Hierarchy, Promotion
 from connectors.search.lexical import Lexical
+from connectors.search.passage_rerank import BEST_PASSAGE, rerank_best_passages
 from connectors.search.scale_models import ProfileReranker, ProfileSettings, ScaleEncoder, Vectors
 from connectors.search.scale_reference import ReusedVectors, build_matrix, build_reusing, top_hits
 from core.retrieval.benchmark import IndexBuild, Ranker
@@ -34,13 +34,10 @@ from core.retrieval.scale import (
     retrieval_quality,
     summarize,
 )
-from core.retrieval.scoring import Hit, best_passages, reciprocal_rank
+from core.retrieval.scoring import Hit, reciprocal_rank
 
 LOG = logging.getLogger(__name__)
 TIERS = ("10M", "20M")
-# A 256-token passage, its title and a typical query fit within 320 tokens (RFC-0003 §4).
-BEST_PASSAGE = ProfileSettings(cap=320, batch=20, bucket=True, threads=16)
-BEST_PASSAGE_DOCUMENTS = 20
 
 
 @dataclass(frozen=True)
@@ -60,12 +57,13 @@ class TierSuite:
         offsets: Callable[[str], list[tuple[int, int]]],
         folder: Path,
         reused: dict[str, ReusedVectors],
+        units: list[Unit] | None = None,
     ) -> None:
         folder.mkdir(parents=True, exist_ok=False)
         self.tier, self.tokens, self.folder, self.reused = tier, tokens, folder, reused
         self.sources = {doc.id: doc for doc in docs}
         self.offsets = offsets
-        self.units = unitize(docs, offsets)
+        self.units = units if units is not None else unitize(docs, offsets)
         self.grouped = evidence_by_source(self.units)
         start, cpu = perf_counter(), process_time()
         self.lexical = Lexical(self.units, folder / "bm25")
@@ -132,23 +130,6 @@ class TierSuite:
             lambda query: trained.rank(query, route(query), self.units),
             total,
         )
-
-
-def _rerank(
-    reranker: ProfileReranker,
-    settings: ProfileSettings,
-    source: Ranker,
-    units: Sequence[Unit],
-    best: bool,
-) -> Ranker:
-    def rank(query: str) -> list[Hit]:
-        ranking = source(query)
-        if not best:
-            return reranker.score(query, ranking, units, settings)[0]
-        chosen, rest = best_passages(ranking, units, BEST_PASSAGE_DOCUMENTS)
-        return reranker.score(query, chosen, units, settings)[0] + rest
-
-    return rank
 
 
 @dataclass(frozen=True)
@@ -268,7 +249,9 @@ class TierRun:
             f"rerank top-50 / {label}, RFC-0002 setting",
             lambda: Variant(
                 f"rerank top-50 / {label}, RFC-0002 setting",
-                _rerank(models.reranker, models.baseline_rerank, source, suite.units, False),
+                rerank_best_passages(
+                    models.reranker, models.baseline_rerank, source, suite.units, False
+                ),
                 source_build,
             ),
         )
@@ -277,7 +260,7 @@ class TierRun:
             corrected,
             lambda: Variant(
                 corrected,
-                _rerank(models.reranker, BEST_PASSAGE, source, suite.units, True),
+                rerank_best_passages(models.reranker, BEST_PASSAGE, source, suite.units, True),
                 source_build,
             ),
         )
@@ -286,9 +269,7 @@ class TierRun:
                 self.last["original"], source_measured, SEED
             )
 
-        def small_scores(query: str, ids: Sequence[int]) -> list[float]:
-            vector = models.small.embed([query], query=True)[0]
-            return [float(value) for value in np.asarray(small_matrix[list(ids)]) @ vector]
+        small_scores = dense_scores(models.small, small_matrix)
 
         def flat() -> Variant:
             start, cpu = perf_counter(), process_time()
