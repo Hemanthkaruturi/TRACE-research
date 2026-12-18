@@ -27,6 +27,7 @@ from core.retrieval.aliases import AliasGraph, alias_graph
 from core.retrieval.context import no_frame, title_frame
 from core.retrieval.corpus import Offsets, Unit, indexed, table_units, unitize
 from core.retrieval.domain_scoring import DomainQuestion, scored
+from core.retrieval.product_brief import within_budget
 from core.retrieval.scoring import Hit
 
 LOG = logging.getLogger(__name__)
@@ -94,8 +95,15 @@ def _suite(
     )
 
 
-def _dense(suite: TierSuite, encoder: ScaleEncoder, folder: Path) -> Ranker:
+def _dense(
+    suite: TierSuite, encoder: ScaleEncoder, folder: Path, costs: dict[str, float]
+) -> Ranker:
+    """Qwen search over the suite's units; costs gets the seconds spent embedding here (not
+    counting reused vectors) and the units' tokens, for USD per 1M indexed tokens."""
+    begin = perf_counter()
     matrix, _, rank = suite.dense(QWEN, encoder)
+    costs[f"{folder.name}_seconds"] = perf_counter() - begin
+    costs[f"{folder.name}_tokens"] = float(sum(unit.tokens for unit in suite.units))
     save_vectors(folder, suite.units, matrix)
     return rank
 
@@ -107,8 +115,10 @@ def build_systems(
     folder: Path,
     graph: AliasGraph,
     vectors_from: Path | None = None,
+    costs: dict[str, float] | None = None,
 ) -> list[Built]:
     """vectors_from is a finished run folder (the GPU host's) whose vectors are reused."""
+    costs = {} if costs is None else costs
     source = vectors_from or folder
     plain = table_units(domain.documents, domain.blocks, offsets, frame=no_frame)
     titled = table_units(domain.documents, domain.blocks, offsets, frame=title_frame)
@@ -117,13 +127,13 @@ def build_systems(
     s1 = _suite(domain, folder, plain, offsets, "s1", {})
     title_vectors = {QWEN: saved_vectors(source / "s7t", titled)}
     s7 = _suite(domain, folder, titled, offsets, "s7t", title_vectors)
-    s7_dense = _dense(s7, encoder, folder / "s7t")
+    s7_dense = _dense(s7, encoder, folder / "s7t", costs)
     # Title units' vectors serve alias units whose text the aliases left unchanged.
     unchanged = same_text_vectors(title_vectors, titled, with_aliases)[QWEN]
     saved = saved_vectors(source / "s8t", with_aliases)
     merged = {QWEN: ReusedVectors({**unchanged.vectors, **saved.vectors})}
     s8 = _suite(domain, folder, with_aliases, offsets, "s8t", merged)
-    s8_dense = _dense(s8, encoder, folder / "s8t")
+    s8_dense = _dense(s8, encoder, folder / "s8t", costs)
     c1 = _suite(domain, folder, windows, offsets, "c1", {})
     return [
         Built("S1", s1.lexical.rank, s1.units),
@@ -152,18 +162,24 @@ def run_domain(
     """Every system on every question at both budgets, with latency and the alias counts."""
     folder.mkdir(parents=True, exist_ok=True)
     graph = alias_graph(domain.documents)
-    systems = build_systems(domain, encoder, offsets, folder, graph, vectors_from)
+    costs: dict[str, float] = {}
+    systems = build_systems(domain, encoder, offsets, folder, graph, vectors_from, costs)
+    sources = {doc.id: doc for doc in domain.documents}
     cells: list[dict[str, object]] = []
     for system in systems:
         LOG.info("%s: running %s on %d questions", domain.name, system.name, len(domain.questions))
         per_budget: dict[int, dict[str, dict[str, float]]] = {budget: {} for budget in BUDGETS}
         times = []
+        checked = invalid = 0
         with (folder / f"{system.name.lower()}.jsonl").open("w") as returned:
             for question in domain.questions:
                 units, elapsed = _ranked(system, question)
                 times.append(elapsed)
                 for budget in BUDGETS:
                     per_budget[budget][question.id] = scored(question, units, budget)
+                for unit in within_budget(units, max(BUDGETS)):
+                    checked += 1
+                    invalid += not unit.resolves(sources[unit.source_id])
                 kept = [[u.source_id, u.start, u.end, u.tokens] for u in units[:256]]
                 returned.write(json.dumps({"qid": question.id, "units": kept}) + "\n")
         for budget, scores in per_budget.items():
@@ -175,6 +191,8 @@ def run_domain(
                     "p50_ms": float(np.percentile(times, 50)),
                     "p95_ms": float(np.percentile(times, 95)),
                     "units": len(system.units),
+                    "citations_checked": checked,
+                    "citations_invalid": invalid,
                 }
             )
     return {
@@ -186,5 +204,6 @@ def run_domain(
         "aliases": dict(Counter(item.kind for item in graph.aliases)),
         "ambiguous_aliases": len(graph.ambiguous),
         "lineage_links": len(graph.lineage),
+        "index_costs": costs,
         "cells": cells,
     }

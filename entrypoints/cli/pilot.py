@@ -41,9 +41,12 @@ class ConfirmationOptions:
     """Spec 005: one domain through the five frozen systems."""
 
     output: Path
-    domain: str
+    phase: str
+    domain: str | None
     device: str
     vectors_from: Path | None
+    runs: tuple[Path, ...] = ()
+    usd_per_hour: float | None = None
 
 
 def main(
@@ -71,6 +74,7 @@ def main(
             "standalone",
             "haystack",
             "domain",
+            "report",
         ),
         default="laptop",
     )
@@ -106,14 +110,17 @@ def main(
     parser.add_argument("--domain", help="Dataset name in config/domains.py, for --phase domain")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--vectors-from", type=Path, help="Domain run whose Qwen vectors to reuse")
+    parser.add_argument("--runs", type=Path, nargs="*", default=[], help="Domain runs to report")
     parser.add_argument(
         "--vectors", type=Path, help="RFC-0003 fixes run whose 10M bge-micro vectors to reuse"
     )
     args = parser.parse_args()
-    if (args.benchmark == "confirmation") != (args.phase == "domain"):
-        parser.error("--phase domain belongs to --benchmark confirmation, and only it")
+    if (args.benchmark == "confirmation") != (args.phase in {"domain", "report"}):
+        parser.error("--phase domain and report belong to --benchmark confirmation, and only it")
     if args.phase == "domain" and (args.domain is None or confirmation is None):
         parser.error("--phase domain needs --domain")
+    if args.phase == "report" and (not args.runs or args.usd_per_hour is None):
+        parser.error("--phase report needs --runs and --usd-per-hour")
     product_phases = {"standalone", "haystack"}
     if (args.benchmark == "product") != (args.phase in product_phases):
         parser.error("--phase standalone and haystack belong to --benchmark product, and only them")
@@ -132,7 +139,15 @@ def main(
     try:
         if args.benchmark == "confirmation" and confirmation is not None:
             return confirmation(
-                ConfirmationOptions(directory, args.domain, args.device, args.vectors_from)
+                ConfirmationOptions(
+                    directory,
+                    args.phase,
+                    args.domain,
+                    args.device,
+                    args.vectors_from,
+                    tuple(args.runs),
+                    args.usd_per_hour,
+                )
             )
         if args.benchmark == "product":
             return product(

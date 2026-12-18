@@ -1,5 +1,7 @@
 """Spec 005 evals (specs/005-cross-domain-confirmation/evals.md)."""
 
+import csv
+import json
 import re
 from collections.abc import Sequence
 from pathlib import Path
@@ -12,7 +14,11 @@ import pytest
 from config.domains import REGISTER
 from connectors.corpus import domain_sources
 from connectors.corpus.domain_sources import sampled
+from connectors.corpus.sheets import accepted, labelling_sheet, paraphrase_sample, review_sheet
 from connectors.corpus.web_text import html_blocks
+from connectors.results.confirmation_report import SECTIONS, confirmation_report
+from connectors.results.environment import run_environment
+from connectors.results.freeze import refusals, settings
 from connectors.search.domain_runner import run_domain
 from connectors.search.scale_models import ScaleEncoder
 from core.retrieval.aliases import AliasGraph, alias_graph
@@ -355,3 +361,115 @@ def test_e17_vectors_are_reused_only_for_unchanged_text(
     run_domain(domain, cast(ScaleEncoder, changed), _offsets, tmp_path / "cpu2", tmp_path / "gpu")
     # Embedded once for S7t; S8t's unit has the same text, so it reuses that vector.
     assert changed.documents == ["Bone health\nVitamin D lowers hip fracture risk."]
+
+
+def test_e5_a_changed_setting_or_code_file_is_refused_unless_a_crash_fix() -> None:
+    frozen = {"settings": settings(), "question_files": {"q.jsonl": "abc"}, "crash_fixes": []}
+    assert refusals(frozen, settings(), {"q.jsonl": "abc"}, []) == []
+    changed = settings() | {"PRIMARY_BUDGET": 9000}
+    assert refusals(frozen, changed, {"q.jsonl": "abc"}, []) == [
+        "setting PRIMARY_BUDGET is 9000, frozen 8000"
+    ]
+    assert refusals(frozen, settings(), {"q.jsonl": "xyz"}, []) == ["question file q.jsonl changed"]
+    code = ["connectors/search/domain_runner.py"]
+    assert refusals(frozen, settings(), {"q.jsonl": "abc"}, code) == [
+        "code file connectors/search/domain_runner.py changed after the freeze"
+    ]
+    fixed = frozen | {"crash_fixes": [{"commit": "c0ffee", "files": code, "reason": "crash"}]}
+    assert refusals(fixed, settings(), {"q.jsonl": "abc"}, code) == []
+
+
+def test_e6_labelling_sheet_is_deduplicated_shuffled_and_anonymous(tmp_path: Path) -> None:
+    docs = {name: Document(name, "", "t", "x" * 200) for name in "abcd"}
+    unit = {name: Unit(0, name, 0, 10, docs[name].version, "x", "x", 5) for name in "abcd"}
+    question = DomainQuestion("q1", "query", (Gold("a"),))
+    pools = {"S1": [unit["a"], unit["b"]], "S8t": [unit["b"], unit["c"]]}
+    sheet = tmp_path / "label.csv"
+    labelling_sheet(sheet, question, "W1", "L2", pools, [unit["d"], unit["a"]], docs)
+    text = sheet.read_text()
+    rows = list(csv.DictReader(text.splitlines()))
+    assert sorted(row["document"] for row in rows) == ["a", "b", "c", "d"]
+    assert "S1" not in text and "S8t" not in text
+    with pytest.raises(ValueError, match="own question"):
+        labelling_sheet(sheet, question, "W1", "W1", pools, [], docs)
+
+
+def test_e10_only_accepted_paraphrases_count(tmp_path: Path) -> None:
+    questions = [DomainQuestion(f"q{i}", f"question {i}", (Gold("d"),)) for i in range(60)]
+    sample = paraphrase_sample(questions)
+    assert len(sample) == 40 and sample == paraphrase_sample(list(reversed(questions)))
+    sheet = tmp_path / "review.csv"
+    review_sheet(sheet, [(q, f"reworded {q.id}") for q in sample])
+    rows = list(csv.reader(sheet.read_text().splitlines()))
+    for row in rows[1:]:
+        row[3] = "reject" if row[0] in {sample[0].id, sample[1].id, sample[2].id} else "Accept"
+    with sheet.open("w", newline="") as out:
+        csv.writer(out).writerows(rows)
+    kept = accepted(sheet)
+    assert len(kept) == 37 and sample[0].id not in kept
+
+
+def _fake_run(domain: str, seed: int) -> dict[str, object]:
+    rng = np.random.default_rng(seed)
+    cells = []
+    for system, lift in (("S1", 0.0), ("S1t", 0.02), ("S7t", 0.1), ("S8t", 0.12), ("C1", -0.05)):
+        for budget in (2000, 8000):
+            per = {
+                f"q{i}": {
+                    "recall": float(min(1.0, max(0.0, 0.5 + lift + rng.normal(0, 0.1)))),
+                    "distinct_files": 10.0,
+                    "top_file_share": 0.2,
+                }
+                for i in range(30)
+            }
+            cells.append(
+                {
+                    "system": system,
+                    "budget": budget,
+                    "per_question": per,
+                    "p50_ms": 50.0,
+                    "p95_ms": 120.0,
+                    "units": 100,
+                    "citations_checked": 40,
+                    "citations_invalid": 0,
+                }
+            )
+    return {
+        "domain": domain,
+        "documents": 100,
+        "questions": 30,
+        "excluded": {},
+        "parse_failures": {},
+        "aliases": {"ticker": 2},
+        "ambiguous_aliases": 0,
+        "lineage_links": 0,
+        "index_costs": {"s7t_seconds": 10.0, "s7t_tokens": 1e6},
+        "cells": cells,
+        "device": "cuda",
+        "frozen": False,
+    }
+
+
+def test_e11_report_sections_in_order() -> None:
+    report = confirmation_report(
+        [_fake_run("BeIR/scifact", 1), _fake_run("BeIR/arguana", 2)], 0.736
+    )
+    positions = [report.index(title) for title in SECTIONS]
+    assert positions == sorted(positions)
+    assert "Dry run" in report and "Carried: Aster 7 v2.1" in report
+    assert "| BeIR/scifact | S8t |" in report
+
+
+def test_e18_e19_citations_resolve_and_no_key_reaches_run_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = _fixture_beir(tmp_path)
+    monkeypatch.setattr(domain_sources, "fetch_source", lambda name, asset, cache: files[asset])
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-secret-value")
+    domain = domain_sources.beir("BeIR/scifact", tmp_path)
+    result = run_domain(domain, cast(ScaleEncoder, _Encoder()), _offsets, tmp_path / "run")
+    cells = cast(list[dict[str, int]], result["cells"])
+    assert all(cell["citations_invalid"] == 0 and cell["citations_checked"] > 0 for cell in cells)
+    written = json.dumps(result) + json.dumps(run_environment())
+    written += "".join(p.read_text() for p in (tmp_path / "run").glob("*.jsonl"))
+    assert "sk-or-secret-value" not in written

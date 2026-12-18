@@ -1,0 +1,226 @@
+"""The cross-domain confirmation report (spec 005 FR-11): RFC-0006 §2's sections in order, then
+the gate records. It reads finished domain runs; nothing here runs a system."""
+
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+import numpy as np
+
+from config.confirmation import BASELINE, PRIMARY_BUDGET, RESAMPLES, SEED
+from core.retrieval.confirmation import Comparison, Decision, compare, decide, domain_average
+
+type Run = Mapping[str, Any]
+SECTIONS = (
+    "## 1. Decision",
+    "## 2. Paired differences against BM25",
+    "## 3. Alias graph",
+    "## 4. Cost, latency and crowding",
+    "## 5. Failure analysis",
+    "## 6. Integrity",
+    "## 7. Warnings",
+    "## Gate records",
+)
+# Carried from Aster 7 v2.1 (Hemanth, 2026-12-18): watched in every domain.
+CARRIED = (
+    "Aster 7 v2.1, S8 with title context against S8, paraphrases at 8K: evidence recall "
+    "-5.9 [-12.8, 0.4] while current recall rose +5.3 [0.0, 13.2] "
+    "(runs/product-haystack-v21-1a54f7b-c3)."
+)
+COMPARED = ("S1t", "S7t", "S8t", "C1")
+
+
+def _cell(run: Run, system: str, budget: int = PRIMARY_BUDGET) -> Run:
+    for cell in run["cells"]:
+        if cell["system"] == system and cell["budget"] == budget:
+            found: Run = cell
+            return found
+    raise KeyError(f"{run['domain']} has no {system} cell at {budget}")
+
+
+def _recall(run: Run, system: str) -> dict[str, float]:
+    return {qid: s["recall"] for qid, s in _cell(run, system)["per_question"].items()}
+
+
+def _wording(run: Run) -> str:
+    return str(run.get("wording", "original"))
+
+
+def comparisons(runs: Sequence[Run]) -> list[Comparison]:
+    rows = []
+    for run in runs:
+        base = _recall(run, BASELINE)
+        for system in COMPARED:
+            key = (run["domain"], _wording(run), system, BASELINE)
+            rows.append(compare(key, _recall(run, system), base, SEED, RESAMPLES))
+        key = (run["domain"], _wording(run), "S8t", "S7t")
+        rows.append(compare(key, _recall(run, "S8t"), _recall(run, "S7t"), SEED, RESAMPLES))
+    return rows
+
+
+def _fmt(row: Comparison) -> str:
+    return f"{row.value:+.1f} [{row.low:+.1f}, {row.high:+.1f}] ({row.improved}↑ {row.worsened}↓)"
+
+
+def _usd_per_million(run: Run, usd_per_hour: float) -> float | None:
+    """Indexing cost of a run that embedded its own units (a run reusing vectors has none)."""
+    costs = run.get("index_costs") or {}
+    seconds, tokens = costs.get("s7t_seconds"), costs.get("s7t_tokens")
+    if not seconds or not tokens or run.get("vectors_from"):
+        return None
+    return float(seconds / 3600 * usd_per_hour / tokens * 1e6)
+
+
+def _decision(runs: Sequence[Run], rows: list[Comparison], usd_per_hour: float) -> list[str]:
+    original = [run for run in runs if _wording(run) == "original"]
+    average = {}
+    for system in ("S8t", "S7t"):
+        gaps = {}
+        for run in original:
+            base, other = _recall(run, BASELINE), _recall(run, system)
+            gaps[run["domain"]] = {q: other[q] - base[q] for q in base}
+        average[system] = domain_average(gaps, SEED, RESAMPLES)
+    p95 = {s: max(_cell(run, s)["p95_ms"] for run in runs) for s in ("S8t", "S7t")}
+    costs = [c for run in runs if (c := _usd_per_million(run, usd_per_hour)) is not None]
+    decision: Decision = decide(rows, average, p95, max(costs) if costs else float("inf"))
+    lines = [f"**{decision.outcome}.** Title context: {decision.title_context}."]
+    lines += [f"- {reason}" for reason in decision.reasons]
+    for system, (value, low, high) in average.items():
+        lines.append(f"- {system} average gain over BM25: {value:+.1f} [{low:+.1f}, {high:+.1f}]")
+    wins = ", ".join(f"{w.domain} ({w.wording})" for w in decision.wins) or "none"
+    lines.append(f"- Wins kept after Holm: {wins}.")
+    warnings = [
+        f"- {r.domain} ({r.wording}), {r.system} − {r.against}: {_fmt(r)}"
+        for r in decision.warnings
+    ]
+    return [*lines, "", "<!-- warnings -->", *warnings]
+
+
+def _differences(runs: Sequence[Run], rows: list[Comparison]) -> list[str]:
+    lines = [
+        f"Recall at {PRIMARY_BUDGET:,} tokens minus S1 BM25's, in points, with a 95% interval "
+        f"over {RESAMPLES:,} resamples and the questions improved and worsened.",
+        "",
+        "| Domain | Wording | " + " | ".join(COMPARED) + " |",
+        "| --- | --- |" + " ---: |" * len(COMPARED),
+    ]
+    for run in runs:
+        by = {
+            r.system: r
+            for r in rows
+            if (r.domain, r.wording, r.against) == (run["domain"], _wording(run), BASELINE)
+        }
+        cells = " | ".join(_fmt(by[s]) for s in COMPARED)
+        lines.append(f"| {run['domain']} | {_wording(run)} | {cells} |")
+    return lines
+
+
+def _aliases(runs: Sequence[Run], rows: list[Comparison]) -> list[str]:
+    lines = [
+        "| Domain | Aliases by kind | Ambiguous | Lineage | S8t − S7t |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+    for run in runs:
+        alias = next(r for r in rows if r.domain == run["domain"] and r.against == "S7t")
+        kinds = ", ".join(f"{k} {v}" for k, v in sorted(run["aliases"].items())) or "none found"
+        lines.append(
+            f"| {run['domain']} | {kinds} | {run['ambiguous_aliases']} "
+            f"| {run['lineage_links']} | {_fmt(alias)} |"
+        )
+    return [*lines, "", "Sampled precision: from each domain's alias sheet once reviewed (G1)."]
+
+
+def _costs(runs: Sequence[Run], usd_per_hour: float) -> list[str]:
+    lines = [
+        "| Domain | System | p50 ms | p95 ms | Distinct files | Largest file share | Units |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for run in runs:
+        for cell in (c for c in run["cells"] if c["budget"] == PRIMARY_BUDGET):
+            scores = list(cell["per_question"].values())
+            files = np.mean([s["distinct_files"] for s in scores])
+            share = np.mean([s["top_file_share"] for s in scores])
+            lines.append(
+                f"| {run['domain']} | {cell['system']} | {cell['p50_ms']:.0f} "
+                f"| {cell['p95_ms']:.0f} | {files:.1f} | {share:.0%} | {cell['units']:,} |"
+            )
+    lines.append("")
+    for run in runs:
+        cost = _usd_per_million(run, usd_per_hour)
+        index = (
+            f"${cost:.4f} per 1M tokens at ${usd_per_hour}/h"
+            if cost is not None
+            else "vectors reused from another run"
+        )
+        lines.append(
+            f"- {run['domain']} on {run.get('device', '?')}: indexing {index}; "
+            f"wall time {run.get('wall_seconds', 0):.0f} s."
+        )
+    return lines
+
+
+def _failures(runs: Sequence[Run]) -> list[str]:
+    lines = []
+    for run in runs:
+        s1, s8 = _recall(run, BASELINE), _recall(run, "S8t")
+        groups = {
+            "S8t found less than S1": [q for q in s1 if s8[q] < s1[q]],
+            "S1 found less than S8t": [q for q in s1 if s8[q] > s1[q]],
+            "both found nothing": [q for q in s1 if s1[q] == s8[q] == 0],
+        }
+        lines += [f"**{run['domain']}**", ""]
+        for name, ids in groups.items():
+            lines.append(f"- {name}: {len(ids)} (for example {', '.join(ids[:2]) or 'none'})")
+        lines.append("")
+    return lines
+
+
+def _integrity(runs: Sequence[Run]) -> list[str]:
+    lines = [
+        "| Domain | System | Citations checked | Invalid | Access control |",
+        "| --- | --- | ---: | ---: | --- |",
+    ]
+    for run in runs:
+        for cell in (c for c in run["cells"] if c["budget"] == PRIMARY_BUDGET):
+            lines.append(
+                f"| {run['domain']} | {cell['system']} | {cell.get('citations_checked', '—')} "
+                f"| {cell.get('citations_invalid', '—')} | not applicable: public data |"
+            )
+    return lines
+
+
+def _gates(runs: Sequence[Run]) -> list[str]:
+    lines = []
+    for run in runs:
+        failures = ", ".join(f"{k} {v}" for k, v in run["parse_failures"].items()) or "none"
+        excluded = ", ".join(f"{k} {v}" for k, v in run["excluded"].items()) or "none"
+        lines.append(
+            f"- {run['domain']}: {run['documents']:,} documents, {run['questions']} questions; "
+            f"parse failures {failures}; questions excluded: {excluded}."
+        )
+    return lines
+
+
+def confirmation_report(runs: Sequence[Run], usd_per_hour: float) -> str:
+    rows = comparisons(runs)
+    lines = ["# Cross-domain confirmation", ""]
+    if not all(run.get("frozen") for run in runs):
+        lines += [
+            "**Dry run.** These runs predate the freeze (G0): they test the pipeline and decide "
+            "nothing (spec 005 FR-12).",
+            "",
+        ]
+    decision = _decision(runs, rows, usd_per_hour)
+    cut = decision.index("<!-- warnings -->")
+    body = (
+        decision[:cut],
+        _differences(runs, rows),
+        _aliases(runs, rows),
+        _costs(runs, usd_per_hour),
+        _failures(runs),
+        _integrity(runs),
+        [f"- Carried: {CARRIED}", *decision[cut + 1 :]],
+        _gates(runs),
+    )
+    for title, section in zip(SECTIONS, body, strict=True):
+        lines += [title, "", *section, ""]
+    return "\n".join(lines)

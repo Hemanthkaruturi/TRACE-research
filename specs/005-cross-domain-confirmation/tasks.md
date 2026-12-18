@@ -42,15 +42,15 @@ created: 2026-12-18
   - **Files:** connectors/search/domain_runner.py, core/retrieval/product_brief.py, tests/test_confirmation.py
   - **Done when:** E7, E17 pass (`uv run pytest tests/test_confirmation.py`)
   - **Covers:** FR-4, FR-8
-- [ ] **T008** — Freeze check
+- [x] **T008** — Freeze check
   - **Files:** connectors/results/freeze.py, tests/test_confirmation.py
   - **Done when:** E5 passes (`uv run pytest tests/test_confirmation.py`)
   - **Covers:** FR-12
-- [ ] **T009** — Paraphrase sample and review sheet, blind-question forms and labelling sheets, alias precision sheet
+- [x] **T009** — Paraphrase sample and review sheet, blind-question forms and labelling sheets, alias precision sheet
   - **Files:** connectors/corpus/sheets.py, tests/test_confirmation.py
   - **Done when:** E6, E10 pass (`uv run pytest tests/test_confirmation.py`)
   - **Covers:** FR-6, FR-7
-- [ ] **T010** — Report and CLI phases
+- [x] **T010** — Report and CLI phases
   - **Files:** connectors/results/confirmation_report.py, entrypoints/cli/pilot.py, main.py, tests/test_confirmation.py
   - **Done when:** E11 passes; `groundwork.py verify` passes; codemap regenerated
   - **Covers:** FR-11

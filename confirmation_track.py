@@ -15,7 +15,9 @@ from config.sources import ENCODER
 from connectors.corpus.annotation_runner import CACHE
 from connectors.corpus.domain_sources import Domain, beir, cleared
 from connectors.corpus.releases import fetch
+from connectors.results.confirmation_report import confirmation_report
 from connectors.results.environment import run_environment
+from connectors.results.freeze import FROZEN, check_freeze
 from connectors.search.domain_runner import run_domain
 from connectors.search.product_runner import THREADS
 from connectors.search.scale_models import ScaleEncoder
@@ -31,10 +33,26 @@ def _domain(name: str) -> Domain:
     raise ValueError(f"No loader for {name} yet")
 
 
+def write_report(options: ConfirmationOptions) -> int:
+    """The report over finished domain runs (spec 005 FR-11)."""
+    runs = [json.loads((run / "results.json").read_text()) for run in options.runs]
+    options.output.mkdir(parents=True, exist_ok=True)
+    report = confirmation_report(runs, options.usd_per_hour or 0.0)
+    (options.output / "report.md").write_text(report)
+    return 0
+
+
 def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> int:
+    if options.phase == "report":
+        return write_report(options)
     if not git_commit:
         raise ValueError("A local Git commit is required for scored benchmark runs")
+    if options.domain is None:
+        raise ValueError("The domain phase needs --domain")
     entry = cleared(options.domain)
+    frozen = FROZEN.is_file()
+    if frozen:
+        check_freeze()
     options.output.mkdir(parents=True, exist_ok=False)
     raw = Tokenizer.from_file(str(fetch(ENCODER, ENCODER.assets[0], CACHE)))
     raw.no_padding()
@@ -63,6 +81,8 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         )
     payload = {
         "phase": "confirmation domain",
+        # Before G0 there is no freeze; such runs are dry runs, not results (spec 005 FR-12).
+        "frozen": frozen,
         "git_commit": git_commit,
         "hardware": platform.platform(),
         "device": options.device,
