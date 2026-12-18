@@ -15,8 +15,9 @@ from connectors.results.product_report import best_system, product_report
 from connectors.search.product_runner import run_mode, standalone
 from connectors.search.product_track import ProductModels
 from connectors.search.scale_models import GLiNER, ProfileReranker, ScaleEncoder
-from core.retrieval.codenames import codenames
+from core.retrieval.codenames import Codename, CodenameBook, codenames
 from core.retrieval.corpus import Document, table_units
+from core.retrieval.expansion import acronyms, build_expansion, product_match
 from core.retrieval.product_brief import (
     Evidence,
     PackageQuestion,
@@ -423,7 +424,8 @@ def _track_questions() -> list[dict[str, object]]:
 
 
 def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -> None:
-    # E8: S1-S7 and both controls on both wordings; failures are cells; template order.
+    # E8: S1-S9, S3 + product match, selective S7 and controls on both wordings; failures
+    # are cells; template order.
     corpus = _package(tmp_path)
     questions = tmp_path / "pkg" / "eval" / "questions.jsonl"
     questions.write_text("".join(json.dumps(q) + "\n" for q in _track_questions()))
@@ -453,8 +455,9 @@ def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -
     cells = cast("list[dict[str, object]]", payload["cells"])
     failed = cast("list[dict[str, str]]", payload["failed_cells"])
     names = {str(c["system"]) for c in cells} | {c["system"] for c in failed}
-    assert len(names) == 9
-    assert any(name.startswith("S7 hybrid, Qwen3") for name in names)
+    assert len(names) == 13
+    for prefix in ("S7 hybrid, Qwen3", "S8 ", "S9 ", "S3 + product match", "S7, notes"):
+        assert any(name.startswith(prefix) for name in names), prefix
     assert {c["wording"] for c in cells} == {"question", "question_paraphrase"}
     assert all(c["failed"].startswith("ValueError") for c in failed)
     runs = sorted((tmp_path / "out" / "runs").iterdir())
@@ -509,3 +512,35 @@ def test_best_system_considers_every_tested_system_but_not_s1_or_controls() -> N
         row("S8 S6 + S7", 0.99, "question"),
     ]
     assert best_system(rows) == "S7 hybrid, Qwen3-0.6B"
+
+
+def test_expansion_comes_from_the_files_and_the_generic_list(tmp_path: Path) -> None:
+    # E13: acronyms come from the files' own definitions; an acronym with two long forms is
+    # dropped; roles such as "Priya (PM)" fail the initials check; model shorthand is derived.
+    texts = [
+        "The phone enters engineering validation (EVT) next week.",
+        "Owner: Priya (PM).",
+        "EOS: end of sale",
+        "CAP (camera app) and the camera access policy (CAP) disagree.",
+    ]
+    found = acronyms(texts)
+    assert found == {"EVT": "engineering validation", "EOS": "end of sale"}
+    book = CodenameBook(
+        {
+            "K3": Codename("K3", "Aster 7 Pro Max", ("prd.docx",)),
+            "K2": Codename("K2", "Aster 7 Pro", ("prd.docx",)),
+            "Heron": Codename("Heron", "Aster 6", ("brief.pdf",)),
+        },
+        (),
+    )
+    expansion = build_expansion(texts, book, [("display", "screen", "panel")])
+    expanded = expansion.expand("What is the display size of the Aster 7 Pro Max at EOS?")
+    for term in ("K3", "A7 Pro Max", "screen", "panel", "end of sale"):
+        assert term in expanded, term
+    assert not re.search(r"A7 Pro(?! Max)", expanded) and " K2" not in expanded
+    matcher = product_match(book)
+    question = "What is the display size of the Aster 7 Pro Max?"
+    assert matcher.score(question, "K3 panel 6.78") == 1.0
+    assert matcher.score(question, "Aster6_Product_Brief.pdf display 6.7") == -1.0
+    assert matcher.score(question, "Aster 7 Pro: 6.3 inch") == -1.0
+    assert matcher.score(question, "parental leave policy") == 0.0

@@ -11,7 +11,7 @@ from typing import cast
 import numpy as np
 from tokenizers import Tokenizer
 
-from config.product_brief import BUDGETS, HAND_CODENAMES
+from config.product_brief import ATTRIBUTE_SYNONYMS, BUDGETS, HAND_CODENAMES
 from config.scale_sources import GLINER, QWEN_EMBED
 from config.sources import ENCODER, RERANKER, SEED, USD_PER_CPU_SECOND
 from connectors.corpus.baseline import Baseline, baseline_cards, select_documents
@@ -20,9 +20,12 @@ from connectors.corpus.releases import fetch
 from connectors.corpus.scale_inputs import scale_license
 from connectors.search.product_track import (
     FAILURES,
+    SELECTIVE_TYPES,
     Mode,
+    Names,
     ProductModels,
     SystemRun,
+    embedded,
     latency,
     run_system,
     systems,
@@ -32,6 +35,7 @@ from connectors.search.scale_reference import ReusedVectors, field_card
 from core.retrieval.benchmark import serving_cost
 from core.retrieval.codenames import Codename, CodenameBook, codenames
 from core.retrieval.corpus import Offsets, Unit, table_units, unitize
+from core.retrieval.expansion import build_expansion, product_match
 from core.retrieval.product_brief import (
     METRICS,
     WORDINGS,
@@ -238,6 +242,10 @@ def product_cpu(
     )
 
 
+def package_files(package: Package) -> set[str]:
+    return {doc.id for doc in package.documents}
+
+
 def run_mode(
     directory: Path,
     package: Package,
@@ -254,7 +262,21 @@ def run_mode(
         "unparsed": [list(item) for item in book.unparsed],
         "hand_written": HAND_CODENAMES,
     }
-    files = {doc.id for doc in package.documents}
+    texts = [block.text for blocks in package.blocks.values() for block in blocks]
+    expansion = build_expansion(texts, book, ATTRIBUTE_SYNONYMS)
+    names = Names(book, _hand(), expansion, product_match(book))
+    payload["expansion"] = {
+        "groups": [list(group) for group in expansion.groups],
+        "generic_list_note": "written from general product vocabulary, after the chat "
+        "evidence had been read",
+    }
+    own = [unit for unit in mode.units if unit.source_id in package_files(package)]
+    payload["selective_embedding"] = {
+        "file_types": list(SELECTIVE_TYPES),
+        "package_tokens_embedded": sum(unit.tokens for unit in own if embedded(unit)),
+        "package_tokens": sum(unit.tokens for unit in own),
+    }
+    files = package_files(package)
     payload["unit_lengths"] = {
         "table-aware": unit_lengths(mode.units, files),
         "256-token windows": unit_lengths(mode.windows, files),
@@ -264,7 +286,7 @@ def run_mode(
     units: dict[str, Sequence[Unit]] = {}
     failed: list[dict[str, str]] = []
     (directory / "runs").mkdir(parents=True)
-    for system in systems(mode, models, book, _hand(), directory / "index", offsets):
+    for system in systems(mode, models, names, directory / "index", offsets):
         units[system.name] = system.units
         for wording in WORDINGS:
             try:

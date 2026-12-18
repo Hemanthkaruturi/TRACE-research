@@ -70,7 +70,10 @@ def flat_features(
     dense: Sequence[float],
     units: Sequence[Unit],
     facts: DocumentFacts,
+    extra: Callable[[str, Unit], float] | None = None,
 ) -> Matrix:
+    """The RFC-0003 features, plus one extra column when `extra` is given (spec 004's
+    product match)."""
     asked = words(query)
     rows = []
     for hit, cosine in zip(hits, dense, strict=True):
@@ -84,9 +87,11 @@ def flat_features(
                 len(asked & facts.field_words.get(source, frozenset())),
                 facts.source_code[source],
                 facts.age_days.get(source, float("nan")),
+                *(() if extra is None else (extra(query, unit),)),
             )
         )
-    return np.asarray(rows, dtype=np.float32).reshape(-1, len(FEATURES))
+    width = len(FEATURES) + (extra is not None)
+    return np.asarray(rows, dtype=np.float32).reshape(-1, width)
 
 
 class FlatRanker:
@@ -100,8 +105,10 @@ class FlatRanker:
         units: Sequence[Unit],
         facts: DocumentFacts,
         seed: int,
+        extra: Callable[[str, Unit], float] | None = None,
     ) -> None:
         self.lexical, self.dense, self.units, self.facts = lexical, dense, units, facts
+        self.extra = extra
         queries, labels, sizes = [], [], []
         for question in cohort.exposed:
             if not question.gold:
@@ -131,7 +138,12 @@ class FlatRanker:
 
     def _features(self, query: str, hits: Sequence[Hit]) -> Matrix:
         return flat_features(
-            query, hits, self.dense(query, [hit.index for hit in hits]), self.units, self.facts
+            query,
+            hits,
+            self.dense(query, [hit.index for hit in hits]),
+            self.units,
+            self.facts,
+            self.extra,
         )
 
     def rank(self, query: str) -> list[Hit]:

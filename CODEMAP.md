@@ -7,7 +7,7 @@ Read this before searching the code: it says where each kind of code lives.
 
 **Layout:** standard (cli profile, root .)
 New code goes in its role folder; `groundwork.py layout` shows the rules.
-**Languages:** Python (66 files)
+**Languages:** Python (67 files)
 
 ## Folders
 
@@ -21,7 +21,7 @@ New code goes in its role folder; `groundwork.py layout` shows the rules.
 | `connectors/results` | connectors | 4 | Report formatting and local artifact writing |
 | `connectors/search` | connectors | 16 | Tantivy, ONNX CPU inference, hierarchy, promotion, stage comparisons, and the reference CPU runner |
 | `core` | core | 1 | Benchmark algorithms and records |
-| `core/retrieval` | core | 13 | Sampling, evidence spans, scoring, packing, access checks, routing cards, and teacher output validation |
+| `core/retrieval` | core | 14 | Sampling, evidence spans, scoring, packing, access checks, routing cards, and teacher output validation |
 | `entrypoints` | entrypoints | 1 | User-facing command entry points |
 | `entrypoints/cli` | entrypoints | 2 | CLI argument handling and execution errors |
 

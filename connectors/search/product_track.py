@@ -15,10 +15,11 @@ from connectors.search.fixes_reference import TierSuite
 from connectors.search.flat_ranker import FlatRanker, dense_scores
 from connectors.search.passage_rerank import BEST_PASSAGE, rerank_best_passages
 from connectors.search.scale_models import GLiNER, ProfileReranker, ScaleEncoder
-from connectors.search.scale_reference import ReusedVectors
+from connectors.search.scale_reference import ReusedVectors, top_hits
 from core.retrieval.benchmark import IndexBuild
 from core.retrieval.codenames import CodenameBook
 from core.retrieval.corpus import Document, Offsets, Question, Unit
+from core.retrieval.expansion import Expansion, ProductMatch
 from core.retrieval.product_brief import (
     PackageQuestion,
     Returned,
@@ -57,6 +58,28 @@ class Mode:
     cards: dict[str, RoutingCard]
     tokens: int
     reused: dict[str, ReusedVectors] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class Names:
+    """What ingestion learned about product names: the codename book, the hand-written
+    control, S9's expansion and the product-match feature."""
+
+    book: CodenameBook
+    hand: CodenameBook
+    expansion: Expansion
+    matcher: ProductMatch
+
+
+# File types the selective S7 embeds: notes, decks, chat, email and plain text.
+SELECTIVE_TYPES = (".md", ".pptx", ".json", ".eml", ".txt")
+_PACKAGE_TYPES = (".docx", ".xlsx", ".csv", ".pdf", *SELECTIVE_TYPES)
+
+
+def embedded(unit: Unit) -> bool:
+    """Whether the selective S7 gives a unit a dense vector. Haystack units are not package
+    files and keep theirs, so the comparison is about the package's own files."""
+    return unit.source_id.endswith(SELECTIVE_TYPES) or not unit.source_id.endswith(_PACKAGE_TYPES)
 
 
 @dataclass(frozen=True)
@@ -113,8 +136,7 @@ def training_questions(questions: Sequence[PackageQuestion]) -> list[Question]:
 def systems(
     mode: Mode,
     models: ProductModels,
-    book: CodenameBook,
-    hand: CodenameBook,
+    names: Names,
     folder: Path,
     offsets: Offsets,
 ) -> Iterator[System]:
@@ -145,16 +167,57 @@ def systems(
         return variant.rank, variant.build
 
     yield System("S5 routing cards, fields only + LambdaMART", cards, units)
-    expand = book.expand
+    expand = names.book.expand
     yield System(
         "S6 BM25 + codename expansion",
         fixed(lambda query: lexical(expand(query)), suite.lexical_build),
         units,
     )
-    _, qwen_build, qwen = suite.dense("qwen3-0.6b", models.qwen)
+    qwen_matrix, qwen_build, qwen = suite.dense("qwen3-0.6b", models.qwen)
     yield System(
         "S7 hybrid, Qwen3-0.6B (384 dimensions)",
         fixed(suite.hybrid(qwen), qwen_build + suite.lexical_build),
+        units,
+    )
+    with_qwen = qwen_build + suite.lexical_build
+    yield System(
+        "S8 S6 + S7 (codename-expanded hybrid)",
+        fixed(lambda query: suite.hybrid(qwen)(expand(query)), with_qwen),
+        units,
+    )
+    yield System(
+        "S9 S6 + acronym and attribute expansion",
+        fixed(lambda query: lexical(names.expansion.expand(query)), suite.lexical_build),
+        units,
+    )
+
+    def matched(training: list[Question]) -> tuple[Ranker, IndexBuild]:
+        cohort = Cohort(training, [])
+        score = names.matcher.score
+        ranker = FlatRanker(
+            cohort,
+            lexical,
+            scores,
+            units,
+            suite.facts,
+            SEED,
+            lambda query, unit: score(query, f"{unit.source_id}\n{unit.index_text}"),
+        )
+        return ranker.rank, both
+
+    yield System("S3 + product match", matched, units)
+
+    # As if only these units had been embedded: search their vectors alone.
+    kept = np.flatnonzero([embedded(unit) for unit in units])
+    subset = np.asarray(qwen_matrix)[kept]
+
+    def selective(query: str) -> list[Hit]:
+        found = top_hits(subset, models.qwen.embed([query], query=True)[0])
+        return [Hit(int(kept[hit.index]), hit.score) for hit in found]
+
+    yield System(
+        "S7, notes, decks and chat only",
+        fixed(suite.hybrid(selective), with_qwen),
         units,
     )
     windows = TierSuite(*args, folder / "windows", {}, mode.windows)
@@ -165,7 +228,7 @@ def systems(
     )
     yield System(
         "control: S6, hand-written dictionary (upper bound)",
-        fixed(lambda query: lexical(hand.expand(query)), suite.lexical_build),
+        fixed(lambda query: lexical(names.hand.expand(query)), suite.lexical_build),
         units,
     )
 

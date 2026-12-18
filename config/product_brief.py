@@ -9,3 +9,21 @@ HAND_CODENAMES = {
     "K3": "Aster 7 Pro Max",
     "Heron": "Aster 6",
 }
+# Generic product-attribute and lifecycle vocabulary for S9 (spec 004 FR-3). Each group lists
+# words used for the same thing. Written from general product-management vocabulary, not
+# from this package; it was written after the Slack evidence had been read, so the report
+# says so. Corpus-specific terms belong only in an upper-bound control.
+ATTRIBUTE_SYNONYMS = (
+    ("display", "screen", "panel"),
+    ("memory", "ram"),
+    ("storage", "capacity"),
+    ("charger", "adapter", "power adapter", "charging"),
+    ("battery life", "playback", "runtime"),
+    ("price", "msrp", "cost"),
+    ("weight", "mass"),
+    ("water resistance", "ip rating", "ingress protection"),
+    ("general availability", "ga", "launch date", "on sale date"),
+    ("end of sale", "eos"),
+    ("end of life", "eol"),
+    ("release", "launch", "ship"),
+)
