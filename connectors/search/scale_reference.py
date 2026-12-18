@@ -1,7 +1,7 @@
 import logging
 from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from time import perf_counter, process_time
 
@@ -21,7 +21,7 @@ from connectors.search.scale_models import (
 )
 from core.retrieval.annotations import parse_dates
 from core.retrieval.benchmark import IndexBuild, Ranker
-from core.retrieval.corpus import Document, Offsets, unitize
+from core.retrieval.corpus import Document, Offsets, Unit, unitize
 from core.retrieval.routing import RoutingCard, card_aliases, evidence_by_source, promote_cards
 from core.retrieval.scale import (
     Cohort,
@@ -60,6 +60,43 @@ def build_matrix(
         matrix[left : left + 128] = encoder.embed(texts[left : left + 128])
     matrix.flush()
     return matrix, IndexBuild(perf_counter() - start, process_time() - cpu, path.stat().st_size)
+
+
+type UnitKey = tuple[str, str, int, int]
+
+
+@dataclass
+class ReusedVectors:
+    """Passage vectors from a smaller nested tier, and the build cost they carry."""
+
+    vectors: dict[UnitKey, Vectors] = field(default_factory=dict)
+    build: IndexBuild = field(default_factory=lambda: IndexBuild(0, 0, 0))
+
+
+def build_reusing(
+    units: Sequence[Unit], encoder: ScaleEncoder, path: Path, reused: ReusedVectors
+) -> tuple[Vectors, IndexBuild]:
+    """Embed only passages not seen in a smaller tier. The build cost includes the cost of
+    the reused passages, so it stands for building this tier's index from scratch."""
+    start, cpu = perf_counter(), process_time()
+    keys = [(unit.source_id, unit.version, unit.start, unit.end) for unit in units]
+    matrix = open_memmap(path, mode="w+", dtype=np.float32, shape=(len(units), encoder.width))
+    missing = []
+    for row, key in enumerate(keys):
+        if key in reused.vectors:
+            matrix[row] = reused.vectors[key]
+        else:
+            missing.append(row)
+    for left in range(0, len(missing), 128):
+        rows = missing[left : left + 128]
+        matrix[rows] = encoder.embed([units[row].index_text for row in rows])
+    matrix.flush()
+    total = IndexBuild(
+        reused.build.elapsed + perf_counter() - start, reused.build.cpu + process_time() - cpu, 0
+    )
+    reused.vectors = {key: np.array(matrix[row]) for row, key in enumerate(keys)}
+    reused.build = total
+    return matrix, IndexBuild(total.elapsed, total.cpu, path.stat().st_size)
 
 
 @dataclass(frozen=True)

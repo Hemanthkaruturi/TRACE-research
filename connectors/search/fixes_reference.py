@@ -18,7 +18,7 @@ from connectors.search.flat_ranker import DocumentFacts, FlatRanker
 from connectors.search.hierarchy import Hierarchy, Promotion
 from connectors.search.lexical import Lexical
 from connectors.search.scale_models import ProfileReranker, ProfileSettings, ScaleEncoder, Vectors
-from connectors.search.scale_reference import build_matrix, top_hits
+from connectors.search.scale_reference import ReusedVectors, build_matrix, build_reusing, top_hits
 from core.retrieval.benchmark import IndexBuild, Ranker
 from core.retrieval.corpus import Document, Question, Unit, unitize
 from core.retrieval.overlap import overlap_thirds
@@ -59,9 +59,10 @@ class TierSuite:
         cards: Mapping[str, RoutingCard],
         offsets: Callable[[str], list[tuple[int, int]]],
         folder: Path,
+        reused: dict[str, ReusedVectors],
     ) -> None:
         folder.mkdir(parents=True, exist_ok=False)
-        self.tier, self.tokens, self.folder = tier, tokens, folder
+        self.tier, self.tokens, self.folder, self.reused = tier, tokens, folder, reused
         self.sources = {doc.id: doc for doc in docs}
         self.units = unitize(docs, offsets)
         self.grouped = evidence_by_source(self.units)
@@ -77,8 +78,8 @@ class TierSuite:
 
     def dense(self, label: str, encoder: ScaleEncoder) -> tuple[Vectors, IndexBuild, Ranker]:
         LOG.info("%s: building %s dense index", self.tier, label)
-        texts = [unit.index_text for unit in self.units]
-        matrix, build = build_matrix(texts, encoder, self.folder / f"{label}.npy")
+        reused = self.reused.setdefault(label, ReusedVectors())
+        matrix, build = build_reusing(self.units, encoder, self.folder / f"{label}.npy", reused)
 
         def rank(query: str) -> list[Hit]:
             return top_hits(matrix, encoder.embed([query], query=True)[0])
@@ -369,6 +370,8 @@ def fixes_cpu(
     )
     rows = cast("list[dict[str, object]]", payload.setdefault("comparisons", []))
     rules = cast("dict[str, object]", payload.setdefault("reranker_rule", {}))
+    # 20M contains every 10M document, so its passages reuse the 10M vectors.
+    reused: dict[str, ReusedVectors] = {}
     for label in TIERS:
         tier_docs = [docs[key] for key in baseline.tiers[label]]
         LOG.info("Fixes tier %s begins (%s documents)", label, len(tier_docs))
@@ -379,6 +382,7 @@ def fixes_cpu(
             cards,
             lambda text: raw.encode(text, add_special_tokens=False).offsets,
             directory / label,
+            reused,
         )
         for row in TierRun(suite, sets).rows(models, rules):
             rows.append(row)

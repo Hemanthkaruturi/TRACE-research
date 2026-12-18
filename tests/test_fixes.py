@@ -14,6 +14,7 @@ from connectors.llm.paraphrase_run import ParaphraseItem, paraphrase
 from connectors.search.fixes_reference import FixesModels, TierRun, TierSuite, Variant
 from connectors.search.flat_ranker import FEATURES, DocumentFacts, FlatRanker, flat_features
 from connectors.search.scale_models import ProfileReranker, ProfileSettings, ScaleEncoder
+from connectors.search.scale_reference import ReusedVectors, build_reusing
 from core.retrieval.benchmark import IndexBuild
 from core.retrieval.corpus import Document, Question, Unit
 from core.retrieval.overlap import (
@@ -300,6 +301,7 @@ def _run(tmp_path: Path) -> tuple[TierRun, FixesModels]:
         _cards(docs),
         lambda text: [(m.start(), m.end()) for m in re.finditer(r"\S+", text)],
         tmp_path / "10M",
+        {},
     )
     exposed = [
         Question(f"e{n}", f"{_TOPICS[n % 6]} update", "basic", frozenset({f"d{n}"}))
@@ -365,3 +367,23 @@ def test_every_variant_cites_and_respects_access_on_both_sets(tmp_path: Path) ->
     assert "overlap/low" in rows[0]["slices"]  # type: ignore[operator]
     assert rules["10M"]["kept"] in {True, False}  # type: ignore[index]
     assert rules["10M flat training examples"] > 0  # type: ignore[operator]
+
+
+def test_nested_tier_reuses_passage_vectors(tmp_path: Path) -> None:
+    # The 20M index embeds only passages absent from 10M and carries the 10M build cost.
+    seen: list[str] = []
+
+    class Counting(_Encoder):
+        def embed(self, items: Sequence[str], query: bool = False) -> np.ndarray:
+            seen.extend(items)
+            return super().embed(items, query)
+
+    encoder = cast("ScaleEncoder", Counting())
+    small, large = _units(["a", "b"]), _units(["a", "b", "c"])
+    reused = ReusedVectors()
+    first, first_build = build_reusing(small, encoder, tmp_path / "s.npy", reused)
+    second, second_build = build_reusing(large, encoder, tmp_path / "l.npy", reused)
+    assert seen == [unit.index_text for unit in small] + [large[2].index_text]
+    assert np.array_equal(second[:2], first)
+    assert np.array_equal(second[2], _Encoder().embed([large[2].index_text])[0])
+    assert second_build.cpu >= first_build.cpu
