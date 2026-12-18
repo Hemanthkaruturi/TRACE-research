@@ -130,8 +130,10 @@ def test_paraphrase_records_rewrite_verdict_and_cost() -> None:
         _ITEMS, "secret-key", rows.append, 7, _chat(_replies("SAME: same need"), 0.01, seen)
     )
     rewrite_prompt = seen[0]["messages"][1]["content"]  # type: ignore[index]
-    assert "Keep verbatim: Alan, GIF, QBR\nAvoid: review" in rewrite_prompt
+    assert "Keep verbatim: Alan, GIF, QBR\nAvoid: make, review" in rewrite_prompt
     assert rewrite_prompt.count("\n") == 2
+    assert seen[0]["reasoning"] == {"enabled": False}
+    assert seen[1]["reasoning"] == {"enabled": True}
     assert [row["verdict"] for row in rows] == ["same"] * 3
     assert rows[0]["overlap_before"] == pytest.approx(0.8)
     assert rows[0]["overlap_after"] == 0.0
@@ -459,11 +461,12 @@ def test_too_close_rewrites_are_rejected_without_a_check() -> None:
     seen: list[dict[str, object]] = []
     rows: list[dict[str, object]] = []
     paraphrase([item], "k", rows.append, 7, _chat(lambda _m, _t: rewrite, 0.01, seen))
-    assert rows[0]["verdict"] == "too_close"
-    assert len(seen) == 1
+    assert (rows[0]["verdict"], rows[0]["attempts"]) == ("too_close", 3)
+    assert len(seen) == 3
+    assert "Rejected rewrite: " in seen[1]["messages"][1]["content"]  # type: ignore[index]
     prompt = seen[0]["messages"][1]["content"]  # type: ignore[index]
-    assert "Keep verbatim: Dedicated, PLG-led, Private, Redwood" in prompt
-    assert prompt.endswith("Avoid: adoption, enterprise")
+    assert "Keep verbatim: Dedicated, PLG-led, Private, Redwood, sales-assisted" in prompt
+    assert prompt.endswith("Avoid: adoption, enterprise, expansion, triggers")
 
 
 def test_dense_probes_report_size_prefix_and_cap(tmp_path: Path) -> None:

@@ -19,7 +19,14 @@ created: 2026-12-18
   - Protected terms are the original's tokens that contain a digit, a hyphen or an underscore, or that are capitalised other than as the first word, ignoring single letters. Examples: "Responses", "v3", "mini-bundle", "2025-02-10".
   - The rewriter is told to keep them verbatim, and they are excluded from the avoid list and from the reuse measure.
   - Reuse is the share of the rewrite's content words, protected terms aside, that occur in the original. At 0.25 or more the rewrite is rejected as `too_close` before the checker is called. On Hemanth's 40 decisions, his three too-close rejects score 0.42, 0.33 and 0.29, and his accepts score at most 0.21.
-  - The checker prompt names the three rejection rules and asks for DIFFERENT when any applies.
+  - The rewriter avoids every content word of the original except protected terms, a superset of the shared words.
+  - A rejected rewrite gets up to two more attempts, each shown the rejected rewrite and its reason.
+  - The checker prompt names the rejection rules, with Hemanth's examples, and asks for DIFFERENT when any applies.
+  - The checker (DeepSeek-V4-Flash) runs with reasoning enabled. On Hemanth's 40 decisions:
+    - Without reasoning, it caught 0 of his 14 meaning-change rejects.
+    - With reasoning, it caught all 14. Together with the reuse rule, that is all 17 of 17.
+    - It also rejected 11 of his 23 accepts, which costs yield but not quality.
+  - A mechanical check that every protected term survives was tried and dropped: it would have rejected 17 of Hemanth's 23 accepts, because valid paraphrases rephrase terms such as "p95" or "before".
   - The run writes to a new directory. The first run stays as the superseded record, with Hemanth's decisions in `review-decisions.jsonl`.
 - **Reference stage (FR-2, FR-4, FR-6):**
   - The stage loads tier membership from the baseline run's `tiers.json`, so documents and units are rebuilt from the same IDs, and loads cohorts from the baseline's `splits.json`.

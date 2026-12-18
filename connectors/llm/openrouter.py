@@ -33,9 +33,11 @@ class OpenRouterChat:
         key: str,
         cap: SpendCap,
         transport: httpx.BaseTransport | None = None,
+        reasoning: bool = False,
     ) -> None:
         self.teacher = teacher
         self.cap = cap
+        self.reasoning = reasoning
         self.client = httpx.Client(
             base_url=OPENROUTER_URL,
             headers={"Authorization": f"Bearer {key}"},
@@ -68,7 +70,7 @@ class OpenRouterChat:
                 "temperature": 0,
                 "seed": 13,
                 "max_tokens": limit,
-                "reasoning": {"enabled": False},
+                "reasoning": {"enabled": self.reasoning},
                 "provider": {
                     "order": [TEACHER_PROVIDER],
                     "allow_fallbacks": False,

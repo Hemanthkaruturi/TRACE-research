@@ -1,13 +1,16 @@
+import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 import httpx
 
 from config.paraphrase import (
+    CHECK_REASONING,
     CHECK_TOKENS,
     CHECKER,
     PARAPHRASE_BUDGET_USD,
     REVIEW_SAMPLE,
+    REWRITE_ATTEMPTS,
     REWRITE_TOKENS,
     REWRITER,
 )
@@ -30,12 +33,18 @@ _REWRITE = (
     "question. Return only the rewritten question."
 )
 _CHECK = (
-    "Compare an original question with a rewrite. Reply DIFFERENT if the rewrite swaps a "
-    "domain term for a different concept, changes a product, feature, API or project name, "
-    "adds or drops a constraint such as a date, scope or 'default', or if the given answer "
-    "would no longer answer it fully. Otherwise reply SAME. Start with SAME or DIFFERENT, "
-    "then a colon and one short reason."
+    "You check a rewrite of a search question. Reply DIFFERENT if any of these is true: a "
+    "domain term was replaced by a different concept (an office bridge is not a gateway, a "
+    "contractor is not a vendor, timeouts are not delays, non-streaming requests are not batch "
+    "operations); a product, feature, API or project name was changed, shortened or dropped; "
+    "a constraint was added, dropped or changed, such as a date ('last March' is not 'late "
+    "March'), a scope, or the word 'default'; the subject became vaguer or could now mean "
+    "something else; or the given answer would no longer answer the rewrite fully. Otherwise "
+    "reply SAME. Start with SAME or DIFFERENT, then a colon and one short reason."
 )
+
+
+_VERDICT = re.compile(r"\W*(SAME|DIFFERENT)\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -47,11 +56,39 @@ class ParaphraseItem:
 
 
 def verdict(reply: str) -> tuple[str, str]:
-    head, _, reason = reply.partition(":")
-    word = head.strip().upper()
-    if word in {"SAME", "DIFFERENT"}:
-        return word.lower(), reason.strip()
-    return "unparsed", reply.strip()
+    match = _VERDICT.match(reply)
+    if match is None:
+        return "unparsed", reply.strip()
+    return match.group(1).lower(), reply[match.end() :].strip(" :.-\n")
+
+
+def _attempt(
+    item: ParaphraseItem,
+    rewriter: OpenRouterChat,
+    checker: OpenRouterChat,
+    previous: object,
+    rejection: object,
+) -> tuple[str, str, str]:
+    """One rewrite and its check. A rejected earlier rewrite is shown with its reason."""
+    keep = protected_terms(item.text)
+    avoid = sorted(content_words(item.text) - {term.lower() for term in keep})
+    request = (
+        f"Question: {item.text}\nKeep verbatim: {', '.join(sorted(keep))}\n"
+        f"Avoid: {', '.join(avoid)}"
+    )
+    if previous:
+        request += (
+            f"\nA previous rewrite was rejected.\nRejected rewrite: {previous}\nReason: {rejection}"
+        )
+    rewrite = rewriter.complete(_REWRITE, request, REWRITE_TOKENS)
+    repeated = reuse(item.text, rewrite)
+    if repeated >= REUSE_LIMIT:
+        return rewrite, "too_close", f"reuses {repeated:.2f} of the original wording"
+    reply = checker.complete(
+        _CHECK, f"Original: {item.text}\nRewrite: {rewrite}\nAnswer: {item.answer}", CHECK_TOKENS
+    )
+    outcome, reason = verdict(reply)
+    return rewrite, outcome, reason
 
 
 def paraphrase(
@@ -67,7 +104,7 @@ def paraphrase(
     """
     cap = SpendCap(PARAPHRASE_BUDGET_USD)
     rewriter = OpenRouterChat(REWRITER, key, cap, transport)
-    checker = OpenRouterChat(CHECKER, key, cap, transport)
+    checker = OpenRouterChat(CHECKER, key, cap, transport, reasoning=CHECK_REASONING)
     counts = {"same": 0, "different": 0, "too_close": 0, "unparsed": 0, "failed": 0}
     passed: list[str] = []
     unresolved: list[str] = []
@@ -81,27 +118,19 @@ def paraphrase(
                 "shared_words": sorted(item.shared),
                 "overlap_before": shared_fraction(item.text, item.shared),
             }
-            keep = protected_terms(item.text)
-            avoid = sorted(item.shared - {term.lower() for term in keep})
             try:
-                rewrite = rewriter.complete(
-                    _REWRITE,
-                    f"Question: {item.text}\nKeep verbatim: {', '.join(sorted(keep))}\n"
-                    f"Avoid: {', '.join(avoid)}",
-                    REWRITE_TOKENS,
-                )
-                repeated = reuse(item.text, rewrite)
-                row.update(rewrite=rewrite, reuse=repeated)
-                if repeated >= REUSE_LIMIT:
-                    outcome, reason = "too_close", f"reuses {repeated:.2f} of the original wording"
-                else:
-                    outcome, reason = verdict(
-                        checker.complete(
-                            _CHECK,
-                            f"Original: {item.text}\nRewrite: {rewrite}\nAnswer: {item.answer}",
-                            CHECK_TOKENS,
-                        )
+                for attempt in range(1, REWRITE_ATTEMPTS + 1):
+                    rewrite, outcome, reason = _attempt(
+                        item, rewriter, checker, row.get("rewrite"), row.get("reason")
                     )
+                    row.update(
+                        rewrite=rewrite,
+                        reuse=reuse(item.text, rewrite),
+                        attempts=attempt,
+                        reason=reason,
+                    )
+                    if outcome == "same":
+                        break
             except SpendCapError as error:
                 stopped = str(error)
                 unresolved = [entry.id for entry in items[position:]]
@@ -111,7 +140,6 @@ def paraphrase(
             else:
                 row.update(
                     verdict=outcome,
-                    reason=reason,
                     overlap_after=shared_fraction(rewrite, item.shared),
                     keeps_every_shared_word=bool(item.shared)
                     and item.shared <= content_words(rewrite),
