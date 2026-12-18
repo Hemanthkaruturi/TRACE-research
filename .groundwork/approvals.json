@@ -40,14 +40,14 @@
     "changes": 1
   },
   "DECISIONS/RFC-0003-retrieval-fixes-and-paraphrase.md": {
-    "hash": "0b9b5a9f6cee6f8d60b0c9262c0fee3297cf169df9124889dd7662afb2a57de2",
+    "hash": "ce0c1de4fb066cb50886245cd7f757fa648df8a58242b27f5d8a221260fd1f0c",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-18T03:40:26+0000"
+        "at": "2026-12-18T04:30:38+0000"
       }
     ],
-    "changes": 3
+    "changes": 4
   },
   "specs/003-retrieval-fixes-and-paraphrase/spec.md": {
     "hash": "25ddc9bc68cffc3dbc9b4e0faaa5bad167808bfd1350708077cae5ba7de5482d",

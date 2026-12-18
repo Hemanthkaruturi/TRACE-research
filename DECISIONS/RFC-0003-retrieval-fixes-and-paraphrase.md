@@ -43,7 +43,7 @@ Evidence from the 10M reference run (commit `b8b6da9`, 375 labelled holdout ques
   - Gists change recall@8K by −0.6 [−1.4, +0.1].
   - Entity resolution changes it by −0.2 [−0.9, +0.4].
   - Together they account for most of the 2.3 h build.
-- **Dense retrieval indexes complete passages.** It already embeds 256-token passages in full (a 272-token cap including the title). A document is ranked by its best passage. So it is not truncated, and its 11–13 point recall deficit reflects the 17M and 30M parameter encoders.
+- **Dense retrieval indexes complete passages.** It already embeds 256-token passages in full (a 272-token cap including the title). A document is ranked by its best passage. Documents are not cut at 512 tokens. But the encoder's 272-token cap, which must hold the title as well, cuts the end off 33% of 10M passages (3,084 of 9,478 on 1,500 documents, measured 2026-12-18). Small encoders and cut passages may both contribute to the 11–13 point recall deficit, and the passage probe separates them.
 - **The reranker sees only part of a passage.** It reads 128 tokens covering query and passage, so it sees under half of each 256-token passage. Its recall rose 0.9 points while nDCG@10 fell 5.9 [−9.1, −2.7], at a 704 ms p95.
 - **Word overlap separates the methods.** The questions were split into thirds by the share of their content words found in the gold document:
   - On the lowest third (n=124), BM25 falls to 87.1% recall and 66.1 nDCG@10, against 97.9% and 94.2 on the highest.
@@ -155,4 +155,4 @@ _None._
 - 2026-12-18: Dense passage probe and stricter paraphrase rules
 - 2026-12-18: Add a dense passage-size and prefix probe on the 10M tier, since the dense fix itself changes no passage
 - 2026-12-18: Tighten the paraphrase check after Hemanth rejected 17 of 40 sampled rewrites; regenerate and re-review
-- 2026-12-18: The reuse threshold is calibrated on the review decisions rather than fixed at 35%
+- 2026-12-18: The reuse threshold is calibrated on the review decisions rather than fixed at 35%; record that the RFC-0002 dense cap cuts 33% of 10M passages
