@@ -16,7 +16,7 @@ from connectors.llm.teacher_run import run_hosted_panel, run_panel
 from connectors.search.scale_models import Entity, GLiNER
 from connectors.search.scale_reference import ReferenceModels, ReferenceSearch
 from core.retrieval.annotations import alias_matches, orgforge_questions, parse_dates
-from core.retrieval.corpus import Document, Question, make_tiers, unitize
+from core.retrieval.corpus import Document, Question, Unit, make_tiers, unitize
 from core.retrieval.routing import RoutingCard, card_aliases, evidence_by_source, promote_cards
 from core.retrieval.scale import (
     cohort_summary,
@@ -29,6 +29,7 @@ from core.retrieval.scale import (
 )
 from core.retrieval.scoring import Hit
 from core.retrieval.teacher import allowed_teacher_ids
+from core.retrieval.teacher_pool import bm25_pools
 from tests.test_scoring import offsets
 
 
@@ -345,3 +346,23 @@ def test_gliner_skips_words_that_tokenize_to_nothing() -> None:
     found = model.extract(text)
     assert [(entity.label, entity.text) for entity in found] == [("person", "Ada")]
     assert text[found[0].start : found[0].end] == "Ada"
+
+
+def test_bm25_pools_keep_bm25_order_and_count_missing_gold_as_a_miss() -> None:
+    # E12: best unit per document in BM25 order; gold ranked 30th is outside the pool;
+    # unlabelled questions are left out.
+    units = [Unit(n, f"d{n // 2}", 0, 5, "v1", f"unit {n}", f"unit {n}", 3) for n in range(80)]
+    hits = [Hit(n, 100.0 - n) for n in range(80)]
+    questions = [
+        Question("in", "q", "basic", frozenset({"d1"})),
+        Question("missed", "q", "basic", frozenset({"d1", "d29"})),
+        Question("none", "q", "basic", frozenset()),
+    ]
+    pools = list(bm25_pools(questions, lambda _query: hits, units))
+    assert [pool["question_id"] for pool in pools] == ["in", "missed"]
+    candidates = cast("list[dict[str, object]]", pools[0]["candidates"])
+    assert [c["source_id"] for c in candidates] == [f"d{n}" for n in range(24)]
+    assert candidates[1]["evidence"] == "unit 2"
+    scores = cast("dict[str, dict[str, float]]", pools[1]["cpu_variant_scores"])["BM25"]
+    assert scores["recall20"] == pytest.approx(0.5)
+    assert scores["ndcg10"] < 1.0

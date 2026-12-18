@@ -24,7 +24,6 @@ from connectors.corpus.annotation_runner import CACHE, annotate, register
 from connectors.corpus.baseline import (
     gold_answers,
     read_baseline,
-    read_paraphrases,
     select_documents,
 )
 from connectors.corpus.releases import (
@@ -44,7 +43,6 @@ from connectors.results.scale_report import (
     write_json,
     write_jsonl,
 )
-from connectors.search.fixes_reference import fixes_cpu
 from connectors.search.lexical import Lexical
 from connectors.search.reference_runner import reference_cpu
 from connectors.search.scale_diagnostics import encoder_screen, profile_bench
@@ -60,6 +58,7 @@ from core.retrieval.scale import (
     without_sources,
 )
 from entrypoints.cli.pilot import ScaleOptions
+from scale_followups import run_fixes, run_teacher_pools
 
 LOG = logging.getLogger(__name__)
 
@@ -264,31 +263,6 @@ def _paraphrase(run: ScaleRun, options: ScaleOptions) -> None:
     )
 
 
-def _fixes(run: ScaleRun, options: ScaleOptions) -> None:
-    if options.baseline is None or options.paraphrases is None:
-        raise ValueError("The fixes phase needs --baseline and --paraphrases")
-    baseline = read_baseline(options.baseline)
-    cohort = partition(questions(fetch(ONYX, ONYX.assets[0], CACHE)), baseline.exposed)
-    cohort = Cohort(
-        without_sources(cohort.exposed, baseline.ambiguous),
-        without_sources(cohort.holdout, baseline.ambiguous),
-    )
-    paraphrased, counts = read_paraphrases(options.paraphrases, cohort.holdout)
-    run.payload["baseline_run"] = {"directory": str(baseline.directory), "commit": baseline.commit}
-    run.payload["paraphrased_questions"] = counts | {"source": str(options.paraphrases)}
-    with threadpool_limits(limits=16):
-        fixes_cpu(
-            options.output,
-            CACHE,
-            fetch(ONYX, ONYX.assets[1], CACHE),
-            baseline,
-            cohort,
-            paraphrased,
-            run.payload,
-            run.publish,
-        )
-
-
 def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
     if not git_commit:
         raise ValueError("A local Git commit is required for scored benchmark runs")
@@ -323,9 +297,14 @@ def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
             )
             run.publish("paraphrases written")
             return 0
+        if options.phase == "teacher-pools":
+            run_teacher_pools(run, options)
+            run.stage("Offline teacher", "pending", "Wrote BM25 candidate pools for the teacher.")
+            run.publish("teacher pools written")
+            return 0
         if options.phase == "fixes":
             run.payload["licenses"] = [license_record(ONYX, CACHE)]
-            _fixes(run, options)
+            run_fixes(run, options)
             status, detail = fixes_outcome(
                 cast("list[dict[str, object]]", run.payload["comparisons"])
             )

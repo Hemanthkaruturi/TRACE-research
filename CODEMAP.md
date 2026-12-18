@@ -7,21 +7,21 @@ Read this before searching the code: it says where each kind of code lives.
 
 **Layout:** standard (cli profile, root .)
 New code goes in its role folder; `groundwork.py layout` shows the rules.
-**Languages:** Python (63 files)
+**Languages:** Python (66 files)
 
 ## Folders
 
 | Folder | Role | Code files | Holds |
 | --- | --- | --- | --- |
-| `.` | no role, wiring | 3 | Pilot assembly, corpus selection, and run sequencing |
+| `.` | no role, wiring | 4 | Pilot assembly, corpus selection, and run sequencing |
 | `config` | config | 6 | Pinned release identifiers and pilot settings |
 | `connectors` | connectors | 1 | Adapters for data sources and local files |
 | `connectors/corpus` | connectors | 7 | Public release downloads, license checks, and corpus readers |
 | `connectors/llm` | connectors | 5 | Loopback llama-server client and the offline teacher panel runner |
 | `connectors/results` | connectors | 4 | Report formatting and local artifact writing |
-| `connectors/search` | connectors | 15 | Tantivy, ONNX CPU inference, hierarchy, promotion, stage comparisons, and the reference CPU runner |
+| `connectors/search` | connectors | 16 | Tantivy, ONNX CPU inference, hierarchy, promotion, stage comparisons, and the reference CPU runner |
 | `core` | core | 1 | Benchmark algorithms and records |
-| `core/retrieval` | core | 12 | Sampling, evidence spans, scoring, packing, access checks, routing cards, and teacher output validation |
+| `core/retrieval` | core | 13 | Sampling, evidence spans, scoring, packing, access checks, routing cards, and teacher output validation |
 | `entrypoints` | entrypoints | 1 | User-facing command entry points |
 | `entrypoints/cli` | entrypoints | 2 | CLI argument handling and execution errors |
 

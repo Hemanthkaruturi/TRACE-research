@@ -48,6 +48,7 @@ def main(
             "laptop",
             "reference",
             "teacher",
+            "teacher-pools",
             "paraphrase",
             "fixes",
             "review",
