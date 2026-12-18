@@ -89,10 +89,17 @@ class ProductPackage:
 ASTER7_V2 = ProductPackage(
     "Aster 7 v2", "aster7_v2", "115b4b6eb6d9595af0b09efd8161a670a14e8975a7268866835ddd471e69786a"
 )
+# v2.1 has v2's corpus byte for byte; only the question wordings changed (paraphrases keep
+# product and model names), so the corpus hash is the same and the question hash differs.
+ASTER7_V2_1 = ProductPackage(
+    "Aster 7 v2.1",
+    "aster7_v2.1",
+    "115b4b6eb6d9595af0b09efd8161a670a14e8975a7268866835ddd471e69786a",
+)
 ASTER7_V1 = ProductPackage(
     "Aster 7 v1",
     "aster7",
     "8434ae51d97758d4166b1f9dc0aa3ddb0b7b26a2d4435a17a11eda59cbee7fc1",
     pdf_pages=False,
 )
-PACKAGES = {"aster7_v2": ASTER7_V2, "aster7": ASTER7_V1}
+PACKAGES = {"aster7_v2.1": ASTER7_V2_1, "aster7_v2": ASTER7_V2, "aster7": ASTER7_V1}

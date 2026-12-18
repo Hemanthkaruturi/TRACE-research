@@ -22,7 +22,7 @@ approved_by: [karuturihemanth@gmail.com]
 This repo's share of RFC-0004 §2. Measure whether retrieval returns every source that states a product fact, including stale and conflicting sources, while keeping wrong-product and trap files out. EnterpriseRAG-Bench cannot measure this, because its questions reuse the documents' words and have one right answer.
 
 ## 2. Users and context
-Hemanth reads the report to decide whether anything beyond BM25 is worth building for product teams. The package is Aster 7 v2 (`aster7_v2/`): 51 files, about 145,000 tokens and 59 questions, each with an original and a paraphrased wording. Of the 59 questions, 56 are answerable, 17 are conflicts and 3 cannot be answered. Aster 7 v1 (`aster7/`) is a standalone regression check. The haystack is the RFC-0002 10M tier from run `scale-reference-c3-b8b6da9`. The systems are those of RFC-0003.
+Hemanth reads the report to decide whether anything beyond BM25 is worth building for product teams. The package is Aster 7 v2, run from its question revision v2.1 (`aster7_v2.1/`, the same corpus as `aster7_v2/`, with paraphrases that keep product and model names): 51 files, about 145,000 tokens and 59 questions, each with an original and a paraphrased wording. Of the 59 questions, 56 are answerable, 17 are conflicts and 3 cannot be answered. Aster 7 v1 (`aster7/`) is a standalone regression check. The haystack is the RFC-0002 10M tier from run `scale-reference-c3-b8b6da9`. The systems are those of RFC-0003.
 
 ## 3. User stories
 - **US-1**: As the benchmark owner, I want each system scored on every source of a fact, including stale and conflicting ones, so I know whether a product brief built from its results would be complete.
@@ -100,3 +100,4 @@ As RFC-0004 §9.
 ## Changes
 - 2026-12-18: FR-5 contamination uses the package scorer's definition (share of answerable questions returning any `must_not` file), as the method document states.
 - 2026-12-18: False confidence is listed but is not a decision metric. Hemanth is regenerating the v2 paraphrases so they keep product and model names, and runs record the question file's hash (FR-10).
+- 2026-12-18: Runs use `aster7_v2.1/`: v2's corpus unchanged, with paraphrases that keep product and model names and eight originals that now name the product. v2 paraphrased results are superseded.

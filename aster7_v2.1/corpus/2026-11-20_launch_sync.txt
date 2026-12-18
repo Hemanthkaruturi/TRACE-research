@@ -1,0 +1,62 @@
+launch sync 11/20  (notes by ana, rough)
+attendees: ana, marta, wei, chloe, ravi
+
+- Agreed to keep weekly syncs through launch, then move to fortnightly.
+- Accessory partners requested final dimension drawings.
+- Design walked through the updated setup flow; feedback on the transfer screen copy.
+- IT pilot: 50 devices enrolled with the management console without issues.
+- QA reported stable results on the latest firmware candidate except a Bluetooth pairing regression.
+- Retail asked for demo-mode content by mid-January; PMM to confirm scope.
+- Reviewed open bugs by severity; 17 blockers remain, owners assigned.
+- Aster 6 EOS: retail wants A6 Pro on shelves until June '27, policy says March. Wei to confirm
+- K-fam announce date may move, waiting on carrier cert (Marta sending email)
+- Localization: wave 1 strings final, wave 2 strings in translation.
+- legal: CLM-007 still pending. do NOT use "33 hrs" anywhere until cleared
+- colors: Pro Max ships in Slate, Dune, Glacier. base Aster 7 in 5 colors (names tbd)
+- Legal reminded everyone that only claims in the Claims Register may be used.
+- PMM: product brief due 12/15 -> slipped to 1/5
+- Accessory partners requested final dimension drawings.
+- Supply chain shared the build plan; no changes this week.
+- Retail asked for demo-mode content by mid-January; PMM to confirm scope.
+- Agreed to keep weekly syncs through launch, then move to fortnightly.
+- Press demo plan: 40 units for the briefing tour.
+- reminder: no codenames in anything customer facing
+- Legal reminded everyone that only claims in the Claims Register may be used.
+- Accessory partners requested final dimension drawings.
+- IT pilot: 50 devices enrolled with the management console without issues.
+- QA reported stable results on the latest firmware candidate except a Bluetooth pairing regression.
+
+## Detail
+
+Legal reviews all comparative statements against competitor products. Comparisons must use like-for-like tests, cite the test conditions and be refreshed when competitors release updates.
+
+Quality targets for launch are expressed as defect rates per thousand units at end of line and as field return rates in the first ninety days. Both are tracked against the previous generation as a baseline.
+
+Accessory partners receive dimension drawings and a reference unit under NDA. Partners who meet the quality programme can use the 'Made for Aster' badge on their packaging.
+
+Our sustainability report will be published at launch. It covers materials, packaging, energy use in manufacturing and the expected lifetime of the product, and it is reviewed by an external auditor before publication.
+
+Launch readiness is tracked in a single dashboard with a status per workstream: product, marketing, retail, carriers, support, supply and legal. Red items are reviewed in the weekly launch sync until they turn green.
+
+Privacy reviews cover every new data flow. The camera translation feature runs on the device, and no images leave the phone unless the user shares them. The privacy label text is drafted and in legal review.
+
+The analytics plan defines a small set of launch metrics: pre-orders, store traffic, web conversion, support contacts per thousand units and early review sentiment. Owners report them daily during launch week.
+
+Retail demo units run a special demo build that resets every night and shows a looping attract video when idle. The demo build is tested separately because store networks often block the update servers.
+
+Research with 24 recent switchers showed that most people decide in the first ten minutes in a store. They pick the phone up, open the camera, and compare how the screen looks next to the one they own. Anything that slows that moment, such as a locked demo unit or a dim demo mode, costs us sales.
+
+The web team is rebuilding the product pages with a comparison module and a configurator. Content will be loaded from the product information system so that specifications stay consistent with the approved source.
+
+Localisation covers on-device strings, the help centre, packaging inserts and retail material. Each language passes a linguistic review by native speakers and a functional review on device to catch truncated labels.
+
+Repair partners receive service manuals, parts lists and calibration tools before general availability. Battery health and component pairing are visible in the service app so that technicians can diagnose issues quickly.
+
+Accessibility is reviewed at every design milestone rather than at the end. The audit found that two settings screens did not announce state changes to the screen reader; both are fixed in the current firmware candidate.
+
+## Action items
+- Fatima Haddad: packaging sustainability review passed with minor comments.
+- Tomasz Nowak: supply chain shared the build plan
+- Wei Zhang: legal reminded everyone that only claims in the claims register may be used.
+- Daniel Osei: accessory partners requested final dimension drawings.
+- Omar Ali: localization: wave 1 strings final, wave 2 strings in translation.

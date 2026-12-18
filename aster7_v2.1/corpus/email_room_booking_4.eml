@@ -1,0 +1,11 @@
+From: Facilities <facilities@halden.example>
+To: lena@halden.example
+Date: Fri, 4 Dec 2026 08:12:00 +0000
+Subject: Booking confirmed: Kestrel Room, February 5, 2027
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Your booking is confirmed.
+Room: Kestrel Room
+Date: February 5, 2027, 14:00-15:00
+Catering: none.

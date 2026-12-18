@@ -85,7 +85,7 @@ def main(
     )
     parser.add_argument("--fixes-run", type=Path, help="Finished fixes run to rewrite with review")
     parser.add_argument("--review", type=Path, help="Review decisions JSONL (accept or reject)")
-    parser.add_argument("--package", default="aster7_v2", help="Product-brief package folder")
+    parser.add_argument("--package", default="aster7_v2.1", help="Product-brief package folder")
     parser.add_argument(
         "--vectors", type=Path, help="RFC-0003 fixes run whose 10M bge-micro vectors to reuse"
     )

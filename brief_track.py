@@ -27,7 +27,7 @@ def run_product(options: ProductOptions, git_commit: str | None) -> int:
     entry = PACKAGES.get(options.package)
     if entry is None:
         raise ValueError(f"Unknown package {options.package}; registered: {sorted(PACKAGES)}")
-    if options.phase == "haystack" and entry is not PACKAGES["aster7_v2"]:
+    if options.phase == "haystack" and entry is PACKAGES["aster7"]:
         raise ValueError("Only Aster 7 v2 runs in haystack mode; v1 is a standalone check")
     package = read_package(ROOT, entry)
     options.output.mkdir(parents=True, exist_ok=False)

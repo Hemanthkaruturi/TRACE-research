@@ -1,0 +1,352 @@
+code,subsystem,parameter,value,unit,updated
+K1,thermal,graphite layers (rev 1),B71,,2026-06-28
+K1,display,diagonal,6.12,inch,2026-10-28
+K3,audio,mic count (rev 3),C50,,2026-05-23
+K2,sensors,accelerometer range (rev 1),C19,,2026-07-15
+K2,imaging,OIS axes (rev 4),B56,,2026-06-18
+K1,imaging,ISP (rev 2),C48,,2026-06-26
+K1,sensors,barometer (rev 3),B94,,2026-09-23
+K1,imaging,ISP (rev 1),B75,,2026-07-22
+K2,thermal,graphite layers (rev 3),B82,,2026-05-20
+K1,audio,max SPL (rev 2),A79,,2026-07-18
+K1,thermal,vapor chamber area (rev 1),A75,,2026-06-28
+K1,haptics,actuator type (rev 1),A11,,2026-09-10
+K2,mechanical,button travel (rev 1),C80,,2026-08-15
+K1,haptics,actuator type (rev 4),A93,,2026-07-24
+K1,audio,mic count (rev 4),A52,,2026-06-14
+K3,audio,mic count (rev 4),B19,,2026-06-14
+K3,security,fingerprint module (rev 1),C35,,2026-10-16
+K2,mechanical,port (rev 3),A51,,2026-09-19
+K1,security,fingerprint module (rev 1),A39,,2026-05-20
+K1,radio,UWB,yes,,2026-10-28
+K3,thermal,graphite layers (rev 2),C28,,2026-06-13
+K1,mechanical,port (rev 4),B57,,2026-09-23
+K2,sensors,barometer (rev 2),B51,,2026-06-16
+K3,imaging,OIS axes (rev 3),B18,,2026-05-16
+K2,haptics,LRA frequency (rev 3),C67,,2026-06-26
+K2,rf,antenna count (rev 3),C69,,2026-05-14
+K3,imaging,OIS axes (rev 4),B10,,2026-06-22
+K3,thermal,vapor chamber area (rev 1),A66,,2026-06-16
+K1,sensors,gyro range (rev 1),C30,,2026-05-17
+K1,rf,5G NR bands (rev 3),C99,,2026-06-13
+K3,audio,speaker count (rev 4),C48,,2026-07-21
+K2,haptics,actuator type (rev 2),A42,,2026-09-15
+K1,thermal,graphite layers (rev 2),B10,,2026-05-10
+K1,rf,antenna count (rev 1),B63,,2026-10-28
+K1,imaging,OIS axes (rev 2),A59,,2026-06-27
+K3,imaging,lens elements main (rev 4),A78,,2026-05-26
+K1,power,PMIC (rev 1),C68,,2026-06-17
+K2,thermal,vapor chamber area (rev 3),A57,,2026-10-16
+K2,imaging,lens elements main (rev 4),C34,,2026-09-18
+K1,rf,5G NR bands (rev 1),A13,,2026-06-13
+K1,thermal,skin temp limit (rev 3),B31,,2026-09-24
+K2,haptics,actuator type (rev 4),C68,,2026-05-18
+K1,haptics,LRA frequency (rev 4),A32,,2026-07-18
+K1,sensors,accelerometer range (rev 3),A99,,2026-08-12
+K3,mechanical,frame alloy (rev 1),B95,,2026-06-28
+K3,haptics,actuator type (rev 3),B86,,2026-09-25
+K3,sensors,barometer (rev 1),B42,,2026-08-13
+K1,radio,Wi-Fi standard,Wi-Fi 7,,2026-10-28
+K3,mechanical,port (rev 2),A67,,2026-08-20
+K3,power,PMIC (rev 2),C12,,2026-09-24
+K3,security,fingerprint module (rev 2),B42,,2026-06-27
+K3,rf,LTE bands (rev 2),C75,,2026-06-14
+K2,thermal,skin temp limit (rev 2),A82,,2026-09-11
+K1,sensors,barometer (rev 1),C47,,2026-06-21
+K3,thermal,skin temp limit (rev 1),A99,,2026-05-17
+K3,power,PMIC (rev 3),A53,,2026-05-21
+K1,audio,speaker count (rev 3),C87,,2026-07-26
+K1,sensors,gyro range (rev 4),A95,,2026-05-28
+K2,audio,max SPL (rev 2),A24,,2026-10-14
+K3,display_driver,DDIC (rev 3),B83,,2026-07-13
+K2,rf,LTE bands (rev 4),B94,,2026-07-19
+K3,security,fingerprint module (rev 4),B43,,2026-09-23
+K2,audio,mic count (rev 1),B35,,2026-05-15
+K2,mechanical,frame alloy (rev 4),A16,,2026-10-16
+K1,power,charge IC (rev 3),A72,,2026-05-17
+K1,security,fingerprint module (rev 4),C30,,2026-06-25
+K1,security,secure element (rev 2),A71,,2026-08-20
+K3,imaging,lens elements main (rev 1),A69,,2026-07-14
+K1,security,secure element (rev 3),A76,,2026-07-21
+K1,rf,LTE bands (rev 2),A87,,2026-10-20
+K1,haptics,LRA frequency (rev 1),C29,,2026-07-14
+K2,imaging,OIS axes (rev 2),A54,,2026-05-13
+K3,mechanical,port (rev 4),A87,,2026-10-18
+K2,haptics,actuator type (rev 1),C11,,2026-07-25
+K2,imaging,ISP (rev 4),C63,,2026-10-19
+K1,sensors,gyro range (rev 2),C54,,2026-05-26
+K3,imaging,OIS axes (rev 2),B18,,2026-08-27
+K2,thermal,vapor chamber area (rev 4),B59,,2026-07-21
+K3,mechanical,frame alloy (rev 4),C52,,2026-09-23
+K2,power,charge IC (rev 3),C42,,2026-05-18
+K2,display_driver,touch IC (rev 2),B35,,2026-10-17
+K3,audio,max SPL (rev 4),B96,,2026-08-27
+K1,thermal,graphite layers (rev 3),A85,,2026-10-18
+K3,mechanical,button travel (rev 2),C80,,2026-09-20
+K2,security,fingerprint module (rev 1),C10,,2026-10-11
+K2,display_driver,touch IC (rev 1),A37,,2026-07-20
+K2,haptics,LRA frequency (rev 4),A15,,2026-09-10
+K1,memory,LPDDR5X,8,GB,2026-10-28
+K2,audio,speaker count (rev 3),A96,,2026-08-28
+K2,camera,main sensor resolution,48,MP,2026-10-28
+K3,power,charge IC (rev 1),C31,,2026-07-15
+K2,thermal,vapor chamber area (rev 2),A62,,2026-06-23
+K2,rf,antenna count (rev 1),B28,,2026-10-13
+K2,imaging,ISP (rev 1),A84,,2026-07-26
+K2,power,cycle target (rev 2),A67,,2026-07-15
+K3,power,cycle target (rev 4),A98,,2026-07-23
+K1,camera,main sensor resolution,48,MP,2026-10-28
+K2,display,diagonal,6.27,inch,2026-10-28
+K1,haptics,actuator type (rev 3),B75,,2026-10-19
+K2,radio,UWB,yes,,2026-10-28
+K3,thermal,vapor chamber area (rev 4),C29,,2026-07-10
+K2,memory,LPDDR5X,12,GB,2026-10-28
+K1,thermal,graphite layers (rev 4),C86,,2026-08-22
+K3,mechanical,frame alloy (rev 3),B61,,2026-05-12
+K1,power,charge IC (rev 1),A28,,2026-08-13
+K2,mechanical,port (rev 4),C27,,2026-09-16
+K2,radio,Wi-Fi standard,Wi-Fi 7,,2026-10-28
+K2,thermal,vapor chamber area (rev 1),B11,,2026-06-25
+K3,rf,LTE bands (rev 4),B39,,2026-08-25
+K1,imaging,OIS axes (rev 1),B57,,2026-06-16
+K3,thermal,vapor chamber area (rev 2),B58,,2026-09-20
+K2,display_driver,DDIC (rev 4),C27,,2026-06-27
+K1,radio,NFC,yes,,2026-10-28
+K2,radio,Bluetooth version,5.4,,2026-10-28
+K3,power,charge IC (rev 2),C32,,2026-06-20
+K2,audio,speaker count (rev 2),B96,,2026-05-19
+K1,audio,speaker count (rev 4),B23,,2026-10-25
+K1,imaging,lens elements main (rev 1),C44,,2026-06-25
+K2,rf,LTE bands (rev 3),B54,,2026-06-17
+K3,rf,LTE bands (rev 1),A42,,2026-09-24
+K2,power,charge IC (rev 1),A38,,2026-07-10
+K1,display_driver,touch IC (rev 1),B89,,2026-09-22
+K2,rf,antenna count (rev 2),C74,,2026-05-27
+K3,battery,rated capacity,4925,mAh,2026-10-28
+K3,power,charge IC (rev 4),C86,,2026-08-22
+K2,sensors,accelerometer range (rev 3),B14,,2026-07-22
+K3,power,cycle target (rev 1),C11,,2026-10-14
+K3,haptics,actuator type (rev 1),B57,,2026-08-24
+K2,rf,5G NR bands (rev 4),A81,,2026-09-21
+K2,security,secure element (rev 1),B25,,2026-10-25
+K3,imaging,ISP (rev 1),C90,,2026-09-22
+K3,sensors,gyro range (rev 1),B46,,2026-08-21
+K2,audio,mic count (rev 2),C70,,2026-06-20
+K3,power,cycle target (rev 3),B64,,2026-10-20
+K2,rf,LTE bands (rev 2),A91,,2026-10-12
+K2,imaging,ISP (rev 2),B83,,2026-08-16
+K3,mechanical,button travel (rev 3),A73,,2026-06-15
+K2,mechanical,button travel (rev 4),A94,,2026-08-13
+K3,charging,max wired,45,W,2026-10-28
+K3,thermal,vapor chamber area (rev 3),A90,,2026-05-15
+K2,thermal,graphite layers (rev 4),A52,,2026-05-16
+K3,audio,speaker count (rev 1),C97,,2026-05-18
+K2,sensors,gyro range (rev 4),C85,,2026-07-17
+K3,radio,UWB,yes,,2026-10-28
+K1,display_driver,touch IC (rev 2),C83,,2026-10-19
+K1,mechanical,frame alloy (rev 1),C96,,2026-07-19
+K3,security,fingerprint module (rev 3),A26,,2026-10-16
+K2,haptics,LRA frequency (rev 1),A62,,2026-09-11
+K1,display_driver,touch IC (rev 4),B55,,2026-06-19
+K3,audio,mic count (rev 1),B60,,2026-10-28
+K3,haptics,LRA frequency (rev 3),A78,,2026-10-26
+K3,imaging,ISP (rev 4),C13,,2026-09-10
+K1,rf,5G NR bands (rev 2),B47,,2026-10-28
+K2,sensors,barometer (rev 3),A37,,2026-05-14
+K3,rf,antenna count (rev 2),C31,,2026-08-27
+K3,display_driver,touch IC (rev 4),C91,,2026-09-25
+K1,power,cycle target (rev 3),A13,,2026-09-28
+K2,sensors,barometer (rev 4),A40,,2026-05-27
+K3,imaging,ISP (rev 2),B79,,2026-08-25
+K2,power,cycle target (rev 3),C26,,2026-05-15
+K2,rf,antenna count (rev 4),C43,,2026-08-13
+K2,sensors,accelerometer range (rev 2),A77,,2026-05-28
+K1,rf,antenna count (rev 2),A22,,2026-09-11
+K3,mechanical,port (rev 1),A96,,2026-05-11
+K2,display_driver,DDIC (rev 1),C81,,2026-06-17
+K2,audio,speaker count (rev 4),C50,,2026-09-27
+K1,power,PMIC (rev 3),A48,,2026-09-27
+K2,mechanical,port (rev 2),B87,,2026-09-23
+K1,imaging,lens elements main (rev 2),C67,,2026-07-22
+K3,mechanical,button travel (rev 1),B17,,2026-10-23
+K1,display_driver,DDIC (rev 2),C82,,2026-06-16
+K3,thermal,skin temp limit (rev 2),A95,,2026-05-23
+K3,sensors,gyro range (rev 4),A29,,2026-05-25
+K3,haptics,LRA frequency (rev 2),B97,,2026-09-25
+K1,audio,speaker count (rev 2),A27,,2026-09-11
+K2,power,PMIC (rev 2),B28,,2026-10-28
+K2,imaging,lens elements main (rev 1),A82,,2026-05-20
+K2,mechanical,button travel (rev 3),A45,,2026-09-23
+K3,display_driver,DDIC (rev 4),C55,,2026-09-12
+K1,mechanical,port (rev 3),A62,,2026-05-15
+K1,display_driver,DDIC (rev 1),A51,,2026-10-21
+K3,audio,max SPL (rev 3),A65,,2026-05-20
+K3,imaging,lens elements main (rev 2),A17,,2026-05-11
+K3,display,diagonal,6.78,inch,2026-10-28
+K2,power,cycle target (rev 1),C23,,2026-08-17
+K2,rf,5G NR bands (rev 1),B58,,2026-06-26
+K3,display_driver,touch IC (rev 1),C17,,2026-07-26
+K2,rf,5G NR bands (rev 2),A11,,2026-06-19
+K3,camera,main sensor resolution,48,MP,2026-10-28
+K3,haptics,actuator type (rev 4),C87,,2026-07-26
+K3,radio,NFC,yes,,2026-10-28
+K3,rf,5G NR bands (rev 3),C82,,2026-08-10
+K3,display_driver,touch IC (rev 3),A46,,2026-07-12
+K3,thermal,graphite layers (rev 3),B57,,2026-06-22
+K2,thermal,skin temp limit (rev 4),B85,,2026-10-17
+K3,power,PMIC (rev 4),C26,,2026-05-11
+K1,mechanical,button travel (rev 4),B94,,2026-07-12
+K1,rf,LTE bands (rev 3),A74,,2026-08-11
+K3,sensors,barometer (rev 2),B74,,2026-09-28
+K3,audio,max SPL (rev 1),B96,,2026-06-28
+K2,power,charge IC (rev 2),C23,,2026-06-19
+K2,sensors,accelerometer range (rev 4),B75,,2026-07-19
+K2,thermal,skin temp limit (rev 3),B43,,2026-08-24
+K1,audio,mic count (rev 2),A28,,2026-05-25
+K2,display_driver,touch IC (rev 4),A97,,2026-07-10
+K2,audio,mic count (rev 4),A65,,2026-05-21
+K3,thermal,skin temp limit (rev 4),B32,,2026-10-10
+K1,thermal,vapor chamber area (rev 4),B30,,2026-07-12
+K2,haptics,LRA frequency (rev 2),C64,,2026-09-19
+K3,sensors,gyro range (rev 2),A63,,2026-09-28
+K3,imaging,ISP (rev 3),C34,,2026-10-16
+K3,haptics,LRA frequency (rev 4),B39,,2026-07-22
+K1,security,secure element (rev 1),B45,,2026-10-28
+K2,sensors,gyro range (rev 1),C11,,2026-06-21
+K1,power,cycle target (rev 1),B15,,2026-07-22
+K2,imaging,ISP (rev 3),A50,,2026-05-18
+K2,power,PMIC (rev 1),B87,,2026-05-23
+K3,imaging,lens elements main (rev 3),B36,,2026-10-24
+K1,power,PMIC (rev 4),B13,,2026-07-25
+K1,audio,mic count (rev 3),C27,,2026-10-23
+K3,mechanical,frame alloy (rev 2),B50,,2026-09-24
+K3,sensors,barometer (rev 4),B76,,2026-08-17
+K2,power,PMIC (rev 3),A16,,2026-10-21
+K2,thermal,graphite layers (rev 2),B24,,2026-10-28
+K1,mechanical,port (rev 2),C97,,2026-08-24
+K3,radio,Wi-Fi standard,Wi-Fi 7,,2026-10-28
+K1,audio,mic count (rev 1),C93,,2026-07-14
+K1,power,cycle target (rev 2),A48,,2026-05-10
+K1,rf,LTE bands (rev 1),A96,,2026-09-18
+K2,security,secure element (rev 3),C35,,2026-10-23
+K2,mechanical,button travel (rev 2),A90,,2026-10-26
+K3,display_driver,touch IC (rev 2),C37,,2026-08-20
+K1,mechanical,button travel (rev 3),A70,,2026-09-22
+K2,display_driver,DDIC (rev 2),C98,,2026-10-12
+K1,imaging,OIS axes (rev 4),C42,,2026-08-24
+K2,security,secure element (rev 2),B54,,2026-08-14
+K1,mechanical,port (rev 1),C13,,2026-05-22
+K3,audio,speaker count (rev 2),B40,,2026-09-24
+K2,power,PMIC (rev 4),C65,,2026-08-25
+K1,audio,max SPL (rev 4),C41,,2026-05-19
+K1,rf,LTE bands (rev 4),C42,,2026-06-15
+K1,power,charge IC (rev 2),B98,,2026-05-14
+K1,imaging,ISP (rev 4),A69,,2026-10-21
+K1,security,secure element (rev 4),B45,,2026-05-23
+K2,display_driver,touch IC (rev 3),B62,,2026-08-21
+K3,rf,5G NR bands (rev 1),B56,,2026-05-15
+K3,thermal,graphite layers (rev 1),B29,,2026-08-25
+K3,camera,front sensor resolution,12,MP,2026-10-28
+K3,imaging,OIS axes (rev 1),C22,,2026-10-26
+K1,thermal,skin temp limit (rev 4),A13,,2026-07-23
+K2,audio,speaker count (rev 1),C73,,2026-10-23
+K2,imaging,OIS axes (rev 1),B37,,2026-10-13
+K1,display_driver,DDIC (rev 4),C42,,2026-07-23
+K3,rf,antenna count (rev 3),B63,,2026-06-27
+K2,thermal,graphite layers (rev 1),A48,,2026-08-27
+K2,sensors,gyro range (rev 2),A93,,2026-05-11
+K2,mechanical,frame alloy (rev 2),A12,,2026-10-12
+K3,sensors,accelerometer range (rev 2),A69,,2026-08-25
+K1,imaging,lens elements main (rev 4),C60,,2026-09-15
+K3,security,secure element (rev 2),B53,,2026-10-10
+K3,security,secure element (rev 1),B98,,2026-05-28
+K1,mechanical,button travel (rev 2),C10,,2026-09-13
+K3,mechanical,port (rev 3),B59,,2026-05-25
+K3,power,cycle target (rev 2),B48,,2026-09-18
+K3,haptics,LRA frequency (rev 1),C80,,2026-05-20
+K1,power,cycle target (rev 4),C80,,2026-05-27
+K3,radio,Bluetooth version,5.4,,2026-10-28
+K3,memory,LPDDR5X,12,GB,2026-10-28
+K3,thermal,skin temp limit (rev 3),C86,,2026-07-28
+K1,mechanical,frame alloy (rev 3),B79,,2026-05-22
+K3,audio,speaker count (rev 3),B23,,2026-08-12
+K3,sensors,accelerometer range (rev 4),A40,,2026-09-20
+K1,camera,front sensor resolution,12,MP,2026-10-28
+K3,mechanical,button travel (rev 4),A53,,2026-07-27
+K2,imaging,OIS axes (rev 3),A25,,2026-06-13
+K1,haptics,actuator type (rev 2),B17,,2026-06-11
+K3,rf,5G NR bands (rev 4),C54,,2026-06-25
+K3,sensors,accelerometer range (rev 1),B47,,2026-10-18
+K1,sensors,barometer (rev 2),B18,,2026-09-18
+K1,thermal,vapor chamber area (rev 3),A62,,2026-05-20
+K2,imaging,lens elements main (rev 3),C39,,2026-08-21
+K1,imaging,lens elements main (rev 3),C87,,2026-05-22
+K3,display_driver,DDIC (rev 2),C38,,2026-06-12
+K1,power,PMIC (rev 2),B90,,2026-05-11
+K1,haptics,LRA frequency (rev 3),C93,,2026-09-16
+K3,rf,5G NR bands (rev 2),B64,,2026-09-27
+K3,audio,max SPL (rev 2),B80,,2026-06-18
+K1,power,charge IC (rev 4),C46,,2026-10-26
+K2,mechanical,frame alloy (rev 3),A30,,2026-05-26
+K1,display_driver,DDIC (rev 3),B79,,2026-08-26
+K1,rf,antenna count (rev 4),A17,,2026-07-23
+K1,haptics,LRA frequency (rev 2),B73,,2026-09-17
+K3,rf,LTE bands (rev 3),A22,,2026-06-11
+K2,imaging,lens elements main (rev 2),C42,,2026-09-28
+K2,audio,mic count (rev 3),B12,,2026-10-18
+K1,thermal,vapor chamber area (rev 2),C88,,2026-09-22
+K1,security,fingerprint module (rev 3),A34,,2026-10-20
+K2,audio,max SPL (rev 1),C11,,2026-09-24
+K1,audio,max SPL (rev 3),C45,,2026-10-20
+K1,audio,speaker count (rev 1),C28,,2026-09-12
+K3,sensors,barometer (rev 3),A60,,2026-05-27
+K2,power,cycle target (rev 4),B38,,2026-07-15
+K1,thermal,skin temp limit (rev 2),C64,,2026-09-19
+K2,power,charge IC (rev 4),A22,,2026-09-27
+K3,security,secure element (rev 4),C67,,2026-07-18
+K1,mechanical,frame alloy (rev 2),A25,,2026-07-25
+K2,rf,5G NR bands (rev 3),A37,,2026-09-21
+K1,sensors,accelerometer range (rev 2),C94,,2026-07-26
+K2,rf,LTE bands (rev 1),B45,,2026-09-11
+K1,mechanical,frame alloy (rev 4),C10,,2026-10-12
+K3,sensors,accelerometer range (rev 3),B65,,2026-06-23
+K1,sensors,accelerometer range (rev 4),B43,,2026-09-13
+K2,camera,front sensor resolution,12,MP,2026-10-28
+K1,rf,5G NR bands (rev 4),C10,,2026-08-15
+K3,audio,mic count (rev 2),B92,,2026-08-13
+K2,security,fingerprint module (rev 3),A91,,2026-10-17
+K3,power,charge IC (rev 3),C99,,2026-10-20
+K3,security,secure element (rev 3),B44,,2026-08-25
+K1,thermal,skin temp limit (rev 1),A18,,2026-06-22
+K2,security,fingerprint module (rev 2),A67,,2026-10-24
+K3,battery,typical capacity,5050,mAh,2026-10-28
+K1,sensors,barometer (rev 4),C71,,2026-07-17
+K1,security,fingerprint module (rev 2),B63,,2026-07-23
+K1,imaging,ISP (rev 3),C84,,2026-08-21
+K2,security,fingerprint module (rev 4),A59,,2026-05-21
+K3,rf,antenna count (rev 4),B17,,2026-07-15
+K3,sensors,gyro range (rev 3),A45,,2026-10-19
+K2,radio,NFC,yes,,2026-10-28
+K2,security,secure element (rev 4),C75,,2026-09-16
+K2,haptics,actuator type (rev 3),A86,,2026-07-25
+K2,audio,max SPL (rev 4),C91,,2026-10-20
+K1,imaging,OIS axes (rev 3),B16,,2026-09-18
+K3,thermal,graphite layers (rev 4),A11,,2026-09-17
+K1,display_driver,touch IC (rev 3),A24,,2026-05-21
+K2,thermal,skin temp limit (rev 1),C69,,2026-09-11
+K1,audio,max SPL (rev 1),A43,,2026-07-24
+K3,power,PMIC (rev 1),C10,,2026-09-21
+K2,audio,max SPL (rev 3),B59,,2026-09-27
+K1,rf,antenna count (rev 3),A22,,2026-07-18
+K1,sensors,gyro range (rev 3),B46,,2026-07-14
+K3,haptics,actuator type (rev 2),A39,,2026-07-15
+K2,mechanical,port (rev 1),B89,,2026-06-23
+K2,display_driver,DDIC (rev 3),A36,,2026-06-27
+K3,rf,antenna count (rev 1),B86,,2026-09-23
+K1,mechanical,button travel (rev 1),A59,,2026-05-17
+K2,mechanical,frame alloy (rev 1),B89,,2026-05-28
+K3,display_driver,DDIC (rev 1),A74,,2026-09-17
+K1,radio,Bluetooth version,5.4,,2026-10-28
+K1,sensors,accelerometer range (rev 1),B76,,2026-06-25
+K2,sensors,barometer (rev 1),C12,,2026-05-14
+K2,sensors,gyro range (rev 3),C34,,2026-08-13
