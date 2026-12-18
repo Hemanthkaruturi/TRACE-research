@@ -60,23 +60,23 @@
     "changes": 4
   },
   "DECISIONS/RFC-0004-product-brief-retrieval-track.md": {
-    "hash": "c5389f4cb3d7343357cd8191e965aee826ceaa2a62937079cd65fe197bc20733",
+    "hash": "1d614c011f711401245037be888eaa479a44e180e2e3bde5b01c461bfbcbf3e8",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-18T15:28:30+0000"
+        "at": "2026-12-18T15:57:43+0000"
       }
     ],
-    "changes": 2
+    "changes": 3
   },
   "specs/004-product-brief-retrieval/spec.md": {
-    "hash": "b296f97bd839dc75bda736985f59973545d9b541b784d3127ec302b4e718c66c",
+    "hash": "cd0dff4e9739646d46d4b08e4a063800d634f115f9435885e518ddd05bdb6479",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-18T15:28:30+0000"
+        "at": "2026-12-18T15:57:43+0000"
       }
     ],
-    "changes": 6
+    "changes": 7
   }
 }
