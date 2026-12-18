@@ -55,8 +55,8 @@ created: 2026-12-18
   - **Done when:** E13 and E8 pass, then E9 and E10 rerun on v2.1
   - **Covers:** FR-3, FR-4, NFR-3
 - [ ] **T011** — Measure Qwen3-0.6B indexing on one L4 GPU under the US$5 cap.
-  - **Files:** `connectors/search/gpu_cost.py`, `entrypoints/cli/pilot.py`
-  - **Done when:** the report states USD per 1M indexed tokens on the GPU and on the c3 CPU host, and the GPU VM is deleted
+  - **Files:** `connectors/search/gpu_cost.py`, `connectors/results/environment.py`, `entrypoints/cli/pilot.py`
+  - **Done when:** the report states USD per 1M indexed tokens on the GPU and on the c3 CPU host for the int8 and full-precision files, the paired quality check of int8 against full precision (and GPU int8 against CPU int8) on the 10M holdout questions, the run's environment, and the GPU VM is deleted
   - **Covers:** NFR-1
 
 ## Verification

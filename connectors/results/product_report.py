@@ -5,6 +5,7 @@ from typing import cast
 
 from config.product_brief import BUDGETS
 from config.sources import SEED
+from connectors.results.environment import environment_line
 from core.retrieval.scale import paired_difference
 
 type Row = Mapping[str, object]
@@ -230,6 +231,7 @@ def product_report(payload: Mapping[str, object]) -> str:
         f"`{str(package.get('questions_sha256', 'not recorded'))[:16]}…`",
         f"- Parser failures: {package['parser_failures'] or 'none'}",
         f"- Commit `{payload['git_commit']}`, seed {payload['seed']}, host {payload['hardware']}",
+        f"- {environment_line(payload)}",
         f"- Budgets: {', '.join(f'{b:,}' for b in BUDGETS)} tokens of the bge-micro tokenizer",
         "- Models: "
         + ", ".join(

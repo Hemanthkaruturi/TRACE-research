@@ -98,13 +98,13 @@ def read_paraphrases(
     return kept, {"verdicts": verdicts, "scored": len(kept), "not_rewritten": missing}
 
 
-def tier_units(baseline: Baseline, document_path: Path, tokenizer: Path, tier: str) -> list[Unit]:
-    """A baseline tier's 256-token units, split exactly as in the baseline run."""
+def tier_units(
+    baseline: Baseline, document_path: Path, tokenizer: Path, tier: str
+) -> tuple[list[Document], list[Unit]]:
+    """A baseline tier's documents and 256-token units, split exactly as in the baseline run."""
     raw = Tokenizer.from_file(str(tokenizer))
     raw.no_padding()
     raw.no_truncation()
-    docs = select_documents(document_path, baseline.tiers[tier])
-    return unitize(
-        [docs[key] for key in baseline.tiers[tier]],
-        lambda text: raw.encode(text, add_special_tokens=False).offsets,
-    )
+    selected = select_documents(document_path, baseline.tiers[tier])
+    docs = [selected[key] for key in baseline.tiers[tier]]
+    return docs, unitize(docs, lambda text: raw.encode(text, add_special_tokens=False).offsets)

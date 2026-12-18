@@ -36,6 +36,7 @@ from connectors.corpus.releases import (
 from connectors.llm.local import LocalChat
 from connectors.llm.paraphrase_run import ParaphraseItem, paraphrase
 from connectors.llm.teacher_run import earlier_answers, local_events, record_panel, run_hosted_panel
+from connectors.results.environment import run_environment
 from connectors.results.scale_report import (
     ScaleRun,
     read_pilot_split,
@@ -278,6 +279,7 @@ def run_scale(options: ScaleOptions, git_commit: str | None) -> int:
             "phase": options.phase,
             "git_commit": git_commit,
             "hardware": platform.platform(),
+            "environment": run_environment(),
             "seed": SEED,
             "stages": stages,
         },

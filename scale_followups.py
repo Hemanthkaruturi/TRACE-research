@@ -11,7 +11,8 @@ from connectors.corpus.baseline import Baseline, read_baseline, read_paraphrases
 from connectors.corpus.releases import fetch, questions
 from connectors.results.scale_report import ScaleRun
 from connectors.search.fixes_reference import fixes_cpu
-from connectors.search.gpu_cost import time_indexing
+from connectors.search.gpu_cost import cpu_reference, precision_check, time_indexing
+from connectors.search.lexical import Lexical
 from connectors.search.teacher_pools import teacher_pools
 from core.retrieval.scale import Cohort, partition, without_sources
 from entrypoints.cli.pilot import ScaleOptions
@@ -62,12 +63,15 @@ def run_fixes(run: ScaleRun, options: ScaleOptions) -> None:
 
 
 def run_gpu_cost(run: ScaleRun, options: ScaleOptions) -> None:
-    """Qwen3-0.6B indexing time on CUDA for the int8 file the CPU runs used and the full
-    file, over the baseline's 10M units (spec 004 T011)."""
-    if options.baseline is None or options.usd_per_hour is None:
-        raise ValueError("The gpu-cost phase needs --baseline and --usd-per-hour")
-    baseline = read_baseline(options.baseline)
-    units = tier_units(
+    """Qwen3-0.6B indexing time on CUDA over the baseline's 10M units, for the int8 file the CPU
+    runs used and for the full-precision file, then both files' quality on the 10M holdout
+    questions (spec 004 T011). The fixes run supplies the c3 CPU reference."""
+    if options.baseline is None or options.usd_per_hour is None or options.fixes_run is None:
+        raise ValueError("The gpu-cost phase needs --baseline, --usd-per-hour and --fixes-run")
+    baseline, cohort = _baseline_cohort(options.baseline)
+    run.payload["baseline_run"] = {"directory": str(baseline.directory), "commit": baseline.commit}
+    run.payload["cpu_reference"], cpu_scores = cpu_reference(options.fixes_run)
+    docs, units = tier_units(
         baseline,
         fetch(ONYX, ONYX.assets[1], CACHE),
         fetch(ENCODER, ENCODER.assets[0], CACHE),
@@ -76,8 +80,18 @@ def run_gpu_cost(run: ScaleRun, options: ScaleOptions) -> None:
     tokenizer = fetch(QWEN_EMBED, "tokenizer.json", CACHE)
     full = fetch(QWEN_EMBED, "onnx/model.onnx", CACHE)
     fetch(QWEN_EMBED, "onnx/model.onnx_data", CACHE)  # read by ONNX Runtime from full's folder
-    quantized = fetch(QWEN_EMBED, QWEN_EMBED.assets[1], CACHE)
-    run.payload["gpu_indexing"] = [
-        time_indexing(units, weights, tokenizer, options.usd_per_hour)
-        for weights in (quantized, full)
-    ]
+    weights = {"int8": fetch(QWEN_EMBED, QWEN_EMBED.assets[1], CACHE), "full precision": full}
+    timings, encoded = [], {}
+    for label, path in weights.items():
+        matrix_path = options.output / f"qwen3-0.6b-{label.replace(' ', '-')}.npy"
+        timing, encoder, matrix = time_indexing(
+            units, path, tokenizer, options.usd_per_hour, matrix_path
+        )
+        timings.append({"label": label} | timing)
+        encoded[label] = (encoder, matrix)
+        run.payload["gpu_indexing"] = timings
+        run.publish(f"gpu-cost: timed {label}")
+    lexical = Lexical(units, options.output / "bm25")
+    run.payload["precision_check"] = precision_check(
+        cohort.holdout, docs, units, lexical, encoded, cpu_scores
+    )

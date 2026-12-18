@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import cast
 
+from connectors.results.environment import environment_line
 from core.retrieval.scale import reviewed_subsets
 
 
@@ -192,6 +193,52 @@ def review_fixes_run(fixes_run: Path, decisions: Path, output: Path, seed: int) 
     publish(output, payload)
 
 
+def _gpu_tables(payload: Mapping[str, object]) -> list[str]:
+    """Spec 004 T011: cost per 1M indexed tokens on the GPU and the c3 CPU, then quality."""
+    timings = cast("list[dict[str, object]]", payload.get("gpu_indexing", []))
+    if not timings:
+        return []
+    cpu = cast("dict[str, object]", payload["cpu_reference"])
+    lines = [
+        "",
+        "## Qwen3-0.6B indexing cost on one L4 GPU",
+        "",
+        "Embedding the 10M units at 384 dimensions; GPU warm-up is timed apart and excluded.",
+        "",
+        "| Host | Weights | Tokens | Seconds | USD per hour | USD per 1M tokens |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
+        f"| c3 CPU, {cpu['fixes_run']} | int8 | {cpu['tokens']:,} | "
+        f"{float(cast('float', cpu['build_elapsed_s'])):,.0f} | — | "
+        f"{float(cast('float', cpu['usd_per_1m_tokens'])):.4f} |",
+    ]
+    for row in timings:
+        lines.append(
+            f"| L4 GPU | {row['label']} | {row['tokens']:,} | "
+            f"{float(cast('float', row['seconds'])):,.0f} | {row['usd_per_hour']} | "
+            f"{float(cast('float', row['usd_per_1m_tokens'])):.4f} |"
+        )
+    checks = cast("list[dict[str, object]]", payload.get("precision_check", []))
+    if checks:
+        lines.extend(
+            [
+                "",
+                "### Does int8 retrieve as well as full precision?",
+                "",
+                "10M holdout questions, original wording. Difference rows are paired per "
+                "question; the GPU − CPU rows should be near zero.",
+                "",
+                "| Weights | Variant | Recall at 8K | nDCG@10 |",
+                "| --- | --- | ---: | ---: |",
+            ]
+        )
+        for row in checks:
+            lines.append(
+                f"| {row['weights']} | {row['variant']} | {_summary(row, 'recall8k')} | "
+                f"{_summary(row, 'ndcg10')} |"
+            )
+    return lines
+
+
 def publish(directory: Path, payload: dict[str, object]) -> None:
     write_json(directory / "results.json", payload)
     cohorts = cast("dict[str, dict[str, object]]", payload.get("cohorts", {}))
@@ -200,6 +247,8 @@ def publish(directory: Path, payload: dict[str, object]) -> None:
         f"# Scale benchmark — {payload['phase']}",
         "",
         f"Run status: **{payload['status']}**. Code commit `{payload['git_commit']}`.",
+        "",
+        environment_line(payload),
         "",
         "## Question accounting",
         "",
@@ -239,6 +288,7 @@ def publish(directory: Path, payload: dict[str, object]) -> None:
                 f"{_summary(metrics, 'ndcg10')} | {_summary(metrics, 'wall_ms')} |"
             )
         lines.extend(_follow_up_tables(payload, comparisons))
+    lines.extend(_gpu_tables(payload))
     profiles = cast("list[dict[str, object]]", payload.get("reranker_profiles", []))
     if profiles:
         lines.extend(

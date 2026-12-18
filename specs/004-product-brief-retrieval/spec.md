@@ -78,7 +78,7 @@ Hemanth reads the report to decide whether anything beyond BM25 is worth buildin
 - **FR-9**: Register the package in the licence register as an internal generated dataset, with its content hash.
 
 ## 5. Non-functional requirements
-- **NFR-1**: Retrieval and indexing stay on the CPU, and the track calls no hosted model. The one exception is an offline measurement of Qwen3-0.6B indexing cost on one self-managed GCP L4 GPU under a US$5 cap (RFC-0004 §7). It reports USD per 1M indexed tokens and produces no quality result.
+- **NFR-1**: Retrieval and indexing stay on the CPU, and the track calls no hosted model. The one exception is an offline measurement of Qwen3-0.6B indexing cost on one self-managed GCP L4 GPU under a US$5 cap (RFC-0004 §7). It reports USD per 1M indexed tokens for the int8 and full-precision weight files, and scores both files with dense and hybrid Qwen3-0.6B on the 10M holdout questions, paired per question, plus int8 on the GPU against int8 on the c3 CPU. Those scores judge the weight file only and are not system results. Every run record states its Python version, installed packages, lockfile hash and uncommitted tracked files.
 - **NFR-2**: Haystack runs use the reference host for latency and cost. A haystack run on the laptop gives quality results, and its latency is labelled a placeholder. Their cost counts against the RFC-0003 host budget if they run in the same session; otherwise Hemanth sets a separate cap before the run.
 - **NFR-3**: No question, wording or gold evidence is used to fit a setting that is then scored on the same question.
 - **NFR-4**: The 10M track's units, indexes and results are not changed.

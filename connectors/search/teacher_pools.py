@@ -21,7 +21,7 @@ def teacher_pools(
     output: Path,
 ) -> int:
     """Write one pool per labelled holdout question to `output`; return the row count."""
-    units = tier_units(baseline, document_path, tokenizer, TIER)
+    _, units = tier_units(baseline, document_path, tokenizer, TIER)
     lexical = Lexical(units, output.parent / "bm25")
     LOG.info("Teacher pools: %s holdout questions over %s units", len(holdout), len(units))
     written = 0

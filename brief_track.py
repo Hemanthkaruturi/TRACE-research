@@ -10,6 +10,7 @@ from connectors.corpus.annotation_runner import CACHE
 from connectors.corpus.baseline import read_baseline
 from connectors.corpus.product_package import read_package
 from connectors.corpus.releases import fetch
+from connectors.results.environment import run_environment
 from connectors.results.product_report import product_report
 from connectors.results.scale_report import ScaleRun, write_text
 from connectors.search.product_runner import THREADS, haystack, product_cpu, standalone
@@ -37,6 +38,7 @@ def run_product(options: ProductOptions, git_commit: str | None) -> int:
             "phase": f"product {options.phase}",
             "git_commit": git_commit,
             "hardware": platform.platform(),
+            "environment": run_environment(),
             "seed": SEED,
             "stages": stages,
         },
