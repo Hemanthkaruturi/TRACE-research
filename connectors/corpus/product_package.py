@@ -52,6 +52,7 @@ class Package:
     failures: dict[str, int]
     failed_files: list[str]
     questions: list[PackageQuestion] = field(default_factory=list)
+    questions_sha256: str = ""
 
 
 def _rows(rows: Iterable[list[str]]) -> list[Block]:
@@ -212,5 +213,6 @@ def read_package(root: Path, entry: ProductPackage) -> Package:
             continue
         blocks[path.name] = parts
         documents.append(Document(path.name, path.name, kind, "\n\n".join(b.text for b in parts)))
-    questions = read_questions(root / entry.folder / "eval" / "questions.jsonl")
-    return Package(entry, documents, blocks, dict(failures), failed, questions)
+    path = root / entry.folder / "eval" / "questions.jsonl"
+    digest = sha256(path.read_bytes()).hexdigest()
+    return Package(entry, documents, blocks, dict(failures), failed, read_questions(path), digest)

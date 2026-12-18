@@ -453,7 +453,21 @@ def test_track_runs_every_system_and_reports_in_template_order(tmp_path: Path) -
     assert "ALL" in scored
     audit = cast("dict[str, int]", cells[0]["audit"])
     assert audit["invalid_citations"] == 0 and audit["unique_unit_citations_checked"] > 0
+    cast("dict[str, object]", payload["package"])["questions_sha256"] = "ab" * 32
     report = product_report(payload)
+    assert "SHA-256 `abababababababab…`" in report
+    assert "false confidence is not a decision metric" in report
     headings = [line for line in report.splitlines() if line.startswith("## ")]
     assert [h.split(".")[0] for h in headings] == [f"## {n}" for n in range(1, 10)]
     assert "Unit lengths (tokens) per source" in report and "| table-aware | docx |" in report
+
+
+def test_runs_record_the_question_file_hash(tmp_path: Path) -> None:
+    # E11: the questions file's hash is recorded, changes with the file and reaches the report.
+    corpus = _package(tmp_path)
+    entry = ProductPackage("fixture", "pkg", corpus_hash(corpus))
+    first = read_package(tmp_path, entry).questions_sha256
+    path = tmp_path / "pkg" / "eval" / "questions.jsonl"
+    path.write_text(path.read_text().replace("original Q01", "original Q01?"))
+    second = read_package(tmp_path, entry).questions_sha256
+    assert len(first) == 64 and first != second

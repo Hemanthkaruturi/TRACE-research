@@ -166,6 +166,8 @@ def product_report(payload: Mapping[str, object]) -> str:
         "",
         f"- Package: {package['name']} (`{package['folder']}/corpus`, SHA-256 "
         f"`{str(package['corpus_sha256'])[:16]}…`), {package['kind']}",
+        f"- Questions: `eval/questions.jsonl` SHA-256 "
+        f"`{str(package.get('questions_sha256', 'not recorded'))[:16]}…`",
         f"- Parser failures: {package['parser_failures'] or 'none'}",
         f"- Commit `{payload['git_commit']}`, seed {payload['seed']}, host {payload['hardware']}",
         f"- Budgets: {', '.join(f'{b:,}' for b in BUDGETS)} tokens of the bge-micro tokenizer",
@@ -199,7 +201,16 @@ def product_report(payload: Mapping[str, object]) -> str:
     ]
     for row in chosen:
         lines += _slices(row)
-    lines += ["## 5. Negatives", "", *_negatives(rows)]
+    lines += [
+        "## 5. Negatives",
+        "",
+        "Listed for reference only: false confidence is not a decision metric. With the "
+        "threshold at the 10th percentile of answerable top-1 scores, top scores barely "
+        "separate answerable from unanswerable questions, and 3 negatives are too few to "
+        "measure (spec 004 FR-5).",
+        "",
+        *_negatives(rows),
+    ]
     lines += ["## 6. Failure analysis", "", "Label issues are left for review.", ""]
     for row in chosen:
         lines += _failures(row)

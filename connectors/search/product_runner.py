@@ -216,6 +216,7 @@ def product_cpu(
     payload["package"] = asdict(package.entry) | {
         "parser_failures": package.failures,
         "failed_files": package.failed_files,
+        "questions_sha256": package.questions_sha256,
     }
     run_mode(
         directory, package, make_mode(offsets, models.fields), models, offsets, payload, publish
