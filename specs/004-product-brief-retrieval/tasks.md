@@ -15,11 +15,11 @@ created: 2026-12-18
   - **Files:** `connectors/corpus/product_package.py`, `core/retrieval/corpus.py`, `config/sources.py`, `config/product_brief.py`, `pyproject.toml`, `uv.lock`, `tests/test_product_brief.py`
   - **Done when:** E1, E2 and E3 pass (`uv run pytest tests/test_product_brief.py`)
   - **Covers:** FR-1, FR-9
-- [ ] **T002** [P] — Add the token-budget scorer, cross-fitting folds, threshold, slices and failure categories.
+- [x] **T002** [P] — Add the token-budget scorer, cross-fitting folds, threshold, slices and failure categories.
   - **Files:** `core/retrieval/product_brief.py`, `tests/test_product_brief.py`
   - **Done when:** E4, E5 and E6 pass (`uv run pytest tests/test_product_brief.py`)
   - **Covers:** FR-5, FR-6, NFR-3
-- [ ] **T003** [P] — Add the codename dictionary and query expansion.
+- [x] **T003** [P] — Add the codename dictionary and query expansion.
   - **Files:** `core/retrieval/codenames.py`, `tests/test_product_brief.py`
   - **Done when:** E7 passes (`uv run pytest tests/test_product_brief.py`)
   - **Covers:** FR-3, FR-4
