@@ -23,3 +23,7 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
+
+[tool.pytest.ini_options]
+# aster7/ is generated test data with runnable scripts, not tests of this project.
+testpaths = ["tests"]

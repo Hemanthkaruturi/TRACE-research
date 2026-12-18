@@ -1,7 +1,8 @@
 # GroundWork standard Python lint and format rules (STANDARD.md §5i). Change a rule only on purpose, with a reason.
 line-length = 100
 # GroundWork's own engine copy and agent settings are not this project's code.
-extend-exclude = [".devin", ".codex", ".claude", ".agents"]
+# aster7/ is generated test data: change it through its generator scripts, never by hand.
+extend-exclude = [".devin", ".codex", ".claude", ".agents", "aster7"]
 
 [lint]
 select = [

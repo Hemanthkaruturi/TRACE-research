@@ -59,6 +59,8 @@ Evidence from the 10M reference run (commit `b8b6da9`, 375 labelled holdout ques
 | 4 | Should LambdaMART be tested without the hierarchy? | Yes. Rerank BM25's top 100 using BM25 score, dense score, field matches, source type and recency. | Confirmed |
 | 5 | How should the bias towards BM25 be tested? | Slice by question–document word overlap, and rerun on paraphrased questions with shared key terms removed. Also write 50–100 Enron or Apache questions without looking at the documents. | Confirmed for the first two. The blind question set is out of scope (§9). |
 | 6 | Should the full corpus run now? | No. Park it and run it later. | Out of scope (§9) |
+| 8 | Are the paraphrases good enough to score? | No. Hemanth rejected 17 of 40 sampled rewrites that the checker passed: 9 swapped a concept, 5 added, lost or renamed something, 3 reused most of the original wording. Results on them are provisional. Tighten the check, regenerate, and review a fresh 40, aiming for at most 4 rejects. | Confirmed 2026-12-18; amends §4 |
+| 7 | What did the dense fix change, given that dense already scores 256-token passages? | Nothing about the passages; only a larger embedder is added. Before spending more on dense, compare a few passage sizes and add the title and source to each passage. | Confirmed 2026-12-18; amends §4 |
 
 ### Read-back
 - **Confirmed:**
@@ -83,6 +85,11 @@ Evidence from the 10M reference run (commit `b8b6da9`, 375 labelled holdout ques
   - Qwen3-Embedding-0.6B, already licence-checked under RFC-0002, runs as dense and hybrid variants on 10M and 20M.
   - It is reported with build time, $ per 1M indexed tokens, and query p95.
   - bge-micro stays the cheap reference. Granite is dropped because it showed no gain over bge-micro.
+- **Dense passage probe (10M only).**
+  - bge-micro dense retrieval runs with 128-, 256- and 384-token passages, each prefixed with the document's title and source type. The encoder reads each passage in full: its cap is the passage size plus room for the prefix, within bge-micro's 512-token limit.
+  - A fourth probe, 256-token passages with the title only and no cut, separates the effect of the cut-off from that of adding the source.
+  - The RFC-0002 setting (256-token passages with the title only, cut at 272 tokens) is the control. The report shows each probe's difference from it, and the share of passages longer than their encoder cap, which should be zero.
+  - Probes use the original questions only and are not selected for any later variant.
 - **Flat learned ranker.**
   - LambdaMART reranks BM25's top 100 candidates with these features:
     - BM25 score
@@ -94,9 +101,12 @@ Evidence from the 10M reference run (commit `b8b6da9`, 375 labelled holdout ques
   - It trains only on the 94 labelled questions of the original 100-question sample, as in RFC-0002, and is scored on the fresh holdout.
   - It is reported against BM25 and against the routing-card LambdaMART.
 - **Paraphrased questions.**
-  - An open-licence model on OpenRouter rewrites each of the 400 holdout questions. It is given the question and the words it shares with its gold documents, and is told to keep the meaning while avoiding those words. It never sees the documents.
-  - A second model checks each rewrite against the gold answer, and rewrites that fail are flagged. Hemanth reviews a random sample of 40.
-  - Every variant runs on both the original and paraphrased questions, with paired intervals between the two.
+  - An open-licence model on OpenRouter rewrites each of the 400 holdout questions. It is given the question and the words it shares with its gold documents, but never the documents.
+  - It must keep verbatim every product, feature, API and project name, every date and number, and every constraint such as scope or "default". It avoids the other shared words.
+  - A second model checks each rewrite against the original question and gold answer. It rejects a rewrite that swaps a domain term for a different concept, changes a name, or adds or drops a constraint.
+  - A rewrite is also rejected automatically when 35% or more of its content words, names, numbers and dates aside, repeat the original question.
+  - Hemanth reviews a fresh random sample of 40 passed rewrites. If more than 4 are rejected, paraphrased results are reported as provisional.
+  - Every variant runs on both the original and paraphrased questions, with paired intervals between the two. The first paraphrase set is kept as a superseded record, not scored.
 - **Overlap slice.** Every report splits the labelled questions into thirds by shared content-word fraction, using fixed cut points from the original questions, and shows recall and nDCG for each third.
 
 ## 5. Alternatives considered
@@ -139,3 +149,8 @@ N/A, internal.
 
 ## 10. Open questions
 _None._
+
+## Changes
+
+- 2026-12-18: Add a dense passage-size and prefix probe on the 10M tier, since the dense fix itself changes no passage
+- 2026-12-18: Tighten the paraphrase check after Hemanth rejected 17 of 40 sampled rewrites; regenerate and re-review

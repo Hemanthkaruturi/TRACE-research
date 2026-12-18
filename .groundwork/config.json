@@ -5,7 +5,10 @@
     "profile": "cli",
     "root": ".",
     "decided_by": "karuturihemanth@gmail.com",
-    "decided": "2026-12-17"
+    "decided": "2026-12-17",
+    "generated": [
+      "aster7"
+    ]
   },
   "quality": {
     "mode": "standard",

@@ -1,0 +1,6 @@
+# Parser versions that reproduce the README baseline (211 vs 222 units differ by version).
+# Run with: uv run --no-project --with-requirements aster7/requirements.txt python3 aster7/eval/validate.py ...
+python-docx==1.2.0
+python-pptx==1.0.2
+openpyxl==3.1.5
+pypdf==6.17.0

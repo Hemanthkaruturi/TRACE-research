@@ -27,10 +27,18 @@ created: 2026-12-18
   - **Files:** `connectors/search/fixes_reference.py`, `connectors/results/scale_report.py`, `main.py`, `entrypoints/cli/pilot.py`, `tests/test_fixes.py`
   - **Done when:** E8, E9 and E10 pass (`uv run pytest tests/test_fixes.py`)
   - **Covers:** FR-2, FR-4, FR-5, FR-6, NFR-2
+- [ ] **T007** — Apply the stricter paraphrase rules and regenerate the paraphrases.
+  - **Files:** `core/retrieval/overlap.py`, `connectors/llm/paraphrase_run.py`, `tests/test_fixes.py`
+  - **Done when:** E13 passes (`uv run pytest tests/test_fixes.py`) and Hemanth's fresh review of 40 is recorded
+  - **Covers:** FR-1
+- [ ] **T006** — Add the 10M dense passage-size and prefix probe.
+  - **Files:** `connectors/search/fixes_reference.py`, `connectors/search/scale_models.py`, `tests/test_fixes.py`
+  - **Done when:** E12 passes (`uv run pytest tests/test_fixes.py`)
+  - **Covers:** FR-7
 - [ ] **T005** — Run the paraphrase stage and the 10M and 20M fixes suite on the reference host.
   - **Files:** run directories only
   - **Done when:** E11 is checked by hand (spec §8)
-  - **Covers:** FR-1, FR-2, FR-5, FR-6, NFR-2
+  - **Covers:** FR-1, FR-2, FR-5, FR-6, FR-7, NFR-2
 
 ## Verification
 - [ ] **T900** — `groundwork.py verify` passes (format, lint, types, tests)

@@ -1,0 +1,45 @@
+{
+  "channel": "#kestrel-launch",
+  "messages": [
+    {
+      "ts": "2026-09-30T10:02:00Z",
+      "user": "tomasz",
+      "text": "heads up: K3 might go 16GB, finance looking at it"
+    },
+    {
+      "ts": "2026-09-30T10:05:00Z",
+      "user": "ana",
+      "text": "lunch?"
+    },
+    {
+      "ts": "2026-10-14T16:40:00Z",
+      "user": "priya",
+      "text": "spec review done: K2 -> 12GB, K3 stays 12GB, K3 panel 6.78\" (market as 6.8)"
+    },
+    {
+      "ts": "2026-11-21T09:11:00Z",
+      "user": "ana",
+      "text": "anyone know if the 33hr claim is cleared? deck v2 still uses it"
+    },
+    {
+      "ts": "2026-11-21T09:30:00Z",
+      "user": "legal-bot",
+      "text": "CLM-007 status: Pending legal review"
+    },
+    {
+      "ts": "2026-12-03T08:00:00Z",
+      "user": "sam",
+      "text": "who took the projector from the Kestrel room again"
+    },
+    {
+      "ts": "2026-12-09T14:22:00Z",
+      "user": "wei",
+      "text": "A6 Pro EOS extended to 2027-06-30 (retail channel only). Base Aster 6 stays 2027-03-31."
+    },
+    {
+      "ts": "2026-12-10T11:05:00Z",
+      "user": "priya",
+      "text": "reminder: GA is Feb 5 now, not Jan 29. update your stuff"
+    }
+  ]
+}

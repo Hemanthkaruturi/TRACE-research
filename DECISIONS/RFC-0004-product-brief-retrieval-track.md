@@ -1,0 +1,133 @@
+---
+id: RFC-0004
+title: Product-brief retrieval track on the Aster 7 package
+status: draft
+classification: internal
+signoffs_required: 1
+approvers: [Hemanth]
+requested_by: Hemanth
+request_source: "Product-brief retrieval evaluation: method and procedure" (Hemanth, 2026-12-18) and the review of it
+owner: Hemanth
+supersedes: []
+related_rfcs: [RFC-0002, RFC-0003]
+author: karuturihemanth@gmail.com
+created: 2026-12-18
+---
+
+# RFC-0004 — Product-brief retrieval track on the Aster 7 package
+
+## 1. Summary
+Add a second evaluation track next to the EnterpriseRAG-Bench runs. It measures whether retrieval returns every source that states a product fact, including stale and conflicting sources, while keeping wrong-product files out.
+
+The track uses Hemanth's generated Aster 7 package (`aster7/`: 20 files, 44 questions). It runs six systems in two corpus modes:
+- standalone (the 20 files alone)
+- haystack (the 20 files added to the RFC-0002 10M tier)
+
+Each mode runs with original and paraphrased wording. Decisions rest on paired differences against BM25. The method is Hemanth's document "Product-brief retrieval evaluation: method and procedure", with the corrections agreed in §3.
+
+## 2. The need
+**User scenario:** Hemanth must decide whether anything beyond BM25 is worth building for product teams. EnterpriseRAG-Bench cannot show the problems they actually hit:
+- the same fact stated differently across formats
+- stale values still in circulation
+- codenames
+- near-identical previous products
+- askers who don't use the documents' words
+
+At 10M tokens, BM25 reached 94.0% recall at 8K, against a 96.9% per-question oracle.
+
+**Done means:** A report in the format of Hemanth's reporting template. For each system and mode, with both wordings, it gives:
+- current recall, all values found, evidence recall and contamination, each with a 95% interval
+- paired differences and improved/worse counts against BM25
+- slices, failure analysis, cost and latency
+
+The paraphrased haystack run is the main result.
+
+## 3. Interview record
+| # | Question | Answer | Effect |
+| --- | --- | --- | --- |
+| 1 | Where does the package live, and how is it maintained? | In `aster7/`, excluded from lint, type checks and pytest. It changes only through its generator scripts followed by the validator. Parser versions are pinned in `aster7/requirements.txt`. | Confirmed. Done 2026-12-18: pinned versions give 222 units and reproduce the README baseline exactly. |
+| 2 | How are documents split for this track? | Table-aware splitting, so a table row stays with its label and column headers, measured as a component. BM25 also runs once with the 10M track's 256-token windows as a control. The 10M track is unchanged. | Confirmed |
+| 3 | How are the 20 files read into the haystack? | With `aster7/eval/extract.py` as the reference parser, reported as a component, with parser failures recorded per file type. Docling may be tried later. | Confirmed |
+| 4 | What counts toward the evidence budget? | Real tokens from the 10M runs' tokenizer, everywhere, including the scorer. | Confirmed |
+| 5 | How are pass targets and statistics used? | Absolute targets stay proposals. Decisions rest on paired differences against BM25, with intervals and improved/worse counts. One question moves evidence recall and contamination by 2.4 points, current recall by 4.3, all values found by 7.7 and false confidence by 33. | Confirmed |
+| 6 | How are tuned systems scored without leakage? | 2-fold cross-fitting: tune on the odd questions and score the even, then swap and pool. Every system, BM25 included, is scored on all 44 questions, with all 13 conflict questions. | Confirmed. Replaces the doc's even-half reporting. |
+| 7 | How is the false-confidence threshold set? | Per mode and per run, from the answerable questions in the tuning fold. Never carried across modes. | Confirmed. Replaces the doc's standalone threshold. |
+| 8 | Where does the codename dictionary come from? | Built automatically at ingestion from statements such as "Aster 7 Pro Max (codename K3)", which appear in the PRD and the draft PRD. The spec-sheet CSV uses only K1–K3. A hand-written dictionary, if run, is labelled an upper bound. | Confirmed |
+| 9 | What does the scorer need? | 95% intervals, a score per result, paired differences, improved/worse counts, slices by status, file type and trap type, and latency and cost fields. | Confirmed |
+| 10 | How is the package registered? | As an internal generated dataset in the licence register. | Confirmed |
+| 11 | Is the package committed? | Yes, `aster7/` is committed so scores can be reproduced from the exact files. | Confirmed 2026-12-18 |
+| 12 | Do mixed unit lengths bias BM25? | They can: short table rows may gain from length normalisation alone. Report unit lengths per source and keep the 256-window control. | Confirmed |
+
+### Read-back
+- **Confirmed:**
+  - The six systems in the method document, S1–S6. S2 is corrected to "hybrid with bge-micro passages", since 10M dense already scores each document by its best passage.
+  - The two modes, both wordings, the four primary metrics and the reporting template.
+  - The corrections in rows 2–9.
+- **Tensions:** The method document asks for the 10M track's unitization and for table-aware splitting. Row 2 resolves this: table-aware splitting is the default, with a BM25 control.
+- **Open decisions:** None.
+- **Docs to update after approval:** ARCHITECTURE.md (the second track, its ingest and scorer), CODEMAP.md, the licence register, and the method document's S2 description and threshold and tuning sections.
+
+## 4. Proposal
+- **Ingest.**
+  - The 20 files are read with the reference parser at its pinned versions and split table-aware. Each unit keeps its file name, span and version, as in the 10M runs.
+  - In haystack mode the units are added to the RFC-0002 10M tier, which is indexed exactly as before.
+  - Parser failures are counted per file type.
+- **Systems:**
+  - S1: BM25
+  - S2: hybrid with bge-micro
+  - S3: BM25 top-100 with flat LambdaMART, as in RFC-0003
+  - S4: hybrid with the best-passage reranker over the top 20 documents, as in RFC-0003
+  - S5: routing cards with fields only, with LambdaMART
+  - S6: BM25 with the ingestion-built codename expansion
+
+  Every system returns a score with each result.
+- **Scoring.** The package's scorer is extended as row 9 lists. It counts budget in real tokens. Tuned settings and the false-confidence threshold come from the other fold under 2-fold cross-fitting. The EnterpriseRAG-Bench questions are not scored in haystack mode.
+- **Unit lengths.** The product files are split into table rows while the haystack keeps 256-token windows, so units of very different lengths share one BM25 index, and short rows can gain from length normalisation alone. The report gives unit-length distributions per source and keeps the 256-window BM25 control.
+- **Controls:**
+  - BM25 with 256-token windows (row 2).
+  - The hand-written codename dictionary, as an upper bound only.
+- **Reporting.** Hemanth's template in its stated order. Decisions follow the method document's decision rules, read through paired intervals against BM25.
+
+## 5. Alternatives considered
+- **Use only EnterpriseRAG-Bench.** Its questions reuse document wording and have one right answer, so it cannot measure conflicts, staleness, codenames or contamination.
+- **Report tuned systems on the even half only.** That shrinks the conflict questions to 6 and stops BM25 and tuned systems from being compared on the same questions. Cross-fitting keeps all 44.
+- **Parse with Docling first.** That adds a dependency before the reference parser's failures are known. Kept as a later comparison.
+
+## 6. Risks and objections
+- **The package is small, with 41 answerable questions and 13 conflicts.** Most differences under 5 points, and under about 15 points for all values found, will not be distinguishable. Decisions therefore need intervals that exclude zero, and absolute targets are not decision rules.
+- **One author wrote both documents and questions,** which tends to make retrieval easier. The method document's extensions (blind questions, more products) address this; they are out of scope here.
+- **Generated text is cleaner than real team writing,** so parser results may overstate real-world performance. Parser failures are reported per file type.
+- **The 20 files are a tiny share of the 10M haystack.** Tier-level indexing statistics barely change. Indexing cost is reported for the combined corpus.
+- **Scoring the paraphrased wording leaks nothing into tuning,** because cross-fitting folds are by question, so both wordings of a question sit in the same fold.
+
+## 7. Impact
+**Repos touched:** `memondemand`. This reuses the RFC-0002 10M tier and the RFC-0003 systems, and adds an ingest path for office, PDF and email files, plus the track's scorer.
+
+**Constitution check:**
+- Retrieval and indexing stay on CPU.
+- The package is fictional, generated data, registered as an internal dataset.
+- Every returned unit keeps its source file, span and version hash.
+- Citation and access-control persona checks run on the haystack runs exactly as in the 10M runs.
+
+**Cost / performance / security notes:**
+- **Standalone runs** take minutes on the laptop.
+- **Haystack runs** reuse the 10M tier on the reference host. Their compute falls within the RFC-0003 host budget if run in the same session, and otherwise under a separate cap Hemanth sets at the time.
+- **No hosted models.** The track itself calls none; the paraphrased wording is part of the package.
+- **Reporting:** index size, build time, USD per 1M indexed tokens, USD per 1,000 queries, and p50 and p95 latency.
+
+## 8. Cross-repo contract (only if classification is `api`)
+N/A, internal.
+
+## 9. Out of scope
+- The method document's extensions:
+  - blind questions
+  - more products
+  - harder formats
+  - a real-world sample
+  - double annotation
+- Choosing which conflicting value is correct, and writing the brief.
+- The full corpus.
+- Changing the 10M track's unitization or results.
+
+## 10. Open questions
+_None._

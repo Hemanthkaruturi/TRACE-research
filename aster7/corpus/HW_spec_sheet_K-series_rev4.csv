@@ -1,0 +1,10 @@
+code,subsystem,parameter,value,unit,updated
+K1,display,diagonal,6.12,inch,2026-10-28
+K2,display,diagonal,6.27,inch,2026-10-28
+K3,display,diagonal,6.78,inch,2026-10-28
+K1,memory,LPDDR5X,8,GB,2026-10-28
+K2,memory,LPDDR5X,12,GB,2026-10-28
+K3,memory,LPDDR5X,12,GB,2026-10-28
+K3,battery,typical capacity,5050,mAh,2026-10-28
+K3,battery,rated capacity,4925,mAh,2026-10-28
+K3,charging,max wired,45,W,2026-10-28

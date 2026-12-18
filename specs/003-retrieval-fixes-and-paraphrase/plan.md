@@ -15,6 +15,12 @@ created: 2026-12-18
   - The rewriter receives the question and the shared-word list, never document text.
   - The checker receives the original question, the rewrite and the gold answer, and answers SAME or DIFFERENT with one reason.
   - The 40 review rows are a seeded sample, written to a separate file with an empty decision column.
+- **Stricter paraphrase rules (FR-1, RFC-0003 §3 row 8):**
+  - Protected terms are the original's tokens that contain a digit, a hyphen or an underscore, or that are capitalised other than as the first word. Examples: "Responses", "v3", "mini-bundle", "2025-02-10".
+  - The rewriter is told to keep them verbatim, and they are excluded from the avoid list and from the reuse measure.
+  - Reuse is the share of the rewrite's content words, protected terms aside, that occur in the original. At 0.35 or more the rewrite is rejected as `too_close` before the checker is called. This threshold separates all three of Hemanth's too-close rejects from all of his accepts.
+  - The checker prompt names the three rejection rules and asks for DIFFERENT when any applies.
+  - The run writes to a new directory. The first run stays as the superseded record, with Hemanth's decisions in `review-decisions.jsonl`.
 - **Reference stage (FR-2, FR-4, FR-6):**
   - The stage loads tier membership from the baseline run's `tiers.json`, so documents and units are rebuilt from the same IDs, and loads cohorts from the baseline's `splits.json`.
   - Fields are taken from the baseline's `routing-cards.jsonl`. Gist and entity entries are ignored, and no gist server is started.
@@ -35,6 +41,10 @@ created: 2026-12-18
     - the document's latest extracted date in days before the tier's newest date, or missing
   - Dates come from the existing annotation date extractor applied to the document body.
   - Training uses only the labelled development questions; the hyperparameters are those of `Promotion`.
+- **Dense passage probe (FR-7):**
+  - On 10M only, the tier documents are unitized again at 128, 256 and 384 tokens, with the title-and-source prefix the unitizer already supports for fields cards.
+  - A bge-micro encoder is opened per probe with its truncation cap at the passage size plus 48 tokens, below its 512-token limit.
+  - Each probe is a dense-only variant evaluated on the original questions. No BM25, no reuse cache, and no effect on the winner choice.
 - **Reporting (FR-5, FR-6):** the existing scale report is extended with an overlap-third slice and a paraphrased-minus-original paired difference per variant. Bootstrap, audits, resources and provenance reuse the RFC-0002 code.
 
 ## 2. Affected modules and files
