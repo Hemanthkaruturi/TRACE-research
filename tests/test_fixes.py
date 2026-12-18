@@ -18,6 +18,9 @@ from connectors.search.scale_reference import ReusedVectors, build_reusing
 from core.retrieval.benchmark import IndexBuild
 from core.retrieval.corpus import Document, Question, Unit
 from core.retrieval.overlap import (
+    REUSE_LIMIT,
+    protected_terms,
+    reuse,
     shared_fraction,
     shared_words,
     tercile_cuts,
@@ -99,7 +102,10 @@ def _chat(
 
 _ITEMS = [
     ParaphraseItem(
-        f"q{n}", "What GIF did Alan make for the QBR?", frozenset({"gif", "alan", "qbr"}), "A demo"
+        f"q{n}",
+        "What GIF did Alan make for the QBR review?",
+        frozenset({"gif", "alan", "qbr", "review"}),
+        "A demo",
     )
     for n in range(3)
 ]
@@ -108,7 +114,9 @@ _ITEMS = [
 def _replies(check: str) -> Callable[[str, str], str]:
     def reply(model: str, _text: str) -> str:
         return (
-            "Which animated demo was promised for the renewal review?" if "qwen" in model else check
+            "Which animated demo was promised for the renewal meeting?"
+            if "qwen" in model
+            else check
         )
 
     return reply
@@ -122,10 +130,10 @@ def test_paraphrase_records_rewrite_verdict_and_cost() -> None:
         _ITEMS, "secret-key", rows.append, 7, _chat(_replies("SAME: same need"), 0.01, seen)
     )
     rewrite_prompt = seen[0]["messages"][1]["content"]  # type: ignore[index]
-    assert "Words to avoid: alan, gif, qbr" in rewrite_prompt
-    assert rewrite_prompt.count("\n") == 1
+    assert "Keep verbatim: Alan, GIF, QBR\nAvoid: review" in rewrite_prompt
+    assert rewrite_prompt.count("\n") == 2
     assert [row["verdict"] for row in rows] == ["same"] * 3
-    assert rows[0]["overlap_before"] == pytest.approx(0.75)
+    assert rows[0]["overlap_before"] == pytest.approx(0.8)
     assert rows[0]["overlap_after"] == 0.0
     assert rows[0]["cost_usd"] == pytest.approx(0.02)
     assert summary["spent_usd"] == pytest.approx(0.06)
@@ -387,3 +395,67 @@ def test_nested_tier_reuses_passage_vectors(tmp_path: Path) -> None:
     assert np.array_equal(second[:2], first)
     assert np.array_equal(second[2], _Encoder().embed([large[2].index_text])[0])
     assert second_build.cpu >= first_build.cpu
+
+
+_REVIEWED = {
+    # Hemanth's too-close rejects and two of his accepts (runs/paraphrase-eba0d18).
+    "qst_0479": (
+        "What triggers Redwood's expansion from PLG-led adoption to sales-assisted enterprise "
+        "for Dedicated and Private?",
+        "What prompts Redwood to shift from PLG-driven adoption to sales-supported enterprise "
+        "models for Dedicated and Private?",
+    ),
+    "qst_0226": (
+        "During the 10:00 UTC partial rollout that caused structured function-invocation outputs "
+        "to sometimes drop or swap argument fields, what small hotfix was added in the "
+        "batching/serving path to prevent argument-buffer interleaving?",
+        "During the 10:00 UTC partial deployment that led to structured function-invocation "
+        "outputs occasionally dropping or swapping argument fields, what minor patch was "
+        "introduced in the batching and serving pipeline to stop argument-buffer mixing?",
+    ),
+    "qst_0220": (
+        "In our GPU inference runtime, what configuration change was shown to eliminate out of "
+        "memory crashes caused by combining lookahead cache allocation with aggressive request "
+        "coalescing on long context runs, even though it slightly increased tail latency?",
+        "In our GPU inference runtime, what setting adjustment was demonstrated to prevent "
+        "memory exhaustion errors resulting from pairing lookahead cache setup with aggressive "
+        "request merging during extended context processing, despite causing a minor rise in "
+        "tail delay?",
+    ),
+    "qst_0429": (
+        "Do I need to set enable_tool_signal for tool-signal in the Responses v9 OpenAI-compat "
+        "streaming bridge?",
+        "Is configuring the tool-signal flag required within the v9 OpenAI-compatible streaming "
+        "interface for Responses?",
+    ),
+    "qst_0048": (
+        "What are the initial weighting percentages for the signals used in the Model "
+        "Resilience Propensity Index, before the 4-week recalibration?",
+        "What are the starting percentage values assigned to the indicators within the Model "
+        "Resilience Propensity framework prior to the 4-week adjustment?",
+    ),
+}
+
+
+def test_too_close_rewrites_are_rejected_without_a_check() -> None:
+    # E13: the reuse rule matches Hemanth's too-close decisions, and names are kept.
+    assert [qid for qid, (o, r) in _REVIEWED.items() if reuse(o, r) >= REUSE_LIMIT] == [
+        "qst_0479",
+        "qst_0226",
+        "qst_0220",
+    ]
+    assert {"Responses", "v3", "mini-bundle"} <= protected_terms(
+        "In the OpenAI Responses v3 work and the mini-bundle API, what changed?"
+    )
+    original, rewrite = _REVIEWED["qst_0479"]
+    item = ParaphraseItem(
+        "qst_0479", original, frozenset({"redwood", "adoption", "enterprise"}), ""
+    )
+    seen: list[dict[str, object]] = []
+    rows: list[dict[str, object]] = []
+    paraphrase([item], "k", rows.append, 7, _chat(lambda _m, _t: rewrite, 0.01, seen))
+    assert rows[0]["verdict"] == "too_close"
+    assert len(seen) == 1
+    prompt = seen[0]["messages"][1]["content"]  # type: ignore[index]
+    assert "Keep verbatim: Dedicated, PLG-led, Private, Redwood" in prompt
+    assert prompt.endswith("Avoid: adoption, enterprise")

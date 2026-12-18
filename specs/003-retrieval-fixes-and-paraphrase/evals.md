@@ -1,7 +1,7 @@
 ---
 id: 003-retrieval-fixes-and-paraphrase
 spec: spec.md
-spec_version: 4c38fb739763b218cefd6a0faa14385e367d9d8b373d470c7d373498427d5625
+spec_version: 25ddc9bc68cffc3dbc9b4e0faaa5bad167808bfd1350708077cae5ba7de5482d
 status: not-run
 created: 2026-12-18
 ---

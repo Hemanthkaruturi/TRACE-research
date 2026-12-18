@@ -13,19 +13,28 @@ from config.paraphrase import (
 )
 from connectors.llm.openrouter import OpenRouterChat, SpendCap, SpendCapError
 from core.retrieval.corpus import stable_order
-from core.retrieval.overlap import content_words, shared_fraction
+from core.retrieval.overlap import (
+    REUSE_LIMIT,
+    content_words,
+    protected_terms,
+    reuse,
+    shared_fraction,
+)
 
 _REWRITE = (
-    "Rewrite the user's question so it asks for exactly the same information with every "
-    "constraint kept. Avoid each listed word and its obvious variants; describe the idea in "
-    "other words instead. A listed person's name or a number may stay only when the request "
-    "cannot be identified without it. Do not answer the question. Return only the rewritten "
-    "question."
+    "Rewrite the user's question so it asks for exactly the same information. Keep every "
+    "term listed under 'Keep verbatim' exactly as written, and keep every constraint such as "
+    "a date, a scope or the word 'default'. Avoid each word listed under 'Avoid' and its "
+    "obvious variants by describing the same idea in other words, never by swapping in a "
+    "different concept. Do not reuse the rest of the original phrasing. Do not answer the "
+    "question. Return only the rewritten question."
 )
 _CHECK = (
-    "Compare an original question with a rewrite. Reply SAME if the rewrite asks for the "
-    "same information and the given answer still answers it fully, otherwise DIFFERENT. "
-    "Start with SAME or DIFFERENT, then a colon and one short reason."
+    "Compare an original question with a rewrite. Reply DIFFERENT if the rewrite swaps a "
+    "domain term for a different concept, changes a product, feature, API or project name, "
+    "adds or drops a constraint such as a date, scope or 'default', or if the given answer "
+    "would no longer answer it fully. Otherwise reply SAME. Start with SAME or DIFFERENT, "
+    "then a colon and one short reason."
 )
 
 
@@ -59,7 +68,7 @@ def paraphrase(
     cap = SpendCap(PARAPHRASE_BUDGET_USD)
     rewriter = OpenRouterChat(REWRITER, key, cap, transport)
     checker = OpenRouterChat(CHECKER, key, cap, transport)
-    counts = {"same": 0, "different": 0, "unparsed": 0, "failed": 0}
+    counts = {"same": 0, "different": 0, "too_close": 0, "unparsed": 0, "failed": 0}
     passed: list[str] = []
     unresolved: list[str] = []
     stopped = None
@@ -72,17 +81,27 @@ def paraphrase(
                 "shared_words": sorted(item.shared),
                 "overlap_before": shared_fraction(item.text, item.shared),
             }
+            keep = protected_terms(item.text)
+            avoid = sorted(item.shared - {term.lower() for term in keep})
             try:
                 rewrite = rewriter.complete(
                     _REWRITE,
-                    f"Question: {item.text}\nWords to avoid: {', '.join(sorted(item.shared))}",
+                    f"Question: {item.text}\nKeep verbatim: {', '.join(sorted(keep))}\n"
+                    f"Avoid: {', '.join(avoid)}",
                     REWRITE_TOKENS,
                 )
-                reply = checker.complete(
-                    _CHECK,
-                    f"Original: {item.text}\nRewrite: {rewrite}\nAnswer: {item.answer}",
-                    CHECK_TOKENS,
-                )
+                repeated = reuse(item.text, rewrite)
+                row.update(rewrite=rewrite, reuse=repeated)
+                if repeated >= REUSE_LIMIT:
+                    outcome, reason = "too_close", f"reuses {repeated:.2f} of the original wording"
+                else:
+                    outcome, reason = verdict(
+                        checker.complete(
+                            _CHECK,
+                            f"Original: {item.text}\nRewrite: {rewrite}\nAnswer: {item.answer}",
+                            CHECK_TOKENS,
+                        )
+                    )
             except SpendCapError as error:
                 stopped = str(error)
                 unresolved = [entry.id for entry in items[position:]]
@@ -90,9 +109,7 @@ def paraphrase(
             except (ValueError, KeyError, httpx.HTTPError) as error:
                 row.update(verdict="failed", reason=f"{type(error).__name__}: {error}")
             else:
-                outcome, reason = verdict(reply)
                 row.update(
-                    rewrite=rewrite,
                     verdict=outcome,
                     reason=reason,
                     overlap_after=shared_fraction(rewrite, item.shared),

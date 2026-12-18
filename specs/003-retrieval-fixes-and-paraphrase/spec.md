@@ -88,5 +88,6 @@ As RFC-0003 §9.
 
 ## Changes
 
+- 2026-12-18: FR-7 dense probe; stricter FR-1 paraphrase rules
 - 2026-12-18: Add the 10M dense passage-size and prefix probe (RFC-0003 §3 row 7)
 - 2026-12-18: Stricter paraphrase rules and a fresh review (RFC-0003 §3 row 8)

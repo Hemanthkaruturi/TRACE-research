@@ -104,7 +104,7 @@ Evidence from the 10M reference run (commit `b8b6da9`, 375 labelled holdout ques
   - An open-licence model on OpenRouter rewrites each of the 400 holdout questions. It is given the question and the words it shares with its gold documents, but never the documents.
   - It must keep verbatim every product, feature, API and project name, every date and number, and every constraint such as scope or "default". It avoids the other shared words.
   - A second model checks each rewrite against the original question and gold answer. It rejects a rewrite that swaps a domain term for a different concept, changes a name, or adds or drops a constraint.
-  - A rewrite is also rejected automatically when 35% or more of its content words, names, numbers and dates aside, repeat the original question.
+  - A rewrite is also rejected automatically when too many of its content words, names, numbers and dates aside, repeat the original question. The threshold is calibrated on Hemanth's 40 review decisions and recorded in the plan.
   - Hemanth reviews a fresh random sample of 40 passed rewrites. If more than 4 are rejected, paraphrased results are reported as provisional.
   - Every variant runs on both the original and paraphrased questions, with paired intervals between the two. The first paraphrase set is kept as a superseded record, not scored.
 - **Overlap slice.** Every report splits the labelled questions into thirds by shared content-word fraction, using fixed cut points from the original questions, and shows recall and nDCG for each third.
@@ -152,5 +152,7 @@ _None._
 
 ## Changes
 
+- 2026-12-18: Dense passage probe and stricter paraphrase rules
 - 2026-12-18: Add a dense passage-size and prefix probe on the 10M tier, since the dense fix itself changes no passage
 - 2026-12-18: Tighten the paraphrase check after Hemanth rejected 17 of 40 sampled rewrites; regenerate and re-review
+- 2026-12-18: The reuse threshold is calibrated on the review decisions rather than fixed at 35%

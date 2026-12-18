@@ -123,3 +123,26 @@ def overlap_thirds(
         "original": {key: third(value, cuts) for key, value in before.items()},
         "paraphrased": {key: third(value, cuts) for key, value in after.items()},
     }
+
+
+_RAW = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9_.\-]*[A-Za-z0-9])?")
+
+
+def protected_terms(text: str) -> frozenset[str]:
+    """Names, versions, dates and numbers a rewrite must keep: tokens with a digit, hyphen or
+    underscore, and capitalised tokens other than the first word."""
+    terms = set()
+    for position, token in enumerate(_RAW.findall(text)):
+        marked = any(char.isdigit() or char in "-_" for char in token)
+        if marked or (position > 0 and len(token) > 1 and token[0].isupper()):
+            terms.add(token)
+    return frozenset(terms)
+
+
+REUSE_LIMIT = 0.25
+
+
+def reuse(original: str, rewrite: str) -> float:
+    """Share of the rewrite's content words, protected terms aside, found in the original."""
+    words = content_words(rewrite) - {term.lower() for term in protected_terms(original)}
+    return len(words & content_words(original)) / len(words) if words else 0.0

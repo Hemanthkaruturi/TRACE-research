@@ -1,7 +1,7 @@
 ---
 id: RFC-0004
 title: Product-brief retrieval track on the Aster 7 package
-status: draft
+status: approved
 classification: internal
 signoffs_required: 1
 approvers: [Hemanth]
@@ -12,6 +12,7 @@ supersedes: []
 related_rfcs: [RFC-0002, RFC-0003]
 author: karuturihemanth@gmail.com
 created: 2026-12-18
+approved_by: [karuturihemanth@gmail.com]
 ---
 
 # RFC-0004 — Product-brief retrieval track on the Aster 7 package

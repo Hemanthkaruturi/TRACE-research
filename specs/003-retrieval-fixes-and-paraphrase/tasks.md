@@ -1,7 +1,7 @@
 ---
 id: 003-retrieval-fixes-and-paraphrase
 spec: spec.md
-spec_version: 4c38fb739763b218cefd6a0faa14385e367d9d8b373d470c7d373498427d5625
+spec_version: 25ddc9bc68cffc3dbc9b4e0faaa5bad167808bfd1350708077cae5ba7de5482d
 plan: plan.md
 created: 2026-12-18
 ---
@@ -27,7 +27,7 @@ created: 2026-12-18
   - **Files:** `connectors/search/fixes_reference.py`, `connectors/results/scale_report.py`, `main.py`, `entrypoints/cli/pilot.py`, `tests/test_fixes.py`
   - **Done when:** E8, E9 and E10 pass (`uv run pytest tests/test_fixes.py`)
   - **Covers:** FR-2, FR-4, FR-5, FR-6, NFR-2
-- [ ] **T007** — Apply the stricter paraphrase rules and regenerate the paraphrases.
+- [~] **T007** — Apply the stricter paraphrase rules and regenerate the paraphrases.
   - **Files:** `core/retrieval/overlap.py`, `connectors/llm/paraphrase_run.py`, `tests/test_fixes.py`
   - **Done when:** E13 passes (`uv run pytest tests/test_fixes.py`) and Hemanth's fresh review of 40 is recorded
   - **Covers:** FR-1

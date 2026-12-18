@@ -1,7 +1,7 @@
 ---
 id: 003-retrieval-fixes-and-paraphrase
 spec: spec.md
-spec_version: 4c38fb739763b218cefd6a0faa14385e367d9d8b373d470c7d373498427d5625
+spec_version: 25ddc9bc68cffc3dbc9b4e0faaa5bad167808bfd1350708077cae5ba7de5482d
 created: 2026-12-18
 ---
 
@@ -16,9 +16,9 @@ created: 2026-12-18
   - The checker receives the original question, the rewrite and the gold answer, and answers SAME or DIFFERENT with one reason.
   - The 40 review rows are a seeded sample, written to a separate file with an empty decision column.
 - **Stricter paraphrase rules (FR-1, RFC-0003 §3 row 8):**
-  - Protected terms are the original's tokens that contain a digit, a hyphen or an underscore, or that are capitalised other than as the first word. Examples: "Responses", "v3", "mini-bundle", "2025-02-10".
+  - Protected terms are the original's tokens that contain a digit, a hyphen or an underscore, or that are capitalised other than as the first word, ignoring single letters. Examples: "Responses", "v3", "mini-bundle", "2025-02-10".
   - The rewriter is told to keep them verbatim, and they are excluded from the avoid list and from the reuse measure.
-  - Reuse is the share of the rewrite's content words, protected terms aside, that occur in the original. At 0.35 or more the rewrite is rejected as `too_close` before the checker is called. This threshold separates all three of Hemanth's too-close rejects from all of his accepts.
+  - Reuse is the share of the rewrite's content words, protected terms aside, that occur in the original. At 0.25 or more the rewrite is rejected as `too_close` before the checker is called. On Hemanth's 40 decisions, his three too-close rejects score 0.42, 0.33 and 0.29, and his accepts score at most 0.21.
   - The checker prompt names the three rejection rules and asks for DIFFERENT when any applies.
   - The run writes to a new directory. The first run stays as the superseded record, with Hemanth's decisions in `review-decisions.jsonl`.
 - **Reference stage (FR-2, FR-4, FR-6):**

@@ -40,21 +40,31 @@
     "changes": 1
   },
   "DECISIONS/RFC-0003-retrieval-fixes-and-paraphrase.md": {
-    "hash": "d7be0e61cf84abdb887a3dc938f296df9732f1c7f5be79b045d201dec593518e",
+    "hash": "0b9b5a9f6cee6f8d60b0c9262c0fee3297cf169df9124889dd7662afb2a57de2",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-18T03:06:41+0000"
+        "at": "2026-12-18T03:40:26+0000"
       }
     ],
-    "changes": 0
+    "changes": 3
   },
   "specs/003-retrieval-fixes-and-paraphrase/spec.md": {
-    "hash": "4c38fb739763b218cefd6a0faa14385e367d9d8b373d470c7d373498427d5625",
+    "hash": "25ddc9bc68cffc3dbc9b4e0faaa5bad167808bfd1350708077cae5ba7de5482d",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-18T03:09:37+0000"
+        "at": "2026-12-18T03:40:26+0000"
+      }
+    ],
+    "changes": 3
+  },
+  "DECISIONS/RFC-0004-product-brief-retrieval-track.md": {
+    "hash": "a8a6f4b39bf47c0345dec4c444cd381f60eec4add5084742e14657145040421d",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-18T03:40:27+0000"
       }
     ],
     "changes": 0
