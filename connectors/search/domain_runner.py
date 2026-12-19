@@ -109,6 +109,35 @@ def _dense(
     return rank
 
 
+@dataclass(frozen=True)
+class _Place:
+    """Where a domain's suites are built and what builds their vectors."""
+
+    domain: Domain
+    folder: Path
+    source: Path
+    offsets: Offsets
+    encoder: ScaleEncoder
+    costs: dict[str, float]
+
+
+def _with_aliases(
+    place: _Place,
+    base: list[Unit],
+    base_vectors: dict[str, ReusedVectors],
+    graph: AliasGraph,
+    name: str,
+) -> tuple[TierSuite, Ranker]:
+    """The alias graph over base units (S8 over S1's, S8t over S7t's): units whose text the
+    local aliases left unchanged reuse base_vectors; the rest are embedded or read back."""
+    units = aliased(base, graph)
+    unchanged = same_text_vectors(base_vectors, base, units).get(QWEN) if base_vectors else None
+    saved = saved_vectors(place.source / name, units)
+    merged = {QWEN: ReusedVectors({**(unchanged.vectors if unchanged else {}), **saved.vectors})}
+    suite = _suite(place.domain, place.folder, units, place.offsets, name, merged)
+    return suite, _dense(suite, place.encoder, place.folder / name, place.costs)
+
+
 def build_systems(
     domain: Domain,
     encoder: ScaleEncoder,
@@ -123,24 +152,21 @@ def build_systems(
     source = vectors_from or folder
     plain = table_units(domain.documents, domain.blocks, offsets, frame=no_frame)
     titled = table_units(domain.documents, domain.blocks, offsets, frame=title_frame)
-    with_aliases = aliased(titled, graph)
     windows = unitize(domain.documents, offsets, size=WINDOW_TOKENS, frame=no_frame)
     s1 = _suite(domain, folder, plain, offsets, "s1", {})
     title_vectors = {QWEN: saved_vectors(source / "s7t", titled)}
     s7 = _suite(domain, folder, titled, offsets, "s7t", title_vectors)
     s7_dense = _dense(s7, encoder, folder / "s7t", costs)
-    # Title units' vectors serve alias units whose text the aliases left unchanged.
-    unchanged = same_text_vectors(title_vectors, titled, with_aliases)[QWEN]
-    saved = saved_vectors(source / "s8t", with_aliases)
-    merged = {QWEN: ReusedVectors({**unchanged.vectors, **saved.vectors})}
-    s8 = _suite(domain, folder, with_aliases, offsets, "s8t", merged)
-    s8_dense = _dense(s8, encoder, folder / "s8t", costs)
+    place = _Place(domain, folder, source, offsets, encoder, costs)
+    s8, s8_dense = _with_aliases(place, plain, {}, graph, "s8")
+    s8t, s8t_dense = _with_aliases(place, titled, title_vectors, graph, "s8t")
     c1 = _suite(domain, folder, windows, offsets, "c1", {})
     return [
         Built("S1", s1.lexical.rank, s1.units),
         Built("S1t", s7.lexical.rank, s7.units),
         Built("S7t", s7.hybrid(s7_dense), s7.units),
-        Built("S8t", lambda query: s8.hybrid(s8_dense)(graph.expand(query)), s8.units),
+        Built("S8", lambda query: s8.hybrid(s8_dense)(graph.expand(query)), s8.units),
+        Built("S8t", lambda query: s8t.hybrid(s8t_dense)(graph.expand(query)), s8t.units),
         Built("C1", c1.lexical.rank, c1.units),
     ]
 

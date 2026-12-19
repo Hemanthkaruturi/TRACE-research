@@ -156,7 +156,14 @@ def decide(
     to SHORT_QUERY_TOKENS tokens on the reference host."""
     reasons: list[str] = []
     lost = _losses(rows, "S8t", "S1")
-    title = "dropped" if _losses(rows, "S1t", "S1") else "kept"
+    # Rule 3, amended 2026-12-19: titles stay only if neither BM25 nor S8 loses clearly by them.
+    title_lost = _losses(rows, "S1t", "S1") + _losses(rows, "S8t", "S8")
+    title = "dropped" if title_lost else "kept"
+    if title_lost:
+        where = sorted(
+            {f"{r.system} against {r.against} in {r.domain} ({r.wording})" for r in title_lost}
+        )
+        reasons.append("title context loses clearly: " + "; ".join(where))
     warnings = tuple(r for r in rows if r.warning)
     wins = tuple(holm([r for r in rows if r.system == "S8t" and r.against == "S1"]))
     if lost:

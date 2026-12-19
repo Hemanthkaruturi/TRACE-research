@@ -1,7 +1,7 @@
 """The cross-domain confirmation's frozen settings (spec 005, RFC-0006 §4). The run spec hashes
 this file at G0; a change after that is refused (FR-12)."""
 
-SYSTEMS = ("S1", "S1t", "S7t", "S8t", "C1")
+SYSTEMS = ("S1", "S1t", "S7t", "S8", "S8t", "C1")
 BASELINE = "S1"
 BUDGETS = (2_000, 8_000)
 PRIMARY_BUDGET = 8_000

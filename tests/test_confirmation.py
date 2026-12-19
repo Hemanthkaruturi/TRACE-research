@@ -19,7 +19,11 @@ from connectors.corpus.domain_sources import sampled
 from connectors.corpus.sheets import accepted, labelling_sheet, paraphrase_sample, review_sheet
 from connectors.corpus.web_text import html_blocks
 from connectors.corpus.wikinews import read_dump
-from connectors.results.confirmation_report import SECTIONS, confirmation_report
+from connectors.results.confirmation_report import (
+    SECTIONS,
+    confirmation_report,
+    fallback_warnings,
+)
 from connectors.results.environment import run_environment
 from connectors.results.freeze import refusals, settings
 from connectors.search.domain_runner import run_domain
@@ -364,7 +368,7 @@ def test_e17_vectors_are_reused_only_for_unchanged_text(
     domain = domain_sources.beir("BeIR/scifact", tmp_path)
     first = _CountingEncoder()
     result = run_domain(domain, cast(ScaleEncoder, first), _offsets, tmp_path / "gpu")
-    assert {cell["system"] for cell in result["cells"]} == {"S1", "S1t", "S7t", "S8t", "C1"}
+    assert {cell["system"] for cell in result["cells"]} == {"S1", "S1t", "S7t", "S8", "S8t", "C1"}
     assert first.documents
     reuse = _CountingEncoder()
     run_domain(domain, cast(ScaleEncoder, reuse), _offsets, tmp_path / "cpu", tmp_path / "gpu")
@@ -375,8 +379,11 @@ def test_e17_vectors_are_reused_only_for_unchanged_text(
     domain.blocks["p1"] = [Block("Vitamin D lowers hip fracture risk.")]
     changed = _CountingEncoder()
     run_domain(domain, cast(ScaleEncoder, changed), _offsets, tmp_path / "cpu2", tmp_path / "gpu")
-    # Embedded once for S7t; S8t's unit has the same text, so it reuses that vector.
-    assert changed.documents == ["Bone health\nVitamin D lowers hip fracture risk."]
+    # Embedded once for S7t (S8t's unit has the same text and reuses it) and once for S8.
+    assert changed.documents == [
+        "Bone health\nVitamin D lowers hip fracture risk.",
+        "Vitamin D lowers hip fracture risk.",
+    ]
 
 
 def test_e5_a_changed_setting_or_code_file_is_refused_unless_a_crash_fix() -> None:
@@ -428,7 +435,14 @@ def test_e10_only_accepted_paraphrases_count(tmp_path: Path) -> None:
 def _fake_run(domain: str, seed: int) -> dict[str, object]:
     rng = np.random.default_rng(seed)
     cells = []
-    for system, lift in (("S1", 0.0), ("S1t", 0.02), ("S7t", 0.1), ("S8t", 0.12), ("C1", -0.05)):
+    for system, lift in (
+        ("S1", 0.0),
+        ("S1t", 0.02),
+        ("S7t", 0.1),
+        ("S8", 0.12),
+        ("S8t", 0.12),
+        ("C1", -0.05),
+    ):
         for budget in (2000, 8000):
             per = {
                 f"q{i}": {
@@ -609,3 +623,20 @@ def test_e25_only_accepted_rewrites_are_paraphrases(tmp_path: Path) -> None:
         )
     )
     assert accepted_rewrites(decisions) == {"q1": "reworded q1", "q3": "reworded q3"}
+
+
+def test_e26_title_context_drops_when_s8t_loses_to_s8_and_fallback_is_flagged() -> None:
+    gain = _row("legal", 6, 3, 9, system="S8t", against="S1", p=0.001)
+    rows = [gain, _row("legal", 1, 0.5, 2, system="S1t", against="S1")]
+    averages = {"S8t": (5.0, 3.0, 7.0), "S7t": (4.0, 2.0, 6.0)}
+    fast = {"S8t": 250.0, "S7t": 240.0}
+    assert decide(rows, averages, fast, 0.023).title_context == "kept"
+    title_loss = _row("legal", -4, -6, -1, system="S8t", against="S8")
+    decision = decide([*rows, title_loss], averages, fast, 0.023)
+    assert decision.title_context == "dropped"
+    assert any("S8t against S8 in legal" in reason for reason in decision.reasons)
+    below = _row("Aster 7 v2.1", -5.9, -12, 0.5, system="S7t", against="S1")
+    assert fallback_warnings([below, gain]) == [
+        "- S7t, the fallback default if the alias graph fails rule 2, is below S1 in "
+        "Aster 7 v2.1 (original): -5.9 [-12.0, +0.5] (10↑ 2↓)"
+    ]

@@ -26,7 +26,7 @@ Work runs in three stages that match the gates:
 ## 2. Affected modules and files
 - `config/sources.py`: `Release` gains an optional source URL and a sha256 for files with no git revision (the LegalBench-RAG archive, EDGAR filings, the Wikinews dump). Register entries go in a new `config/domains.py`: the usable, dropped and pending datasets from RFC-0006 §7, with URL, revision and verdict (FR-13).
 - `config/confirmation.py` (new): the frozen run spec as data:
-  - the five systems;
+  - the six systems;
   - budgets 2K and 8K;
   - the seed;
   - sample sizes 500 and 40;
@@ -45,7 +45,7 @@ Work runs in three stages that match the gates:
 
   It does no file or network access (FR-9, FR-10).
 - `core/retrieval/product_brief.py`: crowding diagnostics per question, namely distinct files and the largest single-file share of the budget (FR-8).
-- `connectors/search/domain_runner.py` (new): the five systems over one domain. It indexes with `ScaleEncoder(device="cuda")` on the GPU host and `device="cpu"` elsewhere, and saves vectors as `.npy` with their unit-text hashes, so the c3 run reuses them. It also records each question's latency and query length in Qwen tokens, and the run environment (FR-4, FR-8, NFR-1, NFR-3). Documents and queries are encoded at full precision; the run records the share of queries longer than the encoder's 272-token cap.
+- `connectors/search/domain_runner.py` (new): the six systems over one domain. S8 embeds S1's units, so a domain's units are embedded twice (with and without titles). It indexes with `ScaleEncoder(device="cuda")` on the GPU host and `device="cpu"` elsewhere, and saves vectors as `.npy` with their unit-text hashes, so the c3 run reuses them. It also records each question's latency and query length in Qwen tokens, and the run environment (FR-4, FR-8, NFR-1, NFR-3). Documents and queries are encoded at full precision; the run records the share of queries longer than the encoder's 272-token cap.
 - `connectors/corpus/sheets.py` (new):
   - a blind-question form per domain;
   - labelling sheets, shuffled, with no system names, the pool as FR-7 says;
@@ -82,7 +82,7 @@ User-visible outcomes are spec §7.
 ## 6. Test strategy
 - **pytest with hand-made inputs** for the title rule, splitting, the HTML reader, the alias patterns and scopes, the statistics and decision rule with fixed per-question numbers, the freeze check, sheets and the report order.
 - **Mocks only for connectors:** downloads are mocked with local files; no test calls the network.
-- **One small end-to-end test** runs the five systems on a 30-document fixture with the CPU encoder stub used in existing tests.
+- **One small end-to-end test** runs the six systems on a 30-document fixture with the CPU encoder stub used in existing tests.
 - **Not automated:** the human reviews (paraphrases, the 50-alias precision sheet, blind labelling) and the GPU host. These are spec §8 and the gate records.
 
 ## 7. Rollout and rollback

@@ -41,7 +41,9 @@ CARRIED = (
     "-5.9 [-12.8, 0.4] while current recall rose +5.3 [0.0, 13.2] "
     "(runs/product-haystack-v21-1a54f7b-c3)."
 )
-COMPARED = ("S1t", "S7t", "S8t", "C1")
+COMPARED = ("S1t", "S7t", "S8", "S8t", "C1")
+# Paired comparisons beyond BM25: the alias graph (rule 2) and title context on S8 (rule 3).
+AGAINST = (("S8t", "S7t"), ("S8t", "S8"))
 
 
 def _cell(run: Run, system: str, budget: int = PRIMARY_BUDGET) -> Run:
@@ -67,8 +69,9 @@ def comparisons(runs: Sequence[Run]) -> list[Comparison]:
         for system in COMPARED:
             key = (run["domain"], _wording(run), system, BASELINE)
             rows.append(compare(key, _recall(run, system), base, SEED, RESAMPLES))
-        key = (run["domain"], _wording(run), "S8t", "S7t")
-        rows.append(compare(key, _recall(run, "S8t"), _recall(run, "S7t"), SEED, RESAMPLES))
+        for system, against in AGAINST:
+            key = (run["domain"], _wording(run), system, against)
+            rows.append(compare(key, _recall(run, system), _recall(run, against), SEED, RESAMPLES))
     return rows
 
 
@@ -137,19 +140,23 @@ def _differences(runs: Sequence[Run], rows: list[Comparison]) -> list[str]:
         }
         cells = " | ".join(_fmt(by[s]) for s in COMPARED)
         lines.append(f"| {run['domain']} | {_wording(run)} | {cells} |")
-    return lines
+    return [*lines, "", "Title context on S8 (rule 3):", "", *title_rows(rows)]
 
 
 def _aliases(runs: Sequence[Run], rows: list[Comparison]) -> list[str]:
     lines = [
-        "| Domain | Aliases by kind | Ambiguous | Lineage | S8t − S7t |",
-        "| --- | --- | ---: | ---: | ---: |",
+        "| Domain | Wording | Aliases by kind | Ambiguous | Lineage | S8t − S7t |",
+        "| --- | --- | --- | ---: | ---: | ---: |",
     ]
     for run in runs:
-        alias = next(r for r in rows if r.domain == run["domain"] and r.against == "S7t")
+        alias = next(
+            r
+            for r in rows
+            if (r.domain, r.wording, r.against) == (run["domain"], _wording(run), "S7t")
+        )
         kinds = ", ".join(f"{k} {v}" for k, v in sorted(run["aliases"].items())) or "none found"
         lines.append(
-            f"| {run['domain']} | {kinds} | {run['ambiguous_aliases']} "
+            f"| {run['domain']} | {_wording(run)} | {kinds} | {run['ambiguous_aliases']} "
             f"| {run['lineage_links']} | {_fmt(alias)} |"
         )
     return [*lines, "", "Sampled precision: from each domain's alias sheet once reviewed (G1)."]
@@ -180,7 +187,7 @@ def _costs(runs: Sequence[Run], usd_per_hour: float) -> list[str]:
         "| --- | --- | --- | ---: | ---: | ---: |",
     ]
     for run in runs:
-        for system in ("S7t", "S8t"):
+        for system in ("S7t", "S8", "S8t"):
             found = _latency(run, system)
             bands = "; ".join(
                 f"{b.label}: {b.p50_ms:.0f} / {b.p95_ms:.0f} ({b.questions})" for b in found.bands
@@ -212,6 +219,25 @@ def _share(part: int, whole: int) -> str:
 
 def _ms(value: float | None) -> str:
     return "—" if value is None else f"{value:.0f}"
+
+
+def fallback_warnings(rows: Sequence[Comparison]) -> list[str]:
+    """S7t is the default if the alias graph fails rule 2, so any domain where it scores below
+    BM25 is listed, even without a clear loss."""
+    return [
+        f"- S7t, the fallback default if the alias graph fails rule 2, is below S1 in "
+        f"{r.domain} ({r.wording}): {_fmt(r)}"
+        for r in rows
+        if r.system == "S7t" and r.against == BASELINE and r.value < 0
+    ]
+
+
+def title_rows(rows: Sequence[Comparison]) -> list[str]:
+    return [
+        f"- S8t − S8 (title context) in {r.domain} ({r.wording}): {_fmt(r)}"
+        for r in rows
+        if (r.system, r.against) == ("S8t", "S8")
+    ]
 
 
 def latency_warnings(runs: Sequence[Run]) -> list[str]:
@@ -299,7 +325,12 @@ def confirmation_report(runs: Sequence[Run], usd_per_hour: float) -> str:
         _costs(runs, usd_per_hour),
         _failures(runs),
         _integrity(runs),
-        [f"- Carried: {CARRIED}", *decision[cut + 1 :], *latency_warnings(runs)],
+        [
+            f"- Carried: {CARRIED}",
+            *decision[cut + 1 :],
+            *fallback_warnings(rows),
+            *latency_warnings(runs),
+        ],
         _gates(runs),
     )
     for title, section in zip(SECTIONS, body, strict=True):

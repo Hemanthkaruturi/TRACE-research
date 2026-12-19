@@ -20,7 +20,7 @@ approved_by: [karuturihemanth@gmail.com]
 ## 1. Summary
 Test whether one frozen retriever configuration, S8 with title context, beats BM25 on documents it was never tuned on. The product promise is "upload your documents, connect to our MCP server, get accurate context fast and cheap", so the default has to hold on unseen documents.
 
-The test runs five systems, unchanged, across six domains:
+The test runs six systems, unchanged, across six domains:
 - company documents
 - news
 - legal contracts
@@ -39,8 +39,8 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 
 **Done means:** a report in the plan's order:
 1. the decision, per the rule, in one paragraph;
-2. one table, with domains as rows and S1t, S7t, S8t and C1 as paired differences against S1 on recall at 8K, with intervals, for original, paraphrased and blind questions;
-3. the alias graph per domain: aliases found, sampled precision, and S8t against S7t;
+2. one table, with domains as rows and S1t, S7t, S8, S8t and C1 as paired differences against S1 on recall at 8K, with intervals, for original, paraphrased and blind questions;
+3. the alias graph per domain: aliases found, sampled precision, and S8t against S7t; and title context on S8, as S8t against S8;
 4. cost, latency and crowding per system and domain: indexing USD per 1M tokens, p50 and p95 by query length (up to 32, 33–128 and over 128 tokens), index size, distinct files per question, and the largest share of the 8K budget taken by one file;
 5. a failure analysis for S1 and S8t per domain;
 6. citation-validity and access-control checks;
@@ -52,7 +52,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 | 1 | Which configuration is under test? | S8 with title context: structure-aware splitting, the readable title on every unit, the alias graph, BM25 with alias expansion, Qwen3-Embedding-0.6B at 384 dimensions, reciprocal rank fusion, packing into the token budget with citations. No LLM at query time. | Confirmed (Hemanth, 2026-12-18) |
 | 2 | What stays out of the default? | Heading-path context, the cross-encoder reranker, routing cards and the hierarchy, acronym expansion, flat LambdaMART and the product-match feature. Any can return later with a fresh test. | Confirmed |
 | 3 | Is anything tuned per domain? | No. Splitting rules, fusion weights, model, dimensions, budget and alias rules are frozen. A missing parser for a new format is written once, generically, and recorded. | Confirmed |
-| 4 | Which systems run? | Five in every domain: S1 BM25, S1t BM25 with title context, S7t hybrid Qwen3 with title context, S8t S7t with the alias graph, and C1 BM25 with 256-token windows. No new systems. | Confirmed (Hemanth, 2026-12-18) |
+| 4 | Which systems run? | Six in every domain: S1 BM25, S1t BM25 with title context, S7t hybrid Qwen3 with title context, S8 the hybrid with the alias graph and no title context (over S1's units), S8t S7t with the alias graph, and C1 BM25 with 256-token windows. No other systems. S8 was added before the freeze (Hemanth, 2026-12-19). | Confirmed (Hemanth, 2026-12-18; S8 added 2026-12-19) |
 | 5 | Which datasets? | EnterpriseRAG-Bench (10M and 20M) and Aster 7 v2.1; MultiHop-RAG; LegalBench-RAG; an in-house set on SEC 10-K filings; BEIR NQ; and BEIR SciFact, NFCorpus, FiQA, ArguAna and TREC-COVID. Each passes the licence gate first; anything non-commercial is excluded and anything unclear is escalated. FinanceBench, MS MARCO, TREC-NEWS, Robust04, BioASQ and HERB are excluded. After the licence check: PrivacyQA, NFCorpus, FiQA and TREC-COVID are dropped. The news domain is English Wikinews with blind questions only; MultiHop-RAG becomes an optional extra if legal clears it, and does not block G0 (Hemanth, 2026-12-19). | Confirmed (Hemanth, 2026-12-18); verdicts in §7 |
 | 6 | Which wordings? | Original questions everywhere. Paraphrases where questions copy document wording, generated once with the existing pipeline and its tightened check, keeping all names; a person reviews a 40-question sample per domain, and only accepted paraphrases count. Target: at most 4 rejects in 40. | Confirmed |
 | 7 | Blind questions? | Per domain, someone who has not read the documents writes 20–30 questions from a realistic task, and a second person labels the evidence. At least 150 across the six domains. | Confirmed; staffing open (§10) |
@@ -65,7 +65,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 | 14 | How do local aliases ("the Company", a surname) work, when a query belongs to no document? | Proposed: at ingestion, a unit in the document that defines a local alias gets the full name added to its index text, inside that document only. Global aliases (codenames, tickers) expand the query as now. | Confirmed (Hemanth, 2026-12-18) |
 | 15 | What title does a unit get when its dataset has none? | A dataset's own title field when it is not empty (BEIR NQ has Wikipedia titles); otherwise none. A document ID is never a title. A file name follows the existing rule. | Confirmed (Hemanth, 2026-12-18) |
 | 16 | Are 10-K filings PDFs? | EDGAR serves 10-K filings as HTML (inline XBRL), rarely as PDF. Proposed: read the filing as published, which needs one generic HTML parser, and report it as the domain's parser test. | Confirmed (Hemanth, 2026-12-18) |
-| 17 | How are blind questions labelled over large corpora? | The labeller judges a pool: the five systems' results within the 8K budget, BM25's top 20, and the labeller's own searches. The pool bias is stated in the report. | Confirmed (Hemanth, 2026-12-18) |
+| 17 | How are blind questions labelled over large corpora? | The labeller judges a pool: the six systems' results within the 8K budget, BM25's top 20, and the labeller's own searches. The pool bias is stated in the report. | Confirmed (Hemanth, 2026-12-18) |
 | 18 | Are all questions run in the large sets? | Proposed: a seeded sample of at most 500 answerable questions per dataset, fixed before any result, to bound run time; smaller sets run whole. | Confirmed (Hemanth, 2026-12-18) |
 | 19 | Where is indexing done? | On one L4 GPU, full precision. The GPU check found full precision and int8 equal on quality (hybrid recall −0.0 [−0.1, 0.1]). Queries stay on the c3 CPU host and are encoded at full precision too; int8 was dropped after the c3 retime (Hemanth, 2026-12-19). The constitution is amended: queries run on CPU; indexing may use a GPU; CPU indexing must remain supported for self-hosting. | Confirmed (Hemanth, 2026-12-18); Doc update |
 | 20 | What are the spending caps? | GCP US$30 and OpenRouter US$10, open-weight models only. | Confirmed (Hemanth, 2026-12-18) |
@@ -92,8 +92,8 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 - **Phases and gates** (about five weeks for one developer, with part-time help for blind questions from day one):
   - **G0, setup.** Every dataset is in the licence register with its revision. Loaders feed each dataset through the normal ingestion path. The alias extractor is generalised and tested on hand-made examples only. The run spec (systems, dataset revisions, question files, samples and the decision rule) is committed before any result.
   - **G1, ingestion.** Every domain is indexed on the L4. The report gives parser failures per file type, units per domain, aliases found, and a manual precision check on 50 sampled aliases per domain. The gate needs parser failures under 1% per format and alias precision of at least 90%; otherwise the extractor is fixed generically first.
-  - **Main runs.** All five systems on every domain, original questions, at 2K and 8K.
-  - **Confirmation runs.** All five systems on the blind questions and accepted paraphrases, plus a failure analysis for S1 and S8t per domain.
+  - **Main runs.** All six systems on every domain, original questions, at 2K and 8K.
+  - **Confirmation runs.** All six systems on the blind questions and accepted paraphrases, plus a failure analysis for S1 and S8t per domain.
   - **G2, decision.** The rule is applied as written.
 - **Alias graph.** It is built only from what the documents say, with the same rules in every domain. It looks for:
   - names followed by a short form in brackets;
@@ -116,7 +116,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
      - p95 is at most 300 ms on the c3 host at 10M tokens for queries up to 64 tokens; longer queries are reported against a 1 s target as a warning, not a failure, and are not truncated for speed. The query encoder's existing 272-token cap (its instruction prefix included) is part of the frozen configuration, not added truncation; BM25 always gets the whole query, and the report gives the share of queries the cap cuts per domain;
      - indexing costs at most $0.05 per 1M tokens.
   2. **The alias graph stays on** if S8t shows no clear loss against S7t in any domain and helps in at least one. Otherwise S7t is the default and the graph becomes an option.
-  3. **Title context stays** if S1t shows no clear loss against S1 in any domain.
+  3. **Title context stays** only if S1t shows no clear loss against S1 and S8t shows no clear loss against S8, in every domain. Otherwise the default ships without it.
   4. **On a clear loss,** the failure analysis comes first, and any fix is generic and rerun on every domain.
 
   Averaging is with equal weight per domain, resampling questions within each domain. Holm adjusts the wins, with one-sided bootstrap p-values per domain and wording.
@@ -132,7 +132,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 - **Wrong aliases.** Surnames and "the Company" can link the wrong things. Local scoping and the 50-alias precision check are the guard.
 - **Plain-text corpora skip the parser.** Parsing evidence comes only from Aster 7, the SEC filings and LegalBench-RAG.
 - **Licence drift.** If BEIR sets cannot be cleared, the specialist domain shrinks to the cleared ones, and the report says so.
-- **Pooling bias.** Blind questions labelled from the five systems' pooled results favour what those systems find. The labeller's own searches reduce it, and the report states it.
+- **Pooling bias.** Blind questions labelled from the six systems' pooled results favour what those systems find. The labeller's own searches reduce it, and the report states it.
 - **Document crowding.** Title context adds the title to every unit and could let a few long documents fill the budget, as heading context did on Aster 7. The crowding diagnostics make this visible; fixes wait for a later round.
 - **BEIR NQ size.** About 2.7M passages is roughly 16 times the 20M tier. The BM25 index may need a larger-memory host for queries, which is checked before the run and costed.
 - **Still no real customer data.** Passing shows the default generalises across public domains. A redacted real document set remains the final test before any sales claim.
@@ -143,7 +143,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 - a generic HTML parser
 - the generalised alias graph
 - GPU indexing in benchmark runs
-- the five-system runner
+- the six-system runner
 - the report sections above
 
 **Constitution check:**
@@ -207,3 +207,4 @@ _None._
 - 2026-12-19: The latency rule applies to queries up to 64 tokens on the reference host. Longer queries are reported against a 1 s target as a warning, not a failure, and are not truncated for speed. The report gives p50 and p95 by query length (up to 32, 33–128 and over 128 tokens). Before the freeze, S7t and S8t are retimed on the c3 with both full-precision and int8 query encoders. Reason: in the dry run, ArguAna's whole-argument queries took over 1 s on the CPU, while short queries were near the limit (Hemanth)
 - 2026-12-19: The news domain is English Wikinews with blind questions only. MultiHop-RAG becomes an optional extra if legal clears it, and no longer blocks G0. The Wikinews licence was re-checked and its dump pinned. Role codes are set: writers W1–W3, labellers L1–L2, SEC author F1 (Hemanth)
 - 2026-12-19: Query encoding uses full precision, like indexing; int8 is dropped. On the c3, full precision gave p95 155–180 ms on queries up to 64 tokens and 393–400 ms on longer ones, while int8 was slower with the same recall (runs/c3-report-full, runs/c3-report-int8). The encoder's 272-token cap is accepted as part of the frozen configuration. BM25 keeps the whole query, and the report gives the share of queries cut per domain; ArguAna's is 177 of 500 (Hemanth)
+- 2026-12-19: A sixth system, S8: the hybrid with the alias graph over S1's units, with no title context. Rule 3 now also requires that S8t show no clear loss against S8 in any domain for title context to stay. Reason: title context lowered evidence recall three times in earlier results (S8 on Aster 7 paraphrases −5.9; S1t against S1 on Aster 7 paraphrases −7.1 in the dry run; S7t below S1 on Aster 7 original wording in the dry run). The report also lists every domain where S7t, the fallback default under rule 2, is below S1 (Hemanth)

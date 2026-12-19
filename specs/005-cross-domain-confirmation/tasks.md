@@ -62,6 +62,10 @@ created: 2026-12-18
   - **Covers:** FR-1, FR-4, FR-8, FR-11
 
 ## Gates and runs
+- [x] **T018** — Add S8 (no title context) and the amended title rule; flag S7t below S1 in the report
+  - **Files:** config/confirmation.py, connectors/search/domain_runner.py, core/retrieval/confirmation.py, connectors/results/confirmation_report.py, tests/test_confirmation.py
+  - **Done when:** E17, E26 pass; `groundwork.py verify` passes
+  - **Covers:** FR-4, FR-10, FR-11
 - [x] **T017** — Before the freeze: retime S7t and S8t on the c3 with full-precision and int8 query encoders; report p50 and p95 by query length
   - **Files:** none (run folder)
   - **Done when:** both encoders' latency-by-length tables are in a report from the c3 host

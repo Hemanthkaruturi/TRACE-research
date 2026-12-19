@@ -19,7 +19,7 @@ approved_by: [karuturihemanth@gmail.com]
 # Spec: Cross-domain confirmation of the default retriever
 
 ## 1. Problem
-This repo's share of RFC-0006 §2: run five frozen systems on six domains and apply a decision rule fixed before any result, so the default retriever is chosen on documents it was never tuned on.
+This repo's share of RFC-0006 §2: run six frozen systems on six domains and apply a decision rule fixed before any result, so the default retriever is chosen on documents it was never tuned on.
 
 ## 2. Users and context
 Hemanth reads the report to choose the product default (RFC-0006 §4). Question writers (W1–W3) and labellers (L1–L2) write and label blind questions, and F1 writes the SEC questions; Hemanth keeps the mapping from role codes to people. Domains and datasets are those of RFC-0006 §3 row 5, after the licence verdicts in §7.
@@ -33,19 +33,20 @@ Hemanth reads the report to choose the product default (RFC-0006 §4). Question 
 - **FR-1**: Ingestion. Every dataset MUST pass through the same ingestion path as an uploaded file, with structure-aware splitting (paragraphs, table rows with headers, slides, chat messages, email bodies; no unit over 256 tokens). A new format gets one generic parser, recorded in the run (RFC-0006 §3 row 3); 10-K filings are read as published HTML.
 - **FR-2**: Title context. A unit's title is the dataset's title field when it is not empty, else the existing file-name rule; a document ID is never a title.
 - **FR-3**: Alias graph. Built at ingestion by the rules of RFC-0006 §4, with no list, knowledge base or LLM. Global aliases expand the query. A local alias adds its full name to the index text of units in its defining document only. An ambiguous alias and a lineage link are never expanded. Every alias keeps its kind, file and span.
-- **FR-4**: Systems. Exactly five, the same everywhere:
+- **FR-4**: Systems. Exactly six, the same everywhere:
   - S1: BM25 over unit text alone
   - S1t: S1 with title context
   - S7t: hybrid of BM25 and Qwen3-Embedding-0.6B at 384 dimensions, full precision for documents and queries, with reciprocal rank fusion, title context. Qwen reads at most its 272-token cap of a query, instruction included; BM25 gets the whole query.
+  - S8: the hybrid with the alias graph over S1's units, no title context
   - S8t: S7t with the alias graph
   - C1: BM25 over 256-token windows, no title
 - **FR-5**: Question sets. Each dataset runs its original questions; a dataset over 500 answerable questions runs a seeded sample of 500, fixed in the run spec. Unanswerable questions (such as MultiHop-RAG's null queries) are excluded from recall.
 - **FR-6**: Paraphrases. For every dataset except BEIR NQ (real search queries) and ArguAna (whole arguments as queries), paraphrases are generated once for a seeded 40-question sample with the existing pipeline and check, keeping all names, on open-weight models. A person reviews them; only accepted ones count. EnterpriseRAG-Bench and Aster 7 v2.1 reuse their reviewed paraphrases.
-- **FR-7**: Blind questions. 20–30 per domain and at least 150 in all, each with its task, writer and labeller recorded by role code. A labeller never labels their own questions. The pool is the five systems' 8K results plus BM25's top 20, shuffled with no system names, plus the labeller's own searches.
+- **FR-7**: Blind questions. 20–30 per domain and at least 150 in all, each with its task, writer and labeller recorded by role code. A labeller never labels their own questions. The pool is the six systems' 8K results plus BM25's top 20, shuffled with no system names, plus the labeller's own searches.
 - **FR-8**: Metrics. As RFC-0006 §3 row 8, including distinct files per question and the largest single-file share of the 8K budget, for every system, domain and wording. Latency is reported as p50 and p95 by query length in Qwen tokens (up to 32, 33–128, over 128). The decision uses p95 over queries up to 64 tokens; a p95 over 1 s on longer queries is a warning. The report gives the share of queries per domain longer than the encoder's 272-token cap.
 - **FR-9**: Statistics. Paired differences against S1 per domain and wording, 95% bootstrap intervals over 10,000 question resamples, improved and worsened counts, clear losses and warnings, Holm-adjusted wins and an equal-weight cross-domain average (RFC-0006 §4).
 - **FR-10**: Decision. The report applies RFC-0006 §4's rule mechanically and states the outcome: S8t default, S7t default with aliases optional, or a named domain needing a generic fix.
-- **FR-11**: Report. Sections in RFC-0006 §2's order, plus the gate records: parser failures per format, units and aliases per domain, and a 50-alias precision sheet per domain.
+- **FR-11**: Report. Sections in RFC-0006 §2's order, plus the gate records. The warnings list every domain and wording where S7t, the fallback default under rule 2, is below S1, even without a clear loss. Gate records: parser failures per format, units and aliases per domain, and a 50-alias precision sheet per domain.
 - **FR-12**: Freeze. A run spec (systems, settings, dataset revisions, question files with hashes, samples, decision rule) is committed before any result. A run whose code or run spec differs from the frozen one is refused, except recorded crash fixes.
 - **FR-13**: Licences. Every dataset is in the licence register with source URL, revision and verdict before download; excluded and dropped sets are listed with reasons.
 
@@ -75,7 +76,7 @@ A parse failure is counted per format and file, never silently skipped; over 1% 
 
 ## 8. Manual test
 1. `uv run pytest` passes, including AC-1 to AC-12.
-2. Index SciFact and ArguAna on one L4 GPU, then run the five systems with queries on the CPU, reusing those vectors; check S1 and S1t index text by hand on 3 units.
+2. Index SciFact and ArguAna on one L4 GPU, then run the systems with queries on the CPU, reusing those vectors; check S1 and S1t index text by hand on 3 units.
 3. Open one domain's alias sheet and blind labelling sheet; confirm spans and no system names.
 4. Change one setting in the frozen run spec and confirm the runner refuses.
 
@@ -85,3 +86,4 @@ As RFC-0006 §9.
 ## Changes
 - 2026-12-19: Latency is judged on queries up to 64 tokens and reported by query length, following RFC-0006's amended rule (FR-8). The manual test's dry run indexes on the GPU and queries on the CPU, as constitution 1.1.0 allows. Role codes replace names in §2 (Hemanth)
 - 2026-12-19: Query encoding is full precision and int8 is dropped. The 272-token encoder cap is part of the frozen configuration; BM25 keeps the whole query; the report gives the share of queries the cap cuts per domain (FR-4, FR-8) (Hemanth)
+- 2026-12-19: S8 (the hybrid with the alias graph and no title context) is a sixth system; title context stays only if neither S1t against S1 nor S8t against S8 shows a clear loss (RFC-0006 §4 rule 3). The report flags S7t below S1 in any domain (FR-4, FR-10, FR-11) (Hemanth)

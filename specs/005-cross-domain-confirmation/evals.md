@@ -34,6 +34,7 @@ created: 2026-12-18
 | E23 | LegalBench-RAG spans | an archive fixture whose file name is composed Unicode while the benchmark spells it decomposed | the question is kept and its span maps onto the evidence text in the parsed document | FR-1, FR-5 | pytest |
 | E24 | Product-brief scoring and access | a three-file fixture with permissions, one question whose anchor is in one file and whose `must_not` file also matches | recall and current recall come from the spec 004 package scorer, contamination is reported, and the access check finds no unauthorised unit | FR-8, FR-11 | pytest |
 | E25 | Reviewed company paraphrases | review decisions accepting two rewrites and rejecting one | only the accepted rewrites are paraphrases | FR-6 | pytest |
+| E26 | Title rule on S8 and the fallback flag | decision rows where S8t gains on BM25 and S1t does not lose, then the same with a clear S8t loss against S8; an S7t row below S1 | title context kept, then dropped with the domain named; the S7t row is listed as the fallback below BM25 | FR-10, FR-11 | pytest |
 | E20 | Manual checks | spec §8 steps 2–4 | as stated there | spec §8 | manual |
 
 ## Scenario catalogue (things real users will do that nobody wrote down)
