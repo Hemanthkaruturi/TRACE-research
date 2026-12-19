@@ -1,5 +1,5 @@
 {
- "commit": "300b8e83ba3d1a5958e1fffed0db1066c3e4329e",
+ "commit": "d2af60279c3d85f2e9d5be3ac46b47f359ffb592",
  "settings": {
   "SYSTEMS": [
    "S1",
@@ -18,8 +18,12 @@
   "WINDOW_TOKENS": 256,
   "SEED": 20261218,
   "ALIAS_SHEET_SEED": 20261219,
+  "ALIAS_SAMPLE": 50,
+  "ALIAS_PASS_CORRECT": 45,
+  "ALIAS_SHEETS": "runs/g1-alias-sheets-2",
   "AMENDMENTS": [
-   "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects descriptions, generic names, terms the document defines and partial person names (RFC-0006 Changes). LegalBench-RAG failed the alias check on the seed-1 sheets; no retrieval result was scored before the fix."
+   "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects descriptions, generic names, terms the document defines and partial person names (RFC-0006 Changes). LegalBench-RAG failed the alias check on the seed-1 sheets; no retrieval result was scored before the fix.",
+   "G1, 2026-12-19: the alias check is settled by L1 and L2 (45 of 50 per domain, precision by kind); one more generic fix round is allowed, and a domain still failing fails rule 2 (RFC-0006 Changes). No retrieval result scored."
   ],
   "FROZEN_SAMPLES": [
    [
@@ -129,7 +133,8 @@
   "reviewed paraphrases for SciFact and LegalBench-RAG (T015)"
  ],
  "amendments": [
-  "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects descriptions, generic names, terms the document defines and partial person names (RFC-0006 Changes). LegalBench-RAG failed the alias check on the seed-1 sheets; no retrieval result was scored before the fix."
+  "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects descriptions, generic names, terms the document defines and partial person names (RFC-0006 Changes). LegalBench-RAG failed the alias check on the seed-1 sheets; no retrieval result was scored before the fix.",
+  "G1, 2026-12-19: the alias check is settled by L1 and L2 (45 of 50 per domain, precision by kind); one more generic fix round is allowed, and a domain still failing fails rule 2 (RFC-0006 Changes). No retrieval result scored."
  ],
  "crash_fixes": []
 }
