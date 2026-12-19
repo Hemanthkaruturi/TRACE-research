@@ -12,11 +12,14 @@ from threadpoolctl import threadpool_limits
 from tokenizers import Tokenizer
 
 from config.confirmation import SEED
+from config.domains import LEGALBENCH_SOURCES, DomainSource
 from config.scale_sources import QWEN_EMBED
 from config.sources import ENCODER
 from connectors.corpus.annotation_runner import CACHE
-from connectors.corpus.domain_sources import Domain, beir, cleared
+from connectors.corpus.domain_sources import Domain, beir, cleared, legalbench_archive
 from connectors.corpus.releases import fetch
+from connectors.corpus.wikinews import NAME as WIKINEWS
+from connectors.corpus.wikinews import wikinews
 from connectors.results.confirmation_report import confirmation_report
 from connectors.results.environment import run_environment
 from connectors.results.freeze import FROZEN, check_freeze
@@ -31,9 +34,15 @@ GPU_BATCH = 64
 WEIGHTS = "onnx/model.onnx"
 
 
-def _domain(name: str) -> Domain:
+def _domain(name: str) -> tuple[Domain, list[DomainSource]]:
+    """The domain and its register entries; each loader refuses before download unless the
+    entry is cleared (FR-13)."""
     if name.startswith("BeIR/"):
-        return beir(name, CACHE)
+        return beir(name, CACHE), [cleared(name)]
+    if name == "LegalBench-RAG":
+        return legalbench_archive(CACHE), [cleared(source) for source in LEGALBENCH_SOURCES]
+    if name == WIKINEWS:
+        return wikinews(CACHE), [cleared(name)]
     raise ValueError(f"No loader for {name} yet")
 
 
@@ -63,7 +72,6 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         raise ValueError("A local Git commit is required for scored benchmark runs")
     if options.domain is None:
         raise ValueError("The domain phase needs --domain")
-    entry = cleared(options.domain)
     frozen = FROZEN.is_file()
     if frozen:
         check_freeze()
@@ -88,7 +96,10 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         device=options.device,
     )
     begin = perf_counter()
-    domain = _domain(options.domain)
+    domain, entries = _domain(options.domain)
+    if not domain.questions:
+        # Wikinews has blind questions only; they arrive with T015.
+        raise ValueError(f"{options.domain} has no questions yet")
     with threadpool_limits(limits=THREADS):
         result = run_domain(
             domain, encoder, offsets, options.output / "domain", options.vectors_from
@@ -102,7 +113,7 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         "device": options.device,
         "environment": run_environment(),
         "seed": SEED,
-        "register": asdict(entry),
+        "register": [asdict(entry) for entry in entries],
         "weights": f"{QWEN_EMBED.name}@{QWEN_EMBED.revision}/{WEIGHTS}",
         "vectors_from": str(options.vectors_from) if options.vectors_from else None,
         "wall_seconds": perf_counter() - begin,

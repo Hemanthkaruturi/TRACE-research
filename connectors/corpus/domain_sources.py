@@ -6,9 +6,12 @@ from collections import Counter
 from dataclasses import dataclass, field
 from hashlib import sha256
 from pathlib import Path
+from unicodedata import normalize
+from urllib.parse import urlsplit
+from zipfile import ZipFile
 
 from config.confirmation import QUESTION_SAMPLE, SEED
-from config.domains import REGISTER, DomainSource
+from config.domains import LEGALBENCH_ARCHIVE, LEGALBENCH_SOURCES, REGISTER, DomainSource
 from connectors.corpus.releases import download, rows
 from connectors.corpus.web_text import PlainText, plain_text
 from core.retrieval.corpus import Block, Document, stable_order
@@ -35,7 +38,8 @@ def fetch_source(name: str, asset: str, cache: Path, headers: dict[str, str] | N
     if pinned:
         if asset not in pinned:
             raise ValueError(f"{asset} is not a pinned asset of {name}")
-        target = cache / "domains" / sha256(asset.encode()).hexdigest()[:16] / Path(asset).name
+        file_name = Path(urlsplit(asset).path).name
+        target = cache / "domains" / sha256(asset.encode()).hexdigest()[:16] / file_name
         if not target.is_file():
             download(asset, target, headers)
         digest = sha256(target.read_bytes()).hexdigest()
@@ -61,6 +65,8 @@ class Domain:
     questions: list[DomainQuestion]
     excluded: dict[str, str] = field(default_factory=dict)
     parse_failures: Counter[str] = field(default_factory=Counter)
+    # Documents left out before indexing, with the reason (licence, not published).
+    documents_excluded: dict[str, str] = field(default_factory=dict)
 
 
 def sampled(questions: list[DomainQuestion], limit: int = QUESTION_SAMPLE) -> list[DomainQuestion]:
@@ -69,7 +75,7 @@ def sampled(questions: list[DomainQuestion], limit: int = QUESTION_SAMPLE) -> li
     return sorted(ordered[:limit], key=lambda question: question.id)
 
 
-def _plain_document(doc_id: str, title: str, raw: str, domain: Domain) -> PlainText:
+def plain_document(doc_id: str, title: str, raw: str, domain: Domain) -> PlainText:
     parsed = plain_text(raw)
     domain.documents.append(Document(doc_id, title, domain.name, parsed.text))
     domain.blocks[doc_id] = parsed.blocks
@@ -82,7 +88,7 @@ def beir(name: str, cache: Path) -> Domain:
     domain = Domain(name, [], {}, [])
     corpus = fetch_source(name, "corpus/corpus-00000-of-00001.parquet", cache)
     for row in rows(corpus, ["_id", "title", "text"]):
-        _plain_document(str(row["_id"]), str(row["title"] or ""), str(row["text"] or ""), domain)
+        plain_document(str(row["_id"]), str(row["title"] or ""), str(row["text"] or ""), domain)
     known = set(domain.blocks)
     texts = {
         str(row["_id"]): str(row["text"])
@@ -113,24 +119,38 @@ def legalbench(root: Path, sources: tuple[str, ...]) -> Domain:
     parsed: dict[str, PlainText] = {}
     for source in sources:
         for path in sorted((root / "corpus" / source).rglob("*.txt")):
-            doc_id = path.relative_to(root / "corpus").as_posix()
+            # The benchmark and the archive spell some accented names in different Unicode forms.
+            doc_id = normalize("NFC", path.relative_to(root / "corpus").as_posix())
             raw = path.read_text(encoding="utf-8", errors="replace")
-            parsed[doc_id] = _plain_document(doc_id, path.name, raw, domain)
+            parsed[doc_id] = plain_document(doc_id, path.name, raw, domain)
         tests = json.loads((root / "benchmarks" / f"{source}.json").read_text())["tests"]
         for number, test in enumerate(tests):
             qid = f"{source}-{number:05d}"
             gold = []
             for snippet in test["snippets"]:
-                text = parsed.get(snippet["file_path"])
+                document = normalize("NFC", snippet["file_path"])
+                text = parsed.get(document)
                 if text is None:
                     continue
                 start, end = snippet["span"]
-                gold.append(
-                    Gold(snippet["file_path"], text.at(start), text.at(max(start, end - 1)) + 1)
-                )
+                gold.append(Gold(document, text.at(start), text.at(max(start, end - 1)) + 1))
             if len(gold) < len(test["snippets"]):
                 domain.excluded[qid] = "evidence missing"
                 continue
             domain.questions.append(DomainQuestion(qid, test["query"], tuple(gold)))
     domain.questions = sampled(domain.questions)
     return domain
+
+
+def legalbench_archive(cache: Path) -> Domain:
+    """The legal domain: the cleared LegalBench-RAG sources from the pinned archive, unpacked
+    once next to it."""
+    archives = {fetch_source(name, LEGALBENCH_ARCHIVE, cache) for name in LEGALBENCH_SOURCES}
+    (archive,) = archives
+    root = archive.parent / "unpacked"
+    if not root.is_dir():
+        with ZipFile(archive) as packed:
+            # extractall drops absolute paths and ".." parts, so members stay under root.
+            packed.extractall(root.with_suffix(".partial"))
+        root.with_suffix(".partial").rename(root)
+    return legalbench(root, tuple(LEGALBENCH_SOURCES.values()))

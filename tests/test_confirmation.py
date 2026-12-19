@@ -1,5 +1,6 @@
 """Spec 005 evals (specs/005-cross-domain-confirmation/evals.md)."""
 
+import bz2
 import csv
 import json
 import re
@@ -16,6 +17,7 @@ from connectors.corpus import domain_sources
 from connectors.corpus.domain_sources import sampled
 from connectors.corpus.sheets import accepted, labelling_sheet, paraphrase_sample, review_sheet
 from connectors.corpus.web_text import html_blocks
+from connectors.corpus.wikinews import read_dump
 from connectors.results.confirmation_report import SECTIONS, confirmation_report
 from connectors.results.environment import run_environment
 from connectors.results.freeze import refusals, settings
@@ -35,7 +37,7 @@ def _no_network(*args: object, **kwargs: object) -> None:
 
 @pytest.mark.parametrize(
     "name",
-    ["not-registered/dataset", "BeIR/fiqa", "yixuantt/MultiHopRAG", "LegalBench-RAG: CUAD"],
+    ["not-registered/dataset", "BeIR/fiqa", "yixuantt/MultiHopRAG", "SEC EDGAR 10-K filings"],
 )
 def test_e12_uncleared_sources_are_refused_before_any_request(
     name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
@@ -500,3 +502,62 @@ def test_e21_latency_rule_judges_short_queries_and_warns_on_long_ones() -> None:
     report = confirmation_report([_fake_run("BeIR/scifact", 1)], 0.736)
     assert "S8t's p95" not in report  # short queries take 100 ms, so the limit holds
     assert "p95 1500 ms on queries over 64 tokens, over the 1000 ms target" in report
+
+
+_DUMP = """<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/">
+<page><title>Firm buys rival</title><ns>0</ns><id>1</id><revision><text>{{date|March 3, 2010}}
+'''Acme''' bought {{w|Globex Corporation|Globex}}.&lt;ref&gt;{{source|url=x}}&lt;/ref&gt;
+[[Image:a.jpg|thumb|Caption [http://e.com credit]]] The deal was [[w:Antitrust|reviewed]].
+{| class="t"
+| cell
+|}
+== Background ==
+* Acme was founded in 1990.
+
+{{publish}}
+== Sources ==
+* {{source|url=http://e.com|title=Acme}}
+</text></revision></page>
+<page><title>Draft</title><ns>0</ns><id>2</id><revision><text>{{date|March 3, 2010}} Draft text.
+{{develop}}</text></revision></page>
+<page><title>Boundary day</title><ns>0</ns><id>3</id><revision><text>{{date|December 16, 2024}}
+Text. {{publish}}</text></revision></page>
+<page><title>Old name</title><ns>0</ns><id>4</id><redirect title="Firm buys rival"/>
+<revision><text>#REDIRECT [[Firm buys rival]]</text></revision></page>
+<page><title>Talk:Firm buys rival</title><ns>1</ns><id>5</id>
+<revision><text>Hi</text></revision></page>
+</mediawiki>"""
+
+
+def test_e22_wikinews_reads_published_licensed_articles_as_text(tmp_path: Path) -> None:
+    dump = tmp_path / "dump.xml.bz2"
+    dump.write_bytes(bz2.compress(_DUMP.encode()))
+    domain = read_dump(dump)
+    assert [doc.id for doc in domain.documents] == ["1"]
+    assert domain.documents[0].title == "Firm buys rival"
+    assert domain.documents[0].text == (
+        "Acme bought Globex. The deal was reviewed.\n\nBackground\n\nAcme was founded in 1990."
+    )
+    assert domain.documents_excluded == {"2": "not published", "3": "no licence stated for its day"}
+    assert domain.questions == []
+
+
+def test_e23_legalbench_spans_map_across_unicode_forms(tmp_path: Path) -> None:
+    raw = "Preamble.\n\nThe Licensee shall pay royalties quarterly.\n"
+    folder = tmp_path / "corpus" / "cuad"
+    folder.mkdir(parents=True)
+    (folder / "LECLANCH\u00c9 AGREEMENT.txt").write_text(raw)
+    start = raw.index("The Licensee")
+    end = start + len("The Licensee shall pay royalties quarterly.")
+    test = {
+        "query": "When are royalties paid?",
+        "snippets": [{"file_path": "cuad/LECLANCHE\u0301 AGREEMENT.txt", "span": [start, end]}],
+    }
+    (tmp_path / "benchmarks").mkdir()
+    (tmp_path / "benchmarks" / "cuad.json").write_text(json.dumps({"tests": [test]}))
+    domain = domain_sources.legalbench(tmp_path, ("cuad",))
+    (question,) = domain.questions
+    (gold,) = question.gold
+    text = next(doc.text for doc in domain.documents if doc.id == gold.document)
+    assert text[gold.start : gold.end] == "The Licensee shall pay royalties quarterly."
+    assert domain.excluded == {}

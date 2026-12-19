@@ -30,6 +30,8 @@ created: 2026-12-18
 | E18 | Guardrail: citations | every returned unit in the fixture run | resolves to its source, span and version hash | guardrail: citations | pytest |
 | E19 | No names or keys in run files | a fixture run with role codes and an OpenRouter key in the environment | no key, name or contact address in any run file | NFR-5 | pytest |
 | E21 | Latency by query length | per-question times and query lengths of 10, 40, 64, 100 and 300 tokens; a fixture run whose long queries take 1.5 s | bands up to 32, 33–128 and over 128; the decision uses p95 over queries up to 64 tokens; long queries over 1 s are a warning, not a reason | FR-8, FR-10 | pytest |
+| E22 | Wikinews articles | a dump fixture with a published article (link templates, a reference, an image with a caption, a table, a sources section), a draft, an article dated 16 December 2024, a redirect and a talk page | only the published article is read, as plain text with link labels kept and the rest removed; the draft and the boundary-day article are listed as excluded with their reasons | FR-1, FR-13 | pytest |
+| E23 | LegalBench-RAG spans | an archive fixture whose file name is composed Unicode while the benchmark spells it decomposed | the question is kept and its span maps onto the evidence text in the parsed document | FR-1, FR-5 | pytest |
 | E20 | Manual checks | spec §8 steps 2–4 | as stated there | spec §8 | manual |
 
 ## Scenario catalogue (things real users will do that nobody wrote down)

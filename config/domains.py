@@ -23,6 +23,18 @@ class DomainSource:
     reason: str = ""
 
 
+# The LegalBench-RAG authors' archive (a Dropbox folder, no git revision): pinned by sha256,
+# which two downloads on 2026-12-19 matched. Its privacy_qa files are never read.
+LEGALBENCH_ARCHIVE = (
+    "https://www.dropbox.com/scl/fo/r7xfa5i3hdsbxex1w6amw/AID389Olvtm-ZLTKAPrw6k4"
+    "?rlkey=5n8zrbk4c08lbit3iiexofmwg&dl=1"
+)
+LEGALBENCH_SHA256 = "27431be37db9b1db23f8ab790a42d076adb1f72d7f9e7562e36a10573405f88d"
+LEGALBENCH_SOURCES = {
+    "LegalBench-RAG: CUAD": "cuad",
+    "LegalBench-RAG: ContractNLI": "contractnli",
+    "LegalBench-RAG: MAUD": "maud",
+}
 _BEIR_PAPER = "https://arxiv.org/abs/2104.08663 (appendix E)"
 
 REGISTER = (
@@ -93,6 +105,8 @@ REGISTER = (
         "CC BY 4.0",
         "usable",
         "https://www.atticusprojectai.org/cuad",
+        revision="2026-12-19 download",
+        assets=((LEGALBENCH_ARCHIVE, LEGALBENCH_SHA256),),
     ),
     DomainSource(
         "LegalBench-RAG: ContractNLI",
@@ -100,6 +114,8 @@ REGISTER = (
         "CC BY 4.0",
         "usable",
         "https://stanfordnlp.github.io/contract-nli/",
+        revision="2026-12-19 download",
+        assets=((LEGALBENCH_ARCHIVE, LEGALBENCH_SHA256),),
     ),
     DomainSource(
         "LegalBench-RAG: MAUD",
@@ -107,6 +123,8 @@ REGISTER = (
         "CC BY 4.0",
         "usable",
         "https://huggingface.co/datasets/theatticusproject/maud",
+        revision="2026-12-19 download",
+        assets=((LEGALBENCH_ARCHIVE, LEGALBENCH_SHA256),),
     ),
     DomainSource(
         "English Wikinews",

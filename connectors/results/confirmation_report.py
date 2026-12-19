@@ -262,9 +262,12 @@ def _gates(runs: Sequence[Run]) -> list[str]:
     for run in runs:
         failures = ", ".join(f"{k} {v}" for k, v in run["parse_failures"].items()) or "none"
         excluded = ", ".join(f"{k} {v}" for k, v in run["excluded"].items()) or "none"
+        left_out = run.get("documents_excluded") or {}
+        documents = ", ".join(f"{k} {v}" for k, v in left_out.items()) or "none"
         lines.append(
             f"- {run['domain']}: {run['documents']:,} documents, {run['questions']} questions; "
-            f"parse failures {failures}; questions excluded: {excluded}."
+            f"parse failures {failures}; documents excluded: {documents}; "
+            f"questions excluded: {excluded}."
         )
     return lines
 
