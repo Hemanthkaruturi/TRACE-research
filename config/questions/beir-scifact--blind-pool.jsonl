@@ -1,0 +1,20 @@
+{"id": "blind-beir-scifact-newcomer-01", "text": "What mechanisms cause breast tumors to become resistant to trastuzumab, and can they be overcome?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-newcomer-02", "text": "How does losing or mutating core clock genes affect aging and sleep timing in humans and mice?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-newcomer-03", "text": "Do low blood sugar episodes in elderly people with type 2 diabetes raise their risk of dementia?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-newcomer-04", "text": "How common is PD-L1 expression in human tumors and does it predict patient outcomes?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-newcomer-05", "text": "How do mechanical tension and physical cues from the surroundings influence cell behavior and tissue patterning?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-newcomer-06", "text": "Do human embryonic stem cell lines pick up genetic changes in culture that could make them cancerous?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-newcomer-07", "text": "What strategies like mass drug administration and primaquine work best for eliminating falciparum malaria where artemisinin resistance exists?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-expert-01", "text": "How does loss of 53BP1 restore homologous recombination in BRCA1-deficient cells?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-expert-02", "text": "What mechanisms drive trastuzumab resistance and can SRC inhibition overcome it?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-expert-03", "text": "Do severe hypoglycemic episodes increase dementia risk in elderly people with type 2 diabetes?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-expert-04", "text": "Which mechanosensitive ion channels mediate pressure-evoked pain and how can they be blocked pharmacologically?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-expert-05", "text": "What role does IL-1 play in driving Th17 cell differentiation in autoimmune encephalomyelitis?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-expert-06", "text": "How do TET enzymes oxidize 5-methylcytosine and what intermediates are produced?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-expert-07", "text": "What strategies improve ovarian response in poor responders undergoing assisted reproduction?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-manager-01", "text": "Is non-invasive ventilation on a general ward cost-effective for people admitted with COPD flare-ups?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-manager-02", "text": "Do antibiotics actually help patients with acute cough recover faster in general practice?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-manager-03", "text": "How much does obstructive sleep apnea raise the risk of having a stroke?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-manager-04", "text": "Does taking fish oil during pregnancy reduce allergies in babies during their first year?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-manager-05", "text": "Are low blood sugar episodes in older people with type 2 diabetes linked to a higher chance of developing dementia?", "gold": [], "own_document": null}
+{"id": "blind-beir-scifact-manager-06", "text": "How well does risedronate prevent spine and hip fractures in women with postmenopausal osteoporosis?", "gold": [], "own_document": null}

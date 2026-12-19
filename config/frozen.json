@@ -1,5 +1,5 @@
 {
- "commit": "38281bbe561a2f21d91c104339227b2dde6e08be",
+ "commit": "13d79080f9cf7a03f4ef5b39b44f13c52e107bd5",
  "settings": {
   "SYSTEMS": [
    "S1",
@@ -104,9 +104,17 @@
    "English Wikinews": 40,
    "SEC EDGAR 10-K filings": 30,
    "LegalBench-RAG": 30,
-   "onyx-dot-app/EnterpriseRAG-Bench": 30,
+   "EnterpriseRAG-Bench 20M": 30,
    "BeIR/scifact": 20
   },
+  "BLIND_DESCRIPTIONS": {
+   "English Wikinews": "News articles from English Wikinews, a volunteer-written news site, covering world events, politics, science, sport and culture over many years.",
+   "SEC EDGAR 10-K filings": "Annual reports (Form 10-K) that US public companies filed with the Securities and Exchange Commission in 2025: business, risks, results and finances.",
+   "LegalBench-RAG": "Legal documents: commercial contracts, non-disclosure agreements and merger agreements between companies.",
+   "EnterpriseRAG-Bench 20M": "The internal documents of one software company: chat messages, emails, tickets, wiki pages, meeting notes and code discussions.",
+   "BeIR/scifact": "Abstracts of biomedical and scientific research papers."
+  },
+  "GRADING": "runs/cross-domain/grading",
   "LABELS": [
    "relevant",
    "partly relevant",
@@ -145,11 +153,15 @@
   "config/questions/aster-7-v2-1--paraphrase.jsonl": "95d86d5e46ca9208a2e2515350bc0b4e7b5c9fe27eab4392b195631c8cdca5ca",
   "config/questions/beir-arguana--original.jsonl": "1fbc64ebecaebf6f5c7a63232a7ddc790617d15e719f2a833532d7036dc61c5d",
   "config/questions/beir-nq--original.jsonl": "4fde6d49247f5d5a12f151bc4912034fae075e056f95240db9faa2c68011dbf9",
+  "config/questions/beir-scifact--blind-pool.jsonl": "2b3c2d7060b8c7048594099907325d7d55286e8a7301838d5b8ea8568d75e9f2",
   "config/questions/beir-scifact--original.jsonl": "c7afbaa7451991fea73b120ee56a6debf51f90fbbae970cc42ef66388c6fb061",
+  "config/questions/english-wikinews--blind-pool.jsonl": "67811536859d1aaabb7666801e8831c0ef0b2d52b85c15ef540e85c06b074ed5",
   "config/questions/enterpriserag-bench-10m--original.jsonl": "23e6271beba7e698cc01ad6e354a68c8b3c416b8dfffbe155609c7a0462e8daf",
   "config/questions/enterpriserag-bench-10m--paraphrase.jsonl": "629d94ce5f511c452e52b620013e9121d08f1d3d62162a00a8318b45ca4395b0",
+  "config/questions/enterpriserag-bench-20m--blind-pool.jsonl": "a65b0fac58b7ce1fbd266d0cb9fb2d302fb57a035c7b6588a1f041626d059fc4",
   "config/questions/enterpriserag-bench-20m--original.jsonl": "23e6271beba7e698cc01ad6e354a68c8b3c416b8dfffbe155609c7a0462e8daf",
   "config/questions/enterpriserag-bench-20m--paraphrase.jsonl": "629d94ce5f511c452e52b620013e9121d08f1d3d62162a00a8318b45ca4395b0",
+  "config/questions/legalbench-rag--blind-pool.jsonl": "d8c0ca261560f79387fc6ff31703b662e31e62339b2557ebd059d5456e1607c0",
   "config/questions/legalbench-rag--original.jsonl": "ac724cb65ccf4eec882b275499d852b7e0e46328956aa1b2a60689d0b04f2f51"
  },
  "pending": [
