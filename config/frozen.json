@@ -1,5 +1,5 @@
 {
- "commit": "ac1e623c84077bcb089e1c0e245ab8534de6f9f3",
+ "commit": "38281bbe561a2f21d91c104339227b2dde6e08be",
  "settings": {
   "SYSTEMS": [
    "S1",
@@ -31,7 +31,8 @@
    "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects descriptions, generic names, terms the document defines and partial person names (RFC-0006 Changes). LegalBench-RAG failed the alias check on the seed-1 sheets; no retrieval result was scored before the fix.",
    "G1, 2026-12-19: the alias check is settled by L1 and L2 (45 of 50 per domain, precision by kind); one more generic fix round is allowed, and a domain still failing fails rule 2 (RFC-0006 Changes). No retrieval result scored.",
    "G1, 2026-12-19: rater copies and settlement sheets carry Hemanth's rating guide and a note column; sheet layout only, no change to any result.",
-   "Graders, 2026-12-19: Claude Opus 5.5 through Claude Code (fresh headless sessions, no tools, no MCP, an empty folder) replaces the human raters and question writers for this stage: alias ratings with H1's 15-alias agreement check, persona blind questions without document text frozen before labelling, pooled evidence judged with 20 H1 spot checks per domain; prompts and raw outputs saved (RFC-0006 Changes). No retrieval result scored."
+   "Graders, 2026-12-19: Claude Opus 5.5 through Claude Code (fresh headless sessions, no tools, no MCP, an empty folder) replaces the human raters and question writers for this stage: alias ratings with H1's 15-alias agreement check, persona blind questions without document text frozen before labelling, pooled evidence judged with 20 H1 spot checks per domain; prompts and raw outputs saved (RFC-0006 Changes). No retrieval result scored.",
+   "Grading details, 2026-12-19/20: isolation by command flags with each session's tool list saved; pools add Qwen's top 20 and are built unseen; one candidate format; one session per question and per sheet; Opus paraphrase review; per-domain blind counts; three-level labels; a second shuffled G1 pass; H1 checks after the run, results provisional until they pass."
   ],
   "FROZEN_SAMPLES": [
    [
@@ -89,16 +90,32 @@
    "BeIR/nq",
    "BeIR/arguana"
   ],
-  "WRITERS": [
-   "W1",
-   "W2",
-   "W3"
+  "GRADER_MODEL": "claude-opus-5-5",
+  "SPOT_CHECKER": "H1",
+  "SPOT_CHECKS": 15,
+  "SPOT_AGREEMENT": 14,
+  "JUDGE_SPOT_CHECKS": 20,
+  "PERSONAS": [
+   "newcomer",
+   "expert",
+   "manager"
   ],
-  "LABELLERS": [
-   "L1",
-   "L2"
+  "BLIND_QUESTIONS": {
+   "English Wikinews": 40,
+   "SEC EDGAR 10-K filings": 30,
+   "LegalBench-RAG": 30,
+   "onyx-dot-app/EnterpriseRAG-Bench": 30,
+   "BeIR/scifact": 20
+  },
+  "LABELS": [
+   "relevant",
+   "partly relevant",
+   "not relevant"
   ],
-  "SEC_AUTHOR": "F1",
+  "JUDGE_AGREEMENT": 18,
+  "ALIAS_FIX_SEED": 20261220,
+  "TITLE_SAMPLE": 200,
+  "POOL_DEPTH": 20,
   "ERB_BASELINE_RUN": "runs/scale-reference-c3-b8b6da9",
   "ERB_REVIEWED_PARAPHRASES": "runs/paraphrase-4f2f633/review-sample-fresh-decisions.jsonl",
   "RESAMPLES": 10000,
@@ -144,7 +161,8 @@
   "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects descriptions, generic names, terms the document defines and partial person names (RFC-0006 Changes). LegalBench-RAG failed the alias check on the seed-1 sheets; no retrieval result was scored before the fix.",
   "G1, 2026-12-19: the alias check is settled by L1 and L2 (45 of 50 per domain, precision by kind); one more generic fix round is allowed, and a domain still failing fails rule 2 (RFC-0006 Changes). No retrieval result scored.",
   "G1, 2026-12-19: rater copies and settlement sheets carry Hemanth's rating guide and a note column; sheet layout only, no change to any result.",
-  "Graders, 2026-12-19: Claude Opus 5.5 through Claude Code (fresh headless sessions, no tools, no MCP, an empty folder) replaces the human raters and question writers for this stage: alias ratings with H1's 15-alias agreement check, persona blind questions without document text frozen before labelling, pooled evidence judged with 20 H1 spot checks per domain; prompts and raw outputs saved (RFC-0006 Changes). No retrieval result scored."
+  "Graders, 2026-12-19: Claude Opus 5.5 through Claude Code (fresh headless sessions, no tools, no MCP, an empty folder) replaces the human raters and question writers for this stage: alias ratings with H1's 15-alias agreement check, persona blind questions without document text frozen before labelling, pooled evidence judged with 20 H1 spot checks per domain; prompts and raw outputs saved (RFC-0006 Changes). No retrieval result scored.",
+  "Grading details, 2026-12-19/20: isolation by command flags with each session's tool list saved; pools add Qwen's top 20 and are built unseen; one candidate format; one session per question and per sheet; Opus paraphrase review; per-domain blind counts; three-level labels; a second shuffled G1 pass; H1 checks after the run, results provisional until they pass."
  ],
  "crash_fixes": []
 }
