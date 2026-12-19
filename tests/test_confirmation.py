@@ -15,7 +15,7 @@ import numpy as np
 import pytest
 
 from config.confirmation import PERSONAS
-from config.domains import REGISTER
+from config.domains import REGISTER, DomainSource
 from connectors.corpus import alias_ratings, domain_sources, edgar, grading
 from connectors.corpus.company_domains import accepted_rewrites
 from connectors.corpus.domain_sources import kept_passages, sampled
@@ -55,12 +55,14 @@ def _no_network(*args: object, **kwargs: object) -> None:
 
 @pytest.mark.parametrize(
     "name",
-    ["not-registered/dataset", "BeIR/fiqa", "yixuantt/MultiHopRAG", "SEC EDGAR 10-K filings"],
+    ["not-registered/dataset", "BeIR/fiqa", "yixuantt/MultiHopRAG", "unpinned/dataset"],
 )
 def test_e12_uncleared_sources_are_refused_before_any_request(
     name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # Unregistered, excluded, pending legal, and usable but not yet pinned.
+    unpinned = DomainSource("unpinned/dataset", "news", "CC BY", "usable", "https://example.org")
+    monkeypatch.setattr(domain_sources, "REGISTER", (*REGISTER, unpinned))
     monkeypatch.setattr(httpx, "stream", _no_network)
     with pytest.raises(ValueError, match=name.replace("/", ".")):
         domain_sources.fetch_source(name, "corpus.jsonl.gz", tmp_path)
