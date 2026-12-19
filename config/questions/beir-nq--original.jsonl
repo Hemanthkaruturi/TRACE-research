@@ -1,0 +1,500 @@
+{"id": "test1", "text": "how many episodes are in chicago fire season 4", "gold": [["doc6", null, null]], "own_document": null}
+{"id": "test1001", "text": "why did france decide to aid the united states in its war for independence", "gold": [["doc35370", null, null]], "own_document": null}
+{"id": "test1004", "text": "how many books are in the one piece series", "gold": [["doc35438", null, null]], "own_document": null}
+{"id": "test1008", "text": "who came up with the theory of time", "gold": [["doc35617", null, null]], "own_document": null}
+{"id": "test1013", "text": "who wore number 7 for the green bay packers", "gold": [["doc35769", null, null]], "own_document": null}
+{"id": "test1029", "text": "where did the name huey helicopter come from", "gold": [["doc36159", null, null], ["doc36162", null, null]], "own_document": null}
+{"id": "test1044", "text": "which british city is farthest from the sea", "gold": [["doc36568", null, null]], "own_document": null}
+{"id": "test1048", "text": "which layer of the meninges is connected to the brain", "gold": [["doc36661", null, null]], "own_document": null}
+{"id": "test1053", "text": "what are some sociological issues that microsociology confronts", "gold": [["doc36782", null, null]], "own_document": null}
+{"id": "test1056", "text": "where did the british army launch a successful invasion in 1776", "gold": [["doc36861", null, null]], "own_document": null}
+{"id": "test1072", "text": "what is the 180 degree line of longitude called", "gold": [["doc37298", null, null]], "own_document": null}
+{"id": "test1074", "text": "who said what we got here is failure to communicate", "gold": [["doc37317", null, null]], "own_document": null}
+{"id": "test1086", "text": "where is the citrus bowl held this year", "gold": [["doc37927", null, null]], "own_document": null}
+{"id": "test1089", "text": "who played anna in once upon a time", "gold": [["doc38001", null, null]], "own_document": null}
+{"id": "test1092", "text": "what do the stars on the dc flag mean", "gold": [["doc38193", null, null]], "own_document": null}
+{"id": "test1100", "text": "who wrote the poem for whom the bell tolls", "gold": [["doc38507", null, null], ["doc38510", null, null]], "own_document": null}
+{"id": "test1108", "text": "when did television come out in the us", "gold": [["doc38977", null, null]], "own_document": null}
+{"id": "test1114", "text": "when does star trek discovery air on tv", "gold": [["doc39126", null, null]], "own_document": null}
+{"id": "test1130", "text": "is greenland part of europe or north america", "gold": [["doc39902", null, null]], "own_document": null}
+{"id": "test1144", "text": "when did starbucks become a publicly traded company", "gold": [["doc40554", null, null]], "own_document": null}
+{"id": "test1148", "text": "is merrill lynch the same as merrill edge", "gold": [["doc40749", null, null], ["doc40750", null, null], ["doc40751", null, null]], "own_document": null}
+{"id": "test1156", "text": "who played cruella de vil in 101 dalmatians", "gold": [["doc41039", null, null]], "own_document": null}
+{"id": "test1159", "text": "who plays petyr baelish on game of thrones", "gold": [["doc41123", null, null], ["doc41128", null, null]], "own_document": null}
+{"id": "test116", "text": "who was the last nba player to get drafted out of high school", "gold": [["doc4163", null, null]], "own_document": null}
+{"id": "test1167", "text": "who has the most trophies in la liga", "gold": [["doc41388", null, null]], "own_document": null}
+{"id": "test1172", "text": "who sang the song i wanna be sedated", "gold": [["doc41558", null, null]], "own_document": null}
+{"id": "test1177", "text": "who is the actor that plays the good doctor on tv", "gold": [["doc41741", null, null], ["doc41742", null, null], ["doc41752", null, null]], "own_document": null}
+{"id": "test1183", "text": "where can tight junctions be found in the body", "gold": [["doc41955", null, null], ["doc41957", null, null]], "own_document": null}
+{"id": "test1187", "text": "how many players on the line of scrimmage in american football", "gold": [["doc42023", null, null]], "own_document": null}
+{"id": "test1192", "text": "who has won the 2018 formula one australia grand prix tournament", "gold": [["doc42186", null, null]], "own_document": null}
+{"id": "test1197", "text": "where did the indian myna bird come from", "gold": [["doc42607", null, null], ["doc42611", null, null]], "own_document": null}
+{"id": "test1199", "text": "when did come fly with me come out", "gold": [["doc42673", null, null]], "own_document": null}
+{"id": "test1202", "text": "zen and the art of motorcycle maintenance buddhism", "gold": [["doc42784", null, null]], "own_document": null}
+{"id": "test1204", "text": "when does part 5 of jojo take place", "gold": [["doc42970", null, null]], "own_document": null}
+{"id": "test1206", "text": "when did the second it movie come out", "gold": [["doc43044", null, null]], "own_document": null}
+{"id": "test121", "text": "how many kilometers of great wall of china", "gold": [["doc4560", null, null]], "own_document": null}
+{"id": "test1214", "text": "when was the last time clemson won the national championship", "gold": [["doc43260", null, null]], "own_document": null}
+{"id": "test1215", "text": "how many seasons of the glades were made", "gold": [["doc43361", null, null]], "own_document": null}
+{"id": "test1216", "text": "when was the problem of cfc's discovered", "gold": [["doc43381", null, null]], "own_document": null}
+{"id": "test1220", "text": "where does the term jack mormon come from", "gold": [["doc43458", null, null], ["doc43460", null, null]], "own_document": null}
+{"id": "test1227", "text": "who were the twins that played for kentucky", "gold": [["doc43649", null, null]], "own_document": null}
+{"id": "test1238", "text": "who sang our god is an awesome god", "gold": [["doc43876", null, null]], "own_document": null}
+{"id": "test125", "text": "when did the prr first begin its passenger service between pittsburgh and philadelphia", "gold": [["doc4644", null, null]], "own_document": null}
+{"id": "test1267", "text": "where did the methodist church get its name", "gold": [["doc44855", null, null]], "own_document": null}
+{"id": "test1292", "text": "where did they get the vibranium to make captain americas shield", "gold": [["doc45850", null, null]], "own_document": null}
+{"id": "test1293", "text": "when did radio shack change to the source", "gold": [["doc45875", null, null]], "own_document": null}
+{"id": "test1294", "text": "which state was returned to spain after the revolutionary war", "gold": [["doc45902", null, null], ["doc45905", null, null]], "own_document": null}
+{"id": "test1300", "text": "who played young clark kent in 1978 superman", "gold": [["doc46120", null, null]], "own_document": null}
+{"id": "test1306", "text": "olaudah equiano the interesting narrative of the life summary", "gold": [["doc46281", null, null]], "own_document": null}
+{"id": "test1317", "text": "what is the top speed of thrust ssc", "gold": [["doc46605", null, null]], "own_document": null}
+{"id": "test133", "text": "who played the first nfl thursday night football game", "gold": [["doc5077", null, null]], "own_document": null}
+{"id": "test1330", "text": "why do we celebrate holi festival in hindi", "gold": [["doc47046", null, null]], "own_document": null}
+{"id": "test1337", "text": "who sang raindrops keep fallin on my head", "gold": [["doc47337", null, null]], "own_document": null}
+{"id": "test1339", "text": "who supported war with great britain and who opposed it", "gold": [["doc47371", null, null]], "own_document": null}
+{"id": "test1347", "text": "who was the movie citizen kane based on", "gold": [["doc47560", null, null]], "own_document": null}
+{"id": "test1351", "text": "how does a solid state fuel pump work", "gold": [["doc47821", null, null]], "own_document": null}
+{"id": "test1356", "text": "protein identification the origins of peptide mass fingerprinting", "gold": [["doc47861", null, null]], "own_document": null}
+{"id": "test1358", "text": "who is responsible for establishing local licensing forum", "gold": [["doc47882", null, null]], "own_document": null}
+{"id": "test1359", "text": "when was the last time the patriots played the eagles", "gold": [["doc47974", null, null]], "own_document": null}
+{"id": "test1368", "text": "who is the cast of the new tomb raider movie", "gold": [["doc48352", null, null]], "own_document": null}
+{"id": "test1373", "text": "where was the louisiana purchase signed in 1803", "gold": [["doc48657", null, null]], "own_document": null}
+{"id": "test1389", "text": "what does sip stand for in the ngn / ims context", "gold": [["doc49446", null, null]], "own_document": null}
+{"id": "test139", "text": "who created the very first adhesive postage stamp and what year", "gold": [["doc5186", null, null], ["doc5187", null, null]], "own_document": null}
+{"id": "test1392", "text": "when does the census have to be done by", "gold": [["doc49568", null, null]], "own_document": null}
+{"id": "test1393", "text": "who overthrew the mongols and established the ming dynasty", "gold": [["doc49589", null, null], ["doc49590", null, null]], "own_document": null}
+{"id": "test1394", "text": "where does the grapes of wrath take place", "gold": [["doc49662", null, null]], "own_document": null}
+{"id": "test1401", "text": "love yourself by justin bieber is about who", "gold": [["doc50033", null, null], ["doc50035", null, null]], "own_document": null}
+{"id": "test1405", "text": "what is the meaning of 4wd in cars", "gold": [["doc50175", null, null]], "own_document": null}
+{"id": "test1406", "text": "who does the voice of nala in the lion king", "gold": [["doc50245", null, null]], "own_document": null}
+{"id": "test1413", "text": "what is the difference between airasia x and airasia", "gold": [["doc50409", null, null]], "own_document": null}
+{"id": "test143", "text": "who sang how can you mend a broken heart first", "gold": [["doc5288", null, null]], "own_document": null}
+{"id": "test1446", "text": "why was it important to have illustrated manuscripts of the bible", "gold": [["doc51539", null, null]], "own_document": null}
+{"id": "test145", "text": "who played big enos in smokey and the bandit", "gold": [["doc5395", null, null]], "own_document": null}
+{"id": "test1459", "text": "the era of the great mughals began with the accession of", "gold": [["doc52008", null, null]], "own_document": null}
+{"id": "test146", "text": "who sings you can't get what you want", "gold": [["doc5402", null, null]], "own_document": null}
+{"id": "test1464", "text": "when did hyderabad became a part of india", "gold": [["doc52200", null, null]], "own_document": null}
+{"id": "test1471", "text": "do you have to be british to get a cbe", "gold": [["doc52437", null, null]], "own_document": null}
+{"id": "test1475", "text": "when can a noun be used as an adjective", "gold": [["doc52619", null, null]], "own_document": null}
+{"id": "test1478", "text": "when was the miraculous journey of edward tulane published", "gold": [["doc52669", null, null]], "own_document": null}
+{"id": "test1518", "text": "where are the coastal plains of india situated", "gold": [["doc54253", null, null]], "own_document": null}
+{"id": "test1520", "text": "who sings the theme song for the proud family", "gold": [["doc54315", null, null]], "own_document": null}
+{"id": "test1523", "text": "are there many copies of sir gawain and the green knight", "gold": [["doc54454", null, null]], "own_document": null}
+{"id": "test1529", "text": "who took over for batman when his back was broken", "gold": [["doc54730", null, null]], "own_document": null}
+{"id": "test153", "text": "when did 10 shilling note go out of circulation", "gold": [["doc5633", null, null], ["doc5636", null, null]], "own_document": null}
+{"id": "test1537", "text": "what are the zords in the power rangers movie", "gold": [["doc55025", null, null]], "own_document": null}
+{"id": "test1547", "text": "the cuban revolt against spain was led by", "gold": [["doc55343", null, null], ["doc55352", null, null]], "own_document": null}
+{"id": "test1549", "text": "where is the dead sea located in jordan", "gold": [["doc55398", null, null]], "own_document": null}
+{"id": "test1554", "text": "where does the brain get its energy from", "gold": [["doc55551", null, null]], "own_document": null}
+{"id": "test1558", "text": "where was the first season of slasher filmed", "gold": [["doc55740", null, null], ["doc55754", null, null]], "own_document": null}
+{"id": "test1560", "text": "turkish finnish and hungarian belong to which family of languages", "gold": [["doc55779", null, null]], "own_document": null}
+{"id": "test1578", "text": "how tall is the actor who plays hagrid in harry potter", "gold": [["doc56269", null, null]], "own_document": null}
+{"id": "test1592", "text": "what is the final season of downton abbey", "gold": [["doc56633", null, null]], "own_document": null}
+{"id": "test1611", "text": "where was a time for choosing speech given", "gold": [["doc57088", null, null]], "own_document": null}
+{"id": "test1615", "text": "which apostle spoke at the council of jerusalem", "gold": [["doc57175", null, null]], "own_document": null}
+{"id": "test1619", "text": "who do the characters represent in 8 mile", "gold": [["doc57263", null, null]], "own_document": null}
+{"id": "test162", "text": "what is the average time in hospice care", "gold": [["doc5907", null, null]], "own_document": null}
+{"id": "test1625", "text": "suzanne's story orange is the new black", "gold": [["doc57710", null, null]], "own_document": null}
+{"id": "test1633", "text": "what is the largest bill in american money", "gold": [["doc57962", null, null]], "own_document": null}
+{"id": "test1634", "text": "where are unipolar neurons found in spinal cord", "gold": [["doc57972", null, null]], "own_document": null}
+{"id": "test164", "text": "who won the american league pennant in 2017", "gold": [["doc5996", null, null]], "own_document": null}
+{"id": "test1649", "text": "when do the walking dead comics come out", "gold": [["doc58379", null, null]], "own_document": null}
+{"id": "test165", "text": "when did hollywood become the centre of the film industry", "gold": [["doc6016", null, null], ["doc6026", null, null]], "own_document": null}
+{"id": "test1651", "text": "who played ricky in secret life of the american teenager", "gold": [["doc58462", null, null]], "own_document": null}
+{"id": "test1652", "text": "who had the longest tenure as moderator on meet the press", "gold": [["doc58479", null, null]], "own_document": null}
+{"id": "test1659", "text": "what are the importance of rigor mortis in meat processing", "gold": [["doc58686", null, null]], "own_document": null}
+{"id": "test1667", "text": "when was the worlds first laptop computer introduced in the market and by whom", "gold": [["doc58992", null, null], ["doc58993", null, null], ["doc58997", null, null]], "own_document": null}
+{"id": "test1670", "text": "states that have adopted the model rules of professional conduct", "gold": [["doc59068", null, null]], "own_document": null}
+{"id": "test1695", "text": "when do law students take the bar exam", "gold": [["doc60150", null, null], ["doc60153", null, null]], "own_document": null}
+{"id": "test1697", "text": "wizards of waverly place does max turn back into a boy", "gold": [["doc60195", null, null]], "own_document": null}
+{"id": "test1711", "text": "how many strong verbs are there in german", "gold": [["doc60640", null, null]], "own_document": null}
+{"id": "test1715", "text": "why did the attack on pearl harbor take place", "gold": [["doc60840", null, null]], "own_document": null}
+{"id": "test172", "text": "when does mexico play in the winter olympics", "gold": [["doc6274", null, null]], "own_document": null}
+{"id": "test1728", "text": "where was the killing of a sacred deer filmed", "gold": [["doc61247", null, null]], "own_document": null}
+{"id": "test1729", "text": "cox's bazar the longest beach in the world", "gold": [["doc61265", null, null]], "own_document": null}
+{"id": "test1733", "text": "fast & furious 8 release date in india", "gold": [["doc61413", null, null]], "own_document": null}
+{"id": "test1735", "text": "explain what happens to the extra quarter of a day each calendar year", "gold": [["doc61443", null, null]], "own_document": null}
+{"id": "test1743", "text": "in a microsoft access table what does a row of information represent", "gold": [["doc61641", null, null]], "own_document": null}
+{"id": "test1760", "text": "who wrote the song mary had a little lamb", "gold": [["doc62061", null, null], ["doc62062", null, null]], "own_document": null}
+{"id": "test1776", "text": "who is the actor that plays ducky on ncis", "gold": [["doc62606", null, null]], "own_document": null}
+{"id": "test1779", "text": "who produced a change is gonna come", "gold": [["doc62759", null, null]], "own_document": null}
+{"id": "test1789", "text": "who sang the song you got a friend in me", "gold": [["doc63025", null, null]], "own_document": null}
+{"id": "test1791", "text": "what is nginx and what is it used for", "gold": [["doc63044", null, null]], "own_document": null}
+{"id": "test1794", "text": "where was the dukes of hazzard show filmed", "gold": [["doc63183", null, null]], "own_document": null}
+{"id": "test1795", "text": "what year did seven nation army come out", "gold": [["doc63233", null, null]], "own_document": null}
+{"id": "test1796", "text": "when did canada get rid of the death penalty", "gold": [["doc63274", null, null]], "own_document": null}
+{"id": "test1799", "text": "who was involved in the currency act of 1764", "gold": [["doc63370", null, null]], "own_document": null}
+{"id": "test1800", "text": "where did students for a democratic society start", "gold": [["doc63378", null, null]], "own_document": null}
+{"id": "test1802", "text": "what is the meaning of the song fool on the hill", "gold": [["doc63445", null, null]], "own_document": null}
+{"id": "test1804", "text": "did anyone survive the battle of little bighorn", "gold": [["doc63536", null, null]], "own_document": null}
+{"id": "test1809", "text": "who is meredith grey dating on grey's anatomy", "gold": [["doc63636", null, null]], "own_document": null}
+{"id": "test1810", "text": "who did us fight in world war 1", "gold": [["doc63664", null, null]], "own_document": null}
+{"id": "test1817", "text": "what is the story of around the world in 80 days", "gold": [["doc63913", null, null]], "own_document": null}
+{"id": "test1819", "text": "who was the head of the spanish inquisition", "gold": [["doc63996", null, null], ["doc63997", null, null]], "own_document": null}
+{"id": "test1824", "text": "what was the primary goal of the first green revolution", "gold": [["doc64096", null, null]], "own_document": null}
+{"id": "test1826", "text": "who plays red on orange is new black", "gold": [["doc64241", null, null], ["doc64268", null, null]], "own_document": null}
+{"id": "test1829", "text": "where does blood go when it leaves the pulmonary artery", "gold": [["doc64317", null, null], ["doc64318", null, null]], "own_document": null}
+{"id": "test1830", "text": "true or false guinea only has one season the dry season", "gold": [["doc64327", null, null]], "own_document": null}
+{"id": "test1831", "text": "who commissioned the first christmas card in 1943", "gold": [["doc64330", null, null]], "own_document": null}
+{"id": "test1832", "text": "when did they start adding zinc to pennies", "gold": [["doc64374", null, null]], "own_document": null}
+{"id": "test1834", "text": "who has been designed as the new finance secretary of india", "gold": [["doc64449", null, null]], "own_document": null}
+{"id": "test1840", "text": "where was the last scene of goonies filmed", "gold": [["doc64791", null, null]], "own_document": null}
+{"id": "test1842", "text": "what is the plot of anne of green gables", "gold": [["doc64857", null, null]], "own_document": null}
+{"id": "test1844", "text": "cls bank deals with transactions arising out of", "gold": [["doc64897", null, null]], "own_document": null}
+{"id": "test1847", "text": "who sang i'm gonna run away from you", "gold": [["doc65027", null, null]], "own_document": null}
+{"id": "test1850", "text": "what dna changes produce the delta f508 mutation", "gold": [["doc65100", null, null]], "own_document": null}
+{"id": "test1854", "text": "where is the cartilaginous joint found in the body", "gold": [["doc65328", null, null]], "own_document": null}
+{"id": "test1855", "text": "bible verse about honor thy mother and father", "gold": [["doc65334", null, null]], "own_document": null}
+{"id": "test1865", "text": "where do you get a cashiers check from", "gold": [["doc65585", null, null], ["doc65588", null, null]], "own_document": null}
+{"id": "test1871", "text": "who has the most subscribers in faze clan", "gold": [["doc65714", null, null]], "own_document": null}
+{"id": "test1874", "text": "the witch and the hundred knight 2 us release", "gold": [["doc65860", null, null]], "own_document": null}
+{"id": "test1876", "text": "how many pairs of legs does a centipede have", "gold": [["doc65879", null, null]], "own_document": null}
+{"id": "test1877", "text": "who is the original singer of just when i needed you most", "gold": [["doc65917", null, null]], "own_document": null}
+{"id": "test1884", "text": "in the process of science hypotheses lead most directly to", "gold": [["doc66224", null, null]], "own_document": null}
+{"id": "test1899", "text": "a concave mirror can form a real image which is a copy of an object that forms", "gold": [["doc66724", null, null]], "own_document": null}
+{"id": "test1907", "text": "when does finding your roots air on pbs", "gold": [["doc66913", null, null]], "own_document": null}
+{"id": "test1911", "text": "who was the president of pakistan during 1971 war", "gold": [["doc66958", null, null], ["doc66968", null, null]], "own_document": null}
+{"id": "test1917", "text": "who sings ive loved you for a thousand years", "gold": [["doc67309", null, null]], "own_document": null}
+{"id": "test1919", "text": "who sings far from the home i love in fiddler on the roof", "gold": [["doc67339", null, null]], "own_document": null}
+{"id": "test1922", "text": "where did they film the theory of everything", "gold": [["doc67472", null, null]], "own_document": null}
+{"id": "test1928", "text": "who is considered as architect of india constitution", "gold": [["doc67607", null, null]], "own_document": null}
+{"id": "test1935", "text": "simple minds live in the city of light album cover", "gold": [["doc67818", null, null]], "own_document": null}
+{"id": "test1937", "text": "when did cricket go to 6 ball overs", "gold": [["doc67889", null, null]], "own_document": null}
+{"id": "test1939", "text": "what are the different types of non communicable disease", "gold": [["doc67936", null, null]], "own_document": null}
+{"id": "test1944", "text": "who was the first to say i'm going to disney world", "gold": [["doc68186", null, null], ["doc68187", null, null]], "own_document": null}
+{"id": "test1945", "text": "votes required to pass a bill in indian parliament", "gold": [["doc68211", null, null], ["doc68212", null, null]], "own_document": null}
+{"id": "test1949", "text": "location of khasi hills on map of india", "gold": [["doc68330", null, null]], "own_document": null}
+{"id": "test1961", "text": "where are the bahamas located in relation to the united states", "gold": [["doc68877", null, null]], "own_document": null}
+{"id": "test1964", "text": "who owns spirit of the suwannee music park", "gold": [["doc69019", null, null]], "own_document": null}
+{"id": "test1988", "text": "who plays the girl in transformers dark of the moon", "gold": [["doc69744", null, null]], "own_document": null}
+{"id": "test1991", "text": "how many stores does lowes have in canada", "gold": [["doc69809", null, null]], "own_document": null}
+{"id": "test1998", "text": "origin of rudolph the red nosed reindeer song", "gold": [["doc70015", null, null], ["doc70016", null, null]], "own_document": null}
+{"id": "test2001", "text": "who has the highest score in pac man", "gold": [["doc70163", null, null]], "own_document": null}
+{"id": "test2009", "text": "where do rory and paris go to college", "gold": [["doc70432", null, null]], "own_document": null}
+{"id": "test2012", "text": "what are poseidon's symbols and what do they mean", "gold": [["doc70484", null, null]], "own_document": null}
+{"id": "test2013", "text": "which episode does gideon die in criminal minds", "gold": [["doc70508", null, null]], "own_document": null}
+{"id": "test2014", "text": "what does the ghost of christmas present sprinkle from his torch", "gold": [["doc70511", null, null]], "own_document": null}
+{"id": "test2015", "text": "who wins the final battle in once upon a time", "gold": [["doc70515", null, null], ["doc70530", null, null], ["doc70531", null, null]], "own_document": null}
+{"id": "test2035", "text": "who drives the number 95 car in nascar", "gold": [["doc71032", null, null], ["doc71045", null, null]], "own_document": null}
+{"id": "test2036", "text": "i was a great islamic scholar and mathematician who died in 1131 ce", "gold": [["doc71062", null, null]], "own_document": null}
+{"id": "test2043", "text": "when was the reaper invented by cyrus mccormick", "gold": [["doc71235", null, null], ["doc71236", null, null]], "own_document": null}
+{"id": "test2054", "text": "who destroyed the first temple and exiled the two tribes of judah to babylon", "gold": [["doc71583", null, null]], "own_document": null}
+{"id": "test2062", "text": "when did britain set up east indian trading company", "gold": [["doc71815", null, null]], "own_document": null}
+{"id": "test2069", "text": "how many times have real madrid won the european cup.in paris", "gold": [["doc72127", null, null]], "own_document": null}
+{"id": "test207", "text": "who was fighting in the civil war in england and about what", "gold": [["doc7445", null, null]], "own_document": null}
+{"id": "test2070", "text": "when was kudzu introduced to the united states", "gold": [["doc72145", null, null]], "own_document": null}
+{"id": "test2071", "text": "the radiographic term used to describe the dense bone of the socket and septal crest is", "gold": [["doc72165", null, null], ["doc72167", null, null]], "own_document": null}
+{"id": "test2072", "text": "where was the tv show friday night lights filmed", "gold": [["doc72191", null, null]], "own_document": null}
+{"id": "test2073", "text": "who led an attack that allowed for american victory at yorktown", "gold": [["doc72269", null, null], ["doc72294", null, null]], "own_document": null}
+{"id": "test2077", "text": "who is the queen of hearts in alice in wonderland", "gold": [["doc72370", null, null], ["doc72371", null, null]], "own_document": null}
+{"id": "test2090", "text": "what are the roles of international monetary fund", "gold": [["doc72616", null, null]], "own_document": null}
+{"id": "test2107", "text": "when do you get your dress blues in the army", "gold": [["doc73245", null, null], ["doc73246", null, null]], "own_document": null}
+{"id": "test2111", "text": "criminal minds episode where jj becomes a profiler", "gold": [["doc73464", null, null], ["doc73468", null, null]], "own_document": null}
+{"id": "test2122", "text": "sequel to a christmas story it runs in the family", "gold": [["doc73742", null, null]], "own_document": null}
+{"id": "test2132", "text": "when did tim hortons open in the usa", "gold": [["doc74206", null, null]], "own_document": null}
+{"id": "test2138", "text": "where was the rise of the planet of the apes filmed", "gold": [["doc74463", null, null]], "own_document": null}
+{"id": "test2153", "text": "how long is the bridge between new brunswick and prince edward island", "gold": [["doc75038", null, null]], "own_document": null}
+{"id": "test2162", "text": "who rebuilt the temple after the babylonian captivity", "gold": [["doc75533", null, null], ["doc75550", null, null]], "own_document": null}
+{"id": "test2163", "text": "who was executed for being an american spy during the revolutionary war", "gold": [["doc75584", null, null]], "own_document": null}
+{"id": "test2167", "text": "where do elk live in the united states", "gold": [["doc75688", null, null]], "own_document": null}
+{"id": "test2173", "text": "how many episodes are there in modern family", "gold": [["doc75860", null, null]], "own_document": null}
+{"id": "test2176", "text": "who wrote the song photograph by ringo starr", "gold": [["doc75903", null, null]], "own_document": null}
+{"id": "test22", "text": "latest season on keeping up with the kardashians", "gold": [["doc649", null, null]], "own_document": null}
+{"id": "test2209", "text": "robin and the 7 hoods mr booze scene", "gold": [["doc76899", null, null]], "own_document": null}
+{"id": "test2218", "text": "ethiopia flight 961 crashes in to the sea", "gold": [["doc77119", null, null]], "own_document": null}
+{"id": "test2223", "text": "what does it mean to be on parole", "gold": [["doc77258", null, null]], "own_document": null}
+{"id": "test2225", "text": "where does the water come from to fill lake eyre", "gold": [["doc77324", null, null]], "own_document": null}
+{"id": "test2228", "text": "how did early humans make use of stones during the prehistoric period", "gold": [["doc77494", null, null]], "own_document": null}
+{"id": "test223", "text": "why the hole in the ozone layer over antarctica", "gold": [["doc8020", null, null], ["doc8068", null, null]], "own_document": null}
+{"id": "test2233", "text": "who won the champions league final in 2016", "gold": [["doc77634", null, null]], "own_document": null}
+{"id": "test2256", "text": "the key to rescuing a man overboard is", "gold": [["doc78195", null, null]], "own_document": null}
+{"id": "test227", "text": "who did the whistling in the muppet movie", "gold": [["doc8149", null, null]], "own_document": null}
+{"id": "test2285", "text": "which term describes the replacement of damaged cells to mend a tissue", "gold": [["doc79236", null, null]], "own_document": null}
+{"id": "test2289", "text": "who is young george bailey in it's a wonderful life", "gold": [["doc79392", null, null]], "own_document": null}
+{"id": "test2306", "text": "who is the valley of the dolls based on", "gold": [["doc79661", null, null]], "own_document": null}
+{"id": "test2309", "text": "who is the girl in the once bitten twice shy video", "gold": [["doc79719", null, null]], "own_document": null}
+{"id": "test2314", "text": "how long has it been since eagles went to super bowl", "gold": [["doc79863", null, null]], "own_document": null}
+{"id": "test2320", "text": "who was an early advocate for using scientific methods based on inductive reasoning", "gold": [["doc80067", null, null], ["doc80074", null, null]], "own_document": null}
+{"id": "test2326", "text": "who administers the oath of office to the vice president", "gold": [["doc80287", null, null]], "own_document": null}
+{"id": "test2332", "text": "how many indian prime ministers were born in independent india", "gold": [["doc80539", null, null]], "own_document": null}
+{"id": "test2338", "text": "how to reach red light area in kolkata", "gold": [["doc80720", null, null]], "own_document": null}
+{"id": "test237", "text": "is carbon tax an example of a pigovian tax", "gold": [["doc8669", null, null]], "own_document": null}
+{"id": "test2373", "text": "why is dmf used as a solvent in a wittig reaction", "gold": [["doc82060", null, null]], "own_document": null}
+{"id": "test2384", "text": "what is the term for circular movement around a central point", "gold": [["doc82336", null, null]], "own_document": null}
+{"id": "test2392", "text": "what happens at the end of lincoln lawyer", "gold": [["doc82642", null, null]], "own_document": null}
+{"id": "test2397", "text": "who explored waters of cuba the bahamas and hispaniola", "gold": [["doc82728", null, null]], "own_document": null}
+{"id": "test240", "text": "who sang let's do the timewarp again", "gold": [["doc8876", null, null], ["doc8880", null, null]], "own_document": null}
+{"id": "test2403", "text": "where do you get male pattern baldness from", "gold": [["doc82986", null, null]], "own_document": null}
+{"id": "test2426", "text": "when did dragon ball z air in australia", "gold": [["doc83792", null, null]], "own_document": null}
+{"id": "test2451", "text": "where did the santa fe trail take emigrants", "gold": [["doc84475", null, null], ["doc84481", null, null]], "own_document": null}
+{"id": "test2458", "text": "bible verse taking the lord's name in vain", "gold": [["doc84797", null, null]], "own_document": null}
+{"id": "test2464", "text": "how much is a 72 oz steak at the big texan", "gold": [["doc85013", null, null]], "own_document": null}
+{"id": "test2467", "text": "who propounded the idea of basic education in india", "gold": [["doc85097", null, null]], "own_document": null}
+{"id": "test2468", "text": "when did korn's follow the leader come out", "gold": [["doc85098", null, null]], "own_document": null}
+{"id": "test2469", "text": "who played tibbs on in the heat of the night", "gold": [["doc85111", null, null]], "own_document": null}
+{"id": "test2471", "text": "where are the san juan mountains in new mexico", "gold": [["doc85133", null, null]], "own_document": null}
+{"id": "test2474", "text": "what was the religion in the virginia colony", "gold": [["doc85230", null, null], ["doc85233", null, null]], "own_document": null}
+{"id": "test2483", "text": "rizal finished all the chapters of the novel noli me tangere in", "gold": [["doc85591", null, null], ["doc85621", null, null]], "own_document": null}
+{"id": "test2491", "text": "what is the scientific name for the calf muscle", "gold": [["doc86027", null, null], ["doc86029", null, null], ["doc86031", null, null]], "own_document": null}
+{"id": "test2495", "text": "when was the biltmore house opened to the public", "gold": [["doc86182", null, null]], "own_document": null}
+{"id": "test2497", "text": "who is tinker air force base named after", "gold": [["doc86242", null, null]], "own_document": null}
+{"id": "test2503", "text": "who sang once upon a dream at the end of maleficent", "gold": [["doc86432", null, null], ["doc86433", null, null]], "own_document": null}
+{"id": "test2513", "text": "where does british gas get its gas from", "gold": [["doc86702", null, null]], "own_document": null}
+{"id": "test2523", "text": "who carried florida by 537 votes in 2000", "gold": [["doc86839", null, null]], "own_document": null}
+{"id": "test2531", "text": "distinctive characteristics of animals classified as vertebrates include", "gold": [["doc87038", null, null], ["doc87074", null, null]], "own_document": null}
+{"id": "test2536", "text": "where is the tv series death in paradise filmed", "gold": [["doc87179", null, null], ["doc87191", null, null]], "own_document": null}
+{"id": "test255", "text": "the golden age of india took place during the rule of the", "gold": [["doc9536", null, null]], "own_document": null}
+{"id": "test2558", "text": "what is the purpose of the bromophenol blue dye in the samples", "gold": [["doc87913", null, null]], "own_document": null}
+{"id": "test2563", "text": "when did they stop using the electric chair in america", "gold": [["doc87996", null, null]], "own_document": null}
+{"id": "test2565", "text": "when did lord howe island became a world heritage site", "gold": [["doc88108", null, null]], "own_document": null}
+{"id": "test2569", "text": "who appoints the members of the board of governors of the federal reserve", "gold": [["doc88171", null, null], ["doc88172", null, null]], "own_document": null}
+{"id": "test257", "text": "what is the purpose of a jake brake", "gold": [["doc9603", null, null]], "own_document": null}
+{"id": "test2581", "text": "what dynasty completed the great wall of china", "gold": [["doc88535", null, null], ["doc88537", null, null]], "own_document": null}
+{"id": "test2595", "text": "who won the peloponnesian war and how did they win", "gold": [["doc88862", null, null], ["doc88897", null, null]], "own_document": null}
+{"id": "test2596", "text": "who played ben stone son on law and order", "gold": [["doc88901", null, null]], "own_document": null}
+{"id": "test2619", "text": "how did orchestra change in the romantic period", "gold": [["doc89759", null, null]], "own_document": null}
+{"id": "test2620", "text": "who were the first labor unions formed by", "gold": [["doc89773", null, null]], "own_document": null}
+{"id": "test2622", "text": "what is the third book in the lunar chronicles", "gold": [["doc89926", null, null]], "own_document": null}
+{"id": "test2624", "text": "where can i get a state issued id", "gold": [["doc89963", null, null]], "own_document": null}
+{"id": "test2633", "text": "who played mike stivic on all in the family", "gold": [["doc90164", null, null]], "own_document": null}
+{"id": "test2634", "text": "who sang what i like about you originally", "gold": [["doc90179", null, null]], "own_document": null}
+{"id": "test2635", "text": "how many flights do ryanair have a day", "gold": [["doc90251", null, null]], "own_document": null}
+{"id": "test2639", "text": "who sang the song oh what a lonely boy", "gold": [["doc90342", null, null]], "own_document": null}
+{"id": "test2641", "text": "where did the cultivation of agriculture first arise", "gold": [["doc90378", null, null], ["doc90385", null, null]], "own_document": null}
+{"id": "test2650", "text": "when does a cell have condensed visible chromosomes also known as sister chromatids", "gold": [["doc90765", null, null]], "own_document": null}
+{"id": "test2657", "text": "jonny cash one piece at a time car", "gold": [["doc91108", null, null], ["doc91109", null, null]], "own_document": null}
+{"id": "test2661", "text": "the german princes who chose the holy roman empire were called", "gold": [["doc91227", null, null], ["doc91228", null, null]], "own_document": null}
+{"id": "test2662", "text": "who sang i knew the bride when she used to rock and roll", "gold": [["doc91277", null, null]], "own_document": null}
+{"id": "test2664", "text": "where does the phrase hat trick come from", "gold": [["doc91304", null, null]], "own_document": null}
+{"id": "test2667", "text": "most home runs by 2 teammates in a season", "gold": [["doc91417", null, null]], "own_document": null}
+{"id": "test2678", "text": "where is the battle of britain flight based", "gold": [["doc91742", null, null]], "own_document": null}
+{"id": "test2694", "text": "how did english government change during the glorious revolution", "gold": [["doc92391", null, null]], "own_document": null}
+{"id": "test2697", "text": "who wrote old flames cant hold a candle to you", "gold": [["doc92410", null, null]], "own_document": null}
+{"id": "test27", "text": "where are they building the new raiders stadium", "gold": [["doc763", null, null]], "own_document": null}
+{"id": "test2701", "text": "who was the first president of the constituent assembly", "gold": [["doc92446", null, null]], "own_document": null}
+{"id": "test2704", "text": "how does the mantle plume model explain the existence of hot spots", "gold": [["doc92566", null, null], ["doc92578", null, null]], "own_document": null}
+{"id": "test2705", "text": "when do mr schuester and emma get together", "gold": [["doc92613", null, null]], "own_document": null}
+{"id": "test272", "text": "how many terms can a mayor serve in texas", "gold": [["doc10079", null, null]], "own_document": null}
+{"id": "test2721", "text": "how many episodes are there in ordeal by innocence", "gold": [["doc93287", null, null]], "own_document": null}
+{"id": "test2723", "text": "where did dr seuss wrote his first book", "gold": [["doc93399", null, null]], "own_document": null}
+{"id": "test2732", "text": "when does elena turn into a vampire in the tv series", "gold": [["doc93722", null, null], ["doc93734", null, null]], "own_document": null}
+{"id": "test2735", "text": "what is the first covenant in the old testament", "gold": [["doc93868", null, null], ["doc93876", null, null]], "own_document": null}
+{"id": "test2756", "text": "suburbanization of more developed countries is mostly due to", "gold": [["doc94874", null, null]], "own_document": null}
+{"id": "test2757", "text": "when was the last time the los angeles lakers won a championship", "gold": [["doc94891", null, null], ["doc94893", null, null]], "own_document": null}
+{"id": "test2766", "text": "who played king theoden in lord of the rings", "gold": [["doc95083", null, null]], "own_document": null}
+{"id": "test2767", "text": "where does most shrimp in the us come from", "gold": [["doc95135", null, null]], "own_document": null}
+{"id": "test2778", "text": "where does the saskatchewan river start and end", "gold": [["doc95372", null, null]], "own_document": null}
+{"id": "test2786", "text": "what percentage of the population is naturally blonde", "gold": [["doc95660", null, null]], "own_document": null}
+{"id": "test2793", "text": "where did you go to drink during prohibition", "gold": [["doc96048", null, null]], "own_document": null}
+{"id": "test2798", "text": "dogs name in the grinch who stole christmas", "gold": [["doc96241", null, null]], "own_document": null}
+{"id": "test2807", "text": "mount and blade with fire and sword time period", "gold": [["doc96444", null, null]], "own_document": null}
+{"id": "test281", "text": "how long has tom brady been the patriots quarterback", "gold": [["doc10503", null, null], ["doc10517", null, null]], "own_document": null}
+{"id": "test2814", "text": "what's the average lifespan of a basset hound", "gold": [["doc96633", null, null]], "own_document": null}
+{"id": "test2815", "text": "in 1945 which party came into power in england", "gold": [["doc96653", null, null]], "own_document": null}
+{"id": "test2827", "text": "what was one reason south carolina gave for its decision to secede from the union", "gold": [["doc96975", null, null]], "own_document": null}
+{"id": "test2829", "text": "how big is the palace of auburn hills", "gold": [["doc97055", null, null]], "own_document": null}
+{"id": "test2832", "text": "who sang let me tell you about the birds and the bees", "gold": [["doc97115", null, null]], "own_document": null}
+{"id": "test2847", "text": "difference in function between rough and smooth endoplasmic reticulum", "gold": [["doc97459", null, null]], "own_document": null}
+{"id": "test2849", "text": "when did muhammad ali win an olympic gold medal", "gold": [["doc97490", null, null]], "own_document": null}
+{"id": "test2853", "text": "who sings only love can break your heart", "gold": [["doc97695", null, null]], "own_document": null}
+{"id": "test2855", "text": "surface area in many kinds of organs is important because the amount of surface determines", "gold": [["doc97775", null, null]], "own_document": null}
+{"id": "test286", "text": "who has the most votes for the all star game", "gold": [["doc10834", null, null]], "own_document": null}
+{"id": "test2864", "text": "who sang original i want a hippopotamus for christmas", "gold": [["doc98020", null, null]], "own_document": null}
+{"id": "test2866", "text": "what act did parliament pass after the boston tea party", "gold": [["doc98053", null, null]], "own_document": null}
+{"id": "test2886", "text": "who is the head of parliament in uk", "gold": [["doc98691", null, null]], "own_document": null}
+{"id": "test289", "text": "when was the first mad max movie release", "gold": [["doc10875", null, null], ["doc10876", null, null]], "own_document": null}
+{"id": "test2893", "text": "an important function of the circle of willis is to", "gold": [["doc98896", null, null], ["doc98905", null, null]], "own_document": null}
+{"id": "test290", "text": "who does the voice overs for the arbys commercials", "gold": [["doc10929", null, null]], "own_document": null}
+{"id": "test2917", "text": "what are the active materials of a lead acid battery", "gold": [["doc99625", null, null], ["doc99674", null, null]], "own_document": null}
+{"id": "test2922", "text": "who plays david in alvin and the chipmunks", "gold": [["doc99954", null, null]], "own_document": null}
+{"id": "test2943", "text": "asia vs rest of the world cricket match", "gold": [["doc100908", null, null]], "own_document": null}
+{"id": "test295", "text": "what is the name of the muslim dress", "gold": [["doc11105", null, null], ["doc11106", null, null]], "own_document": null}
+{"id": "test2965", "text": "what was the result of the reconstruction amendments apex", "gold": [["doc101559", null, null]], "own_document": null}
+{"id": "test2972", "text": "who unveiled the new coat of arms on 27 april 2000", "gold": [["doc101983", null, null]], "own_document": null}
+{"id": "test2975", "text": "what is the hot coffee mod in san andreas", "gold": [["doc102098", null, null], ["doc102099", null, null]], "own_document": null}
+{"id": "test2976", "text": "when does the dlc for rainbow six siege come out", "gold": [["doc102135", null, null]], "own_document": null}
+{"id": "test2979", "text": "who is the originator of the plan-do-check-act model of performance improvement", "gold": [["doc102220", null, null]], "own_document": null}
+{"id": "test2980", "text": "where does stevia in the raw come from", "gold": [["doc102231", null, null]], "own_document": null}
+{"id": "test2983", "text": "who sings the skye boat song on outlander", "gold": [["doc102333", null, null]], "own_document": null}
+{"id": "test2987", "text": "when did fender start making amps in mexico", "gold": [["doc102450", null, null]], "own_document": null}
+{"id": "test3001", "text": "where did the idea of democracy come from", "gold": [["doc102940", null, null], ["doc102942", null, null]], "own_document": null}
+{"id": "test3018", "text": "symbiotic relationship between a clownfish and sea anemone", "gold": [["doc103494", null, null]], "own_document": null}
+{"id": "test3021", "text": "where is net profit on the balance sheet", "gold": [["doc103592", null, null]], "own_document": null}
+{"id": "test3027", "text": "when does agents of shield season five start", "gold": [["doc103787", null, null]], "own_document": null}
+{"id": "test3030", "text": "who sings you are a magnet and i am steel", "gold": [["doc103840", null, null]], "own_document": null}
+{"id": "test3033", "text": "who wrote i can feel at home in this world anymore", "gold": [["doc103960", null, null]], "own_document": null}
+{"id": "test3037", "text": "when did the flash first appear on arrow", "gold": [["doc104077", null, null], ["doc104078", null, null], ["doc104083", null, null]], "own_document": null}
+{"id": "test3045", "text": "instruments in johnny cash i walk the line", "gold": [["doc104360", null, null]], "own_document": null}
+{"id": "test3056", "text": "explain the role of glycogenin in glycogen synthesis", "gold": [["doc104609", null, null]], "own_document": null}
+{"id": "test3060", "text": "during the great depression in the 1930s the u.s. economy experienced a", "gold": [["doc104753", null, null]], "own_document": null}
+{"id": "test3061", "text": "who wrote the song oh lord won't you buy me a mercedes benz", "gold": [["doc104805", null, null]], "own_document": null}
+{"id": "test3063", "text": "when was the first epistle of john written", "gold": [["doc104854", null, null]], "own_document": null}
+{"id": "test3070", "text": "how long is a whale shark in meters", "gold": [["doc105058", null, null], ["doc105062", null, null]], "own_document": null}
+{"id": "test3072", "text": "who was the girl in the video brenda got a baby", "gold": [["doc105117", null, null]], "own_document": null}
+{"id": "test3081", "text": "where was when we first met netflix filmed", "gold": [["doc105375", null, null]], "own_document": null}
+{"id": "test3085", "text": "where does the expression pendaison de crémaillère come from", "gold": [["doc105428", null, null]], "own_document": null}
+{"id": "test3088", "text": "who supported states rights during the civil war", "gold": [["doc105512", null, null]], "own_document": null}
+{"id": "test3090", "text": "what album is help by the beatles on", "gold": [["doc105739", null, null]], "own_document": null}
+{"id": "test3093", "text": "what are the main sources of economic growth in the us currently", "gold": [["doc105844", null, null]], "own_document": null}
+{"id": "test310", "text": "where is the new football stadium in atlanta", "gold": [["doc11875", null, null], ["doc11879", null, null]], "own_document": null}
+{"id": "test3104", "text": "who sang gonna sit right down and write myself a letter", "gold": [["doc106228", null, null]], "own_document": null}
+{"id": "test3120", "text": "which supreme court judge has surved in international court of justice", "gold": [["doc106736", null, null]], "own_document": null}
+{"id": "test3145", "text": "the japanese pagoda was influenced by the indian stupa", "gold": [["doc107394", null, null]], "own_document": null}
+{"id": "test3150", "text": "how i met your mother the goat episode", "gold": [["doc107655", null, null]], "own_document": null}
+{"id": "test3153", "text": "where do the events in the story take place geographically", "gold": [["doc107699", null, null]], "own_document": null}
+{"id": "test3157", "text": "when did the steel mills closed in youngstown ohio", "gold": [["doc107778", null, null], ["doc107785", null, null]], "own_document": null}
+{"id": "test3165", "text": "who has been nominated twice for nobel prize", "gold": [["doc108136", null, null]], "own_document": null}
+{"id": "test3176", "text": "what is the process to become a santero", "gold": [["doc108324", null, null]], "own_document": null}
+{"id": "test3178", "text": "who has the best batting average in test cricket", "gold": [["doc108375", null, null]], "own_document": null}
+{"id": "test3200", "text": "how are tyrants today different from those in ancient greece", "gold": [["doc109340", null, null]], "own_document": null}
+{"id": "test3209", "text": "who sings good night on the beatles white album", "gold": [["doc109630", null, null]], "own_document": null}
+{"id": "test3215", "text": "who won the fifth season of america's got talent", "gold": [["doc110061", null, null]], "own_document": null}
+{"id": "test3218", "text": "which approach to psychology focuses on the body especially the brain and nervous system", "gold": [["doc110123", null, null], ["doc110134", null, null]], "own_document": null}
+{"id": "test3221", "text": "where is the great barrier reef national park located", "gold": [["doc110229", null, null], ["doc110231", null, null]], "own_document": null}
+{"id": "test3229", "text": "when did gimme gimme gimme start", "gold": [["doc110577", null, null], ["doc110596", null, null]], "own_document": null}
+{"id": "test3235", "text": "who sing in beauty and the beast 2017", "gold": [["doc110741", null, null]], "own_document": null}
+{"id": "test3242", "text": "the combination of biotic and abiotic factors which may limit population increase is called", "gold": [["doc110855", null, null]], "own_document": null}
+{"id": "test3246", "text": "who does the choreography for dancing with the stars", "gold": [["doc110958", null, null]], "own_document": null}
+{"id": "test3251", "text": "who plays grace in the secret life of the american teenager", "gold": [["doc111053", null, null]], "own_document": null}
+{"id": "test3253", "text": "what is the meaning of auv in cars", "gold": [["doc111209", null, null]], "own_document": null}
+{"id": "test3255", "text": "what is the storyline of the movie shape of water", "gold": [["doc111243", null, null]], "own_document": null}
+{"id": "test3265", "text": "billy ocean when the going gets tough movie", "gold": [["doc111607", null, null]], "own_document": null}
+{"id": "test3280", "text": "the event marking the beginning of the renaissance period was", "gold": [["doc112247", null, null], ["doc112265", null, null]], "own_document": null}
+{"id": "test3283", "text": "what aircraft can you fly with a ppl", "gold": [["doc112388", null, null]], "own_document": null}
+{"id": "test3288", "text": "who was the main character in their eyes were watching god", "gold": [["doc112481", null, null], ["doc112486", null, null]], "own_document": null}
+{"id": "test329", "text": "where did they film season 8 of the walking dead", "gold": [["doc12651", null, null]], "own_document": null}
+{"id": "test3294", "text": "is harvard kennedy school part of harvard university", "gold": [["doc112606", null, null]], "own_document": null}
+{"id": "test3297", "text": "who has the most rings in the nba right now 2017", "gold": [["doc112659", null, null]], "own_document": null}
+{"id": "test3299", "text": "who is the writer of 50 shades of grey", "gold": [["doc112806", null, null]], "own_document": null}
+{"id": "test3306", "text": "when does law of diminishing returns set in", "gold": [["doc112923", null, null], ["doc112924", null, null]], "own_document": null}
+{"id": "test3311", "text": "what is the purpose of a website kick starter", "gold": [["doc113115", null, null], ["doc113120", null, null]], "own_document": null}
+{"id": "test3318", "text": "where does putting two fingers up come from", "gold": [["doc113253", null, null]], "own_document": null}
+{"id": "test3328", "text": "location of the ten commandments in the bible", "gold": [["doc113606", null, null], ["doc113615", null, null]], "own_document": null}
+{"id": "test3329", "text": "how long was constantinople the center of the roman empire", "gold": [["doc113690", null, null]], "own_document": null}
+{"id": "test333", "text": "who plays the mayor in once upon a time", "gold": [["doc12774", null, null]], "own_document": null}
+{"id": "test3330", "text": "when did rob dyrdek's fantasy factory end", "gold": [["doc113756", null, null]], "own_document": null}
+{"id": "test3331", "text": "what is the purpose of the national do not call registry", "gold": [["doc113758", null, null]], "own_document": null}
+{"id": "test3359", "text": "who used morse code in world war 2", "gold": [["doc114605", null, null]], "own_document": null}
+{"id": "test336", "text": "where does the last name rudolph come from", "gold": [["doc12800", null, null]], "own_document": null}
+{"id": "test3369", "text": "who do you play as in dragon age origins", "gold": [["doc115048", null, null]], "own_document": null}
+{"id": "test337", "text": "what are the colors of the netherlands flag", "gold": [["doc12801", null, null]], "own_document": null}
+{"id": "test3374", "text": "what size engine does a 2005 honda civic have", "gold": [["doc115283", null, null]], "own_document": null}
+{"id": "test3378", "text": "the reciprocal lattice of an fcc crystal is", "gold": [["doc115370", null, null]], "own_document": null}
+{"id": "test3379", "text": "south african tree with thorns on the trunk", "gold": [["doc115406", null, null]], "own_document": null}
+{"id": "test3383", "text": "what happens at the end of where the wild things are", "gold": [["doc115468", null, null]], "own_document": null}
+{"id": "test3401", "text": "what is the purse for the senior open", "gold": [["doc115935", null, null]], "own_document": null}
+{"id": "test3402", "text": "where does the saying get out of dodge come from", "gold": [["doc115941", null, null]], "own_document": null}
+{"id": "test3427", "text": "when does season 13 of america's got talent premiere", "gold": [["doc116564", null, null]], "own_document": null}
+{"id": "test3428", "text": "who invented the submarine during the civil war", "gold": [["doc116565", null, null]], "own_document": null}
+{"id": "test3430", "text": "what is the formula for chromium(ii) sulfate", "gold": [["doc116636", null, null]], "own_document": null}
+{"id": "test3442", "text": "does niagara falls belong to us or canada", "gold": [["doc117327", null, null], ["doc117328", null, null], ["doc117368", null, null]], "own_document": null}
+{"id": "test3444", "text": "when did the movie karate kid come out", "gold": [["doc117419", null, null], ["doc117423", null, null]], "own_document": null}
+{"id": "test3445", "text": "what is the meaning of x girl friend", "gold": [["doc117435", null, null]], "own_document": null}
+{"id": "test345", "text": "who was originally cast as phoebe on charmed", "gold": [["doc13111", null, null]], "own_document": null}
+{"id": "test350", "text": "how to decide who is white in chess", "gold": [["doc13354", null, null]], "own_document": null}
+{"id": "test356", "text": "what happened to regina's mother on switched at birth", "gold": [["doc13676", null, null]], "own_document": null}
+{"id": "test375", "text": "what is the lead singers name of staind", "gold": [["doc14134", null, null]], "own_document": null}
+{"id": "test381", "text": "who sang my bucket got a hole in it", "gold": [["doc14321", null, null]], "own_document": null}
+{"id": "test389", "text": "india's first arctic research station set up in 2008 what is the name", "gold": [["doc14667", null, null]], "own_document": null}
+{"id": "test396", "text": "when does wentworth season 6 start in australia", "gold": [["doc14823", null, null]], "own_document": null}
+{"id": "test397", "text": "atlantic ocean's shape is similar to which english alphabet", "gold": [["doc14850", null, null]], "own_document": null}
+{"id": "test407", "text": "the actual name of the confederate force at gettysburg was", "gold": [["doc15138", null, null]], "own_document": null}
+{"id": "test412", "text": "number 4 in roman numerals on clock faces", "gold": [["doc15346", null, null]], "own_document": null}
+{"id": "test423", "text": "who is the song diamonds and rust about", "gold": [["doc15739", null, null]], "own_document": null}
+{"id": "test425", "text": "who sang lead on papa was a rolling stone", "gold": [["doc15829", null, null]], "own_document": null}
+{"id": "test436", "text": "what is the highest peak in the ozarks", "gold": [["doc16157", null, null]], "own_document": null}
+{"id": "test444", "text": "what does the term right wing and left wing mean", "gold": [["doc16522", null, null]], "own_document": null}
+{"id": "test447", "text": "is isle of man part of united kingdom", "gold": [["doc16570", null, null], ["doc16573", null, null], ["doc16598", null, null]], "own_document": null}
+{"id": "test455", "text": "mark who went to golf majors in 1998", "gold": [["doc16785", null, null]], "own_document": null}
+{"id": "test464", "text": "how much square feet is a basketball court", "gold": [["doc17092", null, null]], "own_document": null}
+{"id": "test465", "text": "who will win 2018 election in sri lanka", "gold": [["doc17114", null, null]], "own_document": null}
+{"id": "test471", "text": "what did the treaty of paris do for the united states", "gold": [["doc17236", null, null], ["doc17237", null, null]], "own_document": null}
+{"id": "test48", "text": "where was the movie jeremiah johnson filmed at", "gold": [["doc1229", null, null], ["doc1239", null, null]], "own_document": null}
+{"id": "test483", "text": "unsaturated fats are comprised of lipids that contain", "gold": [["doc17784", null, null]], "own_document": null}
+{"id": "test484", "text": "where did they film ghosts of girlfriends past", "gold": [["doc17794", null, null], ["doc17802", null, null]], "own_document": null}
+{"id": "test489", "text": "where did the battle of lexington and concord occur", "gold": [["doc17990", null, null]], "own_document": null}
+{"id": "test493", "text": "what part of indiana is in eastern time zone", "gold": [["doc18232", null, null]], "own_document": null}
+{"id": "test497", "text": "who wrote the french declaration of the rights of man and of the citizen", "gold": [["doc18322", null, null]], "own_document": null}
+{"id": "test498", "text": "who kidnapped ben in the deep end of the ocean", "gold": [["doc18362", null, null]], "own_document": null}
+{"id": "test500", "text": "where did remember the titans camp take place", "gold": [["doc18404", null, null]], "own_document": null}
+{"id": "test502", "text": "when does the next season of wynonna earp start", "gold": [["doc18440", null, null], ["doc18455", null, null]], "own_document": null}
+{"id": "test507", "text": "where does the movie road to perdition take place", "gold": [["doc18553", null, null]], "own_document": null}
+{"id": "test521", "text": "what song plays at the end of tinker tailor soldier spy", "gold": [["doc19024", null, null]], "own_document": null}
+{"id": "test522", "text": "who won every men's biathlon event in the 2002 winter olympics", "gold": [["doc19029", null, null]], "own_document": null}
+{"id": "test531", "text": "why is bronze preferred over copper metal for making statues", "gold": [["doc19239", null, null]], "own_document": null}
+{"id": "test538", "text": "when did tel aviv become the capital of israel", "gold": [["doc19614", null, null]], "own_document": null}
+{"id": "test540", "text": "baga beach is in north or south goa", "gold": [["doc19712", null, null]], "own_document": null}
+{"id": "test558", "text": "how many seasons of vampire diaries r there", "gold": [["doc20225", null, null], ["doc20228", null, null]], "own_document": null}
+{"id": "test561", "text": "when does jo come in grey's anatomy", "gold": [["doc20344", null, null]], "own_document": null}
+{"id": "test564", "text": "describe how thermal regulation is different in ectotherms and endotherms", "gold": [["doc20461", null, null]], "own_document": null}
+{"id": "test591", "text": "what is the account number of airtel payment bank", "gold": [["doc21212", null, null]], "own_document": null}
+{"id": "test596", "text": "who is known as the father of indian constitution", "gold": [["doc21271", null, null]], "own_document": null}
+{"id": "test597", "text": "difference between half rate and full rate in gsm", "gold": [["doc21332", null, null]], "own_document": null}
+{"id": "test599", "text": "what is use case model in software engineering", "gold": [["doc21387", null, null]], "own_document": null}
+{"id": "test600", "text": "how does metallic bonding result in useful properties of metals", "gold": [["doc21451", null, null]], "own_document": null}
+{"id": "test618", "text": "where does the us men's national soccer team practice", "gold": [["doc22094", null, null]], "own_document": null}
+{"id": "test62", "text": "who wrote the theme song for mission impossible", "gold": [["doc1729", null, null]], "own_document": null}
+{"id": "test623", "text": "how long were the pyramids the tallest structure", "gold": [["doc22219", null, null]], "own_document": null}
+{"id": "test626", "text": "who plays rachel on jessie punch dumped love", "gold": [["doc22318", null, null]], "own_document": null}
+{"id": "test633", "text": "how many kashmiri pandits were killed in kashmir", "gold": [["doc22601", null, null]], "own_document": null}
+{"id": "test638", "text": "who discovered the great red spot on jupiter", "gold": [["doc22901", null, null]], "own_document": null}
+{"id": "test643", "text": "when was clash royale released in the us", "gold": [["doc22970", null, null], ["doc22983", null, null]], "own_document": null}
+{"id": "test658", "text": "by 1914 which of the following african countries were still independent", "gold": [["doc23437", null, null]], "own_document": null}
+{"id": "test66", "text": "when is chinese new year and what year is it", "gold": [["doc1824", null, null]], "own_document": null}
+{"id": "test664", "text": "who has won the eurovision song contest the most times", "gold": [["doc23597", null, null], ["doc23601", null, null]], "own_document": null}
+{"id": "test665", "text": "when did the revolution begin in the united states", "gold": [["doc23665", null, null], ["doc23691", null, null]], "own_document": null}
+{"id": "test673", "text": "how many bottles of beer in a tower", "gold": [["doc24147", null, null]], "own_document": null}
+{"id": "test675", "text": "brian cox wonders of the universe episode 1", "gold": [["doc24175", null, null]], "own_document": null}
+{"id": "test688", "text": "when does the eclipse end in the us", "gold": [["doc24547", null, null]], "own_document": null}
+{"id": "test690", "text": "who plays lucifer's mom in the tv series", "gold": [["doc24778", null, null]], "own_document": null}
+{"id": "test694", "text": "who lives in the texas chainsaw massacre house", "gold": [["doc24847", null, null]], "own_document": null}
+{"id": "test71", "text": "a justice of the supreme court may write a dissenting opinion to", "gold": [["doc2127", null, null]], "own_document": null}
+{"id": "test711", "text": "meaning of kingdom of god in the bible", "gold": [["doc25507", null, null]], "own_document": null}
+{"id": "test718", "text": "when was the first election held in india", "gold": [["doc25685", null, null]], "own_document": null}
+{"id": "test726", "text": "role of malonyl coa in fatty acid synthesis", "gold": [["doc26027", null, null]], "own_document": null}
+{"id": "test727", "text": "where does 12 days of christmas come from", "gold": [["doc26033", null, null]], "own_document": null}
+{"id": "test734", "text": "what type of tale is the pardoner's tale", "gold": [["doc26152", null, null]], "own_document": null}
+{"id": "test737", "text": "when did red dead redemption 1 come out", "gold": [["doc26238", null, null], ["doc26256", null, null]], "own_document": null}
+{"id": "test738", "text": "when was the first driver's license required", "gold": [["doc26271", null, null], ["doc26272", null, null]], "own_document": null}
+{"id": "test75", "text": "how long do nhl players stay on waivers", "gold": [["doc2262", null, null]], "own_document": null}
+{"id": "test754", "text": "in general when performing bit-wise operations in c which data type should you use", "gold": [["doc27084", null, null]], "own_document": null}
+{"id": "test759", "text": "when were birth certificates first issued in the united states", "gold": [["doc27204", null, null], ["doc27249", null, null]], "own_document": null}
+{"id": "test764", "text": "when did the falcons win the super bowl", "gold": [["doc27369", null, null]], "own_document": null}
+{"id": "test769", "text": "where does the name elevator pitch come from", "gold": [["doc27520", null, null]], "own_document": null}
+{"id": "test770", "text": "how did the mini gun get its name", "gold": [["doc27529", null, null]], "own_document": null}
+{"id": "test785", "text": "auditing is the process of verifying the accuracy of the financial statements", "gold": [["doc28015", null, null]], "own_document": null}
+{"id": "test794", "text": "who is given credit for the gnu initiative", "gold": [["doc28243", null, null], ["doc28244", null, null]], "own_document": null}
+{"id": "test803", "text": "to which groups are members of congress responsible", "gold": [["doc28582", null, null]], "own_document": null}
+{"id": "test812", "text": "what us state forms the western boundary of montana", "gold": [["doc29018", null, null]], "own_document": null}
+{"id": "test815", "text": "who invented the first air conditioner for cars", "gold": [["doc29295", null, null]], "own_document": null}
+{"id": "test819", "text": "do you put the euro symbol before or after the number", "gold": [["doc29492", null, null]], "own_document": null}
+{"id": "test820", "text": "who said don't shoot until you see", "gold": [["doc29548", null, null]], "own_document": null}
+{"id": "test821", "text": "when did the song rapper's delight come out", "gold": [["doc29557", null, null]], "own_document": null}
+{"id": "test826", "text": "where was the 3/5 compromise originally stated in the constitution", "gold": [["doc29757", null, null]], "own_document": null}
+{"id": "test829", "text": "what is the symbol for christmas in brazil", "gold": [["doc29913", null, null], ["doc29914", null, null]], "own_document": null}
+{"id": "test836", "text": "how do you get inducted in the rock and roll hall of fame", "gold": [["doc30200", null, null]], "own_document": null}
+{"id": "test848", "text": "from whose perspective is the story of all quiet on the western front told", "gold": [["doc30467", null, null]], "own_document": null}
+{"id": "test850", "text": "what is the book are you my mother about", "gold": [["doc30498", null, null]], "own_document": null}
+{"id": "test867", "text": "who played the reverend mother in sound of music", "gold": [["doc31043", null, null]], "own_document": null}
+{"id": "test871", "text": "what made the united states and the soviet union emerge from the war as superpowers", "gold": [["doc31104", null, null]], "own_document": null}
+{"id": "test877", "text": "where can the mona lisa be found today", "gold": [["doc31319", null, null]], "own_document": null}
+{"id": "test88", "text": "where is the setting for beauty and the beast", "gold": [["doc2834", null, null]], "own_document": null}
+{"id": "test882", "text": "how long did it take an ocean liner to cross the atlantic", "gold": [["doc31514", null, null]], "own_document": null}
+{"id": "test883", "text": "where does the coral sea meet the pacific ocean", "gold": [["doc31535", null, null], ["doc31536", null, null]], "own_document": null}
+{"id": "test885", "text": "what is the infectious stage of a fungus", "gold": [["doc31641", null, null]], "own_document": null}
+{"id": "test889", "text": "who sings i'm going to soak up the sun", "gold": [["doc31788", null, null]], "own_document": null}
+{"id": "test90", "text": "where does the donkey talk in the bible", "gold": [["doc2961", null, null]], "own_document": null}
+{"id": "test906", "text": "this poster was created to increase support for the war effort.the poster links food rationing to", "gold": [["doc32311", null, null]], "own_document": null}
+{"id": "test909", "text": "only player to play for manchester united manchester city liverpool and everton", "gold": [["doc32505", null, null], ["doc32531", null, null]], "own_document": null}
+{"id": "test917", "text": "what is the role of anaerobic respiration in living things", "gold": [["doc32695", null, null]], "own_document": null}
+{"id": "test919", "text": "where does the band imagine dragons come from", "gold": [["doc32705", null, null]], "own_document": null}
+{"id": "test92", "text": "when is the haunted mansion nightmare before christmas", "gold": [["doc3000", null, null]], "own_document": null}
+{"id": "test920", "text": "where are meteoroids found in the solar system", "gold": [["doc32748", null, null]], "own_document": null}
+{"id": "test937", "text": "when was the last wolf pack killed in yellowstone", "gold": [["doc33382", null, null]], "own_document": null}
+{"id": "test941", "text": "who sings i wanna rock'n'roll all night", "gold": [["doc33519", null, null]], "own_document": null}
+{"id": "test942", "text": "what is it called when you believe in greek gods", "gold": [["doc33531", null, null], ["doc33534", null, null], ["doc33540", null, null], ["doc33544", null, null]], "own_document": null}
+{"id": "test959", "text": "when does season 2 of limitless come out", "gold": [["doc33921", null, null]], "own_document": null}
+{"id": "test960", "text": "when is the opening ceremonies of the olympics 2018", "gold": [["doc33926", null, null]], "own_document": null}
+{"id": "test966", "text": "when did john hart play the lone ranger", "gold": [["doc34122", null, null]], "own_document": null}
+{"id": "test98", "text": "what year is the deer hunter set in", "gold": [["doc3123", null, null]], "own_document": null}
+{"id": "test993", "text": "when did clifford the big red dog first air on tv", "gold": [["doc34938", null, null]], "own_document": null}

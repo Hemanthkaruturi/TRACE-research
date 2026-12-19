@@ -1,0 +1,128 @@
+{
+ "commit": "4326c21e9ba3725d971e86bd15f6dd017ab5f7de",
+ "settings": {
+  "SYSTEMS": [
+   "S1",
+   "S1t",
+   "S7t",
+   "S8",
+   "S8t",
+   "C1"
+  ],
+  "BASELINE": "S1",
+  "BUDGETS": [
+   2000,
+   8000
+  ],
+  "PRIMARY_BUDGET": 8000,
+  "WINDOW_TOKENS": 256,
+  "SEED": 20261218,
+  "FROZEN_SAMPLES": [
+   [
+    "Aster 7 v2.1",
+    "original"
+   ],
+   [
+    "Aster 7 v2.1",
+    "paraphrase"
+   ],
+   [
+    "EnterpriseRAG-Bench 10M",
+    "original"
+   ],
+   [
+    "EnterpriseRAG-Bench 10M",
+    "paraphrase"
+   ],
+   [
+    "EnterpriseRAG-Bench 20M",
+    "original"
+   ],
+   [
+    "EnterpriseRAG-Bench 20M",
+    "paraphrase"
+   ],
+   [
+    "LegalBench-RAG",
+    "original"
+   ],
+   [
+    "BeIR/nq",
+    "original"
+   ],
+   [
+    "BeIR/scifact",
+    "original"
+   ],
+   [
+    "BeIR/arguana",
+    "original"
+   ]
+  ],
+  "PENDING_AT_FREEZE": [
+   "SEC EDGAR 10-K filings: the EDGAR User-Agent (NFR-4) and F1's questions",
+   "blind questions for every domain (T015)",
+   "reviewed paraphrases for SciFact and LegalBench-RAG (T015)"
+  ],
+  "QUESTION_SAMPLE": 500,
+  "CORPUS_TOKEN_LIMITS": {
+   "BeIR/nq": 20000000
+  },
+  "PARAPHRASE_SAMPLE": 40,
+  "NO_PARAPHRASES": [
+   "BeIR/nq",
+   "BeIR/arguana"
+  ],
+  "WRITERS": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "LABELLERS": [
+   "L1",
+   "L2"
+  ],
+  "SEC_AUTHOR": "F1",
+  "ERB_BASELINE_RUN": "runs/scale-reference-c3-b8b6da9",
+  "ERB_REVIEWED_PARAPHRASES": "runs/paraphrase-4f2f633/review-sample-fresh-decisions.jsonl",
+  "RESAMPLES": 10000,
+  "ALPHA": 0.05,
+  "WARNING_POINTS": -2.0,
+  "P95_LIMIT_MS": 300.0,
+  "SHORT_QUERY_TOKENS": 64,
+  "LONG_QUERY_TARGET_MS": 1000.0,
+  "LENGTH_BANDS": [
+   [
+    1,
+    32
+   ],
+   [
+    33,
+    128
+   ],
+   [
+    129,
+    null
+   ]
+  ],
+  "INDEX_USD_PER_MILLION_LIMIT": 0.05
+ },
+ "question_files": {
+  "config/questions/aster-7-v2-1--original.jsonl": "63a47e14d08cce14c7940c4cb5e0fbc117cf70e9b88729ccb1d5b2e3583c2b59",
+  "config/questions/aster-7-v2-1--paraphrase.jsonl": "95d86d5e46ca9208a2e2515350bc0b4e7b5c9fe27eab4392b195631c8cdca5ca",
+  "config/questions/beir-arguana--original.jsonl": "1fbc64ebecaebf6f5c7a63232a7ddc790617d15e719f2a833532d7036dc61c5d",
+  "config/questions/beir-nq--original.jsonl": "4fde6d49247f5d5a12f151bc4912034fae075e056f95240db9faa2c68011dbf9",
+  "config/questions/beir-scifact--original.jsonl": "c7afbaa7451991fea73b120ee56a6debf51f90fbbae970cc42ef66388c6fb061",
+  "config/questions/enterpriserag-bench-10m--original.jsonl": "23e6271beba7e698cc01ad6e354a68c8b3c416b8dfffbe155609c7a0462e8daf",
+  "config/questions/enterpriserag-bench-10m--paraphrase.jsonl": "629d94ce5f511c452e52b620013e9121d08f1d3d62162a00a8318b45ca4395b0",
+  "config/questions/enterpriserag-bench-20m--original.jsonl": "23e6271beba7e698cc01ad6e354a68c8b3c416b8dfffbe155609c7a0462e8daf",
+  "config/questions/enterpriserag-bench-20m--paraphrase.jsonl": "629d94ce5f511c452e52b620013e9121d08f1d3d62162a00a8318b45ca4395b0",
+  "config/questions/legalbench-rag--original.jsonl": "ac724cb65ccf4eec882b275499d852b7e0e46328956aa1b2a60689d0b04f2f51"
+ },
+ "pending": [
+  "SEC EDGAR 10-K filings: the EDGAR User-Agent (NFR-4) and F1's questions",
+  "blind questions for every domain (T015)",
+  "reviewed paraphrases for SciFact and LegalBench-RAG (T015)"
+ ],
+ "crash_fixes": []
+}
