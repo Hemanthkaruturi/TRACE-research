@@ -74,9 +74,10 @@ def overnight_report(
         "## 1. Answer",
         "",
         f"Does TRACE pass the cross-domain gate? **{verdict}** (provisional). The frozen rule's "
-        f"outcome: {decision[0]} The default it names is {default}; it loses clearly to BM25 "
-        f"in {len(lost)} domain-wording pair(s) of {len({(r.domain, r.wording) for r in rows})} "
-        f"scored. The alias graph fails G1 in: {', '.join(failed) or 'none'}.",
+        f"outcome: {decision[0]} The candidate compared below is {default}; it loses clearly "
+        f"to BM25 in {len(lost)} domain-wording pair(s) of "
+        f"{len({(r.domain, r.wording) for r in rows})} scored. The reasons are listed in section "
+        f"3. The alias graph fails G1 in: {', '.join(failed) or 'none'}.",
         "",
         "## 2. Results: BM25 (S1) against the default",
         "",

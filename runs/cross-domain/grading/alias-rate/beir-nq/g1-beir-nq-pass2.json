@@ -1,0 +1,579 @@
+{
+ "name": "g1-beir-nq-pass2",
+ "started": "2026-12-19T21:13:07.937847+00:00",
+ "model": "claude-opus-5-5",
+ "claude_code_version": "2.1.353",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "tools": [],
+ "mcp_servers": [],
+ "prompt": "You are rating aliases that a program extracted from documents. Each row gives an alias, the full name the program says it stands for, the alias kind, the document, and the text around it.\n\nRating guide:\nMark \"yes\" only if both names refer to exactly the same thing in that document's context.\n\nMark \"no\" for:\n- a truncated name (\"Issuer\" → \"A\");\n- a part or related thing rather than the same thing (\"K3 displays\" is not \"Aster Pro Max\");\n- a generic word (\"Agreement\", \"Company\").\n\nDefined terms (the \"Company\") are judged only within their own document. A person's short form is \"yes\" only if it clearly means that person in that document. If unsure, mark \"no\" and give a reason.\n\nReply with only a JSON array with one object per row, in row order: {\"row\": <number>, \"answer\": \"yes\" or \"no\", \"note\": \"<short reason, may be empty>\"}.\n\nRow 1\n  alias: Murdoch\n  name: Rupert Murdoch\n  kind: person\n  document: doc2342145\n  context: ring meetings between Haig and prominent Australian journalist Keith Murdoch, the father of News Corp. CEO and Chairman Rupert Murdoch. Haig was portrayed as a cold and aloof man who was sceptical about the fighting abilities of the Australian and New Ze\nRow 2\n  alias: DNO\n  name: Director of Naval Ordnance and Torpedoes\n  kind: short form\n  document: doc2507015\n  context:  rising figure of Admiral Jackie Fisher, Admiral Arthur Knyvet Wilson and the Director of Naval Ordnance and Torpedoes (DNO), John Jellicoe. Pollen continued his work, with tests carried out on Royal Navy warships intermittently.\nRow 3\n  alias: Coleman\n  name: Jonathan Coleman\n  kind: person\n  document: doc1205373\n  context: cember.[28] Key's deputy Bill English was acclaimed as the party's new leader on 12 December 2016 after Health Minister Jonathan Coleman and Minister of Police Judith Collins withdrew from the leadership election.[29][30]\nRow 4\n  alias: Smith\n  name: Beverly Evans Smith\n  kind: person\n  document: doc474157\n  context: nt of Colored People (NAACP) and the National Council of Negro Women (NCNW). The current 26th national president is Dr. Beverly Evans Smith.\nRow 5\n  alias: BARC\n  name: Bhabha Atomic Research Centre\n  kind: short form\n  document: doc1193037\n  context: to the federal Government of India, Chidambaram previously served as the director of the Bhabha Atomic Research Centre (BARC)— and later as chairman, Atomic Energy Commission of the Government of India and he contributed in providing national d\nRow 6\n  alias: Zeldin\n  name: Theodore Zeldin\n  kind: person\n  document: doc89157\n  context: inces of Alsace and Lorraine, thereby turning France into a permanent, deeply-committed enemy. see French–German enmity Theodore Zeldin says, \"Revenge and the recovery of Alsace-Lorraine became a principal object of French policy for the next forty years.\nRow 7\n  alias: Scaramouche\n  name: Scaramuccia\n  kind: also known as\n  document: doc2453574\n  context: Dottore, Brighella, Il Capitano, Colombina, the innamorati, Pedrolino, Pulcinella, Sandrone, Scaramuccia (also known as Scaramouche), La Signora, and Tartaglia.\nRow 8\n  alias: PDCC\n  name: Porsche Dynamic Chassis Control\n  kind: short form\n  document: doc2230427\n  context: Panamera introduced Adaptive air suspension, the Porsche Dynamic Chassis Control (PDCC), active anti-roll bars[23] and the Porsche Active Suspension Management (PASM).\nRow 9\n  alias: EO\n  name: Executive Order\n  kind: short form\n  document: doc1441044\n  context: On 26 July 1987, following the People Power Revolution, the department was re-organized through Executive Order (EO) No. 129-A.\nRow 10\n  alias: WCW\n  name: World Championship Wrestling\n  kind: short form\n  document: doc1877440\n  context: ve the WWF after Steve Austin lost to Savio Vega. In reality, he left for rival promotion World Championship Wrestling (WCW).\nRow 11\n  alias: Kornhaber\n  name: Spencer Kornhaber\n  kind: person\n  document: doc2018548\n  context: Writing for The Atlantic, Spencer Kornhaber said that at first listen, the track \"comes off as an EDM remix\" of Lorde's past material, but after several spins \"rev\nRow 12\n  alias: CT\n  name: Crawler Transporter\n  kind: short form\n  document: doc1457939\n  context:  After assembly was completed, the entire stack was moved from the VAB to the launch pad using the Crawler Transporter (CT). Built by the Marion Power Shovel company (and later used for transporting the smaller and lighter Space Shuttle), the\nRow 13\n  alias: Sainsbury\n  name: Lord Sainsbury\n  kind: person\n  document: doc503454\n  context: to serve twenty-five years with the company. The association's presidents are former Sainsbury's CEO and later Chairman Lord Sainsbury of Preston Candover KG and former Sainsbury's CEO Dino Adriano.[189][190]\nRow 14\n  alias: NIV\n  name: National Institute of Virology\n  kind: short form\n  document: doc2122655\n  context: eers of the RSS, coordinated with the officials of various organizations, including the National Institute of Virology (NIV), the Pune Municipal Corporation (PMC),the Indian Medical Association and held awareness campaign against swine flu. Th\nRow 15\n  alias: Vasari\n  name: Giorgio Vasari\n  kind: person\n  document: doc2101299\n  context: In the first edition of his Life of Botticelli, published in 1550, Giorgio Vasari said that he had seen this painting, and the Birth of Venus, hanging in the Medici country Villa di Castello. Before th\nRow 16\n  alias: Molotov\n  name: Vyacheslav Molotov\n  kind: person\n  document: doc1472254\n  context: zation of the Suez Canal Company.[126] This was especially the case because earlier in 1956 the Soviet Foreign Minister Vyacheslav Molotov had offered the French a deal whereby if Moscow ended its support of the FLN in Algeria, Paris would pull out of NATO a\nRow 17\n  alias: Kennedy\n  name: John F. Kennedy\n  kind: person\n  document: doc174917\n  context:  the UK purchased Polaris missiles for use in UK-built ballistic missile submarines. The agreement between US President John F. Kennedy and Prime Minister of the United Kingdom Harold Macmillan, the Polaris Sales Agreement, was announced on 21 December 19\nRow 18\n  alias: PEMA\n  name: Pennsylvania Emergency Management Agency\n  kind: short form\n  document: doc1779711\n  context: quences\" to the general public.[30] Metropolitan Edison (Met Ed) notified the Pennsylvania Emergency Management Agency (PEMA), which in turn contacted state and local agencies, Governor Richard L. Thornburgh and lieutenant governor William Scra\nRow 19\n  alias: ML\n  name: Matrix Language\n  kind: short form\n  document: doc702751\n  context: F) model is the dominant model of insertional code-switching.[32] The MLF model posits that there is a Matrix Language (ML) and an Embedded Language (EL). In this case, elements of the Embedded Language are inserted into the morphosyntactic f\nRow 20\n  alias: PD\n  name: Presidential Decree\n  kind: short form\n  document: doc1637786\n  context: lished by Executive Order (EO) No. 25 issued on April 25, 1936.  It became a ministry by virtue of Presidential Decree (PD) No. 1405, signed on June 11, 1978.  Following the pattern in the United States Federal Government, the Budget Commissi\nRow 21\n  alias: Harbaugh\n  name: Bill Harbaugh\n  kind: person\n  document: doc338216\n  context: In another study, in the 1990s, Dr. Bill Harbaugh, a University of Oregon economist, concluded people are motivated to give for reasons of personal prestige and in a sim\nRow 22\n  alias: Eradi Tribunal\n  name: Ravi and Beas Waters Tribunal\n  kind: also known as\n  document: doc1194783\n  context: wly-elected Punjab Legislative Assembly repudiated the 1981 agreement. The Ravi and Beas Waters Tribunal (also known as Eradi Tribunal after its chair V. Balakrishna Eradi) was constituted on 2 April 1986. On 30 January 1987, the tribunal upheld the lega\nRow 23\n  alias: Bilbo\n  name: Theodore Bilbo\n  kind: person\n  document: doc1793319\n  context: Mississippi Governor Theodore Bilbo stated,\nRow 24\n  alias: EFTA\n  name: European Free Trade Association\n  kind: short form\n  document: doc991655\n  context: countries are Iceland, Liechtenstein, Norway and Switzerland, the member states of the European Free Trade Association (EFTA). They are inside the single market (with exceptions) and the Schengen area, but outside the Eurozone, customs territor\nRow 25\n  alias: Pasha\n  name: Enver Pasha\n  kind: person\n  document: doc1815166\n  context: ia and Egypt,[19] and to Afghanistan,[citation needed] to dismantle the Anglo-Russian Entente.[20] Ottoman War Minister Enver Pasha claimed that if the Russians could be beaten in the key cities of Persia, it could open the way to Azerbaijan, as well \nRow 26\n  alias: Mc\n  name: William Mc\n  kind: person\n  document: doc1293618\n  context: other, he escaped to a cattle ranch in the Dakotas. Roosevelt served as Assistant Secretary of the Navy under President William McKinley, but resigned from that post to lead the Rough Riders during the Spanish–American War. Returning a war hero, he w\nRow 27\n  alias: Connally\n  name: John Connally\n  kind: person\n  document: doc38459\n  context:  the New York Yankees. President Lyndon B. Johnson and his wife Lady Bird were in attendance, as well as Texas Governor John Connally and Houston Mayor Louie Welch. Governor Connally tossed out the first ball for the first game ever played indoors. Dick\nRow 28\n  alias: HDN\n  name: Human Development Network\n  kind: short form\n  document: doc1995318\n  context: engco Center, De La Salle University; Member, Advisory Board, Metrobank; Honorary President, Human Development Network (HDN) Philippines; Lifetime Honorary President, Christian Democrats International (CDI); and Chairman Emeritus, Lakas-Christ\nRow 29\n  alias: Thatcher\n  name: Margaret Thatcher\n  kind: person\n  document: doc1497616\n  context: he National Health Service, which was widely popular and had wide support inside the Conservative Party. Prime Minister Margaret Thatcher promised Britons in 1982, the NHS is \"safe in our hands.\"[20]\nRow 30\n  alias: Kasich\n  name: John Kasich\n  kind: person\n  document: doc1135900\n  context:  Donald Trump the presumptive nominee after Texas senator Ted Cruz dropped out of the race. The next day, Ohio Governor John Kasich suspended his campaign, effectively making Trump the presumptive Republican presidential nominee. Trump was the first p\nRow 31\n  alias: UNEO\n  name: United Nations Environment Organization\n  kind: short form\n  document: doc2206414\n  context: Action\" read out by French President Chirac, have called for the creation of a United Nations Environment Organization (UNEO), which is to have more power than the current United Nations Environment Programme (UNEP), and is to be modelled after\nRow 32\n  alias: EMS\n  name: European Monetary System\n  kind: short form\n  document: doc1939089\n  context: e rate: Applicant countries should have joined the exchange-rate mechanism (ERM II) under the European Monetary System (EMS) for two consecutive years and should not have devalued its currency during the period.\nRow 33\n  alias: Lynde\n  name: Rachel Lynde\n  kind: person\n  document: doc1610845\n  context: e a poor impression on the townsfolk of Avonlea with an outburst at the Cuthberts' neighbour, the outspoken gossip Mrs. Rachel Lynde, but this was amended by an equally impassioned apology. Anne soon became 'bosom friends' with a girl from a neighbouri\nRow 34\n  alias: Stevens\n  name: Izzie Stevens\n  kind: person\n  document: doc890278\n  context: ) about extraordinary events. The Denny Duquette Memorial Clinic has been opened, after a US$8 million funding from Dr. Izzie Stevens (Katherine Heigl). Four of the hospital's attending surgeons, Dr. Derek Shepherd (Patrick Dempsey), Dr. Preston Burke (\nRow 35\n  alias: Truman\n  name: Harry S. Truman\n  kind: person\n  document: doc1550659\n  context: ith enmity and he was not called on to serve in any public role during the war; but had better relations with President Harry S. Truman after the war was concluded. Hoover helped produce a number of reports that changed U.S. occupation policy in Germany. \nRow 36\n  alias: NAFDAC\n  name: National Agency for Food and Drug Administration and Control\n  kind: short form\n  document: doc2079311\n  context: The National Agency for Food and Drug Administration and Control (NAFDAC) is a Nigerian federal agency under the Federal Ministry of Health that is responsible for regulating and controlling t\nRow 37\n  alias: Old Woman\n  name: Mother Peep\n  kind: definition\n  document: doc779418\n  context: Hardy) live in a shoe (as in the nursery rhyme There Was An Old Woman Who Lived In A Shoe), along with Mother Peep (the Old Woman), Bo Peep (Charlotte Henry), a mouse resembling Mickey Mouse (and actually played by a live monkey in a costume), and m\nRow 38\n  alias: Den\n  name: Dennys\n  kind: short form\n  document: doc598398\n  context: . The others, in order of decreasing age, are Charles, Alexander (initially called Sandy, later nicknamed Xan), Dennys (Den), Peggy (presumably Margaret), Johnny, and Mary (nicknamed Rosy). Meg assists Calvin in his work with starfish, particu\nRow 39\n  alias: RDI\n  name: Reference Daily Intake\n  kind: short form\n  document: doc1130809\n  context: ions, such as foods meant for babies, the following Daily Values are used.[18] These are called Reference Daily Intake (RDI) values and were originally based on the highest 1968 Recommended Dietary Allowances (RDA) for each nutrient in order t\nRow 40\n  alias: DARPA\n  name: Defense Advanced Research Projects Agency\n  kind: short form\n  document: doc27007\n  context: The US Department of Defense's Defense Advanced Research Projects Agency (DARPA) is known for developing contrived acronyms to name projects, including RESURRECT, NIRVANA, and DUDE. In July 2010, Wir\nRow 41\n  alias: PP\n  name: Popular Party\n  kind: short form\n  document: doc2561021\n  context:  el Analisis y los Estudios Sociales (FAES), a policy institute that is associated with the conservative Popular Party (PP). Also linked to the PP is the Grupo de Estudios Estratégicos (GEES), which is known for its defense- and security-rela\nRow 42\n  alias: LSCR\n  name: Lower Seymour Conservation Reserve\n  kind: short form\n  document: doc2460557\n  context: rth Vancouver for five seasons, with many of its \"wilderness\" sequences shot in the Lower Seymour Conservation Reserve (LSCR).\nRow 43\n  alias: Wilson\n  name: Steven Wilson\n  kind: person\n  document: doc1753265\n  context: e exploring those sounds, the wonder of if it's going to work or not just went away at that point.\"[5] English musician Steven Wilson said, \"People think the 80s were a shallow, superficial era\", but he cited So as an album that was \"really smart\".[4]\nRow 44\n  alias: Clarke\n  name: Arthur C. Clarke\n  kind: person\n  document: doc1961625\n  context: ger of the Soviet satellite for their own benefit.[11] On October 9, 1957, notable science fiction writer and scientist Arthur C. Clarke said that the day Sputnik orbited around the Earth the United States became a second-rate power.[11]\nRow 45\n  alias: IOCL\n  name: Indian Oil Corporation Limited\n  kind: short form\n  document: doc2242736\n  context: There are 31 auto LPG dispensing stations (ALDS) in the city, of which 11 are owned by Indian Oil Corporation Limited (IOCL). They have a capacity to supply 604,000 litres a day but an average of only 150,000 is sold daily. The demand is aroun\nRow 46\n  alias: TTIP\n  name: Transatlantic Trade and Investment Partnership\n  kind: short form\n  document: doc2439353\n  context: ecent developments have seen the proposal of a new agreement called the Transatlantic Trade and Investment Partnership (TTIP) between the US and the EU. This agreement has the aim of fostering economic growth through bilateral trade and investm\nRow 47\n  alias: CCEVS\n  name: Common Criteria Evaluation and Validation Scheme\n  kind: short form\n  document: doc375141\n  context: examined Common Criteria methodology and its US implementation by the Common Criteria Evaluation and Validation Scheme (CCEVS).[4] In the column executives from the security industry, researchers, and representatives from the National Informatio\nRow 48\n  alias: Bush\n  name: George Bush\n  kind: person\n  document: doc2325180\n  context:  for re-election and trying to make up for his performance in the 1988 debate. Gore was also taking a shot at President George Bush's comparisons of the accomplishments of his administration to that of Harry Truman. Gore said to Quayle, \"I'll make you\nRow 49\n  alias: NFIP\n  name: National Flood Insurance Program\n  kind: short form\n  document: doc1089014\n  context: The National Flood Insurance Program (NFIP) is a program created by the Congress of the United States in 1968 through the National Flood Insurance Act of 1968 (P.\nRow 50\n  alias: GWR\n  name: Great Western Railway\n  kind: short form\n  document: doc393930\n  context: g GMT kept by portable chronometers. The first of these companies to adopt standard time was the Great Western Railway (GWR) in November 1840. This quickly became known as Railway Time. About August 23, 1852, time signals were first transmitte\n",
+ "output": "```json\n[\n{\"row\": 1, \"answer\": \"no\", \"note\": \"Ambiguous: context names both Keith Murdoch and Rupert Murdoch\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"no\", \"note\": \"Ambiguous with the company Sainsbury's; the full title is Lord Sainsbury of Preston Candover\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"no\", \"note\": \"Pasha is an Ottoman title, not a name that identifies Enver\"},\n{\"row\": 26, \"answer\": \"no\", \"note\": \"Truncated fragment of McKinley\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"yes\", \"note\": \"The text explicitly glosses Mother Peep as the Old Woman\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"yes\", \"note\": \"Refers to George H. W. Bush, the sitting president in 1992\"},\n{\"row\": 49, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 9122,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 1974,
+  "output_tokens_details": {
+   "thinking_tokens": 724
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9122,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1974,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 9122,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 9122
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "events": [
+  {
+   "type": "system",
+   "subtype": "init",
+   "cwd": "/tmp/grading-yee_0rsv",
+   "session_id": "7a37a6f5-bb1e-4d2b-93b3-fe5b78a285c7",
+   "tools": [],
+   "mcp_servers": [],
+   "model": "claude-opus-5-5",
+   "permissionMode": "auto",
+   "slash_commands": [
+    "compact",
+    "frontend-design:frontend-design",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "terminal_slash_commands": [
+    "doctor",
+    "color",
+    "focus",
+    "reload-plugins"
+   ],
+   "apiKeySource": "none",
+   "claude_code_version": "2.1.353",
+   "output_style": "default",
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "skills": [
+    "deep-research",
+    "frontend-design:frontend-design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "plugins": [
+    {
+     "name": "frontend-design",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+     "source": "frontend-design@claude-plugins-official",
+     "version": "1.1.1"
+    },
+    {
+     "name": "rust-analyzer-lsp",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
+     "source": "rust-analyzer-lsp@claude-plugins-official",
+     "version": "1.0.0"
+    },
+    {
+     "name": "cc-plugin-sec-default",
+     "path": "builtin",
+     "source": "cc-plugin-sec-default@builtin"
+    },
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    },
+    {
+     "name": "cc-plugin-you-should-know",
+     "path": "builtin",
+     "source": "cc-plugin-you-should-know@builtin"
+    }
+   ],
+   "capabilities": [
+    "interrupt_receipt_v1",
+    "interrupt_cancel_queued_v1",
+    "interrupt_send_now_v1",
+    "interrupt_requeue_taken_v1",
+    "msg_lifecycle_v1",
+    "request_marker_lists_v1",
+    "ask_user_question_unanswered_v1",
+    "lifecycle_wakeup_source_v1",
+    "sdk_mcp_tools_list_changed",
+    "sdk_mcp_manifests",
+    "mcp_read_resource_v1",
+    "mcp_tool_ui_meta_v1",
+    "ui_surface_v1",
+    "mcp_call_result_not_for_model_v1",
+    "mcp_call_soft_error_result_v1",
+    "mcp_call_check_permissions_v1",
+    "voice_call_talk_line_v1",
+    "voice_call_talk_line_v1:next",
+    "withdrawn_files_note_v2",
+    "withdrawn_tools_v1",
+    "file_attachments_keep_existing_v1",
+    "ui_pane_widget_v1",
+    "reload_plugins_refuse_if_busy_v1",
+    "get_usage_detached_v1",
+    "ask_remote_control_permission_v1",
+    "mcp_set_servers_starts_in_v1",
+    "rewind_replaces_restart_v1",
+    "rewind_replaces_restart_v2",
+    "rewind_refuse_if_open_elsewhere_v1",
+    "draft_activity_no_model_request_v1",
+    "lifecycle_idle_v1",
+    "comment_images_v1",
+    "rewind_if_unanswered_v1"
+   ],
+   "analytics_disabled": false,
+   "product_feedback_disabled": false,
+   "served_by_anthropic": true,
+   "uuid": "479528ae-71c3-43f1-804d-739706ec9c12",
+   "sandbox_enabled": false,
+   "memory_paths": {
+    "auto": "/home/terminator/.claude/projects/-tmp-grading-yee-0rsv/memory/"
+   },
+   "original_cwd": "/tmp/grading-yee_0rsv",
+   "additional_directories": [],
+   "messaging_socket_path": "/run/user/1000/cc-socks/1014591.sock",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "per_turn_effort_active": true,
+   "ultrathink_available": false,
+   "ultrathink_typed_raises": false,
+   "view_mode": "default",
+   "written_at": "2026-12-19T21:13:08.191Z"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 50,
+   "estimated_tokens_delta": 50,
+   "session_id": "7a37a6f5-bb1e-4d2b-93b3-fe5b78a285c7",
+   "uuid": "31ae81e5-d72b-4d1b-a975-7a01cd521876"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 200,
+   "estimated_tokens_delta": 150,
+   "session_id": "7a37a6f5-bb1e-4d2b-93b3-fe5b78a285c7",
+   "uuid": "16f034e1-5f1a-44de-8c9b-25a45fdbafb7"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 350,
+   "estimated_tokens_delta": 150,
+   "session_id": "7a37a6f5-bb1e-4d2b-93b3-fe5b78a285c7",
+   "uuid": "fbc4c93e-36a7-40b7-afa5-a1ff1d04bf75"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 500,
+   "estimated_tokens_delta": 150,
+   "session_id": "7a37a6f5-bb1e-4d2b-93b3-fe5b78a285c7",
+   "uuid": "0e0c3aa5-c2ce-474f-b7d1-cf61da8c5adb"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 700,
+   "estimated_tokens_delta": 200,
+   "session_id": "7a37a6f5-bb1e-4d2b-93b3-fe5b78a285c7",
+   "uuid": "ae26f227-e768-4480-b6af-d73624461116"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBmsPtFNWTXGuqsHySLs",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 9122,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9122
+     },
+     "output_tokens": 3,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "7a37a6f5-bb1e-4d2b-93b3-fe5b78a285c7",
+   "uuid": "1928016f-cc7a-4db7-908d-bb6bdc43fae4",
+   "timestamp": "2026-12-19T21:13:14.327Z",
+   "request_id": "req_011CiBmsPi5RJPizFWUX5JjN",
+   "thinking_duration_ms": 5326,
+   "thinking_display": "updates"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBmsPtFNWTXGuqsHySLs",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "```json\n[\n{\"row\": 1, \"answer\": \"no\", \"note\": \"Ambiguous: context names both Keith Murdoch and Rupert Murdoch\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"no\", \"note\": \"Ambiguous with the company Sainsbury's; the full title is Lord Sainsbury of Preston Candover\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"no\", \"note\": \"Pasha is an Ottoman title, not a name that identifies Enver\"},\n{\"row\": 26, \"answer\": \"no\", \"note\": \"Truncated fragment of McKinley\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"yes\", \"note\": \"The text explicitly glosses Mother Peep as the Old Woman\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"yes\", \"note\": \"Refers to George H. W. Bush, the sitting president in 1992\"},\n{\"row\": 49, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 9122,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9122
+     },
+     "output_tokens": 3,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "7a37a6f5-bb1e-4d2b-93b3-fe5b78a285c7",
+   "uuid": "4026d807-a7c9-4518-99cd-a62d9de94f99",
+   "timestamp": "2026-12-19T21:13:22.278Z",
+   "request_id": "req_011CiBmsPi5RJPizFWUX5JjN"
+  },
+  {
+   "type": "rate_limit_event",
+   "rate_limit_info": {
+    "status": "allowed",
+    "resetsAt": 1797718800,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+     "five_hour": {
+      "utilization": 0.56,
+      "resetsAt": 1797718800,
+      "status": "allowed"
+     },
+     "seven_day": {
+      "utilization": 0.08,
+      "resetsAt": 1798308000,
+      "status": "allowed"
+     }
+    },
+    "usageScopes": {
+     "others": {}
+    }
+   },
+   "uuid": "4674f3b4-db80-4eb6-8115-1d1ad7915048",
+   "session_id": "7a37a6f5-bb1e-4d2b-93b3-fe5b78a285c7",
+   "written_at": "2026-12-19T21:13:22.289Z"
+  },
+  {
+   "duration_api_ms": 13881,
+   "stop_reason": "end_turn",
+   "session_id": "7a37a6f5-bb1e-4d2b-93b3-fe5b78a285c7",
+   "total_cost_usd": 0.1125938,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9122,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 1974,
+    "output_tokens_details": {
+     "thinking_tokens": 724
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 9122,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1974,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 9122,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 9122
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1974,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 9122,
+     "webSearchRequests": 0,
+     "costUSD": 0.1125938,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 724,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 9122,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "```json\n[\n{\"row\": 1, \"answer\": \"no\", \"note\": \"Ambiguous: context names both Keith Murdoch and Rupert Murdoch\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"no\", \"note\": \"Ambiguous with the company Sainsbury's; the full title is Lord Sainsbury of Preston Candover\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"no\", \"note\": \"Pasha is an Ottoman title, not a name that identifies Enver\"},\n{\"row\": 26, \"answer\": \"no\", \"note\": \"Truncated fragment of McKinley\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"yes\", \"note\": \"The text explicitly glosses Mother Peep as the Old Woman\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"yes\", \"note\": \"Refers to George H. W. Bush, the sitting president in 1992\"},\n{\"row\": 49, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```",
+   "ttft_ms": 6183,
+   "type": "result",
+   "duration_ms": 14147,
+   "uuid": "5958b105-db5d-4d5c-a13d-8bd2f444ea59",
+   "ttft_stream_ms": 856,
+   "time_to_request_ms": 267,
+   "first_content_frame_ms": 856,
+   "queued_turn_count": 0,
+   "result_index": 0,
+   "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1974,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 9122,
+     "webSearchRequests": 0,
+     "costUSD": 0.1125938,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 724,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 9122,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "credential_expires_at": "2027-01-13T20:14:47.221Z",
+   "written_at": "2026-12-19T21:13:22.292Z"
+  }
+ ]
+}

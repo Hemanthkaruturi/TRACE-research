@@ -141,6 +141,7 @@ def main(
             "blind-questions",
             "label",
             "paraphrase-review",
+            "h1-packet",
         }
     ):
         parser.error("the confirmation phases belong to --benchmark confirmation only")

@@ -1,0 +1,11 @@
+[0;93m2026-12-19 22:51:06.590803625 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-19 22:51:06.590896191 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+22:54:42 EnterpriseRAG-Bench 10M: building qwen3-0.6b dense index
+22:54:45 EnterpriseRAG-Bench 10M: building qwen3-0.6b dense index
+22:54:48 EnterpriseRAG-Bench 10M: building qwen3-0.6b dense index
+22:54:50 EnterpriseRAG-Bench 10M: running S1 on 399 questions
+22:54:52 EnterpriseRAG-Bench 10M: running S1t on 399 questions
+22:54:54 EnterpriseRAG-Bench 10M: running S7t on 399 questions
+22:55:17 EnterpriseRAG-Bench 10M: running S8 on 399 questions
+22:55:41 EnterpriseRAG-Bench 10M: running S8t on 399 questions
+22:56:06 EnterpriseRAG-Bench 10M: running C1 on 399 questions

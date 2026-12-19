@@ -1,0 +1,23 @@
+{
+ "phase": "confirmation pool",
+ "domain": "English Wikinews",
+ "git_commit": "67682a836267d35844234488f856a89978975772",
+ "device": "cuda",
+ "weights": "Qdrant/Qwen3-Embedding-0.6B-onnx@af95f2c416ffe9379369ad64f9113e865db6112c/onnx/model.onnx",
+ "vectors_from": null,
+ "documents": 20320,
+ "questions": 40,
+ "candidates": 4081,
+ "index_costs": {
+  "s7t_seconds": 1298.9130138510002,
+  "s7t_tokens": 9045635.0,
+  "s8_seconds": 1791.547670247,
+  "s8_tokens": 9045635.0,
+  "s8t_seconds": 137.79043261000015,
+  "s8t_tokens": 9045635.0
+ },
+ "parse_failures": {
+  "wikitext": 11
+ },
+ "wall_seconds": 3598.155385616
+}

@@ -1,0 +1,21 @@
+{
+ "phase": "confirmation pool",
+ "domain": "BeIR/scifact",
+ "git_commit": "2e352356aef0b2f0d22962ffa3d393c47057919a",
+ "device": "cuda",
+ "weights": "Qdrant/Qwen3-Embedding-0.6B-onnx@af95f2c416ffe9379369ad64f9113e865db6112c/onnx/model.onnx",
+ "vectors_from": "runs/t013-scifact/domain",
+ "documents": 5183,
+ "questions": 20,
+ "candidates": 1291,
+ "index_costs": {
+  "s7t_seconds": 0.08419294800023636,
+  "s7t_tokens": 1625649.0,
+  "s8_seconds": 0.3106834250002066,
+  "s8_tokens": 1625649.0,
+  "s8t_seconds": 0.1021564729999227,
+  "s8t_tokens": 1625649.0
+ },
+ "parse_failures": {},
+ "wall_seconds": 46.14676643599978
+}

@@ -1,0 +1,2539 @@
+{
+ "phase": "confirmation domain",
+ "frozen": true,
+ "wording": "blind",
+ "git_commit": "0d41b59a39fb5d6d4fb776b7561e6e564b0ae2ed",
+ "hardware": "Linux-6.8.0-1077-gcp-x86_64-with-glibc2.35",
+ "device": "cpu",
+ "environment": {
+  "python": "3.12.16",
+  "uv_lock_sha256": "1c001745565d0608b87027062685618b665ee769dc46ba3e608e6b5b66aeb1ba",
+  "uncommitted": [],
+  "ld_library_path": "",
+  "packages": {
+   "anyio": "4.16.0",
+   "ast_serialize": "0.13.1",
+   "certifi": "2026.11.20",
+   "charset-normalizer": "3.5.3",
+   "click": "8.5.1",
+   "cloudpickle": "3.1.3",
+   "et_xmlfile": "2.0.0",
+   "filelock": "4.6.1",
+   "flatbuffers": "26.12.11",
+   "fsspec": "2026.9.0",
+   "h11": "0.16.0",
+   "hf-xet": "1.8.2",
+   "httpcore": "1.0.9",
+   "httpx": "0.29.0",
+   "huggingface_hub": "1.33.0",
+   "idna": "3.22",
+   "iniconfig": "2.3.1",
+   "joblib": "1.6.0",
+   "librt": "0.17.0",
+   "lightgbm": "4.7.0",
+   "lxml": "6.2.1",
+   "mypy": "2.5.0",
+   "mypy_extensions": "1.2.0",
+   "narwhals": "2.31.0",
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "openpyxl": "3.1.5",
+   "packaging": "26.4",
+   "pathspec": "1.1.1",
+   "pillow": "13.0.0",
+   "pluggy": "1.7.0",
+   "protobuf": "7.37.0",
+   "pyarrow": "26.0.1",
+   "pygments": "2.21.0",
+   "pypdf": "6.17.0",
+   "pytest": "9.2.0",
+   "python-docx": "1.2.0",
+   "python-pptx": "1.0.2",
+   "pyyaml": "6.0.5",
+   "reportlab": "5.1.3",
+   "ruff": "0.17.7",
+   "scikit-learn": "1.10.0",
+   "scipy": "1.18.1",
+   "tantivy": "0.27.0",
+   "threadpoolctl": "3.8.0",
+   "tokenizers": "0.22.2",
+   "tqdm": "4.70.2",
+   "typing_extensions": "4.16.0",
+   "xlsxwriter": "3.3.6"
+  }
+ },
+ "seed": 20261218,
+ "register": [
+  {
+   "name": "onyx-dot-app/EnterpriseRAG-Bench",
+   "domain": "company",
+   "licence": "MIT",
+   "verdict": "usable",
+   "evidence": "https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench",
+   "revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+   "assets": [],
+   "reason": ""
+  }
+ ],
+ "weights": "Qdrant/Qwen3-Embedding-0.6B-onnx@af95f2c416ffe9379369ad64f9113e865db6112c/onnx/model.onnx",
+ "vectors_from": "runs/pool-erb20m/domain",
+ "wall_seconds": 303.77728572800015,
+ "domain": "EnterpriseRAG-Bench 20M",
+ "documents": 14867,
+ "questions": 30,
+ "excluded": {},
+ "parse_failures": {},
+ "documents_excluded": {},
+ "subsample": null,
+ "aliases": {
+  "short form": 173,
+  "definition": 2,
+  "person": 107,
+  "also known as": 1
+ },
+ "ambiguous_aliases": 17,
+ "lineage_links": 0,
+ "index_costs": {
+  "s7t_seconds": 1.1780898629999683,
+  "s7t_tokens": 20001380.0,
+  "s8_seconds": 1.152807133999886,
+  "s8_tokens": 20001380.0,
+  "s8t_seconds": 1.1456182619999709,
+  "s8t_tokens": 20001380.0
+ },
+ "query_tokens": {
+  "blind-enterpriserag-bench-20m-newcomer-01": 24,
+  "blind-enterpriserag-bench-20m-newcomer-02": 22,
+  "blind-enterpriserag-bench-20m-newcomer-03": 26,
+  "blind-enterpriserag-bench-20m-newcomer-04": 25,
+  "blind-enterpriserag-bench-20m-newcomer-05": 24,
+  "blind-enterpriserag-bench-20m-newcomer-06": 27,
+  "blind-enterpriserag-bench-20m-newcomer-07": 26,
+  "blind-enterpriserag-bench-20m-newcomer-08": 17,
+  "blind-enterpriserag-bench-20m-newcomer-09": 24,
+  "blind-enterpriserag-bench-20m-newcomer-10": 25,
+  "blind-enterpriserag-bench-20m-expert-01": 28,
+  "blind-enterpriserag-bench-20m-expert-02": 29,
+  "blind-enterpriserag-bench-20m-expert-03": 24,
+  "blind-enterpriserag-bench-20m-expert-04": 28,
+  "blind-enterpriserag-bench-20m-expert-05": 31,
+  "blind-enterpriserag-bench-20m-expert-06": 18,
+  "blind-enterpriserag-bench-20m-expert-07": 29,
+  "blind-enterpriserag-bench-20m-expert-08": 25,
+  "blind-enterpriserag-bench-20m-expert-09": 28,
+  "blind-enterpriserag-bench-20m-expert-10": 25,
+  "blind-enterpriserag-bench-20m-manager-01": 22,
+  "blind-enterpriserag-bench-20m-manager-02": 20,
+  "blind-enterpriserag-bench-20m-manager-03": 17,
+  "blind-enterpriserag-bench-20m-manager-04": 21,
+  "blind-enterpriserag-bench-20m-manager-05": 26,
+  "blind-enterpriserag-bench-20m-manager-06": 24,
+  "blind-enterpriserag-bench-20m-manager-07": 21,
+  "blind-enterpriserag-bench-20m-manager-08": 31,
+  "blind-enterpriserag-bench-20m-manager-09": 25,
+  "blind-enterpriserag-bench-20m-manager-10": 29
+ },
+ "queries_cut": 0,
+ "cells": [
+  {
+   "system": "S1",
+   "budget": 2000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 0.3684210526315789,
+     "distinct_files": 5.0,
+     "top_file_share": 0.5048701298701299
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 0.4,
+     "distinct_files": 9.0,
+     "top_file_share": 0.12896725440806045
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.10344827586206896,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14104683195592285
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.14285714285714285,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2210953346855984
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.12195121951219512,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1366791243993593
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 9.0,
+     "top_file_share": 0.128064032016008
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.05555555555555555,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1331945889698231
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.13034623217922606
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.14285714285714285,
+     "distinct_files": 7.0,
+     "top_file_share": 0.1466208476517755
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.06666666666666667,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13689839572192514
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 0.6363636363636364,
+     "distinct_files": 4.0,
+     "top_file_share": 0.6126418152350082
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.08695652173913043,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.14285714285714285,
+     "distinct_files": 6.0,
+     "top_file_share": 0.4096
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13209494324045407
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.25,
+     "distinct_files": 7.0,
+     "top_file_share": 0.1452894438138479
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.15384615384615385,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13756045137023107
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 0.25,
+     "distinct_files": 9.0,
+     "top_file_share": 0.1708542713567839
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.038461538461538464,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.2,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14120242691671264
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.06666666666666667,
+     "distinct_files": 4.0,
+     "top_file_share": 0.4276131917272219
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.1435782389231632
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 0.5,
+     "distinct_files": 3.0,
+     "top_file_share": 0.7142857142857143
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13638785295684602
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.28125,
+     "distinct_files": 9.0,
+     "top_file_share": 0.14174972314507198
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 5.0,
+     "top_file_share": 0.43060295790671216
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.13333333333333333,
+     "distinct_files": 7.0,
+     "top_file_share": 0.1434173669467787
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 0.5,
+     "distinct_files": 2.0,
+     "top_file_share": 0.7142857142857143
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 9.0,
+     "top_file_share": 0.1314843348741654
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.28619340413638905
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.13333333333333333,
+     "distinct_files": 7.0,
+     "top_file_share": 0.28861330326944756
+    }
+   },
+   "p50_ms": 2.4600200001714256,
+   "p95_ms": 2.969589499889479,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 3.6748530001204927,
+    "blind-enterpriserag-bench-20m-newcomer-02": 3.0811309998171055,
+    "blind-enterpriserag-bench-20m-newcomer-03": 2.4422690003120806,
+    "blind-enterpriserag-bench-20m-newcomer-04": 2.2803849997217185,
+    "blind-enterpriserag-bench-20m-newcomer-05": 2.296950000072684,
+    "blind-enterpriserag-bench-20m-newcomer-06": 2.5951540001187823,
+    "blind-enterpriserag-bench-20m-newcomer-07": 2.5185089998558396,
+    "blind-enterpriserag-bench-20m-newcomer-08": 2.005496000037965,
+    "blind-enterpriserag-bench-20m-newcomer-09": 2.6317440001548675,
+    "blind-enterpriserag-bench-20m-newcomer-10": 2.3800069998287654,
+    "blind-enterpriserag-bench-20m-expert-01": 2.6963239997712662,
+    "blind-enterpriserag-bench-20m-expert-02": 2.833260999977938,
+    "blind-enterpriserag-bench-20m-expert-03": 2.2383069999705185,
+    "blind-enterpriserag-bench-20m-expert-04": 2.5134879997494863,
+    "blind-enterpriserag-bench-20m-expert-05": 2.6125930003217945,
+    "blind-enterpriserag-bench-20m-expert-06": 2.229410000381904,
+    "blind-enterpriserag-bench-20m-expert-07": 2.6032470000245667,
+    "blind-enterpriserag-bench-20m-expert-08": 2.233728000192059,
+    "blind-enterpriserag-bench-20m-expert-09": 2.7594279999902938,
+    "blind-enterpriserag-bench-20m-expert-10": 2.5081280000449624,
+    "blind-enterpriserag-bench-20m-manager-01": 2.3092569999789703,
+    "blind-enterpriserag-bench-20m-manager-02": 2.2398659998543735,
+    "blind-enterpriserag-bench-20m-manager-03": 2.2246529997573816,
+    "blind-enterpriserag-bench-20m-manager-04": 2.0839369999521296,
+    "blind-enterpriserag-bench-20m-manager-05": 2.416571000139811,
+    "blind-enterpriserag-bench-20m-manager-06": 2.51114000002417,
+    "blind-enterpriserag-bench-20m-manager-07": 2.0808260001103918,
+    "blind-enterpriserag-bench-20m-manager-08": 2.4777710000307707,
+    "blind-enterpriserag-bench-20m-manager-09": 2.303725999809103,
+    "blind-enterpriserag-bench-20m-manager-10": 2.629529000387265
+   },
+   "units": 92977,
+   "citations_checked": 1013,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6027,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 2101,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S1",
+   "budget": 8000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 0.8421052631578947,
+     "distinct_files": 16.0,
+     "top_file_share": 0.21335212711430035
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 0.4,
+     "distinct_files": 37.0,
+     "top_file_share": 0.032507936507936507
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.4482758620689655,
+     "distinct_files": 32.0,
+     "top_file_share": 0.04208775745170781
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.5357142857142857,
+     "distinct_files": 25.0,
+     "top_file_share": 0.13141683778234087
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.3902439024390244,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06594538897475528
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.8148148148148148,
+     "distinct_files": 35.0,
+     "top_file_share": 0.04075433489431717
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.1111111111111111,
+     "distinct_files": 33.0,
+     "top_file_share": 0.032245874795314274
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 0.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.06013986013986014
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.4,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06602192134107028
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.4,
+     "distinct_files": 33.0,
+     "top_file_share": 0.064104169275072
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.25236593059936907
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.30434782608695654,
+     "distinct_files": 26.0,
+     "top_file_share": 0.0796847635726795
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.39285714285714285,
+     "distinct_files": 28.0,
+     "top_file_share": 0.09759817003431186
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 33.0,
+     "top_file_share": 0.062339000515198355
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.625,
+     "distinct_files": 27.0,
+     "top_file_share": 0.06513994910941476
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.38461538461538464,
+     "distinct_files": 31.0,
+     "top_file_share": 0.08709312554983034
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 0.875,
+     "distinct_files": 33.0,
+     "top_file_share": 0.07560005134129123
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.2692307692307692,
+     "distinct_files": 26.0,
+     "top_file_share": 0.09817205675572031
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.7,
+     "distinct_files": 31.0,
+     "top_file_share": 0.0641362896154328
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.6,
+     "distinct_files": 22.0,
+     "top_file_share": 0.16091229838709678
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 0.2,
+     "distinct_files": 28.0,
+     "top_file_share": 0.0967741935483871
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 0.5,
+     "distinct_files": 23.0,
+     "top_file_share": 0.19821912504839334
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 0.07692307692307693,
+     "distinct_files": 33.0,
+     "top_file_share": 0.061005243637293774
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.53125,
+     "distinct_files": 34.0,
+     "top_file_share": 0.06368785399622404
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 21.0,
+     "top_file_share": 0.16332046332046332
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.6,
+     "distinct_files": 20.0,
+     "top_file_share": 0.09829770894662741
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 0.875,
+     "distinct_files": 15.0,
+     "top_file_share": 0.25806451612903225
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 35.0,
+     "top_file_share": 0.055441478439425054
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.13636363636363635,
+     "distinct_files": 27.0,
+     "top_file_share": 0.0825404988428902
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.4,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06455680242088009
+    }
+   },
+   "p50_ms": 2.4600200001714256,
+   "p95_ms": 2.969589499889479,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 3.6748530001204927,
+    "blind-enterpriserag-bench-20m-newcomer-02": 3.0811309998171055,
+    "blind-enterpriserag-bench-20m-newcomer-03": 2.4422690003120806,
+    "blind-enterpriserag-bench-20m-newcomer-04": 2.2803849997217185,
+    "blind-enterpriserag-bench-20m-newcomer-05": 2.296950000072684,
+    "blind-enterpriserag-bench-20m-newcomer-06": 2.5951540001187823,
+    "blind-enterpriserag-bench-20m-newcomer-07": 2.5185089998558396,
+    "blind-enterpriserag-bench-20m-newcomer-08": 2.005496000037965,
+    "blind-enterpriserag-bench-20m-newcomer-09": 2.6317440001548675,
+    "blind-enterpriserag-bench-20m-newcomer-10": 2.3800069998287654,
+    "blind-enterpriserag-bench-20m-expert-01": 2.6963239997712662,
+    "blind-enterpriserag-bench-20m-expert-02": 2.833260999977938,
+    "blind-enterpriserag-bench-20m-expert-03": 2.2383069999705185,
+    "blind-enterpriserag-bench-20m-expert-04": 2.5134879997494863,
+    "blind-enterpriserag-bench-20m-expert-05": 2.6125930003217945,
+    "blind-enterpriserag-bench-20m-expert-06": 2.229410000381904,
+    "blind-enterpriserag-bench-20m-expert-07": 2.6032470000245667,
+    "blind-enterpriserag-bench-20m-expert-08": 2.233728000192059,
+    "blind-enterpriserag-bench-20m-expert-09": 2.7594279999902938,
+    "blind-enterpriserag-bench-20m-expert-10": 2.5081280000449624,
+    "blind-enterpriserag-bench-20m-manager-01": 2.3092569999789703,
+    "blind-enterpriserag-bench-20m-manager-02": 2.2398659998543735,
+    "blind-enterpriserag-bench-20m-manager-03": 2.2246529997573816,
+    "blind-enterpriserag-bench-20m-manager-04": 2.0839369999521296,
+    "blind-enterpriserag-bench-20m-manager-05": 2.416571000139811,
+    "blind-enterpriserag-bench-20m-manager-06": 2.51114000002417,
+    "blind-enterpriserag-bench-20m-manager-07": 2.0808260001103918,
+    "blind-enterpriserag-bench-20m-manager-08": 2.4777710000307707,
+    "blind-enterpriserag-bench-20m-manager-09": 2.303725999809103,
+    "blind-enterpriserag-bench-20m-manager-10": 2.629529000387265
+   },
+   "units": 92977,
+   "citations_checked": 1013,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6027,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 2101,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S1t",
+   "budget": 2000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 0.5263157894736842,
+     "distinct_files": 2.0,
+     "top_file_share": 0.8834012219959266
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 0.8,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2346456692913386
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.13793103448275862,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13480779357556608
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.17857142857142858,
+     "distinct_files": 3.0,
+     "top_file_share": 0.5253976398152899
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.07317073170731707,
+     "distinct_files": 7.0,
+     "top_file_share": 0.20709745762711865
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1424596549805231
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.05555555555555555,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13195876288659794
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.14430665163472378
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.17142857142857143,
+     "distinct_files": 6.0,
+     "top_file_share": 0.293241695303551
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.13333333333333333,
+     "distinct_files": 8.0,
+     "top_file_share": 0.18456883509833585
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 0.8181818181818182,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.08695652173913043,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.17857142857142858,
+     "distinct_files": 4.0,
+     "top_file_share": 0.6454866364094806
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 3.0,
+     "top_file_share": 0.7936842105263158
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.28125,
+     "distinct_files": 7.0,
+     "top_file_share": 0.26825396825396824
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.46153846153846156,
+     "distinct_files": 5.0,
+     "top_file_share": 0.5710607621009269
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 0.875,
+     "distinct_files": 7.0,
+     "top_file_share": 0.33258046301524563
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.4,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13243662700465597
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.06666666666666667,
+     "distinct_files": 5.0,
+     "top_file_share": 0.28619340413638905
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 0.4,
+     "distinct_files": 4.0,
+     "top_file_share": 0.5714285714285714
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 0.75,
+     "distinct_files": 2.0,
+     "top_file_share": 0.8689866939611054
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 0.6923076923076923,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.28125,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13459516298633017
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 0.8571428571428571,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.23333333333333334,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2905788876276958
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 0.5,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22877478393492628
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.28619340413638905
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 3.0,
+     "top_file_share": 0.7678207739307535
+    }
+   },
+   "p50_ms": 2.4593730001924996,
+   "p95_ms": 2.9782928499571417,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 3.4284340003978286,
+    "blind-enterpriserag-bench-20m-newcomer-02": 3.1154109997260093,
+    "blind-enterpriserag-bench-20m-newcomer-03": 2.4346290001631132,
+    "blind-enterpriserag-bench-20m-newcomer-04": 2.2638260002167954,
+    "blind-enterpriserag-bench-20m-newcomer-05": 2.29036599967003,
+    "blind-enterpriserag-bench-20m-newcomer-06": 2.5756380000530044,
+    "blind-enterpriserag-bench-20m-newcomer-07": 2.543834999869432,
+    "blind-enterpriserag-bench-20m-newcomer-08": 2.005272000133118,
+    "blind-enterpriserag-bench-20m-newcomer-09": 2.6080980001097487,
+    "blind-enterpriserag-bench-20m-newcomer-10": 2.3875739998402423,
+    "blind-enterpriserag-bench-20m-expert-01": 2.6984360001733876,
+    "blind-enterpriserag-bench-20m-expert-02": 2.810704000239639,
+    "blind-enterpriserag-bench-20m-expert-03": 2.2067160002734454,
+    "blind-enterpriserag-bench-20m-expert-04": 2.484117000221886,
+    "blind-enterpriserag-bench-20m-expert-05": 2.669524999873829,
+    "blind-enterpriserag-bench-20m-expert-06": 2.227181999842287,
+    "blind-enterpriserag-bench-20m-expert-07": 2.615986999899178,
+    "blind-enterpriserag-bench-20m-expert-08": 2.2734530002708198,
+    "blind-enterpriserag-bench-20m-expert-09": 2.777885999876162,
+    "blind-enterpriserag-bench-20m-expert-10": 2.5483489998805453,
+    "blind-enterpriserag-bench-20m-manager-01": 2.3482920000788,
+    "blind-enterpriserag-bench-20m-manager-02": 2.207600000019738,
+    "blind-enterpriserag-bench-20m-manager-03": 2.2296960000858235,
+    "blind-enterpriserag-bench-20m-manager-04": 2.1100989997648867,
+    "blind-enterpriserag-bench-20m-manager-05": 2.433136000036029,
+    "blind-enterpriserag-bench-20m-manager-06": 2.5170610001623572,
+    "blind-enterpriserag-bench-20m-manager-07": 2.086268000311975,
+    "blind-enterpriserag-bench-20m-manager-08": 2.4946300000010524,
+    "blind-enterpriserag-bench-20m-manager-09": 2.2376649999387155,
+    "blind-enterpriserag-bench-20m-manager-10": 2.6149670002268977
+   },
+   "units": 92977,
+   "citations_checked": 1019,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6031,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 2036,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S1t",
+   "budget": 8000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 0.9473684210526315,
+     "distinct_files": 12.0,
+     "top_file_share": 0.36438949783329083
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 1.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.08684043229497775
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.41379310344827586,
+     "distinct_files": 32.0,
+     "top_file_share": 0.06441061768775946
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.5357142857142857,
+     "distinct_files": 20.0,
+     "top_file_share": 0.23459624952162267
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.3902439024390244,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06500761808024377
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.6296296296296297,
+     "distinct_files": 34.0,
+     "top_file_share": 0.0645405269128955
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.05555555555555555,
+     "distinct_files": 33.0,
+     "top_file_share": 0.0320962888665998
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 0.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.05970714466043928
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.4857142857142857,
+     "distinct_files": 21.0,
+     "top_file_share": 0.16416570475824036
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.5333333333333333,
+     "distinct_files": 24.0,
+     "top_file_share": 0.24629230574217265
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.35867519759126837
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.391304347826087,
+     "distinct_files": 24.0,
+     "top_file_share": 0.09810935104752172
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.6428571428571429,
+     "distinct_files": 18.0,
+     "top_file_share": 0.24235503108742545
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 1.0,
+     "distinct_files": 25.0,
+     "top_file_share": 0.29931972789115646
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.65625,
+     "distinct_files": 24.0,
+     "top_file_share": 0.12896725440806045
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.8461538461538461,
+     "distinct_files": 20.0,
+     "top_file_share": 0.3600300337880115
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.07809912090712193
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.23076923076923078,
+     "distinct_files": 23.0,
+     "top_file_share": 0.09701869631126832
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.9,
+     "distinct_files": 28.0,
+     "top_file_share": 0.0789574062301335
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.5333333333333333,
+     "distinct_files": 15.0,
+     "top_file_share": 0.22472625413801883
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 0.6,
+     "distinct_files": 23.0,
+     "top_file_share": 0.19345088161209067
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 1.0,
+     "distinct_files": 22.0,
+     "top_file_share": 0.2501600307258994
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.3853571881740896
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.65625,
+     "distinct_files": 30.0,
+     "top_file_share": 0.09495101733232857
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.26216216216216215
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.6,
+     "distinct_files": 20.0,
+     "top_file_share": 0.09829770894662741
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.3139683350357508
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.09307387018307516
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.36363636363636365,
+     "distinct_files": 23.0,
+     "top_file_share": 0.09719058466211086
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.9333333333333333,
+     "distinct_files": 23.0,
+     "top_file_share": 0.3008356545961003
+    }
+   },
+   "p50_ms": 2.4593730001924996,
+   "p95_ms": 2.9782928499571417,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 3.4284340003978286,
+    "blind-enterpriserag-bench-20m-newcomer-02": 3.1154109997260093,
+    "blind-enterpriserag-bench-20m-newcomer-03": 2.4346290001631132,
+    "blind-enterpriserag-bench-20m-newcomer-04": 2.2638260002167954,
+    "blind-enterpriserag-bench-20m-newcomer-05": 2.29036599967003,
+    "blind-enterpriserag-bench-20m-newcomer-06": 2.5756380000530044,
+    "blind-enterpriserag-bench-20m-newcomer-07": 2.543834999869432,
+    "blind-enterpriserag-bench-20m-newcomer-08": 2.005272000133118,
+    "blind-enterpriserag-bench-20m-newcomer-09": 2.6080980001097487,
+    "blind-enterpriserag-bench-20m-newcomer-10": 2.3875739998402423,
+    "blind-enterpriserag-bench-20m-expert-01": 2.6984360001733876,
+    "blind-enterpriserag-bench-20m-expert-02": 2.810704000239639,
+    "blind-enterpriserag-bench-20m-expert-03": 2.2067160002734454,
+    "blind-enterpriserag-bench-20m-expert-04": 2.484117000221886,
+    "blind-enterpriserag-bench-20m-expert-05": 2.669524999873829,
+    "blind-enterpriserag-bench-20m-expert-06": 2.227181999842287,
+    "blind-enterpriserag-bench-20m-expert-07": 2.615986999899178,
+    "blind-enterpriserag-bench-20m-expert-08": 2.2734530002708198,
+    "blind-enterpriserag-bench-20m-expert-09": 2.777885999876162,
+    "blind-enterpriserag-bench-20m-expert-10": 2.5483489998805453,
+    "blind-enterpriserag-bench-20m-manager-01": 2.3482920000788,
+    "blind-enterpriserag-bench-20m-manager-02": 2.207600000019738,
+    "blind-enterpriserag-bench-20m-manager-03": 2.2296960000858235,
+    "blind-enterpriserag-bench-20m-manager-04": 2.1100989997648867,
+    "blind-enterpriserag-bench-20m-manager-05": 2.433136000036029,
+    "blind-enterpriserag-bench-20m-manager-06": 2.5170610001623572,
+    "blind-enterpriserag-bench-20m-manager-07": 2.086268000311975,
+    "blind-enterpriserag-bench-20m-manager-08": 2.4946300000010524,
+    "blind-enterpriserag-bench-20m-manager-09": 2.2376649999387155,
+    "blind-enterpriserag-bench-20m-manager-10": 2.6149670002268977
+   },
+   "units": 92977,
+   "citations_checked": 1019,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6031,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 2036,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S7t",
+   "budget": 2000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 0.5789473684210527,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.3106540084388186
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.20689655172413793,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.17857142857142858,
+     "distinct_files": 5.0,
+     "top_file_share": 0.3894523326572008
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.1951219512195122,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14562002275312855
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.48148148148148145,
+     "distinct_files": 8.0,
+     "top_file_share": 0.16436957631444615
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.1111111111111111,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 6.0,
+     "top_file_share": 0.40453257790368274
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.17142857142857143,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.23333333333333334,
+     "distinct_files": 2.0,
+     "top_file_share": 0.8968008255933952
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 0.8181818181818182,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.13043478260869565,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.10714285714285714,
+     "distinct_files": 4.0,
+     "top_file_share": 0.5714285714285714
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.42857142857142855,
+     "distinct_files": 3.0,
+     "top_file_share": 0.7744090441932169
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.125,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2663891779396462
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.38461538461538464,
+     "distinct_files": 3.0,
+     "top_file_share": 0.6372340425531915
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3025166923472008
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.038461538461538464,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.4,
+     "distinct_files": 6.0,
+     "top_file_share": 0.346927374301676
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.06666666666666667,
+     "distinct_files": 4.0,
+     "top_file_share": 0.4198300283286119
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 0.8,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 0.6153846153846154,
+     "distinct_files": 2.0,
+     "top_file_share": 0.9461709211986682
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.03125,
+     "distinct_files": 7.0,
+     "top_file_share": 0.1437394722066255
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 0.8571428571428571,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.13333333333333333,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3880747852450733
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 0.625,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.23646873357856016
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.13636363636363635,
+     "distinct_files": 5.0,
+     "top_file_share": 0.287478944413251
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.7333333333333333,
+     "distinct_files": 2.0,
+     "top_file_share": 0.896640826873385
+    }
+   },
+   "p50_ms": 142.59767450016625,
+   "p95_ms": 153.05976224985898,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 97.63541200027248,
+    "blind-enterpriserag-bench-20m-newcomer-02": 146.44447199998467,
+    "blind-enterpriserag-bench-20m-newcomer-03": 139.83786699964185,
+    "blind-enterpriserag-bench-20m-newcomer-04": 153.44462699977157,
+    "blind-enterpriserag-bench-20m-newcomer-05": 151.9950219999373,
+    "blind-enterpriserag-bench-20m-newcomer-06": 143.11278400009542,
+    "blind-enterpriserag-bench-20m-newcomer-07": 141.39411899986953,
+    "blind-enterpriserag-bench-20m-newcomer-08": 130.39086900016628,
+    "blind-enterpriserag-bench-20m-newcomer-09": 152.5893719999658,
+    "blind-enterpriserag-bench-20m-newcomer-10": 149.12002500022936,
+    "blind-enterpriserag-bench-20m-expert-01": 123.94043399990551,
+    "blind-enterpriserag-bench-20m-expert-02": 141.89472399993974,
+    "blind-enterpriserag-bench-20m-expert-03": 145.46694899991053,
+    "blind-enterpriserag-bench-20m-expert-04": 156.29783600024894,
+    "blind-enterpriserag-bench-20m-expert-05": 147.8114500000629,
+    "blind-enterpriserag-bench-20m-expert-06": 127.24331800018263,
+    "blind-enterpriserag-bench-20m-expert-07": 128.99626299986267,
+    "blind-enterpriserag-bench-20m-expert-08": 121.85627000008026,
+    "blind-enterpriserag-bench-20m-expert-09": 137.00268900038282,
+    "blind-enterpriserag-bench-20m-expert-10": 145.52267499993832,
+    "blind-enterpriserag-bench-20m-manager-01": 151.46671999991668,
+    "blind-enterpriserag-bench-20m-manager-02": 133.13890199970047,
+    "blind-enterpriserag-bench-20m-manager-03": 133.34633000022222,
+    "blind-enterpriserag-bench-20m-manager-04": 143.04790100004539,
+    "blind-enterpriserag-bench-20m-manager-05": 151.48746199974994,
+    "blind-enterpriserag-bench-20m-manager-06": 151.285094999821,
+    "blind-enterpriserag-bench-20m-manager-07": 130.49181699989276,
+    "blind-enterpriserag-bench-20m-manager-08": 148.40107000009084,
+    "blind-enterpriserag-bench-20m-manager-09": 131.74947700008488,
+    "blind-enterpriserag-bench-20m-manager-10": 142.1474480002871
+   },
+   "units": 92977,
+   "citations_checked": 1025,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6036,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 2202,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S7t",
+   "budget": 8000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.33741303787683585
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.0855889724310777
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.5517241379310345,
+     "distinct_files": 30.0,
+     "top_file_share": 0.07159994948857179
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.39285714285714285,
+     "distinct_files": 14.0,
+     "top_file_share": 0.16900152827305145
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.6097560975609756,
+     "distinct_files": 29.0,
+     "top_file_share": 0.0885182809493265
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 29.0,
+     "top_file_share": 0.096932979931844
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.6111111111111112,
+     "distinct_files": 23.0,
+     "top_file_share": 0.1318568117434973
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.15112905260502082
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 21.0,
+     "top_file_share": 0.1610468042274786
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.6,
+     "distinct_files": 25.0,
+     "top_file_share": 0.27108813516580504
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.332402589161061
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.5217391304347826,
+     "distinct_files": 15.0,
+     "top_file_share": 0.19720118115290794
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.7142857142857143,
+     "distinct_files": 15.0,
+     "top_file_share": 0.24082713403101752
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.8571428571428571,
+     "distinct_files": 22.0,
+     "top_file_share": 0.25176259453916167
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.46875,
+     "distinct_files": 18.0,
+     "top_file_share": 0.16018020272806907
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.8461538461538461,
+     "distinct_files": 17.0,
+     "top_file_share": 0.3490121096239643
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 1.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.07468932285062135
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.4230769230769231,
+     "distinct_files": 21.0,
+     "top_file_share": 0.09701869631126832
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.8,
+     "distinct_files": 26.0,
+     "top_file_share": 0.08508231745632776
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.5333333333333333,
+     "distinct_files": 16.0,
+     "top_file_share": 0.22469764481222151
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.2564815985835336
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.24590989176944375
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.38234923832305173
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.46875,
+     "distinct_files": 31.0,
+     "top_file_share": 0.0649746192893401
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.25975516449885233
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.6333333333333333,
+     "distinct_files": 15.0,
+     "top_file_share": 0.19626884743163814
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.3115813482007096
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.09111417470861011
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.5,
+     "distinct_files": 20.0,
+     "top_file_share": 0.1640394719979495
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.9333333333333333,
+     "distinct_files": 19.0,
+     "top_file_share": 0.3026366068016813
+    }
+   },
+   "p50_ms": 142.59767450016625,
+   "p95_ms": 153.05976224985898,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 97.63541200027248,
+    "blind-enterpriserag-bench-20m-newcomer-02": 146.44447199998467,
+    "blind-enterpriserag-bench-20m-newcomer-03": 139.83786699964185,
+    "blind-enterpriserag-bench-20m-newcomer-04": 153.44462699977157,
+    "blind-enterpriserag-bench-20m-newcomer-05": 151.9950219999373,
+    "blind-enterpriserag-bench-20m-newcomer-06": 143.11278400009542,
+    "blind-enterpriserag-bench-20m-newcomer-07": 141.39411899986953,
+    "blind-enterpriserag-bench-20m-newcomer-08": 130.39086900016628,
+    "blind-enterpriserag-bench-20m-newcomer-09": 152.5893719999658,
+    "blind-enterpriserag-bench-20m-newcomer-10": 149.12002500022936,
+    "blind-enterpriserag-bench-20m-expert-01": 123.94043399990551,
+    "blind-enterpriserag-bench-20m-expert-02": 141.89472399993974,
+    "blind-enterpriserag-bench-20m-expert-03": 145.46694899991053,
+    "blind-enterpriserag-bench-20m-expert-04": 156.29783600024894,
+    "blind-enterpriserag-bench-20m-expert-05": 147.8114500000629,
+    "blind-enterpriserag-bench-20m-expert-06": 127.24331800018263,
+    "blind-enterpriserag-bench-20m-expert-07": 128.99626299986267,
+    "blind-enterpriserag-bench-20m-expert-08": 121.85627000008026,
+    "blind-enterpriserag-bench-20m-expert-09": 137.00268900038282,
+    "blind-enterpriserag-bench-20m-expert-10": 145.52267499993832,
+    "blind-enterpriserag-bench-20m-manager-01": 151.46671999991668,
+    "blind-enterpriserag-bench-20m-manager-02": 133.13890199970047,
+    "blind-enterpriserag-bench-20m-manager-03": 133.34633000022222,
+    "blind-enterpriserag-bench-20m-manager-04": 143.04790100004539,
+    "blind-enterpriserag-bench-20m-manager-05": 151.48746199974994,
+    "blind-enterpriserag-bench-20m-manager-06": 151.285094999821,
+    "blind-enterpriserag-bench-20m-manager-07": 130.49181699989276,
+    "blind-enterpriserag-bench-20m-manager-08": 148.40107000009084,
+    "blind-enterpriserag-bench-20m-manager-09": 131.74947700008488,
+    "blind-enterpriserag-bench-20m-manager-10": 142.1474480002871
+   },
+   "units": 92977,
+   "citations_checked": 1025,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6036,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 2202,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8",
+   "budget": 2000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 0.47368421052631576,
+     "distinct_files": 4.0,
+     "top_file_share": 0.624105668684645
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 0.6,
+     "distinct_files": 10.0,
+     "top_file_share": 0.12903225806451613
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.10344827586206896,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13182286302780638
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.10714285714285714,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2210953346855984
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.17073170731707318,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14035087719298245
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.48148148148148145,
+     "distinct_files": 8.0,
+     "top_file_share": 0.16436957631444615
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.16666666666666666,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1424596549805231
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.2,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.03333333333333333,
+     "distinct_files": 8.0,
+     "top_file_share": 0.131551901336074
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 0.6363636363636364,
+     "distinct_files": 4.0,
+     "top_file_share": 0.6096774193548387
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.13043478260869565,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.14285714285714285,
+     "distinct_files": 5.0,
+     "top_file_share": 0.4321890827236916
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14446952595936793
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.15625,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14553723706651506
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.3076923076923077,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2556788166930798
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 0.75,
+     "distinct_files": 8.0,
+     "top_file_share": 0.18783068783068782
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.038461538461538464,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13216313887454828
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.13333333333333333,
+     "distinct_files": 4.0,
+     "top_file_share": 0.4276131917272219
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 0.4,
+     "distinct_files": 3.0,
+     "top_file_share": 0.5714285714285714
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 0.5,
+     "distinct_files": 2.0,
+     "top_file_share": 0.8571428571428571
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.37232845894263217
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.0625,
+     "distinct_files": 8.0,
+     "top_file_share": 0.12832080200501253
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 0.8571428571428571,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.2,
+     "distinct_files": 6.0,
+     "top_file_share": 0.25963488843813387
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 0.625,
+     "distinct_files": 2.0,
+     "top_file_share": 0.7142857142857143
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 9.0,
+     "top_file_share": 0.14653692043503147
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.045454545454545456,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13340281396560708
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.4,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2421875
+    }
+   },
+   "p50_ms": 141.52928249995966,
+   "p95_ms": 157.12817225021354,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 155.83245200014062,
+    "blind-enterpriserag-bench-20m-newcomer-02": 141.71214399993914,
+    "blind-enterpriserag-bench-20m-newcomer-03": 138.78277499998148,
+    "blind-enterpriserag-bench-20m-newcomer-04": 153.45325099997353,
+    "blind-enterpriserag-bench-20m-newcomer-05": 150.17605100001674,
+    "blind-enterpriserag-bench-20m-newcomer-06": 144.74898399976155,
+    "blind-enterpriserag-bench-20m-newcomer-07": 150.29945400010547,
+    "blind-enterpriserag-bench-20m-newcomer-08": 136.29986400019334,
+    "blind-enterpriserag-bench-20m-newcomer-09": 146.2301930000649,
+    "blind-enterpriserag-bench-20m-newcomer-10": 142.59333300014987,
+    "blind-enterpriserag-bench-20m-expert-01": 145.44283600025665,
+    "blind-enterpriserag-bench-20m-expert-02": 141.20624699990003,
+    "blind-enterpriserag-bench-20m-expert-03": 139.19620299975577,
+    "blind-enterpriserag-bench-20m-expert-04": 146.50873300024614,
+    "blind-enterpriserag-bench-20m-expert-05": 164.71587000023646,
+    "blind-enterpriserag-bench-20m-expert-06": 132.43738599976496,
+    "blind-enterpriserag-bench-20m-expert-07": 149.84209799968085,
+    "blind-enterpriserag-bench-20m-expert-08": 134.74897199967018,
+    "blind-enterpriserag-bench-20m-expert-09": 158.1883070002732,
+    "blind-enterpriserag-bench-20m-expert-10": 139.49842900001386,
+    "blind-enterpriserag-bench-20m-manager-01": 141.48457200008124,
+    "blind-enterpriserag-bench-20m-manager-02": 129.39021800002592,
+    "blind-enterpriserag-bench-20m-manager-03": 139.55209400000967,
+    "blind-enterpriserag-bench-20m-manager-04": 135.8025929998803,
+    "blind-enterpriserag-bench-20m-manager-05": 141.40325100015616,
+    "blind-enterpriserag-bench-20m-manager-06": 146.2272649996521,
+    "blind-enterpriserag-bench-20m-manager-07": 131.65222899988294,
+    "blind-enterpriserag-bench-20m-manager-08": 133.58912000012424,
+    "blind-enterpriserag-bench-20m-manager-09": 141.57399299983808,
+    "blind-enterpriserag-bench-20m-manager-10": 138.6359180000909
+   },
+   "units": 92977,
+   "citations_checked": 1009,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6090,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 2230,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8",
+   "budget": 8000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 0.7894736842105263,
+     "distinct_files": 14.0,
+     "top_file_share": 0.20446096654275092
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 0.6,
+     "distinct_files": 38.0,
+     "top_file_share": 0.05283210566421133
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.5517241379310345,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06455680242088009
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.35714285714285715,
+     "distinct_files": 22.0,
+     "top_file_share": 0.09810935104752172
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.5365853658536586,
+     "distinct_files": 32.0,
+     "top_file_share": 0.050451612903225806
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06449174959062855
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.5,
+     "distinct_files": 29.0,
+     "top_file_share": 0.06543130990415336
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 32.0,
+     "top_file_share": 0.11353601614734452
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06572528883183569
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.36666666666666664,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06548989511383986
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 0.7272727272727273,
+     "distinct_files": 20.0,
+     "top_file_share": 0.20139336859760032
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.4782608695652174,
+     "distinct_files": 24.0,
+     "top_file_share": 0.09784685947254428
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.42857142857142855,
+     "distinct_files": 25.0,
+     "top_file_share": 0.1293419224453707
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 33.0,
+     "top_file_share": 0.08986204277939501
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.4375,
+     "distinct_files": 25.0,
+     "top_file_share": 0.09916074887023886
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.3076923076923077,
+     "distinct_files": 30.0,
+     "top_file_share": 0.08482599795291709
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 0.875,
+     "distinct_files": 31.0,
+     "top_file_share": 0.08727506426735218
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.3076923076923077,
+     "distinct_files": 24.0,
+     "top_file_share": 0.06603043590404953
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.6,
+     "distinct_files": 29.0,
+     "top_file_share": 0.06533112160265407
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.4666666666666667,
+     "distinct_files": 17.0,
+     "top_file_share": 0.1628913209468058
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 0.6,
+     "distinct_files": 22.0,
+     "top_file_share": 0.19796365511019462
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 0.75,
+     "distinct_files": 23.0,
+     "top_file_share": 0.21550958243431909
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 0.07692307692307693,
+     "distinct_files": 34.0,
+     "top_file_share": 0.08914777763707737
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.46875,
+     "distinct_files": 33.0,
+     "top_file_share": 0.06541459051999489
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.2583713850837139
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 17.0,
+     "top_file_share": 0.13106361192883656
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 0.875,
+     "distinct_files": 19.0,
+     "top_file_share": 0.2304823151125402
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 35.0,
+     "top_file_share": 0.08215048360758699
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.4090909090909091,
+     "distinct_files": 23.0,
+     "top_file_share": 0.09678638941398866
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.5333333333333333,
+     "distinct_files": 26.0,
+     "top_file_share": 0.11781938606546936
+    }
+   },
+   "p50_ms": 141.52928249995966,
+   "p95_ms": 157.12817225021354,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 155.83245200014062,
+    "blind-enterpriserag-bench-20m-newcomer-02": 141.71214399993914,
+    "blind-enterpriserag-bench-20m-newcomer-03": 138.78277499998148,
+    "blind-enterpriserag-bench-20m-newcomer-04": 153.45325099997353,
+    "blind-enterpriserag-bench-20m-newcomer-05": 150.17605100001674,
+    "blind-enterpriserag-bench-20m-newcomer-06": 144.74898399976155,
+    "blind-enterpriserag-bench-20m-newcomer-07": 150.29945400010547,
+    "blind-enterpriserag-bench-20m-newcomer-08": 136.29986400019334,
+    "blind-enterpriserag-bench-20m-newcomer-09": 146.2301930000649,
+    "blind-enterpriserag-bench-20m-newcomer-10": 142.59333300014987,
+    "blind-enterpriserag-bench-20m-expert-01": 145.44283600025665,
+    "blind-enterpriserag-bench-20m-expert-02": 141.20624699990003,
+    "blind-enterpriserag-bench-20m-expert-03": 139.19620299975577,
+    "blind-enterpriserag-bench-20m-expert-04": 146.50873300024614,
+    "blind-enterpriserag-bench-20m-expert-05": 164.71587000023646,
+    "blind-enterpriserag-bench-20m-expert-06": 132.43738599976496,
+    "blind-enterpriserag-bench-20m-expert-07": 149.84209799968085,
+    "blind-enterpriserag-bench-20m-expert-08": 134.74897199967018,
+    "blind-enterpriserag-bench-20m-expert-09": 158.1883070002732,
+    "blind-enterpriserag-bench-20m-expert-10": 139.49842900001386,
+    "blind-enterpriserag-bench-20m-manager-01": 141.48457200008124,
+    "blind-enterpriserag-bench-20m-manager-02": 129.39021800002592,
+    "blind-enterpriserag-bench-20m-manager-03": 139.55209400000967,
+    "blind-enterpriserag-bench-20m-manager-04": 135.8025929998803,
+    "blind-enterpriserag-bench-20m-manager-05": 141.40325100015616,
+    "blind-enterpriserag-bench-20m-manager-06": 146.2272649996521,
+    "blind-enterpriserag-bench-20m-manager-07": 131.65222899988294,
+    "blind-enterpriserag-bench-20m-manager-08": 133.58912000012424,
+    "blind-enterpriserag-bench-20m-manager-09": 141.57399299983808,
+    "blind-enterpriserag-bench-20m-manager-10": 138.6359180000909
+   },
+   "units": 92977,
+   "citations_checked": 1009,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6090,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 2230,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8t",
+   "budget": 2000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 0.5789473684210527,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.3106540084388186
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.20689655172413793,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.17857142857142858,
+     "distinct_files": 5.0,
+     "top_file_share": 0.3894523326572008
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.1951219512195122,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14562002275312855
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.48148148148148145,
+     "distinct_files": 8.0,
+     "top_file_share": 0.16436957631444615
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.1111111111111111,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 6.0,
+     "top_file_share": 0.40453257790368274
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.17142857142857143,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.23333333333333334,
+     "distinct_files": 2.0,
+     "top_file_share": 0.8968008255933952
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 0.8181818181818182,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.13043478260869565,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.10714285714285714,
+     "distinct_files": 4.0,
+     "top_file_share": 0.5714285714285714
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.42857142857142855,
+     "distinct_files": 3.0,
+     "top_file_share": 0.7744090441932169
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.125,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2663891779396462
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.38461538461538464,
+     "distinct_files": 3.0,
+     "top_file_share": 0.6372340425531915
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3025166923472008
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.038461538461538464,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.4,
+     "distinct_files": 6.0,
+     "top_file_share": 0.346927374301676
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.06666666666666667,
+     "distinct_files": 4.0,
+     "top_file_share": 0.4198300283286119
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 0.8,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 0.6153846153846154,
+     "distinct_files": 2.0,
+     "top_file_share": 0.9461709211986682
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.03125,
+     "distinct_files": 7.0,
+     "top_file_share": 0.1437394722066255
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 0.8571428571428571,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.13333333333333333,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3880747852450733
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 0.625,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.23646873357856016
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.13636363636363635,
+     "distinct_files": 5.0,
+     "top_file_share": 0.287478944413251
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.7333333333333333,
+     "distinct_files": 2.0,
+     "top_file_share": 0.896640826873385
+    }
+   },
+   "p50_ms": 140.4386244998932,
+   "p95_ms": 150.32745355010775,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 139.2000509999889,
+    "blind-enterpriserag-bench-20m-newcomer-02": 121.82134000022415,
+    "blind-enterpriserag-bench-20m-newcomer-03": 150.76866200024597,
+    "blind-enterpriserag-bench-20m-newcomer-04": 150.32432899988635,
+    "blind-enterpriserag-bench-20m-newcomer-05": 138.36034999985714,
+    "blind-enterpriserag-bench-20m-newcomer-06": 136.73640900015016,
+    "blind-enterpriserag-bench-20m-newcomer-07": 146.35804099998495,
+    "blind-enterpriserag-bench-20m-newcomer-08": 133.0517050000708,
+    "blind-enterpriserag-bench-20m-newcomer-09": 140.20405699966432,
+    "blind-enterpriserag-bench-20m-newcomer-10": 138.30828500022108,
+    "blind-enterpriserag-bench-20m-expert-01": 141.53755100005583,
+    "blind-enterpriserag-bench-20m-expert-02": 139.31365100006587,
+    "blind-enterpriserag-bench-20m-expert-03": 141.41985499963994,
+    "blind-enterpriserag-bench-20m-expert-04": 140.67319200012207,
+    "blind-enterpriserag-bench-20m-expert-05": 144.831897000131,
+    "blind-enterpriserag-bench-20m-expert-06": 126.51915600008579,
+    "blind-enterpriserag-bench-20m-expert-07": 147.02503099988462,
+    "blind-enterpriserag-bench-20m-expert-08": 127.67201899987413,
+    "blind-enterpriserag-bench-20m-expert-09": 142.17518899977222,
+    "blind-enterpriserag-bench-20m-expert-10": 129.57778400004827,
+    "blind-enterpriserag-bench-20m-manager-01": 136.56560700019327,
+    "blind-enterpriserag-bench-20m-manager-02": 143.27199399986057,
+    "blind-enterpriserag-bench-20m-manager-03": 131.57109899975694,
+    "blind-enterpriserag-bench-20m-manager-04": 133.92373899978338,
+    "blind-enterpriserag-bench-20m-manager-05": 141.40138700031457,
+    "blind-enterpriserag-bench-20m-manager-06": 148.4573860002456,
+    "blind-enterpriserag-bench-20m-manager-07": 131.59382999992886,
+    "blind-enterpriserag-bench-20m-manager-08": 141.11797700024908,
+    "blind-enterpriserag-bench-20m-manager-09": 150.3300100002889,
+    "blind-enterpriserag-bench-20m-manager-10": 146.10907399992357
+   },
+   "units": 92977,
+   "citations_checked": 1025,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6063,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 2208,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8t",
+   "budget": 8000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.33741303787683585
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.0855889724310777
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.5517241379310345,
+     "distinct_files": 30.0,
+     "top_file_share": 0.07159994948857179
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.39285714285714285,
+     "distinct_files": 14.0,
+     "top_file_share": 0.16900152827305145
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.6097560975609756,
+     "distinct_files": 29.0,
+     "top_file_share": 0.0885182809493265
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 29.0,
+     "top_file_share": 0.096932979931844
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.6111111111111112,
+     "distinct_files": 23.0,
+     "top_file_share": 0.1318568117434973
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.15112905260502082
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 21.0,
+     "top_file_share": 0.1610468042274786
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.6,
+     "distinct_files": 25.0,
+     "top_file_share": 0.27108813516580504
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.332402589161061
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.5217391304347826,
+     "distinct_files": 15.0,
+     "top_file_share": 0.19720118115290794
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.7142857142857143,
+     "distinct_files": 15.0,
+     "top_file_share": 0.24082713403101752
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.8571428571428571,
+     "distinct_files": 22.0,
+     "top_file_share": 0.25176259453916167
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.46875,
+     "distinct_files": 18.0,
+     "top_file_share": 0.16018020272806907
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.8461538461538461,
+     "distinct_files": 17.0,
+     "top_file_share": 0.3490121096239643
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 1.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.07468932285062135
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.4230769230769231,
+     "distinct_files": 21.0,
+     "top_file_share": 0.09701869631126832
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.8,
+     "distinct_files": 26.0,
+     "top_file_share": 0.08508231745632776
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.5333333333333333,
+     "distinct_files": 16.0,
+     "top_file_share": 0.22469764481222151
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.2564815985835336
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.24590989176944375
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.38234923832305173
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.46875,
+     "distinct_files": 31.0,
+     "top_file_share": 0.0649746192893401
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.25975516449885233
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.6333333333333333,
+     "distinct_files": 15.0,
+     "top_file_share": 0.19626884743163814
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.3143697264126822
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.09111417470861011
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.5,
+     "distinct_files": 20.0,
+     "top_file_share": 0.1640394719979495
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.9333333333333333,
+     "distinct_files": 19.0,
+     "top_file_share": 0.3026366068016813
+    }
+   },
+   "p50_ms": 140.4386244998932,
+   "p95_ms": 150.32745355010775,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 139.2000509999889,
+    "blind-enterpriserag-bench-20m-newcomer-02": 121.82134000022415,
+    "blind-enterpriserag-bench-20m-newcomer-03": 150.76866200024597,
+    "blind-enterpriserag-bench-20m-newcomer-04": 150.32432899988635,
+    "blind-enterpriserag-bench-20m-newcomer-05": 138.36034999985714,
+    "blind-enterpriserag-bench-20m-newcomer-06": 136.73640900015016,
+    "blind-enterpriserag-bench-20m-newcomer-07": 146.35804099998495,
+    "blind-enterpriserag-bench-20m-newcomer-08": 133.0517050000708,
+    "blind-enterpriserag-bench-20m-newcomer-09": 140.20405699966432,
+    "blind-enterpriserag-bench-20m-newcomer-10": 138.30828500022108,
+    "blind-enterpriserag-bench-20m-expert-01": 141.53755100005583,
+    "blind-enterpriserag-bench-20m-expert-02": 139.31365100006587,
+    "blind-enterpriserag-bench-20m-expert-03": 141.41985499963994,
+    "blind-enterpriserag-bench-20m-expert-04": 140.67319200012207,
+    "blind-enterpriserag-bench-20m-expert-05": 144.831897000131,
+    "blind-enterpriserag-bench-20m-expert-06": 126.51915600008579,
+    "blind-enterpriserag-bench-20m-expert-07": 147.02503099988462,
+    "blind-enterpriserag-bench-20m-expert-08": 127.67201899987413,
+    "blind-enterpriserag-bench-20m-expert-09": 142.17518899977222,
+    "blind-enterpriserag-bench-20m-expert-10": 129.57778400004827,
+    "blind-enterpriserag-bench-20m-manager-01": 136.56560700019327,
+    "blind-enterpriserag-bench-20m-manager-02": 143.27199399986057,
+    "blind-enterpriserag-bench-20m-manager-03": 131.57109899975694,
+    "blind-enterpriserag-bench-20m-manager-04": 133.92373899978338,
+    "blind-enterpriserag-bench-20m-manager-05": 141.40138700031457,
+    "blind-enterpriserag-bench-20m-manager-06": 148.4573860002456,
+    "blind-enterpriserag-bench-20m-manager-07": 131.59382999992886,
+    "blind-enterpriserag-bench-20m-manager-08": 141.11797700024908,
+    "blind-enterpriserag-bench-20m-manager-09": 150.3300100002889,
+    "blind-enterpriserag-bench-20m-manager-10": 146.10907399992357
+   },
+   "units": 92977,
+   "citations_checked": 1025,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6063,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 2208,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "C1",
+   "budget": 2000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 0.5789473684210527,
+     "distinct_files": 3.0,
+     "top_file_share": 0.7142857142857143
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 0.4,
+     "distinct_files": 9.0,
+     "top_file_share": 0.12857860371672528
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.10344827586206896,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.17857142857142858,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.07317073170731707,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.2962962962962963,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.05555555555555555,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.17142857142857143,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 0.6363636363636364,
+     "distinct_files": 3.0,
+     "top_file_share": 0.7142857142857143
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.17391304347826086,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.14285714285714285,
+     "distinct_files": 5.0,
+     "top_file_share": 0.42857142857142855
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.28125,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.38461538461538464,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 0.625,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13852813852813853
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.038461538461538464,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.06666666666666667,
+     "distinct_files": 4.0,
+     "top_file_share": 0.4276131917272219
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 0.5,
+     "distinct_files": 3.0,
+     "top_file_share": 0.7142857142857143
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14504249291784702
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.125,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 5.0,
+     "top_file_share": 0.42504211117349805
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.16666666666666666,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 0.5,
+     "distinct_files": 2.0,
+     "top_file_share": 0.7142857142857143
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.13333333333333333,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    }
+   },
+   "p50_ms": 2.6570149998406123,
+   "p95_ms": 4.88664530018923,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 5.356188999940059,
+    "blind-enterpriserag-bench-20m-newcomer-02": 4.891499000223121,
+    "blind-enterpriserag-bench-20m-newcomer-03": 3.895007000210171,
+    "blind-enterpriserag-bench-20m-newcomer-04": 3.6627750000661763,
+    "blind-enterpriserag-bench-20m-newcomer-05": 3.319610999824363,
+    "blind-enterpriserag-bench-20m-newcomer-06": 3.42021599999498,
+    "blind-enterpriserag-bench-20m-newcomer-07": 3.5614659996099363,
+    "blind-enterpriserag-bench-20m-newcomer-08": 2.826474000357848,
+    "blind-enterpriserag-bench-20m-newcomer-09": 4.20173500015153,
+    "blind-enterpriserag-bench-20m-newcomer-10": 4.235841000081564,
+    "blind-enterpriserag-bench-20m-expert-01": 4.880713000147807,
+    "blind-enterpriserag-bench-20m-expert-02": 4.848060999847803,
+    "blind-enterpriserag-bench-20m-expert-03": 3.8184489999366633,
+    "blind-enterpriserag-bench-20m-expert-04": 4.42087100009303,
+    "blind-enterpriserag-bench-20m-expert-05": 2.627046999805316,
+    "blind-enterpriserag-bench-20m-expert-06": 2.1762549999948533,
+    "blind-enterpriserag-bench-20m-expert-07": 2.5306669999736187,
+    "blind-enterpriserag-bench-20m-expert-08": 2.2001450001880585,
+    "blind-enterpriserag-bench-20m-expert-09": 2.6869829998759087,
+    "blind-enterpriserag-bench-20m-expert-10": 2.4379050000788993,
+    "blind-enterpriserag-bench-20m-manager-01": 2.258081000036327,
+    "blind-enterpriserag-bench-20m-manager-02": 2.200178999828495,
+    "blind-enterpriserag-bench-20m-manager-03": 2.2550840003532358,
+    "blind-enterpriserag-bench-20m-manager-04": 2.054009999937989,
+    "blind-enterpriserag-bench-20m-manager-05": 2.392875999703392,
+    "blind-enterpriserag-bench-20m-manager-06": 2.4401639998359315,
+    "blind-enterpriserag-bench-20m-manager-07": 2.0315019996814954,
+    "blind-enterpriserag-bench-20m-manager-08": 2.4125530003402673,
+    "blind-enterpriserag-bench-20m-manager-09": 2.166995000152383,
+    "blind-enterpriserag-bench-20m-manager-10": 2.5549380002303224
+   },
+   "units": 85531,
+   "citations_checked": 940,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6032,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 1979,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "C1",
+   "budget": 8000,
+   "per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": {
+     "recall": 0.8421052631578947,
+     "distinct_files": 13.0,
+     "top_file_share": 0.23018625561978162
+    },
+    "blind-enterpriserag-bench-20m-newcomer-02": {
+     "recall": 0.4,
+     "distinct_files": 33.0,
+     "top_file_share": 0.03287530499550533
+    },
+    "blind-enterpriserag-bench-20m-newcomer-03": {
+     "recall": 0.41379310344827586,
+     "distinct_files": 31.0,
+     "top_file_share": 0.03225806451612903
+    },
+    "blind-enterpriserag-bench-20m-newcomer-04": {
+     "recall": 0.5357142857142857,
+     "distinct_files": 25.0,
+     "top_file_share": 0.12903225806451613
+    },
+    "blind-enterpriserag-bench-20m-newcomer-05": {
+     "recall": 0.5121951219512195,
+     "distinct_files": 29.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "blind-enterpriserag-bench-20m-newcomer-06": {
+     "recall": 0.7407407407407407,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06475275072720374
+    },
+    "blind-enterpriserag-bench-20m-newcomer-07": {
+     "recall": 0.1111111111111111,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "blind-enterpriserag-bench-20m-newcomer-08": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.0321891110272853
+    },
+    "blind-enterpriserag-bench-20m-newcomer-09": {
+     "recall": 0.4,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06563261120369183
+    },
+    "blind-enterpriserag-bench-20m-newcomer-10": {
+     "recall": 0.3,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "blind-enterpriserag-bench-20m-expert-01": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.26099146170511023
+    },
+    "blind-enterpriserag-bench-20m-expert-02": {
+     "recall": 0.2608695652173913,
+     "distinct_files": 27.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "blind-enterpriserag-bench-20m-expert-03": {
+     "recall": 0.39285714285714285,
+     "distinct_files": 27.0,
+     "top_file_share": 0.0967741935483871
+    },
+    "blind-enterpriserag-bench-20m-expert-04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 29.0,
+     "top_file_share": 0.0967741935483871
+    },
+    "blind-enterpriserag-bench-20m-expert-05": {
+     "recall": 0.65625,
+     "distinct_files": 25.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "blind-enterpriserag-bench-20m-expert-06": {
+     "recall": 0.38461538461538464,
+     "distinct_files": 26.0,
+     "top_file_share": 0.09753619507239014
+    },
+    "blind-enterpriserag-bench-20m-expert-07": {
+     "recall": 0.875,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06495813245369196
+    },
+    "blind-enterpriserag-bench-20m-expert-08": {
+     "recall": 0.23076923076923078,
+     "distinct_files": 26.0,
+     "top_file_share": 0.0967741935483871
+    },
+    "blind-enterpriserag-bench-20m-expert-09": {
+     "recall": 0.8,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "blind-enterpriserag-bench-20m-expert-10": {
+     "recall": 0.7333333333333333,
+     "distinct_files": 21.0,
+     "top_file_share": 0.16158420852840694
+    },
+    "blind-enterpriserag-bench-20m-manager-01": {
+     "recall": 0.2,
+     "distinct_files": 27.0,
+     "top_file_share": 0.0967741935483871
+    },
+    "blind-enterpriserag-bench-20m-manager-02": {
+     "recall": 0.5,
+     "distinct_files": 21.0,
+     "top_file_share": 0.19349962207105065
+    },
+    "blind-enterpriserag-bench-20m-manager-03": {
+     "recall": 0.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.0936907320773802
+    },
+    "blind-enterpriserag-bench-20m-manager-04": {
+     "recall": 0.53125,
+     "distinct_files": 29.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "blind-enterpriserag-bench-20m-manager-05": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 21.0,
+     "top_file_share": 0.15874405804353264
+    },
+    "blind-enterpriserag-bench-20m-manager-06": {
+     "recall": 0.6333333333333333,
+     "distinct_files": 20.0,
+     "top_file_share": 0.09687184661957618
+    },
+    "blind-enterpriserag-bench-20m-manager-07": {
+     "recall": 0.875,
+     "distinct_files": 15.0,
+     "top_file_share": 0.25806451612903225
+    },
+    "blind-enterpriserag-bench-20m-manager-08": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06447550686311547
+    },
+    "blind-enterpriserag-bench-20m-manager-09": {
+     "recall": 0.13636363636363635,
+     "distinct_files": 27.0,
+     "top_file_share": 0.08220230473751601
+    },
+    "blind-enterpriserag-bench-20m-manager-10": {
+     "recall": 0.4666666666666667,
+     "distinct_files": 25.0,
+     "top_file_share": 0.06458123107971746
+    }
+   },
+   "p50_ms": 2.6570149998406123,
+   "p95_ms": 4.88664530018923,
+   "ms_per_question": {
+    "blind-enterpriserag-bench-20m-newcomer-01": 5.356188999940059,
+    "blind-enterpriserag-bench-20m-newcomer-02": 4.891499000223121,
+    "blind-enterpriserag-bench-20m-newcomer-03": 3.895007000210171,
+    "blind-enterpriserag-bench-20m-newcomer-04": 3.6627750000661763,
+    "blind-enterpriserag-bench-20m-newcomer-05": 3.319610999824363,
+    "blind-enterpriserag-bench-20m-newcomer-06": 3.42021599999498,
+    "blind-enterpriserag-bench-20m-newcomer-07": 3.5614659996099363,
+    "blind-enterpriserag-bench-20m-newcomer-08": 2.826474000357848,
+    "blind-enterpriserag-bench-20m-newcomer-09": 4.20173500015153,
+    "blind-enterpriserag-bench-20m-newcomer-10": 4.235841000081564,
+    "blind-enterpriserag-bench-20m-expert-01": 4.880713000147807,
+    "blind-enterpriserag-bench-20m-expert-02": 4.848060999847803,
+    "blind-enterpriserag-bench-20m-expert-03": 3.8184489999366633,
+    "blind-enterpriserag-bench-20m-expert-04": 4.42087100009303,
+    "blind-enterpriserag-bench-20m-expert-05": 2.627046999805316,
+    "blind-enterpriserag-bench-20m-expert-06": 2.1762549999948533,
+    "blind-enterpriserag-bench-20m-expert-07": 2.5306669999736187,
+    "blind-enterpriserag-bench-20m-expert-08": 2.2001450001880585,
+    "blind-enterpriserag-bench-20m-expert-09": 2.6869829998759087,
+    "blind-enterpriserag-bench-20m-expert-10": 2.4379050000788993,
+    "blind-enterpriserag-bench-20m-manager-01": 2.258081000036327,
+    "blind-enterpriserag-bench-20m-manager-02": 2.200178999828495,
+    "blind-enterpriserag-bench-20m-manager-03": 2.2550840003532358,
+    "blind-enterpriserag-bench-20m-manager-04": 2.054009999937989,
+    "blind-enterpriserag-bench-20m-manager-05": 2.392875999703392,
+    "blind-enterpriserag-bench-20m-manager-06": 2.4401639998359315,
+    "blind-enterpriserag-bench-20m-manager-07": 2.0315019996814954,
+    "blind-enterpriserag-bench-20m-manager-08": 2.4125530003402673,
+    "blind-enterpriserag-bench-20m-manager-09": 2.166995000152383,
+    "blind-enterpriserag-bench-20m-manager-10": 2.5549380002303224
+   },
+   "units": 85531,
+   "citations_checked": 940,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6032,
+    "invalid_citations": 0,
+    "query_personas": 90,
+    "returned_units": 1979,
+    "unauthorized_units": 0
+   }
+  }
+ ]
+}

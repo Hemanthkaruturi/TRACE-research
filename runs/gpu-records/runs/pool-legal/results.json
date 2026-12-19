@@ -1,0 +1,21 @@
+{
+ "phase": "confirmation pool",
+ "domain": "LegalBench-RAG",
+ "git_commit": "2e352356aef0b2f0d22962ffa3d393c47057919a",
+ "device": "cuda",
+ "weights": "Qdrant/Qwen3-Embedding-0.6B-onnx@af95f2c416ffe9379369ad64f9113e865db6112c/onnx/model.onnx",
+ "vectors_from": "runs/t013-legal/domain",
+ "documents": 707,
+ "questions": 30,
+ "candidates": 3246,
+ "index_costs": {
+  "s7t_seconds": 1.3549562889998015,
+  "s7t_tokens": 16289113.0,
+  "s8_seconds": 1360.2252452369999,
+  "s8_tokens": 16289113.0,
+  "s8t_seconds": 223.95214478399976,
+  "s8t_tokens": 16289113.0
+ },
+ "parse_failures": {},
+ "wall_seconds": 2496.903793968
+}

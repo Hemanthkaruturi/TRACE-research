@@ -1,0 +1,21 @@
+{
+ "phase": "confirmation pool",
+ "domain": "SEC EDGAR 10-K filings",
+ "git_commit": "2e352356aef0b2f0d22962ffa3d393c47057919a",
+ "device": "cuda",
+ "weights": "Qdrant/Qwen3-Embedding-0.6B-onnx@af95f2c416ffe9379369ad64f9113e865db6112c/onnx/model.onnx",
+ "vectors_from": null,
+ "documents": 40,
+ "questions": 30,
+ "candidates": 4865,
+ "index_costs": {
+  "s7t_seconds": 985.5045210119997,
+  "s7t_tokens": 2952757.0,
+  "s8_seconds": 957.0800245529999,
+  "s8_tokens": 2952757.0,
+  "s8t_seconds": 67.74214784000014,
+  "s8t_tokens": 2952757.0
+ },
+ "parse_failures": {},
+ "wall_seconds": 2151.773918713
+}

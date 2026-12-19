@@ -1,0 +1,571 @@
+{
+ "name": "g1-legalbench-rag-pass2",
+ "started": "2026-12-19T21:14:45.994655+00:00",
+ "model": "claude-opus-5-5",
+ "claude_code_version": "2.1.353",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "tools": [],
+ "mcp_servers": [],
+ "prompt": "You are rating aliases that a program extracted from documents. Each row gives an alias, the full name the program says it stands for, the alias kind, the document, and the text around it.\n\nRating guide:\nMark \"yes\" only if both names refer to exactly the same thing in that document's context.\n\nMark \"no\" for:\n- a truncated name (\"Issuer\" → \"A\");\n- a part or related thing rather than the same thing (\"K3 displays\" is not \"Aster Pro Max\");\n- a generic word (\"Agreement\", \"Company\").\n\nDefined terms (the \"Company\") are judged only within their own document. A person's short form is \"yes\" only if it clearly means that person in that document. If unsure, mark \"no\" and give a reason.\n\nReply with only a JSON array with one object per row, in row order: {\"row\": <number>, \"answer\": \"yes\" or \"no\", \"note\": \"<short reason, may be empty>\"}.\n\nRow 1\n  alias: Weijie\n  name: Chen Weijie\n  kind: person\n  document: cuad/VgrabCommunicationsInc_20200129_10-K_EX-10.33_11958828_EX-10.33_Development Agreement.txt\n  context: CFO Located at Room E, 6th Floor, Eastern Commercial Center, 397 Hennessy Road, Hong Kong. For Developer Kind Attn: Ms. Chen Weijie, Coordinator/Lead Developer No 12-12-1, City Gardens Condo, Persiaran Raja Chulan, 50200 Kuala Lumpur, Malaysia ENTIRE \nRow 2\n  alias: DGCL\n  name: Delaware General Corporation Law\n  kind: definition\n  document: maud/Flagstar Bancorp, Inc._New York Community Bancorp, Inc..txt\n  context: ement, in accordance with the Michigan Business Corporation Act (the “MBCA”) and Delaware General Corporation Law (the “DGCL”), at the Effective Time, Merger Sub shall merge with and into Flagstar pursuant to this Agreement. Flagstar shall be t\nRow 3\n  alias: FDIC\n  name: Federal Deposit Insurance Corporation\n  kind: definition\n  document: maud/Cadence Bancorporation_BancorpSouth Bank.pdf||Cadence_Bancorporation_BancorpSouth_Bank_Amendment No.1.txt\n  context: ary of Cadence, and the deposit accounts of Cadence Bank are insured by the Federal Deposit Insurance Corporation (the “FDIC”) through the Deposit Insurance Fund (as defined in Section 3(y) of the Federal Deposit Insurance Act of 1950 (the “Ban\nRow 4\n  alias: Board\n  name: Board of Directors\n  kind: definition\n  document: cuad/HC2HOLDINGS,INC_05_14_2020-EX-10.1-COOPERATION AGREEMENT.txt\n  context: LC and Rio Royal LLC, \"MG Capital\") today announced a settlement agreement to reconstitute the Board of Directors (the \"Board\"). The agreement provides for the immediate appointment of four new members - Kenneth S. Courtis, Avram A. \"Avie\" Glaze\nRow 5\n  alias: Secretary\n  name: Office of the Secretary of State of the State of Delaware\n  kind: definition\n  document: maud/CoreLogic, Inc._Investment Group.txt\n  context: executed, acknowledged, delivered to and filed with the Office of the Secretary of State of the State of Delaware (the “Secretary”) as provided under the DGCL. The Merger shall become effective on the date and time at which the Certificate of Merger\nRow 6\n  alias: VIP\n  name: Virtual Item Processing Systems, Inc.\n  kind: short form\n  document: cuad/BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT.txt\n  context: ent (\" Agreement\") is executed as of this 1 st  day of May 2006, by and between Virtual Item Processing Systems, Inc. (\"VIP\"), with its principal place of office at 2525 NW Expressway, Suite 105 Oklahoma City,  Oklahoma 73112, and Brokers Nati\nRow 7\n  alias: Company Stock Purchase Plan\n  name: MTS Systems Corporation 2012 Employee Stock Purchase Plan\n  kind: definition\n  document: maud/MTS Systems Corporation_Amphenol Corporation.txt\n  context: the Agreement) (other than any option granted under the MTS Systems Corporation 2012 Employee Stock Purchase Plan (the “Company Stock Purchase Plan”)) (the “Company Options”) shall be fully vested and cancelled and, in exchange therefor, each holder of any such cance\nRow 8\n  alias: Electronic Data Systems Corporation\n  name: PES LLC\n  kind: also known as\n  document: maud/Perspecta Inc._Veritas Capital.txt\n  context: ended and supplemented by the Frist Supplemental Indenture, dated as of October 12, 1999, by and between PES LLC (f/k/a Electronic Data Systems Corporation), as issuer, and The Bank of New York Mellon Trust Company N.A. (successor to Chase Bank of Texas, National Association\nRow 9\n  alias: MGCL\n  name: Maryland General Corporation Law\n  kind: definition\n  document: maud/Front Yard Residential Corporation_Investment Group.pdf||Front Yard Residential Corporation Investment Group Amendment No. 1.txt\n  context: y owned subsidiary of Parent. The Merger shall have the effects specified in the Maryland General Corporation Law (the “MGCL”) and the Maryland REIT Law (the “MRL”).  1.2 Closing. The closing of the Merger (the “Closing”) shall take place (i) r\nRow 10\n  alias: Stadium\n  name: Santa Clara\n  kind: definition\n  document: cuad/VIOLINMEMORYINC_12_12_2012-EX-10.14-SPONSORSHIP AGREEMENT.txt\n  context: an Francisco 49ers.  WHEREAS, the Santa Clara Stadium Authority (\"SCSA\") is building a new stadium in Santa Clara (the \"Stadium\") which it will own and operate.  WHEREAS, Forty Niners SC entered into a lease with SCSA pursuant to which Forty Niner\nRow 11\n  alias: OSHA\n  name: Occupational Safety and Health Administration\n  kind: short form\n  document: cuad/AtnInternationalInc_20191108_10-Q_EX-10.1_11878541_EX-10.1_Maintenance Agreement.txt\n  context: ubstances Information and Training Act, (b) \"chemical hazards\" under the Occupational Safety and Health Administration (OSHA) standards, (c) \"chemical substances and mixtures\" under the Toxic Substances Control Act and \"chemicals\" on the Govern\nRow 12\n  alias: DGCL\n  name: General Corporation Law of the State of Delaware\n  kind: definition\n  document: maud/Maxim Integrated Products, Inc._Analog Devices, Inc..txt\n  context: Company (the “Merger”) in accordance with this Agreement and the General Corporation Law of the State of Delaware (the “DGCL”). Upon consummation of the Merger, Acquisition Sub will cease to exist and the Company will continue as the Surviving \nRow 13\n  alias: IBM\n  name: International Business Machines Corporation\n  kind: short form\n  document: cuad/MANUFACTURERSSERVICESLTD_06_05_2000-EX-10.14-OUTSOURCING AGREEMENT.txt\n  context: se of this document is to amend the IBM/MSL Outsourcing Agreement between International Business Machines Corporation (\"IBM\") and Manufacture's Services Western U.S. Operations. Incorporated (\"MSL\"), dated May 5, 1998 (\"Agreement\"). This amend\nRow 14\n  alias: Munt\n  name: Munt Center/Centre Monnaie\n  kind: definition\n  document: contractnli/12032018_NDA_The%20Munt_EN.txt\n  context: ”) with regard to the divestment of their respective surface areas (the “Sale”) in the Munt Center/Centre Monnaie (the “Munt”). In consideration of the Sellers agreeing to disclose confidential information (the “Confidential Information”) to th\nRow 15\n  alias: Trademark Licensor\n  name: Administrator for Twentieth Century Fox Film Corporation\n  kind: definition\n  document: cuad/GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement2.txt\n  context: ISING, division of Fox Entertainment Group, Inc. (\"Fox\"), as Administrator for Twentieth Century Fox Film Corporation (\"Trademark Licensor\") and Glu Mobile, Inc. f/k/a Sorrent, Inc. (\"Licensee\").  The parties agree to modify the Agreement as follows:  1. PAR\nRow 16\n  alias: Commission\n  name: Securities and Exchange Commission\n  kind: definition\n  document: cuad/BLUEHILLSBANCORP,INC_05_20_2014-EX-1.1-AGENCY AGREEMENT.txt\n  context: ring or Syndicated Community Offering.  The Holding Company has filed with the Securities and Exchange Commission (the \"Commission\") a registration statement on Form S-1 (File No. 333­194486) (the \"Registration Statement\"), containing a prospectus re\nRow 17\n  alias: NFLA\n  name: National Football League Alumni, Inc.\n  kind: short form\n  document: cuad/GridironBionutrientsInc_20171206_8-K_EX-10.1_10972555_EX-10.1_Endorsement Agreement.txt\n  context: lifornia, having its principal office at 1311 Madison Avenue, Redwood CA 94061; National Football League Alumni, Inc. (\"NFLA\"), a charitable corporation organized under the laws of Florida, having its principal office at 8000 Midlantic Drive, 1\nRow 18\n  alias: EEOC\n  name: Equal Employment Opportunity Commission\n  kind: short form\n  document: maud/Kentucky_Bancshares_Stock_Yards_Bancorp.txt\n  context: ned before any state or federal court, the National Labor Relations Board, the Equal Employment Opportunity Commission (EEOC), the Kentucky Commission on Human Rights (“KCHR”), the Kentucky Labor Cabinet (or Kentucky OSH) or any other federal, \nRow 19\n  alias: Parent Closing Price\n  name: Bloomberg, L.P.\n  kind: definition\n  document: maud/QEP Resources, Inc._Diamondback Energy, Inc..txt\n  context: (5) consecutive trading days ending two (2) trading days prior to the Closing Date as reported by Bloomberg, L.P. (the “Parent Closing Price”). As promptly as practicable after the determination of the amount of cash, if any, to be paid to holders of fractiona\nRow 20\n  alias: President\n  name: President of the United States\n  kind: definition\n  document: maud/PNM Resources, Inc._Avangrid, Inc..txt\n  context: ore terminated all action under the DPA; or (ii) if CFIUS has sent a report to the President of the United States (the “President”) requesting the President’s decision, then (1) the President has announced a decision not to take any action to suspen\nRow 21\n  alias: FDA\n  name: Food and Drug Administration\n  kind: short form\n  document: cuad/FUSIONPHARMACEUTICALSINC_06_05_2020-EX-10.17-Supply Agreement - FUSION.txt\n  context: es Agreement are in full compliance. 2.12 \"Regulatory Authority\" means the United States Food and Drug Administration (\"FDA'), European Medicines Agency ('EMA'), Health Canada and/or any other governmental, regulatory or administrative body ha\nRow 22\n  alias: FFCRA\n  name: Families First Coronavirus Response Act\n  kind: definition\n  document: maud/Lonestar_Resources_US_Inc_Penn_Virginia_Corporation.txt\n  context: d in all material respects as applicable with the requirements of (i) the Families First Coronavirus Response Act (the “FFCRA”), (ii) any applicable federal, state or local stay-at-home orders (i.e., directives that order residents to stay at ho\nRow 23\n  alias: Parent Board\n  name: Board of Directors of Parent\n  kind: definition\n  document: maud/PRA Health Sciences, Inc._ICON plc.txt\n  context: end adoption of this Agreement by the holders of Company Common Stock;  WHEREAS, the Board of Directors of Parent (the “Parent Board”), at a meeting duly called and held, has unanimously: (a) determined that it is advisable, fair and in the best intere\nRow 24\n  alias: JRC\n  name: Joint Review Committee\n  kind: short form\n  document: cuad/ExactSciencesCorp_20180822_8-K_EX-10.1_11331629_EX-10.1_Promotion Agreement.txt\n  context: 0) days of the Effective Date), under the supervision of the JSC, the Parties will establish a Joint Review Committee (\"JRC\"), comprised of marketing, medical, legal, and regulatory Representatives of the Parties. Each Party may appoint one me\nRow 25\n  alias: Latham & Watkins\n  name: Latham & Watkins LLP\n  kind: short form\n  document: maud/RigNet, Inc._Viasat, Inc..txt\n  context: ent Closing Tax Opinion and (iv) the Company Closing Tax Opinion, including by (1) delivering to Latham & Watkins LLP (“Latham & Watkins”) and Baker Botts L.L.P. (“Baker Botts”) (or such other reputable law firm or firms of national standing that may be en\nRow 26\n  alias: Federal Reserve Board\n  name: Board of Governors of the Federal Reserve System\n  kind: definition\n  document: maud/Sterling_Bancorp_Webster_Financial_Corporation.txt\n  context: uired applications, filings and notices, as applicable, with the Board of Governors of the Federal Reserve System (the “Federal Reserve Board”) under the BHC Act and approval of such applications, filings and notices, (c) the filing of any required applications\nRow 27\n  alias: Parent\n  name: Ireland\n  kind: definition\n  document: maud/PRA Health Sciences, Inc._ICON plc.txt\n  context: s entered into as of February 24, 2021, by and among ICON public limited company, a public limited company in Ireland (“Parent”), ICON US Holdings Inc., a Delaware corporation and a wholly owned subsidiary of Parent (“US Holdco”), Indigo Merger S\nRow 28\n  alias: Registrar\n  name: Registrar of Companies in Bermuda\n  kind: definition\n  document: maud/Inphi Corporation_Marvell Technology Group Ltd..txt\n  context:  Company (the “Bermuda Merger Application”) to be executed and delivered to the Registrar of Companies in Bermuda (the “Registrar”) as provided under Section 108 of the Bermuda Companies Act along with the documents required by Section 108(2) of the\nRow 29\n  alias: Insurance Policies\n  name: First Choice Subsidiaries\n  kind: definition\n  document: maud/First Choice Bancorp_Enterprise Financial Services Corp.txt\n  context: rial insurance policies, binders, or bonds currently maintained by First Choice and the First Choice Subsidiaries (the “Insurance Policies”), including the insurer, policy numbers, amount of coverage, effective and termination dates and any pending claims th\nRow 30\n  alias: IRS\n  name: Internal Revenue Service\n  kind: definition\n  document: maud/Oaktree_Strategic_Income_Oaktree_Fund_Advisors.txt\n  context: . No material Tax Return of OCSI or any Consolidated Subsidiary has been examined by the Internal Revenue Service (the “IRS”) or other relevant taxing authority. There are no material disputes pending, or written claims asserted, for Taxes or \nRow 31\n  alias: FAR\n  name: Federal Acquisition Regulation\n  kind: short form\n  document: cuad/COOLTECHNOLOGIES,INC_10_25_2017-EX-10.71-Strategic Alliance Agreement.txt\n  context: L TECH agrees to be held to the same billing and payment terms as is dictated under the Federal Acquisition Regulation (FAR) guidelines and requirements; otherwise, COOL TECH will bill the client directly. VET TECH agrees to include reference \nRow 32\n  alias: Tender Agreements\n  name: Tender and Support Agreements\n  kind: definition\n  document: maud/Pluralsight, Inc._Vista Equity Partners.txt\n  context: to enter into this Agreement, certain stockholders of the Company have entered into Tender and Support Agreements (the “Tender Agreements”) in connection with the Offer and the Mergers. L. The Buyer Parties and the Company Parties desire to (i) make certain\nRow 33\n  alias: Delaware Secretary of State\n  name: Secretary of State of the State of Delaware\n  kind: definition\n  document: maud/Maxim Integrated Products, Inc._Analog Devices, Inc..txt\n  context:  (the “Certificate of Merger”) to be duly executed and filed with the Secretary of State of the State of Delaware (the “Delaware Secretary of State”) and make all other filings or recordings required by the DGCL in connection with effecting the Merger. The Merger sha\nRow 34\n  alias: DFPI\n  name: Department of Financial Protection and Innovation\n  kind: short form\n  document: maud/Bank of Commerce Holdings_Columbia Banking System, Inc..txt\n  context: n 1260 of the California Financial Code (“CFC”) with the California Department of Financial Protection and Innovation (“DFPI”) and the filing of the report of merger and other documents and filings required by Section 4904 of the CFC with the D\nRow 35\n  alias: Lender\n  name: Royal Bank of Canada\n  kind: definition\n  document: maud/Front Yard Residential Corporation_Investment Group.pdf||Front Yard Residential Corporation Investment Group Amendment No. 1.txt\n  context: ed or modified only in accordance with this Section 6.15, the “Debt Commitment Letter”) from Royal Bank of Canada (the “Lender”), pursuant to which the Lender (together with any additional lender who may become party thereto) has committed to pro\nRow 36\n  alias: Section 262\n  name: Section 262 of the DGCL\n  kind: short form\n  document: maud/Core-Mark Holding Company, Inc._Performance Food Group Company.txt\n  context: l of such share of Company Common Stock in accordance, and who complies in all respects, with Section 262 of the DGCL (“Section 262”). At the First Effective Time, (a) by virtue of the First Merger and without any action on the part of any Party or an\nRow 37\n  alias: Shares\n  name: Securities Act of 1933\n  kind: definition\n  document: cuad/SPHERE3DCORP_06_24_2020-EX-10.12-CONSULTING AGREEMENT.txt\n  context: s restricted common stock issued under and pursuant to the terms of Regulation D under the Securities Act of 1933 (the \"Shares\") shall be issued upon execution of this contract provided that the issuance of the Shares shall be subject to prior ap\nRow 38\n  alias: Agent\n  name: Bryan Sheffield\n  kind: definition\n  document: maud/Parsley Energy, Inc._Pioneer Natural Resources Company.txt\n  context: s of October 20, 2020, by and among Parsley Energy, Inc., a Delaware corporation (the “Company”), Bryan Sheffield (the “Agent”), and certain TRA Holders (as defined herein) listed on Annex A (collectively, the “Parties”).  RECITALS  WHEREAS, the\nRow 39\n  alias: ITE\n  name: INTERNATIONAL TELECOMMUNICATIONS ENTITY\n  kind: short form\n  document: cuad/STARTECGLOBALCOMMUNICATIONSCORP_11_16_1998-EX-10.30-CONSTRUCTION AND MAINTENANCE AGREEMENT.txt\n  context:  this  Agreement  the       Country associated with Telia shall mean Denmark.  INTERNATIONAL TELECOMMUNICATIONS ENTITY (ITE)  Any  entity  authorized  or  permitted  under  the laws of its  respective       Country,  or another  Country  in wh\nRow 40\n  alias: BancorpSouth Equity Incentive Plan\n  name: BancorpSouth Long-Term Equity Incentive Plan\n  kind: definition\n  document: maud/Cadence Bancorporation_BancorpSouth Bank.pdf||Cadence_Bancorporation_BancorpSouth_Bank_Amendment No.1.txt\n  context: r by BancorpSouth without Cause (as defined in Section 8.3(b) of the BancorpSouth Long-Term Equity Incentive Plan (the “BancorpSouth Equity Incentive Plan”)) within 24 months following the Closing, such BancorpSouth Equity Awards (other than any BancorpSouth PSU Awards with\nRow 41\n  alias: Sterling\n  name: Corporation and Sterling Bancorp\n  kind: short form\n  document: maud/Sterling_Bancorp_Webster_Financial_Corporation.txt\n  context:  in the Agreement and Plan of Merger, dated as of April 18, 2021, by and between the Corporation and Sterling Bancorp (“Sterling”), as the same may be amended from time to time (the “Merger Agreement”)), (a) Mr. Jack L. Kopnisky shall serve as the \nRow 42\n  alias: ASTM\n  name: ASTM International\n  kind: definition\n  document: maud/First Choice Bancorp_Enterprise Financial Services Corp.txt\n  context: ithout first conducting a Phase I  58  ________________  environmental site assessment pursuant to ASTM International (“ASTM”) Standard E1527-13 (the “ASTM Standard”) that satisfies the requirements of 40 C.F.R. Part 312 (a “Phase I ESA”), or f\nRow 43\n  alias: Joint Data\n  name: Company-Skype Branded Customers\n  kind: definition\n  document: cuad/TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement.txt\n  context: nformation, or (iv) any data as specifically provided to Skype or the Online Group by Company-Skype Branded Customers (\"Joint Data\"), other than that set forth in Sections 4.2.3.2.1 and 4.2.3.2.2 above and other than any Group Rights or Skype Rights,\nRow 44\n  alias: EEOC\n  name: Equal Employment Opportunity Commission\n  kind: definition\n  document: maud/Boingo Wireless, Inc._Digital Colony Partners, LP.txt\n  context: n pending or, to the knowledge of the Company, threatened before the U.S. Equal Employment Opportunity Commission (the “EEOC”), any court, or any other Governmental Authority with respect to the employment practices of the Company or any Compan\nRow 45\n  alias: Dissenting Shares\n  name: Section 262 of the DGCL\n  kind: definition\n  document: maud/ORBCOMM Inc._GI Partners.txt\n  context: sed appraisal rights with respect thereto in accordance with, and who have complied with, Section 262 of the DGCL (the “Dissenting Shares”) will not be converted into the right to receive the Merger Consideration, and holders of such Dissenting Shares will \nRow 46\n  alias: Corporation\n  name: HighPoint Resources Corporation\n  kind: definition\n  document: maud/HighPoint Resources Corporation_Bonanza Creek Energy, Inc..pdf||HighPoint Resources Corporation_Bonanza Creek Energy, Inc. Amendment No. 1.txt\n  context: GHPOINT RESOURCES CORPORATION  [•], 2021  1. Name. The name of the corporation is HighPoint Resources Corporation (the “Corporation”). 2. Address; Registered Office and Agent. The address of the Corporation’s registered office is c/o The Corporation T\nRow 47\n  alias: Parent ESPP\n  name: Parent Employee Stock Purchase Plan\n  kind: definition\n  document: maud/People_s United Financial, Inc._M_T Bank Corporation.txt\n  context: 2,138,565 shares of Parent Common Stock reserved for issuance pursuant to the Parent Employee Stock Purchase Plan (the “Parent ESPP”); and (viii) (A) 350,000 shares of Parent Preferred Stock, which have been designated as Fixed-to-Floating Rate Non-cu\nRow 48\n  alias: Term\n  name: Vivint and Vivint Solar Developer, LLC\n  kind: definition\n  document: cuad/VIVINT SOLAR, INC. - NON-COMPETITION AGREEMENT.txt\n  context:  defined in the Sales Dealer Agreement dated as of August 16, 2017 between Vivint and Vivint Solar Developer, LLC (the \"Term\").\"   4. Continuation. This Amendment will apply and be effective only with respect to the provisions of the Non- Compe\nRow 49\n  alias: UCC\n  name: State of Delaware\n  kind: definition\n  document: cuad/BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT.txt\n  context:  Merchant as a true consignment under Article 9 of the Uniform Commercial Code in effect in the State of Delaware (the \"UCC\"). Agent is hereby, and shall be through the Approval Order, granted a first priority security interest in (i) the Addi\nRow 50\n  alias: DGCL\n  name: General Corporation Law of the State of Delaware\n  kind: definition\n  document: maud/American_Renal_Associates_Holdings_IRC_Superman_Midco.txt\n  context: r of Merger Sub with and into the Company in accordance with the General Corporation Law of the State of Delaware (the “DGCL”) (the “Merger”) upon the terms and subject to the conditions set forth in this Agreement and (iii) subject to Section \n",
+ "output": "[\n{\"row\": 1, \"answer\": \"no\", \"note\": \"Excerpt only shows full name 'Ms. Chen Weijie'; Weijie is the given name and is never used alone, so it is not clear it refers to this person\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"Former name (f/k/a) of the same entity\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"no\", \"note\": \"Stadium is the new stadium located in Santa Clara, not the city\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"no\", \"note\": \"Trademark Licensor is Twentieth Century Fox Film Corporation; 'Administrator for' describes Fox's role, so the extracted name is wrong\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"no\", \"note\": \"Parent Closing Price is a price reported by Bloomberg, not Bloomberg itself\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 27, \"answer\": \"no\", \"note\": \"Parent is ICON public limited company; Ireland is only its jurisdiction\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"no\", \"note\": \"Insurance Policies are policies held by First Choice and its subsidiaries, not the subsidiaries\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"Refers to the California Department of Financial Protection and Innovation\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"no\", \"note\": \"Shares are restricted common stock, not the Securities Act\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"no\", \"note\": \"Sterling is Sterling Bancorp; the extracted name wrongly includes 'Corporation and'\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"no\", \"note\": \"Joint Data is data provided by the customers, not the customers\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"no\", \"note\": \"Dissenting Shares are shares with appraisal rights, not the statute section\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"no\", \"note\": \"Term is a time period, not the contracting parties\"},\n{\"row\": 49, \"answer\": \"no\", \"note\": \"UCC is the Uniform Commercial Code, not the State of Delaware\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 11754,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 2110,
+  "output_tokens_details": {
+   "thinking_tokens": 636
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11754,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2110,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 11754,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 11754
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "events": [
+  {
+   "type": "system",
+   "subtype": "init",
+   "cwd": "/tmp/grading-wemp1znf",
+   "session_id": "a741664e-b8df-44f2-bed4-fbee7da01a6f",
+   "tools": [],
+   "mcp_servers": [],
+   "model": "claude-opus-5-5",
+   "permissionMode": "auto",
+   "slash_commands": [
+    "compact",
+    "frontend-design:frontend-design",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "terminal_slash_commands": [
+    "doctor",
+    "color",
+    "focus",
+    "reload-plugins"
+   ],
+   "apiKeySource": "none",
+   "claude_code_version": "2.1.353",
+   "output_style": "default",
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "skills": [
+    "deep-research",
+    "frontend-design:frontend-design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "plugins": [
+    {
+     "name": "frontend-design",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+     "source": "frontend-design@claude-plugins-official",
+     "version": "1.1.1"
+    },
+    {
+     "name": "rust-analyzer-lsp",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
+     "source": "rust-analyzer-lsp@claude-plugins-official",
+     "version": "1.0.0"
+    },
+    {
+     "name": "cc-plugin-sec-default",
+     "path": "builtin",
+     "source": "cc-plugin-sec-default@builtin"
+    },
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    },
+    {
+     "name": "cc-plugin-you-should-know",
+     "path": "builtin",
+     "source": "cc-plugin-you-should-know@builtin"
+    }
+   ],
+   "capabilities": [
+    "interrupt_receipt_v1",
+    "interrupt_cancel_queued_v1",
+    "interrupt_send_now_v1",
+    "interrupt_requeue_taken_v1",
+    "msg_lifecycle_v1",
+    "request_marker_lists_v1",
+    "ask_user_question_unanswered_v1",
+    "lifecycle_wakeup_source_v1",
+    "sdk_mcp_tools_list_changed",
+    "sdk_mcp_manifests",
+    "mcp_read_resource_v1",
+    "mcp_tool_ui_meta_v1",
+    "ui_surface_v1",
+    "mcp_call_result_not_for_model_v1",
+    "mcp_call_soft_error_result_v1",
+    "mcp_call_check_permissions_v1",
+    "voice_call_talk_line_v1",
+    "voice_call_talk_line_v1:next",
+    "withdrawn_files_note_v2",
+    "withdrawn_tools_v1",
+    "file_attachments_keep_existing_v1",
+    "ui_pane_widget_v1",
+    "reload_plugins_refuse_if_busy_v1",
+    "get_usage_detached_v1",
+    "ask_remote_control_permission_v1",
+    "mcp_set_servers_starts_in_v1",
+    "rewind_replaces_restart_v1",
+    "rewind_replaces_restart_v2",
+    "rewind_refuse_if_open_elsewhere_v1",
+    "draft_activity_no_model_request_v1",
+    "lifecycle_idle_v1",
+    "comment_images_v1",
+    "rewind_if_unanswered_v1"
+   ],
+   "analytics_disabled": false,
+   "product_feedback_disabled": false,
+   "served_by_anthropic": true,
+   "uuid": "309fecf7-b8d5-4d33-8f1e-949c77209b4a",
+   "sandbox_enabled": false,
+   "memory_paths": {
+    "auto": "/home/terminator/.claude/projects/-tmp-grading-wemp1znf/memory/"
+   },
+   "original_cwd": "/tmp/grading-wemp1znf",
+   "additional_directories": [],
+   "messaging_socket_path": "/run/user/1000/cc-socks/1015488.sock",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "per_turn_effort_active": true,
+   "ultrathink_available": false,
+   "ultrathink_typed_raises": false,
+   "view_mode": "default",
+   "written_at": "2026-12-19T21:14:46.243Z"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 50,
+   "estimated_tokens_delta": 50,
+   "session_id": "a741664e-b8df-44f2-bed4-fbee7da01a6f",
+   "uuid": "068f7d8e-707f-458f-88ff-6a84b396abe7"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 200,
+   "estimated_tokens_delta": 150,
+   "session_id": "a741664e-b8df-44f2-bed4-fbee7da01a6f",
+   "uuid": "64e84386-48a2-48c7-ad99-bc06f47c8a66"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 400,
+   "estimated_tokens_delta": 200,
+   "session_id": "a741664e-b8df-44f2-bed4-fbee7da01a6f",
+   "uuid": "39e11584-3041-4cda-a1f3-4353ee2a25ed"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 550,
+   "estimated_tokens_delta": 150,
+   "session_id": "a741664e-b8df-44f2-bed4-fbee7da01a6f",
+   "uuid": "d5156528-6809-46fa-b1af-f4debe34380f"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBmze7x6qz9utXCjS986",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 11754,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 11754
+     },
+     "output_tokens": 3,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "a741664e-b8df-44f2-bed4-fbee7da01a6f",
+   "uuid": "0e294ed6-46f1-421f-aa7a-61bbb90059e8",
+   "timestamp": "2026-12-19T21:14:52.968Z",
+   "request_id": "req_011CiBmzdyX9PAAmEapa8v2e",
+   "thinking_duration_ms": 5174,
+   "thinking_display": "updates"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBmze7x6qz9utXCjS986",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "[\n{\"row\": 1, \"answer\": \"no\", \"note\": \"Excerpt only shows full name 'Ms. Chen Weijie'; Weijie is the given name and is never used alone, so it is not clear it refers to this person\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"Former name (f/k/a) of the same entity\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"no\", \"note\": \"Stadium is the new stadium located in Santa Clara, not the city\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"no\", \"note\": \"Trademark Licensor is Twentieth Century Fox Film Corporation; 'Administrator for' describes Fox's role, so the extracted name is wrong\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"no\", \"note\": \"Parent Closing Price is a price reported by Bloomberg, not Bloomberg itself\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 27, \"answer\": \"no\", \"note\": \"Parent is ICON public limited company; Ireland is only its jurisdiction\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"no\", \"note\": \"Insurance Policies are policies held by First Choice and its subsidiaries, not the subsidiaries\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"Refers to the California Department of Financial Protection and Innovation\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"no\", \"note\": \"Shares are restricted common stock, not the Securities Act\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"no\", \"note\": \"Sterling is Sterling Bancorp; the extracted name wrongly includes 'Corporation and'\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"no\", \"note\": \"Joint Data is data provided by the customers, not the customers\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"no\", \"note\": \"Dissenting Shares are shares with appraisal rights, not the statute section\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"no\", \"note\": \"Term is a time period, not the contracting parties\"},\n{\"row\": 49, \"answer\": \"no\", \"note\": \"UCC is the Uniform Commercial Code, not the State of Delaware\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 11754,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 11754
+     },
+     "output_tokens": 3,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "a741664e-b8df-44f2-bed4-fbee7da01a6f",
+   "uuid": "bee2570d-57fd-4c1e-9849-289cf546d8a0",
+   "timestamp": "2026-12-19T21:15:02.820Z",
+   "request_id": "req_011CiBmzdyX9PAAmEapa8v2e"
+  },
+  {
+   "type": "rate_limit_event",
+   "rate_limit_info": {
+    "status": "allowed",
+    "resetsAt": 1797718800,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+     "five_hour": {
+      "utilization": 0.59,
+      "resetsAt": 1797718800,
+      "status": "allowed"
+     },
+     "seven_day": {
+      "utilization": 0.08,
+      "resetsAt": 1798308000,
+      "status": "allowed"
+     }
+    },
+    "usageScopes": {
+     "others": {}
+    }
+   },
+   "uuid": "99832239-2aa9-4d91-b9cc-f4934cde6a38",
+   "session_id": "a741664e-b8df-44f2-bed4-fbee7da01a6f",
+   "written_at": "2026-12-19T21:15:02.833Z"
+  },
+  {
+   "duration_api_ms": 16126,
+   "stop_reason": "end_turn",
+   "session_id": "a741664e-b8df-44f2-bed4-fbee7da01a6f",
+   "total_cost_usd": 0.1363698,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11754,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2110,
+    "output_tokens_details": {
+     "thinking_tokens": 636
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 11754,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2110,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 11754,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 11754
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2110,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 11754,
+     "webSearchRequests": 0,
+     "costUSD": 0.1363698,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 636,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 11754,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "[\n{\"row\": 1, \"answer\": \"no\", \"note\": \"Excerpt only shows full name 'Ms. Chen Weijie'; Weijie is the given name and is never used alone, so it is not clear it refers to this person\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"Former name (f/k/a) of the same entity\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"no\", \"note\": \"Stadium is the new stadium located in Santa Clara, not the city\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"no\", \"note\": \"Trademark Licensor is Twentieth Century Fox Film Corporation; 'Administrator for' describes Fox's role, so the extracted name is wrong\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"no\", \"note\": \"Parent Closing Price is a price reported by Bloomberg, not Bloomberg itself\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 27, \"answer\": \"no\", \"note\": \"Parent is ICON public limited company; Ireland is only its jurisdiction\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"no\", \"note\": \"Insurance Policies are policies held by First Choice and its subsidiaries, not the subsidiaries\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"Refers to the California Department of Financial Protection and Innovation\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"no\", \"note\": \"Shares are restricted common stock, not the Securities Act\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"no\", \"note\": \"Sterling is Sterling Bancorp; the extracted name wrongly includes 'Corporation and'\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"no\", \"note\": \"Joint Data is data provided by the customers, not the customers\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"no\", \"note\": \"Dissenting Shares are shares with appraisal rights, not the statute section\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"no\", \"note\": \"Term is a time period, not the contracting parties\"},\n{\"row\": 49, \"answer\": \"no\", \"note\": \"UCC is the Uniform Commercial Code, not the State of Delaware\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]",
+   "ttft_ms": 6762,
+   "type": "result",
+   "duration_ms": 16637,
+   "uuid": "5075a561-171a-4159-87ae-6af44cd896d4",
+   "ttft_stream_ms": 1588,
+   "time_to_request_ms": 508,
+   "first_content_frame_ms": 1588,
+   "queued_turn_count": 0,
+   "result_index": 0,
+   "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2110,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 11754,
+     "webSearchRequests": 0,
+     "costUSD": 0.1363698,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 636,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 11754,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "credential_expires_at": "2027-01-13T20:14:47.221Z",
+   "written_at": "2026-12-19T21:15:02.845Z"
+  }
+ ]
+}

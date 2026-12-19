@@ -1,0 +1,571 @@
+{
+ "name": "g1-english-wikinews-pass1",
+ "started": "2026-12-19T21:15:51.062659+00:00",
+ "model": "claude-opus-5-5",
+ "claude_code_version": "2.1.353",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "tools": [],
+ "mcp_servers": [],
+ "prompt": "You are rating aliases that a program extracted from documents. Each row gives an alias, the full name the program says it stands for, the alias kind, the document, and the text around it.\n\nRating guide:\nMark \"yes\" only if both names refer to exactly the same thing in that document's context.\n\nMark \"no\" for:\n- a truncated name (\"Issuer\" → \"A\");\n- a part or related thing rather than the same thing (\"K3 displays\" is not \"Aster Pro Max\");\n- a generic word (\"Agreement\", \"Company\").\n\nDefined terms (the \"Company\") are judged only within their own document. A person's short form is \"yes\" only if it clearly means that person in that document. If unsure, mark \"no\" and give a reason.\n\nReply with only a JSON array with one object per row, in row order: {\"row\": <number>, \"answer\": \"yes\" or \"no\", \"note\": \"<short reason, may be empty>\"}.\n\nRow 1\n  alias: BBFC\n  name: British Board of Film Classification\n  kind: short form\n  document: 131050\n  context: The British Board of Film Classification (BBFC) has refused to issue a certificate for Grotesque. The move makes it illegal to sell the Japanese horror film in the Un\nRow 2\n  alias: LOR\n  name: Lindsey Oil Refinery\n  kind: short form\n  document: 27713\n  context: il storage depot, it is a major hub on the UK oil pipeline network with pipelines to Killingholme Lindsey Oil Refinery (LOR), Humberside (10 inch), Merseyside (10 and 12 inch), Coryton on the Thames Estuary (14 inch) and Heathrow (6 and 8 inch\nRow 3\n  alias: Catbagan\n  name: Davinio Catbagan\n  kind: person\n  document: 121431\n  context: s in the procedure tomorrow, we expect to complete the depopulation by Wednesday,” Bureau of Animal Industry (BAI) head Davinio Catbagan said. \"With the problems we encountered last night, we may go beyond Thursday,\" he added.  But according to Dr. Eric Ta\nRow 4\n  alias: Espinoza\n  name: Peter Espinoza\n  kind: person\n  document: 121161\n  context: Superior Court Judge Peter Espinoza has today rejected a motion by lawyers for French film director Roman Polanski to have charges of unlawful sex with a c\nRow 5\n  alias: Begich\n  name: Mark Begich\n  kind: person\n  document: 124207\n  context: The Republican Party of Alaska is requesting United States Senator Mark Begich, Democrat, to resign to pave way for a new election. This request is based on the U.S. Justice Department withdrawing c\nRow 6\n  alias: Masilela\n  name: January Masilela\n  kind: person\n  document: 104273\n  context: macy' when handling Zimbabwe said that the cargo was legally permitted to cross through South Africa, Defence Secretary January Masilela stated that \"if the buyer is the Zimbabwean sovereign government and the seller is the Chinese sovereign government, So\nRow 7\n  alias: Bugliosi\n  name: Vincent Bugliosi\n  kind: person\n  document: 139856\n  context:  Prosecutor Stephen Kay described her as \"the scariest of the Manson girls. She was very violent.\"  Ex-chief prosecutor Vincent Bugliosi said that she \"had the most unfortunate background,\" of all the killers except Manson himself.  Her mother died of canc\nRow 8\n  alias: Abbas\n  name: Mahmoud Abbas\n  kind: person\n  document: 36015\n  context: l, even as Israel proceeded to bulldoze it.  Saadat is now in Israeli custody for the first time. Palestinian President Mahmoud Abbas complained that the UK and US monitors were responsible for the prisoners' security and that their withdrawal violated \nRow 9\n  alias: Bakiyev\n  name: Kurmanbek Bakiyev\n  kind: person\n  document: 6415\n  context:  did not expect trouble at their bases.  \"Kyrgyzstan is not planning to review its previous international engagements,\" Kurmanbek Bakiyev told reporters. \"This applies to the air bases of the [U.S.-led] anti-terrorism coalition and the Russian air base at K\nRow 10\n  alias: Bush\n  name: George W. Bush\n  kind: person\n  document: 39575\n  context:  excerpt of a speech by bin Laden urging Muslim youth to jihad. On the refusal of the proposal, he warns U.S. President George W. Bush, his allies of the \"Crusaders, Shi'ites and the converters\" that they will never enjoy life as long as blood courses th\nRow 11\n  alias: Groner\n  name: Jonathan Groner\n  kind: person\n  document: 56761\n  context: issing a vein when administering would cause] both psychological and physical discomfort, probably pretty severe.\"  Dr. Jonathan Groner, an Ohio surgeon who has studied and written extensively about lethal injection, also commented, saying Díaz's executio\nRow 12\n  alias: BCL\n  name: Broadcast Communications Ltd\n  kind: short form\n  document: 82314\n  context: ual report a few days ago for the financial year ending June 30, 2007.  Formerly known as Broadcast Communications Ltd (BCL) prior to the name change in November 2006, the Crown-owned company offers contracting, consulting, and networking serv\nRow 13\n  alias: Abe\n  name: Shinzo Abe\n  kind: person\n  document: 63320\n  context: ecture remains closed.  The Japanese government has set up a task force at the risk management center in Prime Minister Shinzo Abe's official residence. It is collecting information to confirm damage.\nRow 14\n  alias: Levin\n  name: Carl Levin\n  kind: person\n  document: 86979\n  context:  the same.  \"You cannot destroy material if there is an ongoing investigation. There is a law against it,\" said Senator Carl Levin of Michigan, the chairman of the Senate Armed Services Committee.  At the White House, spokeswoman Dana Perino said Pre\nRow 15\n  alias: Medvedev\n  name: Initially Medvedev\n  kind: person\n  document: 111584\n  context: to pull back their forces to pre-conflict positions. The accord allows certain concessions to both Georgia and Russia.  Initially Medvedev said that he had ordered Russian troops to begin leaving Georgia on August 11. However, the Russian foreign minister Se\nRow 16\n  alias: Lynch\n  name: Merrill Lynch\n  kind: person\n  document: 122267\n  context: overly optimistic or too strongly slanted in favor of the companies being discussed.  In one clip, a CNBC host reported Merrill Lynch said it would not need capital, which The Daily Show followed with a list of billions in bailout money the financial se\nRow 17\n  alias: Stack\n  name: Mike Stack\n  kind: person\n  document: 1870077\n  context: nt of the Pennsylvania State Capitol in Harrisburg.  Wolf, 66, and his running mate, newly sworn-in Lieutenant Governor Mike Stack, defeated Corbett and former Lieutenant Governor Jim Cawley by nearly ten percentage points in last November's general \nRow 18\n  alias: Foxman\n  name: Abraham Foxman\n  kind: person\n  document: 85606\n  context: aked Than Wear Fur\" ads as objectifying women.  Of their Holocaust on a Plate campaign, Anti-Defamation League Chairman Abraham Foxman said \"The effort by PETA to compare the deliberate systematic murder of millions of Jews to the issue of animal rights \nRow 19\n  alias: Bush\n  name: George W. Bush\n  kind: person\n  document: 111038\n  context: ts elected, I'll assassinate him myself\" to class-mates.  One witness said he additionally threatened current President George W. Bush by stating that \"he hated Bush and wanted to put a bullet through his head.\" In a written statement, Geisel denied maki\nRow 20\n  alias: Flaherty\n  name: Jim Flaherty\n  kind: person\n  document: 80941\n  context: f CA$13.8 billion for the 2006–2007 fiscal year, totaling 1% of Canada's gross domestic product (GDP), Finance Minister Jim Flaherty announced today. The record surplus was boosted by revenue from government corporations to $14.2 billion, far exceeding\nRow 21\n  alias: Giles\n  name: Janet Giles\n  kind: person\n  document: 43977\n  context: k\"  Mr Hendy said only 2 percent of Australian workers participated in the protests.  South Australia Unions secretary, Janet Giles said the protests showed the dislike ordinary workers have for the laws.  \"What today's demonstrated is that the moment\nRow 22\n  alias: Abe\n  name: Shinzo Abe\n  kind: person\n  document: 61549\n  context: Prime Minister Shinzo Abe, the leader of the conservative Liberal Democratic Party of Japan, denied responsibility for military brothels set up d\nRow 23\n  alias: USGS\n  name: United States Geological Survey\n  kind: short form\n  document: 85349\n  context:  the streets and cutting power to some of the country's copper mines. According to the United States Geological Survey (USGS), the quake struck on Wednesday, November 14, 2007 at 15:40:53 UTC.  Officials said two women were killed Wednesday whe\nRow 24\n  alias: Mc\n  name: John Mc\n  kind: person\n  document: 112469\n  context: Various questions have been raised about the choice of Alaska Governor Sarah Palin as Senator John McCain's choice for Republican vice presidential running mate. There have been doubts over how thoroughly McCain had exami\nRow 25\n  alias: Bush\n  name: George W. Bush\n  kind: person\n  document: 85045\n  context:  At the same event, Air Force Captain Jenny D’Olympia, an Iraq War veteran, led a tribute to women veterans.  President George W. Bush said in his weekly radio address: \"America owes a debt of gratitude to all those who have served in our Armed Forces. O\nRow 26\n  alias: Edwards\n  name: John Edwards\n  kind: person\n  document: 96767\n  context: It's not always easy to see past our differences, every day our politics fuels and explores these kinds of divisions.\"  John Edwards said that \"All three of us [Democratic presidential candidates] are on the journey with you on the march to justice and\nRow 27\n  alias: Davies\n  name: Ray Davies\n  kind: person\n  document: 72693\n  context: o at 4:59 p.m.. The race cannot be announced after 5.00 p.m.. \"We waited for two hours...\"  Team New Zealand strategist Ray Davies said, \"There was certainly a bit of dice rolling.\"  President of the Nelson Marlborough Yachting Association Doug Mckee\nRow 28\n  alias: Obama\n  name: Barack Obama\n  kind: person\n  document: 275267\n  context: United States President Barack Obama on Tuesday signed into law a bill that raised the US debt limit, averting a predicted default on the government's bills\nRow 29\n  alias: Walker\n  name: Vaughn R. Walker\n  kind: person\n  document: 98887\n  context: On February 4th, 2008 Judge Vaughn R. Walker dismissed the Electronic Frontier Foundation's lawsuit against Uri Geller. Walker dismissed the case, concluding in his\nRow 30\n  alias: Clark\n  name: Helen Clark\n  kind: person\n  document: 69692\n  context: aland Distinguished Service Decoration (DSD) has been approved by the Queen Elizabeth II of New Zealand, Prime Minister Helen Clark has said.  The Distinguished Service Decoration is designed to recognise distinguished military service by regular, ter\nRow 31\n  alias: Chinamasa\n  name: Patrick Chinamasa\n  kind: person\n  document: 120154\n  context: bwe has decided to abandon its currency, the Zimbabwean dollar, in favour of other currencies.  Acting Finance Minister Patrick Chinamasa announced today that Zimbabweans will be allowed to make transactions in other currencies along with the local currency\nRow 32\n  alias: Coscia\n  name: Anthony Coscia\n  kind: person\n  document: 123545\n  context: sm. It is currently on track for completion in 2013, with 10 floors partially finished so far.  Port Authority Chairman Anthony Coscia commented on the change, \"It's the one that is easiest for people to identify with — and frankly, we've gotten a very i\nRow 33\n  alias: CERT\n  name: Computer Emergency Response Team\n  kind: short form\n  document: 2826172\n  context: pt in confidence allowing companies to fix the security flaw. The United States-based Computer Emergency Response Team (CERT) informed vendors on August 28. The Wi-Fi Alliance said it \"could be resolved through a straightforward software update\nRow 34\n  alias: Brunache\n  name: Michel Brunache\n  kind: person\n  document: 27945\n  context: ourt said that the decision does not mean Siméus will be reinstated in time for the presidential elections in January.  Michel Brunache says the ruling wouldn't have an effect on the upcoming elections saying, \"The court's new decision has no impact, the \nRow 35\n  alias: Raab\n  name: Dominic Raab\n  kind: person\n  document: 2880416\n  context: the request and said the Socoolas family left per advice from the United States Department of State.  Foreign Secretary Dominic Raab urged the embassy to reconsider and spoke with US Secretary of State Mike Pompeo about the case. The State Department g\nRow 36\n  alias: Bas\n  name: Philippe Bas\n  kind: person\n  document: 10993\n  context: nçois Goulard, delegate minister for higher education and research; Mr Léon Bertrand, delegate minister for tourism; Mr Philippe Bas, delegate minister for Social Security, the elderly, the handicapped, and family; Mr François Loos, delegate minister f\nRow 37\n  alias: Vaile\n  name: Mr Vaile\n  kind: person\n  document: 38339\n  context: commission that they are looked at by department officers who decide whether or not they need the minister's attention. Mr Vaile said that if a particular cable needed his attention it was generally put into a ministerial submission. He said that s\nRow 38\n  alias: Hagemo\n  name: Natalie Hagemo\n  kind: person\n  document: 191456\n  context: edure so you see the heartbeat. ... I'm lying there ... and I was like, 'No.' But it's too late. I'd already done it.\"  Natalie Hagemo said that 20 years ago at age nineteen, she was pressured by Scientology officials to have an abortion, but she resiste\nRow 39\n  alias: Downer\n  name: Alexander Downer\n  kind: person\n  document: 70752\n  context: nment.  The incident would have been 'humiliating' for Sutiyoso and to Indonesians in general, Foreign Affairs Minister Alexander Downer explained. Sutiyoso is a respected man in Indonesian history, and is also considered to be a possible candidate for the\nRow 40\n  alias: Reagan\n  name: Ronald Reagan\n  kind: person\n  document: 102887\n  context: him as aligning with the party on certain issues. At the same time, it could help to align McCain with former President Ronald Reagan, who attracted Republican and Democratic voters.\nRow 41\n  alias: Bruins\n  name: Hanke Bruins\n  kind: person\n  document: 2995174\n  context: which generally means the U.S. can influence how and where they are used. According to NL Times, Dutch Foreign Minister Hanke Bruins consulted with NATO colleagues, including US representatives, and determined that permission from the U.S. is not neede\nRow 42\n  alias: ISAF\n  name: International Security Assistance Force\n  kind: short form\n  document: 48284\n  context: d suicide attack was underway.  Colonel Fred Lewis, deputy commander of NATO's International Security Assistance Force (ISAF), denies that the shooting occurred because newly-arrived Canadian soldiers were inexperienced.  \"I don't think so, I r\nRow 43\n  alias: Obama\n  name: Barack Obama\n  kind: person\n  document: 1255035\n  context: at my last election in 2010, I won my senate district 59 percent to 41 percent. Just two years prior to that, President Barack Obama won the same Senate district 56 percent to 44 percent over John McCain. So I think my history has shown an ability to h\nRow 44\n  alias: Bredesen\n  name: Phil Bredesen\n  kind: person\n  document: 179734\n  context: ies in the state posted emergency declarations.  In Tennessee, where the storms' death toll continues to rise, Governor Phil Bredesen requested federal assistance from President Barack Obama. After surveying the damage, Bredesen remarked, \"We’re going t\nRow 45\n  alias: Ellison\n  name: Chris Ellison\n  kind: person\n  document: 26967\n  context: ator Bob Brown, leader of the Australian Greens, expressed the government's \"abhorrence of the death penalty.\"  Senator Chris Ellison, Minister for Justice and Customs, moved to substitute \"abhorrence of\" for \"opposition to.\"  Greens members and Austral\nRow 46\n  alias: Putin\n  name: Vladimir Putin\n  kind: person\n  document: 65746\n  context: ghts over the Aegean. This follows reports that Greek and Turkish fighters held mock dogfights during Russian President Vladimir Putin's visit to Athens last month.  Greek Foreign Ministry spokesman Giorgos Koumoutsakos said that Turkish planes were in t\nRow 47\n  alias: Johnson\n  name: Boris Johnson\n  kind: person\n  document: 2884881\n  context: y was the largest party, but had just 318 seats, which is not a majority.  Conservative Party leader and Prime Minister Boris Johnson said he was \"humbled\" by the results and \"...I and we will never take your support for granted. And I will make it my m\nRow 48\n  alias: Blair\n  name: Prime Minister Blair\n  kind: person\n  document: 56380\n  context: e UK and Europe\", Mr Reid  referred to the Israeli-Palestinian conflict saying that “it fuels international terrorism”. Prime Minister Blair said at a recent press conference with President Bush that he is preparing to engage in peace talks with Israel and Pal\nRow 49\n  alias: UWE\n  name: University of the West of England\n  kind: short form\n  document: 110630\n  context: ho, before her death, planned to become a GP. Ben was a physiotherapy student at the University of the West of England (UWE), which is located in Bristol, England. Mary Price, the Media Relations and Internal Communications Manager for UWE, ga\nRow 50\n  alias: Smith\n  name: Bob Smith\n  kind: person\n  document: 128173\n  context: Earlier this month, former Republican U.S. Senator Bob Smith announced his candidacy for Florida's open Senate seat in the 2010 midterm election. Smith, who was one of New Hampshir\n",
+ "output": "```json\n[\n{\"row\": 1, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"no\", \"note\": \"Name is wrong: 'Initially' is a sentence word, not part of the name (Dmitry Medvedev)\"},\n{\"row\": 16, \"answer\": \"no\", \"note\": \"Merrill Lynch is a company, not a person; 'Lynch' is a truncation\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"no\", \"note\": \"Truncated name: 'John Mc' should be John McCain\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"no\", \"note\": \"Name is an honorific plus surname ('Mr Vaile'), not a full name; full name not given in context\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"no\", \"note\": \"Name is a title plus surname ('Prime Minister Blair'), not a full name (Tony Blair)\"},\n{\"row\": 49, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 9043,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 1638,
+  "output_tokens_details": {
+   "thinking_tokens": 382
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9043,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1638,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 9043,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 9043
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "events": [
+  {
+   "type": "system",
+   "subtype": "init",
+   "cwd": "/tmp/grading-1adjtmmt",
+   "session_id": "cacbfe78-3171-4ba8-a1e2-e261c4b50d9f",
+   "tools": [],
+   "mcp_servers": [],
+   "model": "claude-opus-5-5",
+   "permissionMode": "auto",
+   "slash_commands": [
+    "compact",
+    "frontend-design:frontend-design",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "terminal_slash_commands": [
+    "doctor",
+    "color",
+    "focus",
+    "reload-plugins"
+   ],
+   "apiKeySource": "none",
+   "claude_code_version": "2.1.353",
+   "output_style": "default",
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "skills": [
+    "deep-research",
+    "frontend-design:frontend-design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "plugins": [
+    {
+     "name": "frontend-design",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+     "source": "frontend-design@claude-plugins-official",
+     "version": "1.1.1"
+    },
+    {
+     "name": "rust-analyzer-lsp",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
+     "source": "rust-analyzer-lsp@claude-plugins-official",
+     "version": "1.0.0"
+    },
+    {
+     "name": "cc-plugin-sec-default",
+     "path": "builtin",
+     "source": "cc-plugin-sec-default@builtin"
+    },
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    },
+    {
+     "name": "cc-plugin-you-should-know",
+     "path": "builtin",
+     "source": "cc-plugin-you-should-know@builtin"
+    }
+   ],
+   "capabilities": [
+    "interrupt_receipt_v1",
+    "interrupt_cancel_queued_v1",
+    "interrupt_send_now_v1",
+    "interrupt_requeue_taken_v1",
+    "msg_lifecycle_v1",
+    "request_marker_lists_v1",
+    "ask_user_question_unanswered_v1",
+    "lifecycle_wakeup_source_v1",
+    "sdk_mcp_tools_list_changed",
+    "sdk_mcp_manifests",
+    "mcp_read_resource_v1",
+    "mcp_tool_ui_meta_v1",
+    "ui_surface_v1",
+    "mcp_call_result_not_for_model_v1",
+    "mcp_call_soft_error_result_v1",
+    "mcp_call_check_permissions_v1",
+    "voice_call_talk_line_v1",
+    "voice_call_talk_line_v1:next",
+    "withdrawn_files_note_v2",
+    "withdrawn_tools_v1",
+    "file_attachments_keep_existing_v1",
+    "ui_pane_widget_v1",
+    "reload_plugins_refuse_if_busy_v1",
+    "get_usage_detached_v1",
+    "ask_remote_control_permission_v1",
+    "mcp_set_servers_starts_in_v1",
+    "rewind_replaces_restart_v1",
+    "rewind_replaces_restart_v2",
+    "rewind_refuse_if_open_elsewhere_v1",
+    "draft_activity_no_model_request_v1",
+    "lifecycle_idle_v1",
+    "comment_images_v1",
+    "rewind_if_unanswered_v1"
+   ],
+   "analytics_disabled": false,
+   "product_feedback_disabled": false,
+   "served_by_anthropic": true,
+   "uuid": "c2afdef5-2fff-462f-9f77-9d64c5af6c27",
+   "sandbox_enabled": false,
+   "memory_paths": {
+    "auto": "/home/terminator/.claude/projects/-tmp-grading-1adjtmmt/memory/"
+   },
+   "original_cwd": "/tmp/grading-1adjtmmt",
+   "additional_directories": [],
+   "messaging_socket_path": "/run/user/1000/cc-socks/1016890.sock",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "per_turn_effort_active": true,
+   "ultrathink_available": false,
+   "ultrathink_typed_raises": false,
+   "view_mode": "default",
+   "written_at": "2026-12-19T21:15:51.336Z"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 50,
+   "estimated_tokens_delta": 50,
+   "session_id": "cacbfe78-3171-4ba8-a1e2-e261c4b50d9f",
+   "uuid": "2f4ebeaa-7e8f-44b6-9a58-cb2c8e5b2c38"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 150,
+   "estimated_tokens_delta": 100,
+   "session_id": "cacbfe78-3171-4ba8-a1e2-e261c4b50d9f",
+   "uuid": "d4d24e70-841b-4709-aa4f-90ebd78edac7"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 250,
+   "estimated_tokens_delta": 100,
+   "session_id": "cacbfe78-3171-4ba8-a1e2-e261c4b50d9f",
+   "uuid": "88cc4635-ab25-4337-8306-e29e5a2537f5"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 413,
+   "estimated_tokens_delta": 163,
+   "session_id": "cacbfe78-3171-4ba8-a1e2-e261c4b50d9f",
+   "uuid": "401216f7-350d-47ad-a3da-16b36c5b0e12"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBn5R4GjkD1aTaBgkdGu",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 9043,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9043
+     },
+     "output_tokens": 4,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "cacbfe78-3171-4ba8-a1e2-e261c4b50d9f",
+   "uuid": "7b9cc7cf-5eac-4177-b932-1b7b91c2a09b",
+   "timestamp": "2026-12-19T21:15:56.143Z",
+   "request_id": "req_011CiBn5Qw5w54LgoXLcyTyS",
+   "thinking_duration_ms": 3659,
+   "thinking_display": "updates"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBn5R4GjkD1aTaBgkdGu",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "```json\n[\n{\"row\": 1, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"no\", \"note\": \"Name is wrong: 'Initially' is a sentence word, not part of the name (Dmitry Medvedev)\"},\n{\"row\": 16, \"answer\": \"no\", \"note\": \"Merrill Lynch is a company, not a person; 'Lynch' is a truncation\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"no\", \"note\": \"Truncated name: 'John Mc' should be John McCain\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"no\", \"note\": \"Name is an honorific plus surname ('Mr Vaile'), not a full name; full name not given in context\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"no\", \"note\": \"Name is a title plus surname ('Prime Minister Blair'), not a full name (Tony Blair)\"},\n{\"row\": 49, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 9043,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9043
+     },
+     "output_tokens": 4,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "cacbfe78-3171-4ba8-a1e2-e261c4b50d9f",
+   "uuid": "5a04c9e7-3001-4fc7-a5e2-396b3d837ad0",
+   "timestamp": "2026-12-19T21:16:04.252Z",
+   "request_id": "req_011CiBn5Qw5w54LgoXLcyTyS"
+  },
+  {
+   "type": "rate_limit_event",
+   "rate_limit_info": {
+    "status": "allowed",
+    "resetsAt": 1797718800,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+     "five_hour": {
+      "utilization": 0.61,
+      "resetsAt": 1797718800,
+      "status": "allowed"
+     },
+     "seven_day": {
+      "utilization": 0.08,
+      "resetsAt": 1798308000,
+      "status": "allowed"
+     }
+    },
+    "usageScopes": {
+     "others": {}
+    }
+   },
+   "uuid": "5170f067-1ea1-40c9-b767-05010022e792",
+   "session_id": "cacbfe78-3171-4ba8-a1e2-e261c4b50d9f",
+   "written_at": "2026-12-19T21:16:04.261Z"
+  },
+  {
+   "duration_api_ms": 12791,
+   "stop_reason": "end_turn",
+   "session_id": "cacbfe78-3171-4ba8-a1e2-e261c4b50d9f",
+   "total_cost_usd": 0.1052418,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9043,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 1638,
+    "output_tokens_details": {
+     "thinking_tokens": 382
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 9043,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1638,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 9043,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 9043
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1638,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 9043,
+     "webSearchRequests": 0,
+     "costUSD": 0.1052418,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 382,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 9043,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "```json\n[\n{\"row\": 1, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"no\", \"note\": \"Name is wrong: 'Initially' is a sentence word, not part of the name (Dmitry Medvedev)\"},\n{\"row\": 16, \"answer\": \"no\", \"note\": \"Merrill Lynch is a company, not a person; 'Lynch' is a truncation\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"no\", \"note\": \"Truncated name: 'John Mc' should be John McCain\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"no\", \"note\": \"Name is an honorific plus surname ('Mr Vaile'), not a full name; full name not given in context\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"no\", \"note\": \"Name is a title plus surname ('Prime Minister Blair'), not a full name (Tony Blair)\"},\n{\"row\": 49, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```",
+   "ttft_ms": 4853,
+   "type": "result",
+   "duration_ms": 12974,
+   "uuid": "a4b16c14-bfac-422e-8b82-cd2a2aee513a",
+   "ttft_stream_ms": 1193,
+   "time_to_request_ms": 183,
+   "first_content_frame_ms": 1193,
+   "queued_turn_count": 0,
+   "result_index": 0,
+   "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1638,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 9043,
+     "webSearchRequests": 0,
+     "costUSD": 0.1052418,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 382,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 9043,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "credential_expires_at": "2027-01-13T20:14:47.221Z",
+   "written_at": "2026-12-19T21:16:04.265Z"
+  }
+ ]
+}

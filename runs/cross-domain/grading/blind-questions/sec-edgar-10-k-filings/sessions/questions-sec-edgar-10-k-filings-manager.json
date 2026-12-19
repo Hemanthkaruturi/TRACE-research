@@ -1,0 +1,496 @@
+{
+ "name": "questions-sec-edgar-10-k-filings-manager",
+ "started": "2026-12-19T21:03:06.537042+00:00",
+ "model": "claude-opus-5-5",
+ "claude_code_version": "2.1.353",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "tools": [],
+ "mcp_servers": [],
+ "prompt": "You are a manager who must make a decision and needs facts from these documents. You have a collection of documents you have not read. All you know about it is this description and a list of its titles.\n\nDescription: Annual reports (Form 10-K) that US public companies filed with the Securities and Exchange Commission in 2025: business, risks, results and finances.\n\nTitles:\n- AWARE INC /MA/ 10-K filed 2025-03-13\n- BIODESIX INC 10-K filed 2025-03-03\n- BOEING CO 10-K filed 2025-02-03\n- Blue Line Protection Group, Inc. 10-K filed 2025-03-31\n- BrightRock Gold Corp 10-K filed 2025-03-14\n- Broad Capital Acquisition Corp 10-K filed 2025-04-15\n- CEMTREX INC 10-K filed 2025-12-29\n- CSAIL 2018-C14 Commercial Mortgage Trust 10-K filed 2025-03-11\n- DISH DBS CORP 10-K filed 2025-03-19\n- DORCHESTER MINERALS, L.P. 10-K filed 2025-02-20\n- Dream Finders Homes, Inc. 10-K filed 2025-02-25\n- EXICURE, INC. 10-K filed 2025-03-18\n- Flag Ship Acquisition Corp 10-K filed 2025-03-04\n- Great Lakes Dredge & Dock CORP 10-K filed 2025-02-21\n- Honest Company, Inc. 10-K filed 2025-02-26\n- Ingram Micro Holding Corp 10-K filed 2025-03-05\n- KENTUCKY UTILITIES CO 10-K filed 2025-02-13\n- LENDWAY, INC. 10-K filed 2025-03-27\n- Limoneira CO 10-K filed 2025-12-23\n- Local Bounti Corporation/DE 10-K filed 2025-03-31\n- ManpowerGroup Inc. 10-K filed 2025-02-19\n- Meritage Homes CORP 10-K filed 2025-02-20\n- NABORS INDUSTRIES LTD 10-K filed 2025-02-13\n- Nuburu, Inc. 10-K filed 2025-04-15\n- OLD DOMINION FREIGHT LINE, INC. 10-K filed 2025-02-25\n- Orange County Bancorp, Inc. /DE/ 10-K filed 2025-03-17\n- Otter Tail Corp 10-K filed 2025-02-19\n- PROCORE TECHNOLOGIES, INC. 10-K filed 2025-02-26\n- Prime Medicine, Inc. 10-K filed 2025-02-28\n- RIDGEWOOD ENERGY T FUND LLC 10-K filed 2025-02-26\n- STAR GROUP, L.P. 10-K filed 2025-12-09\n- STERLING INFRASTRUCTURE, INC. 10-K filed 2025-02-26\n- TAITRON COMPONENTS INC 10-K filed 2025-03-31\n- Tamboran Resources Corp 10-K filed 2025-09-25\n- U. S. Premium Beef, LLC 10-K filed 2025-03-13\n- UNIVERSAL CORP /VA/ 10-K filed 2025-05-30\n- Vital Energy, Inc. 10-K filed 2025-02-24\n- W.W. GRAINGER, INC. 10-K filed 2025-02-20\n- Yotta Acquisition Corp 10-K filed 2025-03-31\n- iANTHUS CAPITAL HOLDINGS, INC. 10-K filed 2025-03-24\n\nWrite 10 questions you would really search this collection for in your work, each with the task that leads to it. Write them in your own words, as you would ask them on an ordinary day; do not guess at what the documents say.\nReply with only a JSON array of {\"task\": \"...\", \"question\": \"...\"} objects.",
+ "output": "[{\"task\": \"Evaluating homebuilders as potential partners for a regional housing development project\", \"question\": \"How did Dream Finders Homes and Meritage Homes describe their backlog, average selling prices, and use of mortgage rate buydowns or incentives in fiscal 2024?\"}, {\"task\": \"Assessing supplier concentration risk before signing a multi-year aerospace parts contract\", \"question\": \"What did Boeing disclose about production rate limits on the 737 program, quality control issues, and the impact of the 2024 machinists strike on deliveries and cash flow?\"}, {\"task\": \"Benchmarking freight carriers for our logistics procurement review\", \"question\": \"What was Old Dominion Freight Line's operating ratio and revenue per hundredweight trend in 2024, and how did it describe demand in the LTL market?\"}, {\"task\": \"Planning electricity cost budgets for facilities in Kentucky and the Upper Midwest\", \"question\": \"What rate cases or pending rate increases did Kentucky Utilities and Otter Tail Corp disclose, and what capital spending plans are driving them?\"}, {\"task\": \"Deciding whether to renew our staffing services contract or switch providers\", \"question\": \"How did ManpowerGroup describe revenue trends by region and the outlook for temporary staffing demand in its latest annual report?\"}, {\"task\": \"Choosing an IT distribution partner and an MRO supplier for our operations\", \"question\": \"What are Ingram Micro's and W.W. Grainger's gross margins, main customer segments, and stated risks around supply chain disruption and tariffs?\"}, {\"task\": \"Reviewing counterparty risk for a construction software rollout\", \"question\": \"Is Procore Technologies profitable yet, and what did it report about customer count, revenue retention, and its shift in go-to-market approach?\"}, {\"task\": \"Screening small-cap companies flagged by our investment committee for going-concern risk\", \"question\": \"Which of these companies, such as Nuburu, Local Bounti, Exicure, or Blue Line Protection Group, disclosed substantial doubt about their ability to continue as a going concern, and what financing plans did they cite?\"}, {\"task\": \"Evaluating infrastructure contractors for a dredging and site development bid\", \"question\": \"What backlog levels did Great Lakes Dredge & Dock and Sterling Infrastructure report at year-end 2024, and which end markets drove their growth?\"}, {\"task\": \"Assessing the status of SPACs we were approached about for a possible business combination\", \"question\": \"What is the remaining trust account balance, extension deadline, and status of any announced merger target for Broad Capital, Flag Ship, and Yotta Acquisition Corp?\"}]",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3852,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 897,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3852,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 897,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 3852,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3852
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "events": [
+  {
+   "type": "system",
+   "subtype": "init",
+   "cwd": "/tmp/grading-zs62et3p",
+   "session_id": "369112f1-2861-4695-9eec-082614354422",
+   "tools": [],
+   "mcp_servers": [],
+   "model": "claude-opus-5-5",
+   "permissionMode": "auto",
+   "slash_commands": [
+    "compact",
+    "frontend-design:frontend-design",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "terminal_slash_commands": [
+    "doctor",
+    "color",
+    "focus",
+    "reload-plugins"
+   ],
+   "apiKeySource": "none",
+   "claude_code_version": "2.1.353",
+   "output_style": "default",
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "skills": [
+    "deep-research",
+    "frontend-design:frontend-design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "plugins": [
+    {
+     "name": "frontend-design",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+     "source": "frontend-design@claude-plugins-official",
+     "version": "1.1.1"
+    },
+    {
+     "name": "rust-analyzer-lsp",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
+     "source": "rust-analyzer-lsp@claude-plugins-official",
+     "version": "1.0.0"
+    },
+    {
+     "name": "cc-plugin-sec-default",
+     "path": "builtin",
+     "source": "cc-plugin-sec-default@builtin"
+    },
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    },
+    {
+     "name": "cc-plugin-you-should-know",
+     "path": "builtin",
+     "source": "cc-plugin-you-should-know@builtin"
+    }
+   ],
+   "capabilities": [
+    "interrupt_receipt_v1",
+    "interrupt_cancel_queued_v1",
+    "interrupt_send_now_v1",
+    "interrupt_requeue_taken_v1",
+    "msg_lifecycle_v1",
+    "request_marker_lists_v1",
+    "ask_user_question_unanswered_v1",
+    "lifecycle_wakeup_source_v1",
+    "sdk_mcp_tools_list_changed",
+    "sdk_mcp_manifests",
+    "mcp_read_resource_v1",
+    "mcp_tool_ui_meta_v1",
+    "ui_surface_v1",
+    "mcp_call_result_not_for_model_v1",
+    "mcp_call_soft_error_result_v1",
+    "mcp_call_check_permissions_v1",
+    "voice_call_talk_line_v1",
+    "voice_call_talk_line_v1:next",
+    "withdrawn_files_note_v2",
+    "withdrawn_tools_v1",
+    "file_attachments_keep_existing_v1",
+    "ui_pane_widget_v1",
+    "reload_plugins_refuse_if_busy_v1",
+    "get_usage_detached_v1",
+    "ask_remote_control_permission_v1",
+    "mcp_set_servers_starts_in_v1",
+    "rewind_replaces_restart_v1",
+    "rewind_replaces_restart_v2",
+    "rewind_refuse_if_open_elsewhere_v1",
+    "draft_activity_no_model_request_v1",
+    "lifecycle_idle_v1",
+    "comment_images_v1",
+    "rewind_if_unanswered_v1"
+   ],
+   "analytics_disabled": false,
+   "product_feedback_disabled": false,
+   "served_by_anthropic": true,
+   "uuid": "1e737002-dc1f-40de-a382-b013473eb8bc",
+   "sandbox_enabled": false,
+   "memory_paths": {
+    "auto": "/home/terminator/.claude/projects/-tmp-grading-zs62et3p/memory/"
+   },
+   "original_cwd": "/tmp/grading-zs62et3p",
+   "additional_directories": [],
+   "messaging_socket_path": "/run/user/1000/cc-socks/1005219.sock",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "per_turn_effort_active": true,
+   "ultrathink_available": false,
+   "ultrathink_typed_raises": false,
+   "view_mode": "default",
+   "written_at": "2026-12-19T21:03:06.788Z"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBm74Xw3Pfbd49cbdZYG",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "[{\"task\": \"Evaluating homebuilders as potential partners for a regional housing development project\", \"question\": \"How did Dream Finders Homes and Meritage Homes describe their backlog, average selling prices, and use of mortgage rate buydowns or incentives in fiscal 2024?\"}, {\"task\": \"Assessing supplier concentration risk before signing a multi-year aerospace parts contract\", \"question\": \"What did Boeing disclose about production rate limits on the 737 program, quality control issues, and the impact of the 2024 machinists strike on deliveries and cash flow?\"}, {\"task\": \"Benchmarking freight carriers for our logistics procurement review\", \"question\": \"What was Old Dominion Freight Line's operating ratio and revenue per hundredweight trend in 2024, and how did it describe demand in the LTL market?\"}, {\"task\": \"Planning electricity cost budgets for facilities in Kentucky and the Upper Midwest\", \"question\": \"What rate cases or pending rate increases did Kentucky Utilities and Otter Tail Corp disclose, and what capital spending plans are driving them?\"}, {\"task\": \"Deciding whether to renew our staffing services contract or switch providers\", \"question\": \"How did ManpowerGroup describe revenue trends by region and the outlook for temporary staffing demand in its latest annual report?\"}, {\"task\": \"Choosing an IT distribution partner and an MRO supplier for our operations\", \"question\": \"What are Ingram Micro's and W.W. Grainger's gross margins, main customer segments, and stated risks around supply chain disruption and tariffs?\"}, {\"task\": \"Reviewing counterparty risk for a construction software rollout\", \"question\": \"Is Procore Technologies profitable yet, and what did it report about customer count, revenue retention, and its shift in go-to-market approach?\"}, {\"task\": \"Screening small-cap companies flagged by our investment committee for going-concern risk\", \"question\": \"Which of these companies, such as Nuburu, Local Bounti, Exicure, or Blue Line Protection Group, disclosed substantial doubt about their ability to continue as a going concern, and what financing plans did they cite?\"}, {\"task\": \"Evaluating infrastructure contractors for a dredging and site development bid\", \"question\": \"What backlog levels did Great Lakes Dredge & Dock and Sterling Infrastructure report at year-end 2024, and which end markets drove their growth?\"}, {\"task\": \"Assessing the status of SPACs we were approached about for a possible business combination\", \"question\": \"What is the remaining trust account balance, extension deadline, and status of any announced merger target for Broad Capital, Flag Ship, and Yotta Acquisition Corp?\"}]"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 3852,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3852
+     },
+     "output_tokens": 1,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "369112f1-2861-4695-9eec-082614354422",
+   "uuid": "deea34f8-6e4d-4204-b110-34869e410ddd",
+   "timestamp": "2026-12-19T21:03:16.930Z",
+   "request_id": "req_011CiBm74PWTZ8RHk9gjS3ab"
+  },
+  {
+   "type": "rate_limit_event",
+   "rate_limit_info": {
+    "status": "allowed",
+    "resetsAt": 1797718800,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+     "five_hour": {
+      "utilization": 0.46,
+      "resetsAt": 1797718800,
+      "status": "allowed"
+     },
+     "seven_day": {
+      "utilization": 0.06,
+      "resetsAt": 1798308000,
+      "status": "allowed"
+     }
+    },
+    "usageScopes": {
+     "others": {}
+    }
+   },
+   "uuid": "adf2f9b4-929f-40a3-acec-6c8a7ef34692",
+   "session_id": "369112f1-2861-4695-9eec-082614354422",
+   "written_at": "2026-12-19T21:03:16.939Z"
+  },
+  {
+   "duration_api_ms": 9967,
+   "stop_reason": "end_turn",
+   "session_id": "369112f1-2861-4695-9eec-082614354422",
+   "total_cost_usd": 0.0488938,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3852,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 897,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 3852,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 897,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 3852,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 3852
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 897,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 3852,
+     "webSearchRequests": 0,
+     "costUSD": 0.0488938,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 3852,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "[{\"task\": \"Evaluating homebuilders as potential partners for a regional housing development project\", \"question\": \"How did Dream Finders Homes and Meritage Homes describe their backlog, average selling prices, and use of mortgage rate buydowns or incentives in fiscal 2024?\"}, {\"task\": \"Assessing supplier concentration risk before signing a multi-year aerospace parts contract\", \"question\": \"What did Boeing disclose about production rate limits on the 737 program, quality control issues, and the impact of the 2024 machinists strike on deliveries and cash flow?\"}, {\"task\": \"Benchmarking freight carriers for our logistics procurement review\", \"question\": \"What was Old Dominion Freight Line's operating ratio and revenue per hundredweight trend in 2024, and how did it describe demand in the LTL market?\"}, {\"task\": \"Planning electricity cost budgets for facilities in Kentucky and the Upper Midwest\", \"question\": \"What rate cases or pending rate increases did Kentucky Utilities and Otter Tail Corp disclose, and what capital spending plans are driving them?\"}, {\"task\": \"Deciding whether to renew our staffing services contract or switch providers\", \"question\": \"How did ManpowerGroup describe revenue trends by region and the outlook for temporary staffing demand in its latest annual report?\"}, {\"task\": \"Choosing an IT distribution partner and an MRO supplier for our operations\", \"question\": \"What are Ingram Micro's and W.W. Grainger's gross margins, main customer segments, and stated risks around supply chain disruption and tariffs?\"}, {\"task\": \"Reviewing counterparty risk for a construction software rollout\", \"question\": \"Is Procore Technologies profitable yet, and what did it report about customer count, revenue retention, and its shift in go-to-market approach?\"}, {\"task\": \"Screening small-cap companies flagged by our investment committee for going-concern risk\", \"question\": \"Which of these companies, such as Nuburu, Local Bounti, Exicure, or Blue Line Protection Group, disclosed substantial doubt about their ability to continue as a going concern, and what financing plans did they cite?\"}, {\"task\": \"Evaluating infrastructure contractors for a dredging and site development bid\", \"question\": \"What backlog levels did Great Lakes Dredge & Dock and Sterling Infrastructure report at year-end 2024, and which end markets drove their growth?\"}, {\"task\": \"Assessing the status of SPACs we were approached about for a possible business combination\", \"question\": \"What is the remaining trust account balance, extension deadline, and status of any announced merger target for Broad Capital, Flag Ship, and Yotta Acquisition Corp?\"}]",
+   "ttft_ms": 10183,
+   "type": "result",
+   "duration_ms": 10195,
+   "uuid": "3691d58f-d015-4eca-81e0-8e8a57cf1beb",
+   "ttft_stream_ms": 1046,
+   "time_to_request_ms": 228,
+   "first_content_frame_ms": 1046,
+   "queued_turn_count": 0,
+   "result_index": 0,
+   "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 897,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 3852,
+     "webSearchRequests": 0,
+     "costUSD": 0.0488938,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 3852,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "credential_expires_at": "2027-01-13T20:14:47.221Z",
+   "written_at": "2026-12-19T21:03:16.944Z"
+  }
+ ]
+}

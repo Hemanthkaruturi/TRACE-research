@@ -1,0 +1,24 @@
+# Mark "yes" only if both names refer to exactly the same thing in that document's context.
+# 
+# Mark "no" for:
+# - a truncated name ("Issuer" → "A");
+# - a part or related thing rather than the same thing ("K3 displays" is not "Aster Pro Max");
+# - a generic word ("Agreement", "Company").
+# 
+# Defined terms (the "Company") are judged only within their own document. A person's short form is "yes" only if it clearly means that person in that document. If unsure, mark "no" and give a reason.
+alias,name,kind,scope,document,context,correct (yes or no),note
+ISGP,International Society of Gynecologic Pathologists,short form,global,20221907,nterpreted by each of a panel of 3 gynecologic pathologists who used International Society of Gynecologic Pathologists (ISGP)/World Health Organization criteria. The majority diagnosis was based on diagnostic concordance by at least 2 of the 3 ,,
+FDA,Food and Drug Administration,short form,global,3578380,"ize the frequency of postmarket safety events among novel therapeutics approved by the US Food and Drug Administration (FDA), and to examine whether any novel therapeutic characteristics known at the time of FDA approval were associated with i",,
+IL-17A,IL-17,also known as,global,11233339,"T-helper 17 (Th17) cells are characterized by producing interleukin-17 (IL-17, also called IL-17A), IL-17F, IL-21, and IL-22 and potentially TNF- α and IL-6 upon certain stimulation. IL-23, which promotes Th17 cell de",,
+OCT4,POU5F1,also known as,global,6401675,"in their entirety. We studied the genome-wide binding locations of three key regulatory proteins (POU5F1, also known as OCT4; NANOG; and CTCF) in human and mouse embryonic stem cells. In contrast to CTCF, we found that the binding profiles of O",,
+MSKCC,Memorial Sloan Kettering Cancer Center,short form,global,3462075,"who received an infusion of autologous T cells expressing the 19‐28z CAR at the Memorial Sloan Kettering Cancer Center (MSKCC). Safety and long‐term outcomes were assessed, as were their associations with demographic, clinical, and disease chara",,
+MOS,Medical Outcomes Study,short form,global,42373087,"ltidimensional, self-administered, social support survey that was developed for patients in the Medical Outcomes Study (MOS), a two-year study of patients with chronic conditions. This survey was designed to be comprehensive in terms of recent",,
+BMS,Basso Mouse Scale,short form,global,2335873," After a moderate spinal cord injury, we observed improvements of locomotor recovery assessed by the Basso Mouse Scale (BMS) in ARSB treated mice, compared to the buffer-treated control group, at 6 weeks after injection. After a severe spinal ",,
+TERF2,TRF2,also known as,global,213017,"stering of telomere repeats, telomere compaction and concomitant depletion of the shelterin protein TRF2 (also known as TERF2). These APB-dependent changes correlated with the induction of a DNA damage response at telomeres in APBs as evident by",,
+TDP-43,TARDBP,also known as,global,16966326,"Genetic mutations in TAR DNA-binding protein 43 (TARDBP, also known as TDP-43) cause amyotrophic lateral sclerosis (ALS), and an increase in the presence of TDP-43 (encoded by TARDBP) in the cytopl",,
+MDD,Major Depressive Disorder,short form,global,10029891,"In Major Depressive Disorder (MDD), the neuroendocrine and immune systems interactions are impaired. We investigated the pro/anti-inflammatory Th1/Th2 cy",,
+POQR,Positive Outside Quantitative Range,short form,global,80522346,"EG if no MRD was detected by two markers sensitive to 10 −4 ; POS if > 10 −4 , and Positive Outside Quantitative Range (POQR) if positive −4 . Results were available from retrospective testing in 66 ALL97 and 76 ALL97/99 patients, and 204 ALL20",,
+SB,Sleeping Beauty,short form,global,6910577,"Recently, it has become possible to mobilize the Tc1/mariner transposon, Sleeping Beauty (SB), in mouse somatic cells at frequencies high enough to induce cancer. Tumours result from SB insertional mutagenesis of",,
+Viperin,Irg1 and Rsad2,also known as,global,9433958,"ly in granule cell neurons, we identified three interferon-stimulated genes (ISGs; Ifi27, Irg1 and Rsad2 (also known as Viperin)) that mediated the antiviral effects against different neurotropic viruses. Moreover, we found that the epigenetic sta",,
+GOLD,Global Initiative for Chronic Obstructive Lung Disease,short form,global,29564505,"arkers (vs no high biomarkers) were 62% (vs 24%) for those with Global Initiative for Chronic Obstructive Lung Disease (GOLD) grades C-D (n = 558), 98% (vs 64%) in those with a history of frequent exacerbations (n = 127), and 52% (vs 15%) for t",,
+CMAC,Chinese Medical Academic Conference,short form,global,41294031," to April 2012), Chinese Medical Current Contents (CMCC) (1995 to April 2012), and Chinese Medical Academic Conference (CMAC) (1994 to April 2012). Searches were completed on English language databases on 1 February 2012 and on Chinese language",,

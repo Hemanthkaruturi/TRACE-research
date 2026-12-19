@@ -1,0 +1,2395 @@
+{
+ "phase": "confirmation domain",
+ "frozen": true,
+ "wording": "paraphrase",
+ "git_commit": "0d41b59a39fb5d6d4fb776b7561e6e564b0ae2ed",
+ "hardware": "Linux-6.8.0-1077-gcp-x86_64-with-glibc2.35",
+ "device": "cpu",
+ "environment": {
+  "python": "3.12.16",
+  "uv_lock_sha256": "1c001745565d0608b87027062685618b665ee769dc46ba3e608e6b5b66aeb1ba",
+  "uncommitted": [],
+  "ld_library_path": "",
+  "packages": {
+   "anyio": "4.16.0",
+   "ast_serialize": "0.13.1",
+   "certifi": "2026.11.20",
+   "charset-normalizer": "3.5.3",
+   "click": "8.5.1",
+   "cloudpickle": "3.1.3",
+   "et_xmlfile": "2.0.0",
+   "filelock": "4.6.1",
+   "flatbuffers": "26.12.11",
+   "fsspec": "2026.9.0",
+   "h11": "0.16.0",
+   "hf-xet": "1.8.2",
+   "httpcore": "1.0.9",
+   "httpx": "0.29.0",
+   "huggingface_hub": "1.33.0",
+   "idna": "3.22",
+   "iniconfig": "2.3.1",
+   "joblib": "1.6.0",
+   "librt": "0.17.0",
+   "lightgbm": "4.7.0",
+   "lxml": "6.2.1",
+   "mypy": "2.5.0",
+   "mypy_extensions": "1.2.0",
+   "narwhals": "2.31.0",
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "openpyxl": "3.1.5",
+   "packaging": "26.4",
+   "pathspec": "1.1.1",
+   "pillow": "13.0.0",
+   "pluggy": "1.7.0",
+   "protobuf": "7.37.0",
+   "pyarrow": "26.0.1",
+   "pygments": "2.21.0",
+   "pypdf": "6.17.0",
+   "pytest": "9.2.0",
+   "python-docx": "1.2.0",
+   "python-pptx": "1.0.2",
+   "pyyaml": "6.0.5",
+   "reportlab": "5.1.3",
+   "ruff": "0.17.7",
+   "scikit-learn": "1.10.0",
+   "scipy": "1.18.1",
+   "tantivy": "0.27.0",
+   "threadpoolctl": "3.8.0",
+   "tokenizers": "0.22.2",
+   "tqdm": "4.70.2",
+   "typing_extensions": "4.16.0",
+   "xlsxwriter": "3.3.6"
+  }
+ },
+ "seed": 20261218,
+ "register": [
+  {
+   "name": "onyx-dot-app/EnterpriseRAG-Bench",
+   "domain": "company",
+   "licence": "MIT",
+   "verdict": "usable",
+   "evidence": "https://huggingface.co/datasets/onyx-dot-app/EnterpriseRAG-Bench",
+   "revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+   "assets": [],
+   "reason": ""
+  }
+ ],
+ "weights": "Qdrant/Qwen3-Embedding-0.6B-onnx@af95f2c416ffe9379369ad64f9113e865db6112c/onnx/model.onnx",
+ "vectors_from": "runs/pool-erb20m/domain",
+ "wall_seconds": 304.01378704900026,
+ "domain": "EnterpriseRAG-Bench 20M",
+ "documents": 14867,
+ "questions": 28,
+ "excluded": {
+  "evidence ambiguous": 1
+ },
+ "parse_failures": {},
+ "documents_excluded": {},
+ "subsample": null,
+ "aliases": {
+  "short form": 173,
+  "definition": 2,
+  "person": 107,
+  "also known as": 1
+ },
+ "ambiguous_aliases": 17,
+ "lineage_links": 0,
+ "index_costs": {
+  "s7t_seconds": 1.1772554039998795,
+  "s7t_tokens": 20001380.0,
+  "s8_seconds": 1.1521559459997661,
+  "s8_tokens": 20001380.0,
+  "s8t_seconds": 1.1437941929998487,
+  "s8t_tokens": 20001380.0
+ },
+ "query_tokens": {
+  "qst_0096": 37,
+  "qst_0113": 24,
+  "qst_0118": 33,
+  "qst_0120": 23,
+  "qst_0122": 28,
+  "qst_0124": 29,
+  "qst_0125": 34,
+  "qst_0139": 22,
+  "qst_0146": 37,
+  "qst_0154": 32,
+  "qst_0173": 29,
+  "qst_0197": 41,
+  "qst_0213": 35,
+  "qst_0229": 49,
+  "qst_0251": 50,
+  "qst_0256": 76,
+  "qst_0269": 48,
+  "qst_0270": 51,
+  "qst_0278": 50,
+  "qst_0279": 33,
+  "qst_0286": 30,
+  "qst_0289": 38,
+  "qst_0347": 43,
+  "qst_0400": 39,
+  "qst_0448": 26,
+  "qst_0466": 17,
+  "qst_0478": 13,
+  "qst_0491": 56
+ },
+ "queries_cut": 0,
+ "cells": [
+  {
+   "system": "S1",
+   "budget": 2000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3280810354530107
+    },
+    "qst_0113": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.12964930924548354
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.128
+    },
+    "qst_0120": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14238042269187987
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13202681794739557
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13074565883554648
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13793103448275862
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13445378151260504
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14120242691671264
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.24853956452469464
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2387975042541123
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1424596549805231
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.12968591691995948
+    },
+    "qst_0229": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13128205128205128
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.1391304347826087
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1394335511982571
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2570969469737547
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13544973544973546
+    },
+    "qst_0278": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13748657357679914
+    },
+    "qst_0279": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.12962025316455697
+    },
+    "qst_0286": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13845321795565171
+    },
+    "qst_0289": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.20588235294117646
+    },
+    "qst_0347": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2727272727272727
+    },
+    "qst_0400": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13389121338912133
+    },
+    "qst_0448": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13312532501300053
+    },
+    "qst_0466": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14349775784753363
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13121476166068682
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.28054794520547943
+    }
+   },
+   "p50_ms": 2.7799125000456115,
+   "p95_ms": 3.9266019999558917,
+   "ms_per_question": {
+    "qst_0096": 4.095718999906239,
+    "qst_0113": 2.861817999928462,
+    "qst_0118": 2.761319999990519,
+    "qst_0120": 2.090632000090409,
+    "qst_0122": 2.012024000123347,
+    "qst_0124": 2.5613679999878514,
+    "qst_0125": 2.6549090002845332,
+    "qst_0139": 2.25167100006729,
+    "qst_0146": 2.9223490000731545,
+    "qst_0154": 2.4981579999803216,
+    "qst_0173": 2.3975139997673978,
+    "qst_0197": 2.878806999888184,
+    "qst_0213": 2.635175000250456,
+    "qst_0229": 2.798505000100704,
+    "qst_0251": 3.0803470003775146,
+    "qst_0256": 4.051328000059584,
+    "qst_0269": 3.214161999949283,
+    "qst_0270": 3.694967999763321,
+    "qst_0278": 3.33354899976257,
+    "qst_0279": 2.976111999942077,
+    "qst_0286": 2.672262000032788,
+    "qst_0289": 2.2986960002526757,
+    "qst_0347": 3.309722999802034,
+    "qst_0400": 2.8981640002712084,
+    "qst_0448": 2.5939629999811586,
+    "qst_0466": 2.0014680003441754,
+    "qst_0478": 1.8107550004060613,
+    "qst_0491": 2.867503000288707
+   },
+   "units": 92977,
+   "citations_checked": 972,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6439,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2401,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S1",
+   "budget": 8000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.07403174603174603
+    },
+    "qst_0113": {
+     "recall": 0.0,
+     "distinct_files": 37.0,
+     "top_file_share": 0.05866131862622211
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 38.0,
+     "top_file_share": 0.06420062695924765
+    },
+    "qst_0120": {
+     "recall": 0.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.0327575175943698
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.03290065544274515
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.03264889682438465
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.05297588506926629
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 37.0,
+     "top_file_share": 0.03204005006257822
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.06484295845997974
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.059579885423297264
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.05548469387755102
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.05874125874125874
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.03300670448684889
+    },
+    "qst_0229": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.032707295259997445
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.06447550686311547
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.05657744513510085
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 28.0,
+     "top_file_share": 0.09889260880762298
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.032561689137624014
+    },
+    "qst_0278": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.07897720115883612
+    },
+    "qst_0279": {
+     "recall": 0.0,
+     "distinct_files": 37.0,
+     "top_file_share": 0.032507936507936507
+    },
+    "qst_0286": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.0563080010032606
+    },
+    "qst_0289": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06297829632417513
+    },
+    "qst_0347": {
+     "recall": 0.5,
+     "distinct_files": 24.0,
+     "top_file_share": 0.11476673949363835
+    },
+    "qst_0400": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.06538117737198314
+    },
+    "qst_0448": {
+     "recall": 0.14285714285714285,
+     "distinct_files": 32.0,
+     "top_file_share": 0.032862644415917845
+    },
+    "qst_0466": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06537282941777324
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.06478552448437302
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 29.0,
+     "top_file_share": 0.12927660648907965
+    }
+   },
+   "p50_ms": 2.7799125000456115,
+   "p95_ms": 3.9266019999558917,
+   "ms_per_question": {
+    "qst_0096": 4.095718999906239,
+    "qst_0113": 2.861817999928462,
+    "qst_0118": 2.761319999990519,
+    "qst_0120": 2.090632000090409,
+    "qst_0122": 2.012024000123347,
+    "qst_0124": 2.5613679999878514,
+    "qst_0125": 2.6549090002845332,
+    "qst_0139": 2.25167100006729,
+    "qst_0146": 2.9223490000731545,
+    "qst_0154": 2.4981579999803216,
+    "qst_0173": 2.3975139997673978,
+    "qst_0197": 2.878806999888184,
+    "qst_0213": 2.635175000250456,
+    "qst_0229": 2.798505000100704,
+    "qst_0251": 3.0803470003775146,
+    "qst_0256": 4.051328000059584,
+    "qst_0269": 3.214161999949283,
+    "qst_0270": 3.694967999763321,
+    "qst_0278": 3.33354899976257,
+    "qst_0279": 2.976111999942077,
+    "qst_0286": 2.672262000032788,
+    "qst_0289": 2.2986960002526757,
+    "qst_0347": 3.309722999802034,
+    "qst_0400": 2.8981640002712084,
+    "qst_0448": 2.5939629999811586,
+    "qst_0466": 2.0014680003441754,
+    "qst_0478": 1.8107550004060613,
+    "qst_0491": 2.867503000288707
+   },
+   "units": 92977,
+   "citations_checked": 972,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6439,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2401,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S1t",
+   "budget": 2000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.39390862944162436
+    },
+    "qst_0113": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.12964930924548354
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.270042194092827
+    },
+    "qst_0120": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23028057173107463
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1308124680633623
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.12896725440806045
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13340281396560708
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.1314843348741654
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13733905579399142
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2579933847850055
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2387975042541123
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14042786615469008
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14027397260273972
+    },
+    "qst_0229": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13101330603889458
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13121476166068682
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23736029803086747
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2570969469737547
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1439820022497188
+    },
+    "qst_0278": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13375130616509928
+    },
+    "qst_0279": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13660618996798293
+    },
+    "qst_0286": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13973799126637554
+    },
+    "qst_0289": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1369716425896201
+    },
+    "qst_0347": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.24915635545556805
+    },
+    "qst_0400": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3519736842105263
+    },
+    "qst_0448": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.28893905191873587
+    },
+    "qst_0466": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14349775784753363
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13121476166068682
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2708994708994709
+    }
+   },
+   "p50_ms": 2.7836445001412358,
+   "p95_ms": 3.7548933000607576,
+   "ms_per_question": {
+    "qst_0096": 3.7931910001134383,
+    "qst_0113": 2.8932260001965915,
+    "qst_0118": 2.792136000152823,
+    "qst_0120": 2.108492999923328,
+    "qst_0122": 2.0417630003066733,
+    "qst_0124": 2.5499230000605166,
+    "qst_0125": 2.686553999865282,
+    "qst_0139": 2.232013000138977,
+    "qst_0146": 2.9582970000774367,
+    "qst_0154": 2.4944880001385172,
+    "qst_0173": 2.429023999866331,
+    "qst_0197": 2.881129999877885,
+    "qst_0213": 2.6242069998261286,
+    "qst_0229": 2.7751530001296487,
+    "qst_0251": 3.073809000397887,
+    "qst_0256": 4.029466000247339,
+    "qst_0269": 3.188575999956811,
+    "qst_0270": 3.683768999962922,
+    "qst_0278": 3.3878449999065197,
+    "qst_0279": 2.9749489999630896,
+    "qst_0286": 2.680321999832813,
+    "qst_0289": 2.3245200000019395,
+    "qst_0347": 3.307143000256474,
+    "qst_0400": 2.985126000112359,
+    "qst_0448": 2.5821530002758664,
+    "qst_0466": 1.9973720000052708,
+    "qst_0478": 1.8027739997705794,
+    "qst_0491": 2.8872010002487514
+   },
+   "units": 92977,
+   "citations_checked": 972,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6473,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2397,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S1t",
+   "budget": 8000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 25.0,
+     "top_file_share": 0.09990987511265612
+    },
+    "qst_0113": {
+     "recall": 0.0,
+     "distinct_files": 38.0,
+     "top_file_share": 0.03269476372924649
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 37.0,
+     "top_file_share": 0.06449174959062855
+    },
+    "qst_0120": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.058298252328103074
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.03200800200050013
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.032132546755365886
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.06513166263834118
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 36.0,
+     "top_file_share": 0.03254099402567688
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.06478552448437302
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.0642570281124498
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.055023618026298994
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.06405604904291255
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06540623403168115
+    },
+    "qst_0229": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.053304634084578376
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.06468730259001895
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.08795532427973093
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.09834805993084902
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.06421673146870689
+    },
+    "qst_0278": {
+     "recall": 1.0,
+     "distinct_files": 29.0,
+     "top_file_share": 0.09779702024703935
+    },
+    "qst_0279": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.1616365702740245
+    },
+    "qst_0286": {
+     "recall": 0.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.0608564988730278
+    },
+    "qst_0289": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.0804394494254325
+    },
+    "qst_0347": {
+     "recall": 0.5,
+     "distinct_files": 21.0,
+     "top_file_share": 0.1360731737877459
+    },
+    "qst_0400": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.18398999374609132
+    },
+    "qst_0448": {
+     "recall": 0.0,
+     "distinct_files": 28.0,
+     "top_file_share": 0.06543130990415336
+    },
+    "qst_0466": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06178719137736558
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.03231507195152739
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 28.0,
+     "top_file_share": 0.13084589828775875
+    }
+   },
+   "p50_ms": 2.7836445001412358,
+   "p95_ms": 3.7548933000607576,
+   "ms_per_question": {
+    "qst_0096": 3.7931910001134383,
+    "qst_0113": 2.8932260001965915,
+    "qst_0118": 2.792136000152823,
+    "qst_0120": 2.108492999923328,
+    "qst_0122": 2.0417630003066733,
+    "qst_0124": 2.5499230000605166,
+    "qst_0125": 2.686553999865282,
+    "qst_0139": 2.232013000138977,
+    "qst_0146": 2.9582970000774367,
+    "qst_0154": 2.4944880001385172,
+    "qst_0173": 2.429023999866331,
+    "qst_0197": 2.881129999877885,
+    "qst_0213": 2.6242069998261286,
+    "qst_0229": 2.7751530001296487,
+    "qst_0251": 3.073809000397887,
+    "qst_0256": 4.029466000247339,
+    "qst_0269": 3.188575999956811,
+    "qst_0270": 3.683768999962922,
+    "qst_0278": 3.3878449999065197,
+    "qst_0279": 2.9749489999630896,
+    "qst_0286": 2.680321999832813,
+    "qst_0289": 2.3245200000019395,
+    "qst_0347": 3.307143000256474,
+    "qst_0400": 2.985126000112359,
+    "qst_0448": 2.5821530002758664,
+    "qst_0466": 1.9973720000052708,
+    "qst_0478": 1.8027739997705794,
+    "qst_0491": 2.8872010002487514
+   },
+   "units": 92977,
+   "citations_checked": 972,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6473,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2397,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S7t",
+   "budget": 2000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 3.0,
+     "top_file_share": 0.5733333333333334
+    },
+    "qst_0113": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2598595353862777
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.13067891781521185
+    },
+    "qst_0120": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23835616438356164
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.25715720743345055
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.25730110775427995
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.13935764833968428
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1366791243993593
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1452894438138479
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.24566929133858267
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1357370095440085
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13278008298755187
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1391304347826087
+    },
+    "qst_0229": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13141683778234087
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13660618996798293
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.14073666849917538
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.5052631578947369
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22468354430379747
+    },
+    "qst_0278": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.27263045793397234
+    },
+    "qst_0279": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1461187214611872
+    },
+    "qst_0286": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.12942366026289182
+    },
+    "qst_0289": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14065934065934066
+    },
+    "qst_0347": {
+     "recall": 0.5,
+     "distinct_files": 4.0,
+     "top_file_share": 0.3545706371191136
+    },
+    "qst_0400": {
+     "recall": 1.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.34378378378378377
+    },
+    "qst_0448": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "qst_0466": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1435782389231632
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.31351626016260165
+    }
+   },
+   "p50_ms": 146.12813650001044,
+   "p95_ms": 176.66581764999592,
+   "ms_per_question": {
+    "qst_0096": 108.26480000014271,
+    "qst_0113": 146.17156800022713,
+    "qst_0118": 137.4618949998876,
+    "qst_0120": 138.88810200023727,
+    "qst_0122": 146.08470499979376,
+    "qst_0124": 139.99665200026357,
+    "qst_0125": 148.81461100003435,
+    "qst_0139": 156.70417999990605,
+    "qst_0146": 169.606161000047,
+    "qst_0154": 124.86030799982473,
+    "qst_0173": 140.1177020002251,
+    "qst_0197": 153.09627599981468,
+    "qst_0213": 145.35167599979104,
+    "qst_0229": 152.389053999741,
+    "qst_0251": 171.68974199967124,
+    "qst_0256": 185.82728700039297,
+    "qst_0269": 168.52080299986483,
+    "qst_0270": 164.67406599986134,
+    "qst_0278": 167.51763999991454,
+    "qst_0279": 143.56791699992755,
+    "qst_0286": 138.5988100000759,
+    "qst_0289": 137.88108600010673,
+    "qst_0347": 170.4790700000558,
+    "qst_0400": 153.17826399996193,
+    "qst_0448": 138.29912900018826,
+    "qst_0466": 136.8844150001678,
+    "qst_0478": 131.24924500016277,
+    "qst_0491": 179.34524300017074
+   },
+   "units": 92977,
+   "citations_checked": 990,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6702,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2375,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S7t",
+   "budget": 8000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 23.0,
+     "top_file_share": 0.1620125786163522
+    },
+    "qst_0113": {
+     "recall": 1.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.06428930185836264
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.07841166122141241
+    },
+    "qst_0120": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06483474737241991
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 26.0,
+     "top_file_share": 0.13001523616048755
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.09165073295092416
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 36.0,
+     "top_file_share": 0.06491695194624066
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.06488404511468762
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.08667756950559818
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.08586307633684745
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.06443493581676316
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 36.0,
+     "top_file_share": 0.03241326918207141
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.0653061224489796
+    },
+    "qst_0229": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.0863237139272271
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.0320962888665998
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.06537282941777324
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.1359113238443129
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.10006317119393557
+    },
+    "qst_0278": {
+     "recall": 1.0,
+     "distinct_files": 24.0,
+     "top_file_share": 0.0975609756097561
+    },
+    "qst_0279": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.09614421632448673
+    },
+    "qst_0286": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06566628190329614
+    },
+    "qst_0289": {
+     "recall": 1.0,
+     "distinct_files": 23.0,
+     "top_file_share": 0.22126112573649243
+    },
+    "qst_0347": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.20292083013066872
+    },
+    "qst_0400": {
+     "recall": 1.0,
+     "distinct_files": 22.0,
+     "top_file_share": 0.1330521472392638
+    },
+    "qst_0448": {
+     "recall": 0.0,
+     "distinct_files": 25.0,
+     "top_file_share": 0.15278130556261113
+    },
+    "qst_0466": {
+     "recall": 1.0,
+     "distinct_files": 28.0,
+     "top_file_share": 0.06588598635954189
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.128240450845335
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 28.0,
+     "top_file_share": 0.0989563200618477
+    }
+   },
+   "p50_ms": 146.12813650001044,
+   "p95_ms": 176.66581764999592,
+   "ms_per_question": {
+    "qst_0096": 108.26480000014271,
+    "qst_0113": 146.17156800022713,
+    "qst_0118": 137.4618949998876,
+    "qst_0120": 138.88810200023727,
+    "qst_0122": 146.08470499979376,
+    "qst_0124": 139.99665200026357,
+    "qst_0125": 148.81461100003435,
+    "qst_0139": 156.70417999990605,
+    "qst_0146": 169.606161000047,
+    "qst_0154": 124.86030799982473,
+    "qst_0173": 140.1177020002251,
+    "qst_0197": 153.09627599981468,
+    "qst_0213": 145.35167599979104,
+    "qst_0229": 152.389053999741,
+    "qst_0251": 171.68974199967124,
+    "qst_0256": 185.82728700039297,
+    "qst_0269": 168.52080299986483,
+    "qst_0270": 164.67406599986134,
+    "qst_0278": 167.51763999991454,
+    "qst_0279": 143.56791699992755,
+    "qst_0286": 138.5988100000759,
+    "qst_0289": 137.88108600010673,
+    "qst_0347": 170.4790700000558,
+    "qst_0400": 153.17826399996193,
+    "qst_0448": 138.29912900018826,
+    "qst_0466": 136.8844150001678,
+    "qst_0478": 131.24924500016277,
+    "qst_0491": 179.34524300017074
+   },
+   "units": 92977,
+   "citations_checked": 990,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6702,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2375,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8",
+   "budget": 2000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.3905385002516356
+    },
+    "qst_0113": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13264248704663212
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.1254390366281987
+    },
+    "qst_0120": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13195876288659794
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2663891779396462
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1437394722066255
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.12870789341377575
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13128205128205128
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.12942366026289182
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2468354430379747
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1357370095440085
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13837837837837838
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2262210796915167
+    },
+    "qst_0229": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.130879345603272
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14382022471910114
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.12832080200501253
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.26519337016574585
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13014743263853584
+    },
+    "qst_0278": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.26364572605561276
+    },
+    "qst_0279": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13537810682178741
+    },
+    "qst_0286": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13807982740021574
+    },
+    "qst_0289": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.256128064032016
+    },
+    "qst_0347": {
+     "recall": 0.5,
+     "distinct_files": 3.0,
+     "top_file_share": 0.45330641090358403
+    },
+    "qst_0400": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2380174291938998
+    },
+    "qst_0448": {
+     "recall": 0.14285714285714285,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13417190775681342
+    },
+    "qst_0466": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2716180371352785
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.13466596528143082
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.31067472306143
+    }
+   },
+   "p50_ms": 152.01403650007705,
+   "p95_ms": 171.5424864501074,
+   "ms_per_question": {
+    "qst_0096": 158.26835400002892,
+    "qst_0113": 141.45787699999346,
+    "qst_0118": 142.8727800002889,
+    "qst_0120": 133.78668899986224,
+    "qst_0122": 128.2953110003291,
+    "qst_0124": 152.61330299972542,
+    "qst_0125": 155.49668199992084,
+    "qst_0139": 137.98093800005518,
+    "qst_0146": 163.8719829998081,
+    "qst_0154": 161.35408400032247,
+    "qst_0173": 133.54556400008732,
+    "qst_0197": 152.5616090002586,
+    "qst_0213": 151.4664639998955,
+    "qst_0229": 162.4086649999299,
+    "qst_0251": 163.61215400002038,
+    "qst_0256": 187.6683350001258,
+    "qst_0269": 166.8131420001373,
+    "qst_0270": 169.6392779999769,
+    "qst_0278": 165.32972599998175,
+    "qst_0279": 142.39088600015748,
+    "qst_0286": 141.55362900010005,
+    "qst_0289": 139.72673499984012,
+    "qst_0347": 153.54108399969846,
+    "qst_0400": 143.9369039999292,
+    "qst_0448": 136.54629900020154,
+    "qst_0466": 124.24677500030157,
+    "qst_0478": 111.2206759999026,
+    "qst_0491": 172.56729100017765
+   },
+   "units": 92977,
+   "citations_checked": 992,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6687,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2379,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8",
+   "budget": 8000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.1297460397284385
+    },
+    "qst_0113": {
+     "recall": 1.0,
+     "distinct_files": 37.0,
+     "top_file_share": 0.06028233498664632
+    },
+    "qst_0118": {
+     "recall": 1.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.07452317797145383
+    },
+    "qst_0120": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.06484295845997974
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.09733840304182509
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.039136979427997994
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.06518971224853577
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 37.0,
+     "top_file_share": 0.03261146496815286
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06432160804020101
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.06513994910941476
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06493341788205453
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.05858483388283033
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 29.0,
+     "top_file_share": 0.12904851921865154
+    },
+    "qst_0229": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.08629123291107488
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.032278401210440046
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.0641925777331996
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.09808429118773947
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06590294761230532
+    },
+    "qst_0278": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.09746192893401015
+    },
+    "qst_0279": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.08868042526579112
+    },
+    "qst_0286": {
+     "recall": 1.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.04141414141414142
+    },
+    "qst_0289": {
+     "recall": 1.0,
+     "distinct_files": 29.0,
+     "top_file_share": 0.06575905471358849
+    },
+    "qst_0347": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.21104887983706722
+    },
+    "qst_0400": {
+     "recall": 1.0,
+     "distinct_files": 29.0,
+     "top_file_share": 0.09761083429155487
+    },
+    "qst_0448": {
+     "recall": 0.14285714285714285,
+     "distinct_files": 31.0,
+     "top_file_share": 0.0660389526634851
+    },
+    "qst_0466": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06586056084383844
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 39.0,
+     "top_file_share": 0.06449987402368355
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 29.0,
+     "top_file_share": 0.09637344710754173
+    }
+   },
+   "p50_ms": 152.01403650007705,
+   "p95_ms": 171.5424864501074,
+   "ms_per_question": {
+    "qst_0096": 158.26835400002892,
+    "qst_0113": 141.45787699999346,
+    "qst_0118": 142.8727800002889,
+    "qst_0120": 133.78668899986224,
+    "qst_0122": 128.2953110003291,
+    "qst_0124": 152.61330299972542,
+    "qst_0125": 155.49668199992084,
+    "qst_0139": 137.98093800005518,
+    "qst_0146": 163.8719829998081,
+    "qst_0154": 161.35408400032247,
+    "qst_0173": 133.54556400008732,
+    "qst_0197": 152.5616090002586,
+    "qst_0213": 151.4664639998955,
+    "qst_0229": 162.4086649999299,
+    "qst_0251": 163.61215400002038,
+    "qst_0256": 187.6683350001258,
+    "qst_0269": 166.8131420001373,
+    "qst_0270": 169.6392779999769,
+    "qst_0278": 165.32972599998175,
+    "qst_0279": 142.39088600015748,
+    "qst_0286": 141.55362900010005,
+    "qst_0289": 139.72673499984012,
+    "qst_0347": 153.54108399969846,
+    "qst_0400": 143.9369039999292,
+    "qst_0448": 136.54629900020154,
+    "qst_0466": 124.24677500030157,
+    "qst_0478": 111.2206759999026,
+    "qst_0491": 172.56729100017765
+   },
+   "units": 92977,
+   "citations_checked": 992,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6687,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2379,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8t",
+   "budget": 2000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 3.0,
+     "top_file_share": 0.5733333333333334
+    },
+    "qst_0113": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2598595353862777
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.13067891781521185
+    },
+    "qst_0120": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23835616438356164
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.25715720743345055
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.25730110775427995
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.13935764833968428
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1366791243993593
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1452894438138479
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.24566929133858267
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1357370095440085
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13278008298755187
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1391304347826087
+    },
+    "qst_0229": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13141683778234087
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13660618996798293
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.14073666849917538
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.5052631578947369
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22468354430379747
+    },
+    "qst_0278": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.27263045793397234
+    },
+    "qst_0279": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1461187214611872
+    },
+    "qst_0286": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.12942366026289182
+    },
+    "qst_0289": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.14065934065934066
+    },
+    "qst_0347": {
+     "recall": 0.5,
+     "distinct_files": 4.0,
+     "top_file_share": 0.3545706371191136
+    },
+    "qst_0400": {
+     "recall": 1.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.34378378378378377
+    },
+    "qst_0448": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "qst_0466": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1435782389231632
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.31351626016260165
+    }
+   },
+   "p50_ms": 151.4459605000411,
+   "p95_ms": 170.93088424994676,
+   "ms_per_question": {
+    "qst_0096": 153.99236599978394,
+    "qst_0113": 128.50391799975114,
+    "qst_0118": 143.58530800018343,
+    "qst_0120": 137.82876200002647,
+    "qst_0122": 127.46832600032576,
+    "qst_0124": 142.59164499981125,
+    "qst_0125": 153.48637699980827,
+    "qst_0139": 151.16378600032476,
+    "qst_0146": 158.40637299970695,
+    "qst_0154": 141.72855700007858,
+    "qst_0173": 146.86510199999248,
+    "qst_0197": 163.58084700004838,
+    "qst_0213": 142.31740700006412,
+    "qst_0229": 163.29534299984516,
+    "qst_0251": 173.77811500000462,
+    "qst_0256": 195.52980699972977,
+    "qst_0269": 162.70279399986975,
+    "qst_0270": 165.6431699998393,
+    "qst_0278": 164.38263500003814,
+    "qst_0279": 142.62861799988968,
+    "qst_0286": 144.75574900006904,
+    "qst_0289": 145.64180000024862,
+    "qst_0347": 158.60522900038632,
+    "qst_0400": 158.18385000011403,
+    "qst_0448": 151.72813499975746,
+    "qst_0466": 130.49436300025263,
+    "qst_0478": 135.39670699992712,
+    "qst_0491": 161.71962800035544
+   },
+   "units": 92977,
+   "citations_checked": 990,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6702,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2375,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8t",
+   "budget": 8000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 23.0,
+     "top_file_share": 0.1620125786163522
+    },
+    "qst_0113": {
+     "recall": 1.0,
+     "distinct_files": 34.0,
+     "top_file_share": 0.06428930185836264
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.07841166122141241
+    },
+    "qst_0120": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06483474737241991
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 26.0,
+     "top_file_share": 0.13001523616048755
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.09165073295092416
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 36.0,
+     "top_file_share": 0.06491695194624066
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.06488404511468762
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.08667756950559818
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.08586307633684745
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.06443493581676316
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 36.0,
+     "top_file_share": 0.03241326918207141
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.0653061224489796
+    },
+    "qst_0229": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.0863237139272271
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 35.0,
+     "top_file_share": 0.0320962888665998
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.06537282941777324
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.1359113238443129
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.10006317119393557
+    },
+    "qst_0278": {
+     "recall": 1.0,
+     "distinct_files": 24.0,
+     "top_file_share": 0.0975609756097561
+    },
+    "qst_0279": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.09614421632448673
+    },
+    "qst_0286": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06566628190329614
+    },
+    "qst_0289": {
+     "recall": 1.0,
+     "distinct_files": 23.0,
+     "top_file_share": 0.22126112573649243
+    },
+    "qst_0347": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.20292083013066872
+    },
+    "qst_0400": {
+     "recall": 1.0,
+     "distinct_files": 22.0,
+     "top_file_share": 0.1330521472392638
+    },
+    "qst_0448": {
+     "recall": 0.0,
+     "distinct_files": 25.0,
+     "top_file_share": 0.15278130556261113
+    },
+    "qst_0466": {
+     "recall": 1.0,
+     "distinct_files": 28.0,
+     "top_file_share": 0.06588598635954189
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 33.0,
+     "top_file_share": 0.128240450845335
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 28.0,
+     "top_file_share": 0.0989563200618477
+    }
+   },
+   "p50_ms": 151.4459605000411,
+   "p95_ms": 170.93088424994676,
+   "ms_per_question": {
+    "qst_0096": 153.99236599978394,
+    "qst_0113": 128.50391799975114,
+    "qst_0118": 143.58530800018343,
+    "qst_0120": 137.82876200002647,
+    "qst_0122": 127.46832600032576,
+    "qst_0124": 142.59164499981125,
+    "qst_0125": 153.48637699980827,
+    "qst_0139": 151.16378600032476,
+    "qst_0146": 158.40637299970695,
+    "qst_0154": 141.72855700007858,
+    "qst_0173": 146.86510199999248,
+    "qst_0197": 163.58084700004838,
+    "qst_0213": 142.31740700006412,
+    "qst_0229": 163.29534299984516,
+    "qst_0251": 173.77811500000462,
+    "qst_0256": 195.52980699972977,
+    "qst_0269": 162.70279399986975,
+    "qst_0270": 165.6431699998393,
+    "qst_0278": 164.38263500003814,
+    "qst_0279": 142.62861799988968,
+    "qst_0286": 144.75574900006904,
+    "qst_0289": 145.64180000024862,
+    "qst_0347": 158.60522900038632,
+    "qst_0400": 158.18385000011403,
+    "qst_0448": 151.72813499975746,
+    "qst_0466": 130.49436300025263,
+    "qst_0478": 135.39670699992712,
+    "qst_0491": 161.71962800035544
+   },
+   "units": 92977,
+   "citations_checked": 990,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6702,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2375,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "C1",
+   "budget": 2000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "qst_0113": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13354199269692227
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0120": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13168724279835392
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0197": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.144960362400906
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14422535211267606
+    },
+    "qst_0229": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0278": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0279": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13243662700465597
+    },
+    "qst_0286": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0289": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0347": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0400": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    },
+    "qst_0448": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0466": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14570290267501423
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857
+    }
+   },
+   "p50_ms": 3.237881500126605,
+   "p95_ms": 4.63150549974216,
+   "ms_per_question": {
+    "qst_0096": 4.925004999677185,
+    "qst_0113": 3.5675710000759864,
+    "qst_0118": 3.5411280000516854,
+    "qst_0120": 2.684692000002542,
+    "qst_0122": 2.5523389999762003,
+    "qst_0124": 3.307935000066209,
+    "qst_0125": 3.2023000003391644,
+    "qst_0139": 2.9345769999054028,
+    "qst_0146": 3.947323000375036,
+    "qst_0154": 3.259551000155625,
+    "qst_0173": 3.183962000093743,
+    "qst_0197": 3.805665000072622,
+    "qst_0213": 3.5074770003120648,
+    "qst_0229": 3.6808049999308423,
+    "qst_0251": 4.086434999862831,
+    "qst_0256": 5.470113000228594,
+    "qst_0269": 3.54211200010468,
+    "qst_0270": 3.590684999835503,
+    "qst_0278": 3.2893729999159405,
+    "qst_0279": 2.8565299999172566,
+    "qst_0286": 2.582166000138386,
+    "qst_0289": 2.253398999982892,
+    "qst_0347": 3.2162120000975847,
+    "qst_0400": 2.829955999914091,
+    "qst_0448": 2.49731400026576,
+    "qst_0466": 1.9435659996815957,
+    "qst_0478": 1.767811000263464,
+    "qst_0491": 2.76374900022347
+   },
+   "units": 85531,
+   "citations_checked": 873,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6400,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2258,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "C1",
+   "budget": 8000,
+   "per_question": {
+    "qst_0096": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.06535613990298698
+    },
+    "qst_0113": {
+     "recall": 0.0,
+     "distinct_files": 32.0,
+     "top_file_share": 0.03201200450168813
+    },
+    "qst_0118": {
+     "recall": 0.0,
+     "distinct_files": 29.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "qst_0120": {
+     "recall": 0.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06566628190329614
+    },
+    "qst_0122": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.03268641470888662
+    },
+    "qst_0124": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.03225806451612903
+    },
+    "qst_0125": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.03225806451612903
+    },
+    "qst_0139": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.03305358295674629
+    },
+    "qst_0146": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "qst_0154": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.03303225806451613
+    },
+    "qst_0173": {
+     "recall": 0.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06462198662122934
+    },
+    "qst_0197": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.03287108371854135
+    },
+    "qst_0213": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.032454361054766734
+    },
+    "qst_0229": {
+     "recall": 1.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.065439672801636
+    },
+    "qst_0251": {
+     "recall": 0.0,
+     "distinct_files": 29.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "qst_0256": {
+     "recall": 0.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06509853782581056
+    },
+    "qst_0269": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.0967741935483871
+    },
+    "qst_0270": {
+     "recall": 1.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.0324955572480325
+    },
+    "qst_0278": {
+     "recall": 1.0,
+     "distinct_files": 27.0,
+     "top_file_share": 0.0967741935483871
+    },
+    "qst_0279": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06509853782581056
+    },
+    "qst_0286": {
+     "recall": 0.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06427316093396937
+    },
+    "qst_0289": {
+     "recall": 1.0,
+     "distinct_files": 28.0,
+     "top_file_share": 0.06451612903225806
+    },
+    "qst_0347": {
+     "recall": 0.5,
+     "distinct_files": 22.0,
+     "top_file_share": 0.12903225806451613
+    },
+    "qst_0400": {
+     "recall": 1.0,
+     "distinct_files": 29.0,
+     "top_file_share": 0.0967741935483871
+    },
+    "qst_0448": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.03225806451612903
+    },
+    "qst_0466": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.06430545089173574
+    },
+    "qst_0478": {
+     "recall": 0.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06480192380711303
+    },
+    "qst_0491": {
+     "recall": 0.0,
+     "distinct_files": 25.0,
+     "top_file_share": 0.12903225806451613
+    }
+   },
+   "p50_ms": 3.237881500126605,
+   "p95_ms": 4.63150549974216,
+   "ms_per_question": {
+    "qst_0096": 4.925004999677185,
+    "qst_0113": 3.5675710000759864,
+    "qst_0118": 3.5411280000516854,
+    "qst_0120": 2.684692000002542,
+    "qst_0122": 2.5523389999762003,
+    "qst_0124": 3.307935000066209,
+    "qst_0125": 3.2023000003391644,
+    "qst_0139": 2.9345769999054028,
+    "qst_0146": 3.947323000375036,
+    "qst_0154": 3.259551000155625,
+    "qst_0173": 3.183962000093743,
+    "qst_0197": 3.805665000072622,
+    "qst_0213": 3.5074770003120648,
+    "qst_0229": 3.6808049999308423,
+    "qst_0251": 4.086434999862831,
+    "qst_0256": 5.470113000228594,
+    "qst_0269": 3.54211200010468,
+    "qst_0270": 3.590684999835503,
+    "qst_0278": 3.2893729999159405,
+    "qst_0279": 2.8565299999172566,
+    "qst_0286": 2.582166000138386,
+    "qst_0289": 2.253398999982892,
+    "qst_0347": 3.2162120000975847,
+    "qst_0400": 2.829955999914091,
+    "qst_0448": 2.49731400026576,
+    "qst_0466": 1.9435659996815957,
+    "qst_0478": 1.767811000263464,
+    "qst_0491": 2.76374900022347
+   },
+   "units": 85531,
+   "citations_checked": 873,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 6400,
+    "invalid_citations": 0,
+    "query_personas": 84,
+    "returned_units": 2258,
+    "unauthorized_units": 0
+   }
+  }
+ ]
+}

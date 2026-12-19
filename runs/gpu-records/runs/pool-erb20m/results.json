@@ -1,0 +1,21 @@
+{
+ "phase": "confirmation pool",
+ "domain": "EnterpriseRAG-Bench 20M",
+ "git_commit": "2e352356aef0b2f0d22962ffa3d393c47057919a",
+ "device": "cuda",
+ "weights": "Qdrant/Qwen3-Embedding-0.6B-onnx@af95f2c416ffe9379369ad64f9113e865db6112c/onnx/model.onnx",
+ "vectors_from": "runs/t013-erb20m/domain",
+ "documents": 14867,
+ "questions": 30,
+ "candidates": 2527,
+ "index_costs": {
+  "s7t_seconds": 1.4386127180000585,
+  "s7t_tokens": 20001380.0,
+  "s8_seconds": 2.7976572640000086,
+  "s8_tokens": 20001380.0,
+  "s8t_seconds": 1.610032849000163,
+  "s8t_tokens": 20001380.0
+ },
+ "parse_failures": {},
+ "wall_seconds": 491.490387846
+}

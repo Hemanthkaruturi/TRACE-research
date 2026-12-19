@@ -1,0 +1,571 @@
+{
+ "name": "g1-beir-arguana-pass1",
+ "started": "2026-12-19T20:47:48.437622+00:00",
+ "model": "claude-opus-5-5",
+ "claude_code_version": "2.1.353",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "tools": [],
+ "mcp_servers": [],
+ "prompt": "You are rating aliases that a program extracted from documents. Each row gives an alias, the full name the program says it stands for, the alias kind, the document, and the text around it.\n\nRating guide:\nMark \"yes\" only if both names refer to exactly the same thing in that document's context.\n\nMark \"no\" for:\n- a truncated name (\"Issuer\" → \"A\");\n- a part or related thing rather than the same thing (\"K3 displays\" is not \"Aster Pro Max\");\n- a generic word (\"Agreement\", \"Company\").\n\nDefined terms (the \"Company\") are judged only within their own document. A person's short form is \"yes\" only if it clearly means that person in that document. If unsure, mark \"no\" and give a reason.\n\nReply with only a JSON array with one object per row, in row order: {\"row\": <number>, \"answer\": \"yes\" or \"no\", \"note\": \"<short reason, may be empty>\"}.\n\nRow 1\n  alias: Scope of the Leveson Enquiry\n  name: UK\n  kind: definition\n  document: training-free-speech-debate-fsaphwacsl-pro01a\n  context: or an entertainer of any kind does not mean that they lose their right to a private life. In the context of the UK (the Scope of the Leveson Enquiry) it’s worth mentioning that this right is guaranteed under both the Human Rights Act of 1998, which in turn is predicat\nRow 2\n  alias: Kagame\n  name: Paul Kagame\n  kind: person\n  document: training-economy-epeghwrar-pro02a\n  context:  countries  Rwanda has been trying to increase the size of remittances in order to increase its autonomy. The President Paul Kagame has said “aid is never enough and we need to complement it with homegrown schemes to accelerate growth.” He wants “a hi\nRow 3\n  alias: Adam\n  name: Rob Adam\n  kind: person\n  document: training-environment-ogecephwgn-con03b\n  context: um being mined and the amount of uranium being consumed,\" states Nuclear Energy Corporation of South Africa (Necsa) CEO Rob Adam1.  This would potentially be ok if it did not look like we are approaching a uranium peak. The peak in supplies of uran\nRow 4\n  alias: Morris\n  name: Brian Morris\n  kind: person\n  document: test-religion-wcprrgrhbmi-con01a\n  context: nt. Why not allow them to submit their children to a relatively minor and inconsequential aesthetic procedure?  [i] Dr. Brian Morris, Professor of Molecular Medical Sciences. \"Circumcision Should Be Routine; is Akin to a Safe Surgical ‘Vaccine’\". Oppos\nRow 5\n  alias: CIA\n  name: Central Intelligence Agency\n  kind: short form\n  document: validation-digital-freedoms-gthwaueai-pro05b\n  context: as hacked by Lulzsec in response to the Wikileaks scandal [1] . Lulzsec also hacked the US Central Intelligence Agency (CIA) [2] , supposedly the source of all their national intelligence and top secret information. If anything, recent events \nRow 6\n  alias: FCO\n  name: Foreign and Commonwealth Office's\n  kind: short form\n  document: validation-international-ahwrcim-con03b\n  context: islands. A State Department cable leaked by wikileaks states “He [Colin Roberts, the Foreign and Commonwealth Office's (FCO) Director Overseas Territories] asserted that establishing a marine park would, in effect, put paid to resettlement cla\nRow 7\n  alias: Bozizi\n  name: Francois Bozizi\n  kind: person\n  document: training-international-apdwhbpa-con02a\n  context:  determining the duration or outcomes of such conflicts’20. The 2013 coup in the Central African Republic saw President Francois Bozizi ousted from power and was accomplished with support of mercenaries from Chad and the Sudan21. An attempted coup by Simo\nRow 8\n  alias: FAIR\n  name: Federation for American Immigration Reform\n  kind: short form\n  document: training-international-glhrsimhw-pro03a\n  context: d force employers to pay fair wages and provide safe working conditions.  1 Federation for American Immigration Reform (FAIR), \"The Costs to Local Taxpayers for Illegal Aliens\", 2006,, accessed 31 August 2011\nRow 9\n  alias: Deficit\n  name: Record Federal Deficit\n  kind: person\n  document: test-economy-eptpghdtre-pro01a\n  context:  of $482 billion in 2009 with, frankly, not a lot to show for it [i] .  [i] Andrew Taylor. “Bush Leaving Next President Record Federal Deficit”. Huffington Post. 28 July 2008.\nRow 10\n  alias: EAC\n  name: East African Community\n  kind: short form\n  document: validation-international-ahbiataucs-pro02a\n  context: nal Cooperation and Integration Amongst Common Market for Eastern and Southern Africa (COMESA), East African Community (EAC) and Southern African Development Community (SADC)’, 19 January 2011.\nRow 11\n  alias: Medvedev\n  name: Dmitry Medvedev\n  kind: person\n  document: test-politics-oepghbrnsl-con04a\n  context: r Putin of presiding over a boom in corruption and enriching his inner circle over the past decade… Putin and President Dmitry Medvedev themselves have 26 \"palaces\" and five yachts, which in turn require costly state upkeep, according to the report.” (8) \nRow 12\n  alias: Putin\n  name: Vladimir Putin\n  kind: person\n  document: training-international-egilpwhbrh-pro04b\n  context:  UN’, BBC News, 4 March 2014  [2] Zisels, Josef, et al., ‘Open letter of Ukrainian Jews to Russian Federation President Vladimir Putin’, Voices of Ukraine, 4 March 2014\nRow 13\n  alias: SEA\n  name: Single European Act\n  kind: short form\n  document: test-philosophy-npegiepp-pro05a\n  context: r of the Common Market. Later a similar role was played by Jacques Delors with the creation of the Single European Act (SEA) and the all-important 1992 project that would see the single market and eventually fully Economic and Monetary Union c\nRow 14\n  alias: Jr\n  name: Bush Jr\n  kind: person\n  document: training-culture-cgmmcthbrt-pro01b\n  context: se that reality programmes are getting more corrupt and filthy, viewers should take the advice of former U.S. President Bush Jr. and 'put the off button on.'\nRow 15\n  alias: JINSA\n  name: Jewish Institute for National Security Affairs\n  kind: short form\n  document: test-international-glilpdwhsn-con01a\n  context: eaty harms US nuclear capabilities  As David Ganz, the president of the Jewish Institute for National Security Affairs (JINSA), argues: \"This treaty would restrain the development and deployment of new nuclear weapons, missile defense systems, a\nRow 16\n  alias: Powell\n  name: Colin Powell\n  kind: person\n  document: validation-law-hrilphwcgbd-pro01a\n  context: ituation of detainees at Guantánamo Bay\". United Nations Economic and Social Council. February 15, 2006.  [4] Reuters. \"Colin Powell says Guantanamo should be closed\". Reuters. 10 June 2007.   [5] Wilner, Thomas J. \"We Don't Need Guantanamo Bay\". Wall \nRow 17\n  alias: Olson\n  name: Cheryl Olson\n  kind: person\n  document: training-education-dgegihwbsvv-con03a\n  context: aratively lower levels of aggressive behaviour among video game players. This is supported by research conducted by Dr. Cheryl Olson and her team at Harvard. Studying a sample of 1,254 students aged 12 to 14 years, she found that over 49% of boys and 2\nRow 18\n  alias: Mahboob\n  name: Shaaz Mahboob\n  kind: person\n  document: validation-politics-tsihsspa-pro01a\n  context: lution would not require the targeting of all Muslims, but rather those who meet further profile characteristics. As Dr Shaaz Mahboob, of British Muslims for Secular Democracy, said in 2010: \"We have seen that certain types of people who fit a certain p\nRow 19\n  alias: Brown\n  name: Gordon Brown\n  kind: person\n  document: training-politics-pggllgvhwa-pro04b\n  context: g together. So look at Kirkcaldy and Cowdenbeath, one of the safest seats in the country, former British Prime Minister Gordon Brown’s seat. In 2010 Labour won with 65.2% of the vote,(Electoral Calculus, 2010) with 29559 labour votes compared to 6550 S\nRow 20\n  alias: CGS\n  name: Citizens for Global Solutions\n  kind: short form\n  document: training-international-ghbwg-con04a\n  context: ociation (WFA), which was quite active throughout the Cold War, was recently absorbed by Citizens for Global Solutions (CGS), an organization principally devoted to preserving and supporting the United Nations, and which studiously avoids any \nRow 21\n  alias: Panetta\n  name: Leon Panetta\n  kind: person\n  document: test-international-ghwcitca-pro03a\n  context: ividuals or groups who can carry out a cross border attack without the aid of their home country.  In 2011 CIA director Leon Panetta told Congress “when it comes to national security, I think this represents the battleground for the future. I've often \nRow 22\n  alias: ODA\n  name: Official Development Assistance\n  kind: short form\n  document: training-international-appgovrsus-pro01a\n  context: a administration has stated over [1] and over [2] again that they have no plans to cut Official Development Assistance (ODA), and the 2011 budget reflects that by putting the United States on a path to double foreign assistance by 2015. [3] Th\nRow 23\n  alias: BCRA\n  name: Bipartisan Campaign Reform Act\n  kind: short form\n  document: validation-politics-pgvhwlacc-pro01a\n  context: o politicians, they will be more engaged in politics. [1]  For example, the pass of the Bipartisan Campaign Reform Act (BCRA) eliminated soft money for parties and attempted to handle the elections contributions through PACs. With the eliminati\nRow 24\n  alias: SA\n  name: South African\n  kind: short form\n  document: test-international-appghblsba-pro01a\n  context: a landlocked country the free movement of their people is a right that is in large part dependent on the South African (SA) government rather their own national one. Its importance is shown by 40% of border crossings into South Africa being f\nRow 25\n  alias: Yatseniuk\n  name: Arseny Yatseniuk\n  kind: person\n  document: validation-international-epgwhwlcr-pro01a\n  context: immediate crisis but would also prevent future flare ups. Shortly after Russian forces moved into Crimea Prime Minister Arseny Yatseniuk of Ukraine said “This is not a threat: this is actually the declaration of war to my country”. [1] It has not so far be\nRow 26\n  alias: BAA\n  name: Heathrow\n  kind: also known as\n  document: test-economy-egecegphw-pro01a\n  context: ar place to stop-over in before catching a connecting flight. Colin Matthews, the chief executive of Heathrow (formerly BAA) has argued that Heathrow’s lack of hub capacity currently costs the UK £14billion. [3] Heathrow is in danger of fallin\nRow 27\n  alias: MDG\n  name: Millennium Development Goals\n  kind: short form\n  document: test-international-segiahbarr-con01a\n  context: et been reached  While the majority of African governments have made efforts to reach the Millennium Development Goals (MDG), the deadlines for achieving them are fast approaching with little sign of complete success. The MDGs were established\nRow 28\n  alias: Elbel\n  name: Brian Elbel\n  kind: person\n  document: training-health-bhhgwtnychrrs-pro02a\n  context: ave to be served multiple containers. [3] This is not going to eradicate excessive sugar-intake, however a study by Dr. Brian Elbel, an assistant professor of population health and health policy at NYU Langone School of Medicine in New York City, dete\nRow 29\n  alias: Brock\n  name: Dan Brock\n  kind: person\n  document: training-health-hgfhwbhc-con02b\n  context: d to eugenics, or the artificial manipulation and control of the characteristics of people. An American geneticist, Dr. Dan Brock, has already identified a trend towards ‘new and benign eugenics’ that is perpetrated by developments in biotechnology.\nRow 30\n  alias: Mbeki\n  name: Thabo Mbeki\n  kind: person\n  document: validation-law-hrilppwhb-con01a\n  context: either side would make this much harder to arrive at. In South Africa – in a less volatile situation – former President Thabo Mbeki has stated “Had there been a threat of a Nuremberg-style trial over members of the apartheid security establishment we \nRow 31\n  alias: WTO\n  name: World Trade Organization\n  kind: short form\n  document: training-international-aghbusbh-pro02a\n  context: so enjoyed significant decision-making powers in international institutions. For example, the World Trade Organization (WTO) decisions are made on the basis of a ‘one country, one vote’ system.[4] This consensus-based exercise of power has pro\nRow 32\n  alias: CIA\n  name: Central Intelligence Agency\n  kind: short form\n  document: validation-digital-freedoms-gthwaueai-con01a\n  context: as hacked by Lulzsec in response to the Wikileaks scandal [1] . Lulzsec also hacked the US Central Intelligence Agency (CIA) [2] , supposedly the source of all their national intelligence and top secret information. If anything, recent events \nRow 33\n  alias: ESRB\n  name: Entertainment Software Rating Board\n  kind: short form\n  document: training-culture-vgcpiyhwrvv-con03a\n  context: ive labelling system exists for violent video games since the establishment of the Entertainment Software Rating Board (ESRB) in 1994.\nRow 34\n  alias: ICC\n  name: International Criminal Court\n  kind: short form\n  document: test-politics-oepdlhfcefp-pro01b\n  context: does like to see itself as the diplomat of the world and flaunt its achievements with the International Criminal Court (ICC) and the World Trade Organization (WTO), it still ponders the possibility of a middle-of-the-road strategy of militariz\nRow 35\n  alias: Bush\n  name: George W. Bush\n  kind: person\n  document: training-international-aeghbltcbra-pro02a\n  context: Meeting of the Security Council of the Russian Federation, Moscow, September 28, 2001  [3] Joint Statement by President George W. Bush and President Vladimir V. Putin on Afghanistan, Office of the Press Secretary, November 13, 2001,\nRow 36\n  alias: Minister\n  name: Foreign Minister\n  kind: person\n  document: training-international-mepdwhwhwi-con01a\n  context: s inspections are the only non-military option.  [1] AP, 'Syria Accepts Russian Proposal To Surrender Chemical Weapons, Foreign Minister says', Huffington Post, 10 September 2013,\nRow 37\n  alias: Straw\n  name: Jack Straw\n  kind: person\n  document: test-politics-dhwem-pro05a\n  context: nt, mercenary forces provide an invaluable and possibly only mode of protection and security. British Foreign Secretary Jack Straw believes that in an era of “small wars and weak states” mercenaries have a “legitimate role” (The Economist, 2002). Mer\nRow 38\n  alias: Breyer\n  name: Justice Breyer\n  kind: person\n  document: training-law-cphwusbaw-pro03a\n  context: ng immediate attention. [2]  Finally we must remember that this ban enhances the highest liberty at all; life. Today as Justice Breyer says “gun possession presents a greater risk of taking innocent lives” than not having a gun. [3]  [1] Keating, Ruth, ‘\nRow 39\n  alias: Rabbo\n  name: Yasser Abed Rabbo\n  kind: person\n  document: test-international-gmehbisrip1b-pro03a\n  context: ithin its remaining territories and end the conflict. In October 2010 Senior Palestine Liberation Organization official Yasser Abed Rabbo said that the Palestinians will be willing to recognize the State of Israel in any way that it desires, if the American\nRow 40\n  alias: Schulz\n  name: Martin Schulz\n  kind: person\n  document: training-politics-oepvhwvseacd0-con03a\n  context: nalysis, 10 February 2016,   [3] Stone, Jon, ‘David Cameron’s EU deal can’t be legally binding, EU Parliament president Martin Schulz says’, Independent, 16 February 2016,   [4] European Scrutiny Committee, ‘Voters must know EU changes will require Trea\nRow 41\n  alias: Saha\n  name: Louis Saha\n  kind: person\n  document: training-sport-tshwm2fwcw-pro01a\n  context: o force the players to train and play in those conditions. Former France, Fulham, Manchester United and Everton striker Louis Saha told BBC Sport he thought it was impossible for players to handle the Middle Eastern country's extremely high summer te\nRow 42\n  alias: APP\n  name: Africa Progress Panel\n  kind: short form\n  document: test-international-sepiahbaaw-pro01a\n  context: arge amount of funds are pocketed by politicians and bureaucrats instead, hindering growth [4] . Africa Progress Panel (APP) conducted a survey on five mining deals between 2010 and 2012 in the Democratic Republic of Congo (DRC). They found th\nRow 43\n  alias: ECJ\n  name: European Court of Justice\n  kind: short form\n  document: validation-international-ephbesnc-pro04a\n  context: The ECJ has often been accused of over-stepping the legitimate boundaries of  The European Court of Justice (ECJ) has long treated the founding treaties as the constitutional documents of the European Union. Many commentators have n\nRow 44\n  alias: Liberman\n  name: Joe Liberman\n  kind: person\n  document: training-law-cphwusbaw-pro04a\n  context: assault weapons off the streets but there would be significant long term benefits as highlighted by Connecticut Senator Joe Liberman \"We ought to restore the assault weapons ban -- not to take anybody's guns away that they have now, but to stop the man\nRow 45\n  alias: Johnson\n  name: Lyndon Johnson\n  kind: person\n  document: test-international-gmehbisrip1b-con02a\n  context: e of the 1967 war pointed out that “Israel's prior frontiers had proved to be notably insecure”, and American President Lyndon Johnson, shortly after the war, declared that Israel's return to its former lines would be “not a prescription for peace but fo\nRow 46\n  alias: Medvedev\n  name: Dmitry Medvedev\n  kind: person\n  document: test-politics-oepghbrnsl-con01b\n  context:  policies and new projects in order to fight back corruption – “ Fighting corruption has been a top agenda of President Dmitry Medvedev. An Anti-Corruption Council was established by Medvedev in 2008 to oversee the Russia's anti-corruption campaign. The c\nRow 47\n  alias: Siddiqui\n  name: Tasneem Siddiqui\n  kind: person\n  document: training-society-imassirucr-pro03a\n  context: be dangerous. These challenges include the right to join unions as well as inhumane working conditions. According to Dr Tasneem Siddiqui, \"In 1929, the International Labour Organisation (ILO) identified migrant workers as the most vulnerable group in the w\nRow 48\n  alias: Hague\n  name: William Hague\n  kind: person\n  document: test-free-speech-debate-fchbjaj-con02a\n  context: e of journalism that sources should be checked and verified by another, independent, source.  British Foreign Secretary William Hague has pointed out that the actions of Wikileaks put British lives at risk. [1] Congressman Peter King described the mass \nRow 49\n  alias: Vice President in Ahmadinejad\n  name: Esfandiar Mashaei\n  kind: also known as\n  document: training-law-ilpwhbujufp-pro05b\n  context: exhortation that Islam prohibits the use of nuclear weapons. [2]  On the Presidential side, Esfandiar Mashaei, formerly Vice President in Ahmadinejad’s first term and now Presidential Chief of staff, suggested in 2008 that Iran is a friend of all peoples including Isra\nRow 50\n  alias: AMA\n  name: American Medical Association\n  kind: short form\n  document: training-health-bhhghwapc-pro01b\n  context: hat in a survey soon after the 1997 regulations on direct to consumer advertising, 80% of American Medical Association (AMA) General Practitioners (GPs) thought it was not a good idea and undermined their role. [1]  [1] FDA: Direct-to-Consumer\n",
+ "output": "```json\n[\n{\"row\": 1, \"answer\": \"no\", \"note\": \"Parenthetical describes the scope of the enquiry; it is not a name for the UK\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"Same entity; the name carries a possessive 's\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"no\", \"note\": \"Part of an article title, not a person\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"no\", \"note\": \"Truncated suffix 'Jr', not a name for Bush\"},\n{\"row\": 15, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"Same company, renamed from BAA to Heathrow\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"no\", \"note\": \"Generic title; the person is not named\"},\n{\"row\": 37, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"no\", \"note\": \"Surname is 'Abed Rabbo'; 'Rabbo' alone is a truncation\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"Spelling follows the document\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 49, \"answer\": \"no\", \"note\": \"Fragment describing a former role, not an alias\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 9859,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 1904,
+  "output_tokens_details": {
+   "thinking_tokens": 648
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9859,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1904,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 9859,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 9859
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "events": [
+  {
+   "type": "system",
+   "subtype": "init",
+   "cwd": "/tmp/grading-3xfr18y4",
+   "session_id": "d77197ff-8158-41fc-b905-39a5dbc36f03",
+   "tools": [],
+   "mcp_servers": [],
+   "model": "claude-opus-5-5",
+   "permissionMode": "auto",
+   "slash_commands": [
+    "compact",
+    "frontend-design:frontend-design",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "terminal_slash_commands": [
+    "doctor",
+    "color",
+    "focus",
+    "reload-plugins"
+   ],
+   "apiKeySource": "none",
+   "claude_code_version": "2.1.353",
+   "output_style": "default",
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "skills": [
+    "deep-research",
+    "frontend-design:frontend-design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "plugins": [
+    {
+     "name": "frontend-design",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+     "source": "frontend-design@claude-plugins-official",
+     "version": "1.1.1"
+    },
+    {
+     "name": "rust-analyzer-lsp",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
+     "source": "rust-analyzer-lsp@claude-plugins-official",
+     "version": "1.0.0"
+    },
+    {
+     "name": "cc-plugin-sec-default",
+     "path": "builtin",
+     "source": "cc-plugin-sec-default@builtin"
+    },
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    },
+    {
+     "name": "cc-plugin-you-should-know",
+     "path": "builtin",
+     "source": "cc-plugin-you-should-know@builtin"
+    }
+   ],
+   "capabilities": [
+    "interrupt_receipt_v1",
+    "interrupt_cancel_queued_v1",
+    "interrupt_send_now_v1",
+    "interrupt_requeue_taken_v1",
+    "msg_lifecycle_v1",
+    "request_marker_lists_v1",
+    "ask_user_question_unanswered_v1",
+    "lifecycle_wakeup_source_v1",
+    "sdk_mcp_tools_list_changed",
+    "sdk_mcp_manifests",
+    "mcp_read_resource_v1",
+    "mcp_tool_ui_meta_v1",
+    "ui_surface_v1",
+    "mcp_call_result_not_for_model_v1",
+    "mcp_call_soft_error_result_v1",
+    "mcp_call_check_permissions_v1",
+    "voice_call_talk_line_v1",
+    "voice_call_talk_line_v1:next",
+    "withdrawn_files_note_v2",
+    "withdrawn_tools_v1",
+    "file_attachments_keep_existing_v1",
+    "ui_pane_widget_v1",
+    "reload_plugins_refuse_if_busy_v1",
+    "get_usage_detached_v1",
+    "ask_remote_control_permission_v1",
+    "mcp_set_servers_starts_in_v1",
+    "rewind_replaces_restart_v1",
+    "rewind_replaces_restart_v2",
+    "rewind_refuse_if_open_elsewhere_v1",
+    "draft_activity_no_model_request_v1",
+    "lifecycle_idle_v1",
+    "comment_images_v1",
+    "rewind_if_unanswered_v1"
+   ],
+   "analytics_disabled": false,
+   "product_feedback_disabled": false,
+   "served_by_anthropic": true,
+   "uuid": "8715ca98-16a3-496e-81f4-547419eee35e",
+   "sandbox_enabled": false,
+   "memory_paths": {
+    "auto": "/home/terminator/.claude/projects/-tmp-grading-3xfr18y4/memory/"
+   },
+   "original_cwd": "/tmp/grading-3xfr18y4",
+   "additional_directories": [],
+   "messaging_socket_path": "/run/user/1000/cc-socks/988094.sock",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "per_turn_effort_active": true,
+   "ultrathink_available": false,
+   "ultrathink_typed_raises": false,
+   "view_mode": "default",
+   "written_at": "2026-12-19T20:47:48.715Z"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 50,
+   "estimated_tokens_delta": 50,
+   "session_id": "d77197ff-8158-41fc-b905-39a5dbc36f03",
+   "uuid": "dc255c5f-e44f-46f6-878f-562c0578010e"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 200,
+   "estimated_tokens_delta": 150,
+   "session_id": "d77197ff-8158-41fc-b905-39a5dbc36f03",
+   "uuid": "dce596dd-1d65-4090-a94e-28474eab8c7d"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 300,
+   "estimated_tokens_delta": 100,
+   "session_id": "d77197ff-8158-41fc-b905-39a5dbc36f03",
+   "uuid": "85154139-1138-468f-9e75-69928e3990b0"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 500,
+   "estimated_tokens_delta": 200,
+   "session_id": "d77197ff-8158-41fc-b905-39a5dbc36f03",
+   "uuid": "d983da64-1a8a-46bd-b461-5b2d8908c7e2"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBjwPDC38Bz8vgVD5CwE",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 9859,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9859
+     },
+     "output_tokens": 8,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "d77197ff-8158-41fc-b905-39a5dbc36f03",
+   "uuid": "243e856f-778c-4692-987b-2b55c263ca81",
+   "timestamp": "2026-12-19T20:47:55.225Z",
+   "request_id": "req_011CiBjwP6FRvr294g4XvCiQ",
+   "thinking_duration_ms": 5282,
+   "thinking_display": "updates"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBjwPDC38Bz8vgVD5CwE",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "```json\n[\n{\"row\": 1, \"answer\": \"no\", \"note\": \"Parenthetical describes the scope of the enquiry; it is not a name for the UK\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"Same entity; the name carries a possessive 's\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"no\", \"note\": \"Part of an article title, not a person\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"no\", \"note\": \"Truncated suffix 'Jr', not a name for Bush\"},\n{\"row\": 15, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"Same company, renamed from BAA to Heathrow\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"no\", \"note\": \"Generic title; the person is not named\"},\n{\"row\": 37, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"no\", \"note\": \"Surname is 'Abed Rabbo'; 'Rabbo' alone is a truncation\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"Spelling follows the document\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 49, \"answer\": \"no\", \"note\": \"Fragment describing a former role, not an alias\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 9859,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9859
+     },
+     "output_tokens": 8,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "d77197ff-8158-41fc-b905-39a5dbc36f03",
+   "uuid": "f9829175-e9ce-4a91-b21e-64431aa5a671",
+   "timestamp": "2026-12-19T20:48:03.433Z",
+   "request_id": "req_011CiBjwP6FRvr294g4XvCiQ"
+  },
+  {
+   "type": "rate_limit_event",
+   "rate_limit_info": {
+    "status": "allowed",
+    "resetsAt": 1797718800,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+     "five_hour": {
+      "utilization": 0.27,
+      "resetsAt": 1797718800,
+      "status": "allowed"
+     },
+     "seven_day": {
+      "utilization": 0.04,
+      "resetsAt": 1798308000,
+      "status": "allowed"
+     }
+    },
+    "usageScopes": {
+     "others": {}
+    }
+   },
+   "uuid": "45235c16-de17-4d76-ba11-3eb391232a8a",
+   "session_id": "d77197ff-8158-41fc-b905-39a5dbc36f03",
+   "written_at": "2026-12-19T20:48:03.441Z"
+  },
+  {
+   "duration_api_ms": 14559,
+   "stop_reason": "end_turn",
+   "session_id": "d77197ff-8158-41fc-b905-39a5dbc36f03",
+   "total_cost_usd": 0.1170898,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9859,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 1904,
+    "output_tokens_details": {
+     "thinking_tokens": 648
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 9859,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1904,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 9859,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 9859
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1904,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 9859,
+     "webSearchRequests": 0,
+     "costUSD": 0.1170898,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 648,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 9859,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "```json\n[\n{\"row\": 1, \"answer\": \"no\", \"note\": \"Parenthetical describes the scope of the enquiry; it is not a name for the UK\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"Same entity; the name carries a possessive 's\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"no\", \"note\": \"Part of an article title, not a person\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"no\", \"note\": \"Truncated suffix 'Jr', not a name for Bush\"},\n{\"row\": 15, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"Same company, renamed from BAA to Heathrow\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"no\", \"note\": \"Generic title; the person is not named\"},\n{\"row\": 37, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"no\", \"note\": \"Surname is 'Abed Rabbo'; 'Rabbo' alone is a truncation\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"Spelling follows the document\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 49, \"answer\": \"no\", \"note\": \"Fragment describing a former role, not an alias\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```",
+   "ttft_ms": 6557,
+   "type": "result",
+   "duration_ms": 14776,
+   "uuid": "6487dbd7-efa2-414f-971a-0bf7919c1910",
+   "ttft_stream_ms": 1274,
+   "time_to_request_ms": 225,
+   "first_content_frame_ms": 1274,
+   "queued_turn_count": 0,
+   "result_index": 0,
+   "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1904,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 9859,
+     "webSearchRequests": 0,
+     "costUSD": 0.1170898,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 648,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 9859,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "credential_expires_at": "2027-01-13T20:14:47.221Z",
+   "written_at": "2026-12-19T20:48:03.445Z"
+  }
+ ]
+}

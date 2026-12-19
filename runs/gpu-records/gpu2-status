@@ -1,0 +1,14 @@
+21:26 pool-erb20m try 1 exit 1
+21:26 pool-erb20m try 2 exit 1
+21:35 pool-erb20m rerun try 1 exit 0
+22:07 pool-legal try 1 exit 0
+22:08 warm-up stopped after Wikinews: 21:59 wikinews exit 0
+22:14 pool-wikinews try 1 exit 0
+22:15 pool-scifact try 1 exit 0
+22:51 pool-sec try 1 exit 0
+22:56 idx-erb10m try 1 exit 0
+idx-erb10m kept 26 fields; scores deleted
+22:58 idx-arguana try 1 exit 0
+idx-arguana kept 26 fields; scores deleted
+22:59 idx-aster try 1 exit 0
+idx-aster kept 26 fields; scores deleted

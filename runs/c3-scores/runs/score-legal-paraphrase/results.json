@@ -1,0 +1,824 @@
+{
+ "phase": "confirmation domain",
+ "frozen": true,
+ "wording": "paraphrase",
+ "git_commit": "0d41b59a39fb5d6d4fb776b7561e6e564b0ae2ed",
+ "hardware": "Linux-6.8.0-1077-gcp-x86_64-with-glibc2.35",
+ "device": "cpu",
+ "environment": {
+  "python": "3.12.16",
+  "uv_lock_sha256": "1c001745565d0608b87027062685618b665ee769dc46ba3e608e6b5b66aeb1ba",
+  "uncommitted": [],
+  "ld_library_path": "",
+  "packages": {
+   "anyio": "4.16.0",
+   "ast_serialize": "0.13.1",
+   "certifi": "2026.11.20",
+   "charset-normalizer": "3.5.3",
+   "click": "8.5.1",
+   "cloudpickle": "3.1.3",
+   "et_xmlfile": "2.0.0",
+   "filelock": "4.6.1",
+   "flatbuffers": "26.12.11",
+   "fsspec": "2026.9.0",
+   "h11": "0.16.0",
+   "hf-xet": "1.8.2",
+   "httpcore": "1.0.9",
+   "httpx": "0.29.0",
+   "huggingface_hub": "1.33.0",
+   "idna": "3.22",
+   "iniconfig": "2.3.1",
+   "joblib": "1.6.0",
+   "librt": "0.17.0",
+   "lightgbm": "4.7.0",
+   "lxml": "6.2.1",
+   "mypy": "2.5.0",
+   "mypy_extensions": "1.2.0",
+   "narwhals": "2.31.0",
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "openpyxl": "3.1.5",
+   "packaging": "26.4",
+   "pathspec": "1.1.1",
+   "pillow": "13.0.0",
+   "pluggy": "1.7.0",
+   "protobuf": "7.37.0",
+   "pyarrow": "26.0.1",
+   "pygments": "2.21.0",
+   "pypdf": "6.17.0",
+   "pytest": "9.2.0",
+   "python-docx": "1.2.0",
+   "python-pptx": "1.0.2",
+   "pyyaml": "6.0.5",
+   "reportlab": "5.1.3",
+   "ruff": "0.17.7",
+   "scikit-learn": "1.10.0",
+   "scipy": "1.18.1",
+   "tantivy": "0.27.0",
+   "threadpoolctl": "3.8.0",
+   "tokenizers": "0.22.2",
+   "tqdm": "4.70.2",
+   "typing_extensions": "4.16.0",
+   "xlsxwriter": "3.3.6"
+  }
+ },
+ "seed": 20261218,
+ "register": [
+  {
+   "name": "LegalBench-RAG: CUAD",
+   "domain": "legal",
+   "licence": "CC BY 4.0",
+   "verdict": "usable",
+   "evidence": "https://www.atticusprojectai.org/cuad",
+   "revision": "2026-12-19 download",
+   "assets": [
+    [
+     "https://www.dropbox.com/scl/fo/r7xfa5i3hdsbxex1w6amw/AID389Olvtm-ZLTKAPrw6k4?rlkey=5n8zrbk4c08lbit3iiexofmwg&dl=1",
+     "27431be37db9b1db23f8ab790a42d076adb1f72d7f9e7562e36a10573405f88d"
+    ]
+   ],
+   "reason": ""
+  },
+  {
+   "name": "LegalBench-RAG: ContractNLI",
+   "domain": "legal",
+   "licence": "CC BY 4.0",
+   "verdict": "usable",
+   "evidence": "https://stanfordnlp.github.io/contract-nli/",
+   "revision": "2026-12-19 download",
+   "assets": [
+    [
+     "https://www.dropbox.com/scl/fo/r7xfa5i3hdsbxex1w6amw/AID389Olvtm-ZLTKAPrw6k4?rlkey=5n8zrbk4c08lbit3iiexofmwg&dl=1",
+     "27431be37db9b1db23f8ab790a42d076adb1f72d7f9e7562e36a10573405f88d"
+    ]
+   ],
+   "reason": ""
+  },
+  {
+   "name": "LegalBench-RAG: MAUD",
+   "domain": "legal",
+   "licence": "CC BY 4.0",
+   "verdict": "usable",
+   "evidence": "https://huggingface.co/datasets/theatticusproject/maud",
+   "revision": "2026-12-19 download",
+   "assets": [
+    [
+     "https://www.dropbox.com/scl/fo/r7xfa5i3hdsbxex1w6amw/AID389Olvtm-ZLTKAPrw6k4?rlkey=5n8zrbk4c08lbit3iiexofmwg&dl=1",
+     "27431be37db9b1db23f8ab790a42d076adb1f72d7f9e7562e36a10573405f88d"
+    ]
+   ],
+   "reason": ""
+  }
+ ],
+ "weights": "Qdrant/Qwen3-Embedding-0.6B-onnx@af95f2c416ffe9379369ad64f9113e865db6112c/onnx/model.onnx",
+ "vectors_from": "runs/pool-legal/domain",
+ "wall_seconds": 570.8058676189994,
+ "domain": "LegalBench-RAG",
+ "documents": 707,
+ "questions": 7,
+ "excluded": {},
+ "parse_failures": {},
+ "documents_excluded": {},
+ "subsample": null,
+ "aliases": {
+  "short form": 734,
+  "definition": 1399,
+  "ticker": 4,
+  "also known as": 47,
+  "person": 100
+ },
+ "ambiguous_aliases": 65,
+ "lineage_links": 4,
+ "index_costs": {
+  "s7t_seconds": 1.133151598999575,
+  "s7t_tokens": 16289113.0,
+  "s8_seconds": 1.1170766400000502,
+  "s8_tokens": 16289113.0,
+  "s8t_seconds": 1.1205572090002534,
+  "s8t_tokens": 16289113.0
+ },
+ "query_tokens": {
+  "contractnli-00215": 28,
+  "cuad-03802": 27,
+  "maud-00570": 27,
+  "maud-00741": 28,
+  "maud-00811": 30,
+  "maud-01071": 24,
+  "maud-01652": 36
+ },
+ "queries_cut": 0,
+ "cells": [
+  {
+   "system": "S1",
+   "budget": 2000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.12819228843264896
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.467005076142132
+    },
+    "maud-00570": {
+     "recall": 0.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.824847250509165
+    },
+    "maud-00741": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.5646940822467402
+    },
+    "maud-00811": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.281203007518797
+    },
+    "maud-01071": {
+     "recall": 0.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.9331226961558715
+    },
+    "maud-01652": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    }
+   },
+   "p50_ms": 2.555405999373761,
+   "p95_ms": 3.4970192000400857,
+   "ms_per_question": {
+    "contractnli-00215": 3.5306390000187093,
+    "cuad-03802": 3.418573000089964,
+    "maud-00570": 2.489440999852377,
+    "maud-00741": 2.555405999373761,
+    "maud-00811": 2.6292869997632806,
+    "maud-01071": 2.4790019997453783,
+    "maud-01652": 2.256386999761162
+   },
+   "units": 90339,
+   "citations_checked": 260,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "S1",
+   "budget": 8000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.055289672544080605
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.19304194925898016
+    },
+    "maud-00570": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.36123631680618157
+    },
+    "maud-00741": {
+     "recall": 0.0,
+     "distinct_files": 28.0,
+     "top_file_share": 0.1442849820604818
+    },
+    "maud-00811": {
+     "recall": 0.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.10450243028907649
+    },
+    "maud-01071": {
+     "recall": 0.0,
+     "distinct_files": 24.0,
+     "top_file_share": 0.38118123181990643
+    },
+    "maud-01652": {
+     "recall": 0.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.9675003173797131
+    }
+   },
+   "p50_ms": 2.555405999373761,
+   "p95_ms": 3.4970192000400857,
+   "ms_per_question": {
+    "contractnli-00215": 3.5306390000187093,
+    "cuad-03802": 3.418573000089964,
+    "maud-00570": 2.489440999852377,
+    "maud-00741": 2.555405999373761,
+    "maud-00811": 2.6292869997632806,
+    "maud-01071": 2.4790019997453783,
+    "maud-01652": 2.256386999761162
+   },
+   "units": 90339,
+   "citations_checked": 260,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "S1t",
+   "budget": 2000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.42337375964718854
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 3.0,
+     "top_file_share": 0.46184738955823296
+    },
+    "maud-00570": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00741": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00811": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01071": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01652": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    }
+   },
+   "p50_ms": 2.627623000080348,
+   "p95_ms": 3.3934301000044798,
+   "ms_per_question": {
+    "contractnli-00215": 3.389690000403789,
+    "cuad-03802": 3.3950329998333473,
+    "maud-00570": 2.644623999913165,
+    "maud-00741": 2.627623000080348,
+    "maud-00811": 2.617762999761908,
+    "maud-01071": 2.5099009999394184,
+    "maud-01652": 2.4425320007139817
+   },
+   "units": 90339,
+   "citations_checked": 637,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "S1t",
+   "budget": 8000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 0.0,
+     "distinct_files": 25.0,
+     "top_file_share": 0.22478675363773207
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.42941026295634416
+    },
+    "maud-00570": {
+     "recall": 1.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.9372264599224709
+    },
+    "maud-00741": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00811": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01071": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01652": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    }
+   },
+   "p50_ms": 2.627623000080348,
+   "p95_ms": 3.3934301000044798,
+   "ms_per_question": {
+    "contractnli-00215": 3.389690000403789,
+    "cuad-03802": 3.3950329998333473,
+    "maud-00570": 2.644623999913165,
+    "maud-00741": 2.627623000080348,
+    "maud-00811": 2.617762999761908,
+    "maud-01071": 2.5099009999394184,
+    "maud-01652": 2.4425320007139817
+   },
+   "units": 90339,
+   "citations_checked": 637,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "S7t",
+   "budget": 2000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.43735763097949887
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.6831234256926952
+    },
+    "maud-00570": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00741": {
+     "recall": 0.5,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00811": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01071": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01652": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    }
+   },
+   "p50_ms": 134.36079799976142,
+   "p95_ms": 152.96092650023638,
+   "ms_per_question": {
+    "contractnli-00215": 97.38261899929057,
+    "cuad-03802": 157.10523300003842,
+    "maud-00570": 134.28002700038633,
+    "maud-00741": 133.36190399968473,
+    "maud-00811": 143.29087800069829,
+    "maud-01071": 134.36079799976142,
+    "maud-01652": 143.28245799970318
+   },
+   "units": 90339,
+   "citations_checked": 534,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "S7t",
+   "budget": 8000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 1.0,
+     "distinct_files": 23.0,
+     "top_file_share": 0.19430740037950664
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.4735327243148542
+    },
+    "maud-00570": {
+     "recall": 1.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.7667471717300114
+    },
+    "maud-00741": {
+     "recall": 0.5,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00811": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01071": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01652": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    }
+   },
+   "p50_ms": 134.36079799976142,
+   "p95_ms": 152.96092650023638,
+   "ms_per_question": {
+    "contractnli-00215": 97.38261899929057,
+    "cuad-03802": 157.10523300003842,
+    "maud-00570": 134.28002700038633,
+    "maud-00741": 133.36190399968473,
+    "maud-00811": 143.29087800069829,
+    "maud-01071": 134.36079799976142,
+    "maud-01652": 143.28245799970318
+   },
+   "units": 90339,
+   "citations_checked": 534,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "S8",
+   "budget": 2000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13410162388685176
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.8872745490981964
+    },
+    "maud-00570": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00741": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.45219638242894056
+    },
+    "maud-00811": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2830474268415742
+    },
+    "maud-01071": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.4470649895178197
+    },
+    "maud-01652": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    }
+   },
+   "p50_ms": 181.1782819995642,
+   "p95_ms": 188.2349176000389,
+   "ms_per_question": {
+    "contractnli-00215": 185.88018199989165,
+    "cuad-03802": 182.32486800025072,
+    "maud-00570": 173.34854799992172,
+    "maud-00741": 174.40469899975142,
+    "maud-00811": 181.1782819995642,
+    "maud-01071": 172.366165999847,
+    "maud-01652": 189.244090000102
+   },
+   "units": 90339,
+   "citations_checked": 267,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "S8",
+   "budget": 8000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 0.0,
+     "distinct_files": 30.0,
+     "top_file_share": 0.06404002501563477
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.582015306122449
+    },
+    "maud-00570": {
+     "recall": 1.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.7659272633479495
+    },
+    "maud-00741": {
+     "recall": 0.0,
+     "distinct_files": 23.0,
+     "top_file_share": 0.14476729236307534
+    },
+    "maud-00811": {
+     "recall": 0.0,
+     "distinct_files": 24.0,
+     "top_file_share": 0.15556962025316456
+    },
+    "maud-01071": {
+     "recall": 0.0,
+     "distinct_files": 25.0,
+     "top_file_share": 0.3153119092627599
+    },
+    "maud-01652": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.8952561669829222
+    }
+   },
+   "p50_ms": 181.1782819995642,
+   "p95_ms": 188.2349176000389,
+   "ms_per_question": {
+    "contractnli-00215": 185.88018199989165,
+    "cuad-03802": 182.32486800025072,
+    "maud-00570": 173.34854799992172,
+    "maud-00741": 174.40469899975142,
+    "maud-00811": 181.1782819995642,
+    "maud-01071": 172.366165999847,
+    "maud-01652": 189.244090000102
+   },
+   "units": 90339,
+   "citations_checked": 267,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "S8t",
+   "budget": 2000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 1.0,
+     "distinct_files": 3.0,
+     "top_file_share": 0.7142857142857143
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00570": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00741": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00811": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01071": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01652": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    }
+   },
+   "p50_ms": 183.3311099999264,
+   "p95_ms": 187.37665290054792,
+   "ms_per_question": {
+    "contractnli-00215": 183.74161399970035,
+    "cuad-03802": 184.1475060000448,
+    "maud-00570": 174.3823329998122,
+    "maud-00741": 166.417901999921,
+    "maud-00811": 183.3311099999264,
+    "maud-01071": 176.73291800019797,
+    "maud-01652": 188.76057300076354
+   },
+   "units": 90339,
+   "citations_checked": 523,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "S8t",
+   "budget": 8000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.26222791293213826
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.7156033820138356
+    },
+    "maud-00570": {
+     "recall": 1.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.8630471056347068
+    },
+    "maud-00741": {
+     "recall": 0.5,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-00811": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01071": {
+     "recall": 1.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01652": {
+     "recall": 0.5,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    }
+   },
+   "p50_ms": 183.3311099999264,
+   "p95_ms": 187.37665290054792,
+   "ms_per_question": {
+    "contractnli-00215": 183.74161399970035,
+    "cuad-03802": 184.1475060000448,
+    "maud-00570": 174.3823329998122,
+    "maud-00741": 166.417901999921,
+    "maud-00811": 183.3311099999264,
+    "maud-01071": 176.73291800019797,
+    "maud-01652": 188.76057300076354
+   },
+   "units": 90339,
+   "citations_checked": 523,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "C1",
+   "budget": 2000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285
+    },
+    "cuad-03802": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.42857142857142855
+    },
+    "maud-00570": {
+     "recall": 0.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.8614694335389792
+    },
+    "maud-00741": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.6584362139917695
+    },
+    "maud-00811": {
+     "recall": 0.0,
+     "distinct_files": 3.0,
+     "top_file_share": 0.6121212121212121
+    },
+    "maud-01071": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    },
+    "maud-01652": {
+     "recall": 0.0,
+     "distinct_files": 1.0,
+     "top_file_share": 1.0
+    }
+   },
+   "p50_ms": 3.0696459998580394,
+   "p95_ms": 4.09403130024657,
+   "ms_per_question": {
+    "contractnli-00215": 4.11793800049054,
+    "cuad-03802": 4.038248999677307,
+    "maud-00570": 3.0307100005302345,
+    "maud-00741": 3.0696459998580394,
+    "maud-00811": 3.185157000189065,
+    "maud-01071": 3.0259740005931235,
+    "maud-01652": 2.769431999695371
+   },
+   "units": 63983,
+   "citations_checked": 217,
+   "citations_invalid": 0,
+   "access": null
+  },
+  {
+   "system": "C1",
+   "budget": 8000,
+   "per_question": {
+    "contractnli-00215": {
+     "recall": 0.0,
+     "distinct_files": 31.0,
+     "top_file_share": 0.03225806451612903
+    },
+    "cuad-03802": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.19546958513616697
+    },
+    "maud-00570": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.35524157941213574
+    },
+    "maud-00741": {
+     "recall": 0.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.22880490296220635
+    },
+    "maud-00811": {
+     "recall": 0.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.186578546009151
+    },
+    "maud-01071": {
+     "recall": 0.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.41906202723146746
+    },
+    "maud-01652": {
+     "recall": 0.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.967483805410898
+    }
+   },
+   "p50_ms": 3.0696459998580394,
+   "p95_ms": 4.09403130024657,
+   "ms_per_question": {
+    "contractnli-00215": 4.11793800049054,
+    "cuad-03802": 4.038248999677307,
+    "maud-00570": 3.0307100005302345,
+    "maud-00741": 3.0696459998580394,
+    "maud-00811": 3.185157000189065,
+    "maud-01071": 3.0259740005931235,
+    "maud-01652": 2.769431999695371
+   },
+   "units": 63983,
+   "citations_checked": 217,
+   "citations_invalid": 0,
+   "access": null
+  }
+ ]
+}

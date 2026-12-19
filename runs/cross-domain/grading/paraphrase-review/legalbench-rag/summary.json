@@ -1,0 +1,46 @@
+{
+ "rewriter": "Qwen/Qwen3.5-35B-A3B",
+ "checker": "deepseek-ai/DeepSeek-V4-Flash",
+ "served": [
+  [
+   "DeepInfra",
+   "deepseek/deepseek-v4-flash"
+  ],
+  [
+   "DeepInfra",
+   "qwen/qwen3.5-35b-a3b"
+  ]
+ ],
+ "quantization": {
+  "rewriter": "fp8",
+  "checker": "fp8"
+ },
+ "spent_usd": 0.008255310000000004,
+ "cap_usd": 2.0,
+ "verdicts": {
+  "same": 15,
+  "different": 4,
+  "too_close": 21,
+  "unparsed": 0,
+  "failed": 0
+ },
+ "stopped": null,
+ "unresolved": [],
+ "review_ids": [
+  "cuad-00299",
+  "cuad-03716",
+  "cuad-01966",
+  "maud-00172",
+  "maud-00811",
+  "contractnli-00215",
+  "cuad-00455",
+  "cuad-03802",
+  "maud-01652",
+  "maud-00570",
+  "maud-00741",
+  "cuad-00425",
+  "cuad-03539",
+  "cuad-02035",
+  "maud-01071"
+ ]
+}

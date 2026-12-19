@@ -1,0 +1,11 @@
+[0;93m2026-12-19 22:58:57.908601510 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-19 22:58:57.908680279 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+22:59:03 Aster 7 v2.1: building qwen3-0.6b dense index
+22:59:03 Aster 7 v2.1: building qwen3-0.6b dense index
+22:59:03 Aster 7 v2.1: building qwen3-0.6b dense index
+22:59:03 Aster 7 v2.1: running S1 on 56 questions
+22:59:03 Aster 7 v2.1: running S1t on 56 questions
+22:59:03 Aster 7 v2.1: running S7t on 56 questions
+22:59:06 Aster 7 v2.1: running S8 on 56 questions
+22:59:09 Aster 7 v2.1: running S8t on 56 questions
+22:59:11 Aster 7 v2.1: running C1 on 56 questions

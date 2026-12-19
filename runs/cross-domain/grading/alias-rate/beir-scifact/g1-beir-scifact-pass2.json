@@ -1,0 +1,571 @@
+{
+ "name": "g1-beir-scifact-pass2",
+ "started": "2026-12-19T21:13:36.533834+00:00",
+ "model": "claude-opus-5-5",
+ "claude_code_version": "2.1.353",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "tools": [],
+ "mcp_servers": [],
+ "prompt": "You are rating aliases that a program extracted from documents. Each row gives an alias, the full name the program says it stands for, the alias kind, the document, and the text around it.\n\nRating guide:\nMark \"yes\" only if both names refer to exactly the same thing in that document's context.\n\nMark \"no\" for:\n- a truncated name (\"Issuer\" → \"A\");\n- a part or related thing rather than the same thing (\"K3 displays\" is not \"Aster Pro Max\");\n- a generic word (\"Agreement\", \"Company\").\n\nDefined terms (the \"Company\") are judged only within their own document. A person's short form is \"yes\" only if it clearly means that person in that document. If unsure, mark \"no\" and give a reason.\n\nReply with only a JSON array with one object per row, in row order: {\"row\": <number>, \"answer\": \"yes\" or \"no\", \"note\": \"<short reason, may be empty>\"}.\n\nRow 1\n  alias: AFLP\n  name: Amplified Fragment Length Polymorphism\n  kind: short form\n  document: 3823862\n  context: ies through a better knowledge of its genome structure. A microsatellite and an Amplified Fragment Length Polymorphism (AFLP) genetic map were previously published for quail, as well as comparative cytogenetic data with chicken for macrochromos\nRow 2\n  alias: FDA\n  name: Food and Drug Administration\n  kind: short form\n  document: 13580614\n  context:  May 1995, when metformin was introduced in the United States, through June 30, 1996, the Food and Drug Administration (FDA) received reports of lactic acidosis in 66 patients treated with metformin. In 47 patients, the diagnosis was confirmed\nRow 3\n  alias: MRI\n  name: Magnetic Resonance Imaging\n  kind: short form\n  document: 11884867\n  context: Electro-magnetic fields and wireless technology are part of modern life. The use of Magnetic Resonance Imaging (MRI) machines for clarification of internal human structures and function in healthcare is increasing. The rapid developmen\nRow 4\n  alias: PHLDB2\n  name: CLASPs and LL5β\n  kind: also known as\n  document: 1676568\n  context: associated CLASP1 and CLASP2 proteins around FAs temporally correlates with FA turnover. CLASPs and LL5β (also known as PHLDB2), which recruits CLASPs to FAs, facilitate FA disassembly. CLASPs are further required for FA-associated ECM degradatio\nRow 5\n  alias: KMT2A\n  name: MLL\n  kind: also known as\n  document: 28614776\n  context: mechanisms remain elusive. Using whole-genome sequencing of a pair of monozygotic twins discordant for MLL (also called KMT2A) gene–rearranged leukemia, we identified a transforming MLL-NRIP3 fusion gene and biallelic mutations in SETD2 (encodin\nRow 6\n  alias: VSG\n  name: Variant Surface Glycoprotein\n  kind: short form\n  document: 11411060\n  context: tracellularly in its bloodstream form (BF) and is densely covered with highly immunogenic Variant Surface Glycoprotein (VSG). In the BF, the parasite varies this highly immunogenic surface VSG using a repertoire of ~2500 distinct VSG genes. Re\nRow 7\n  alias: MSKCC\n  name: Memorial Sloan Kettering Cancer Center\n  kind: short form\n  document: 3462075\n  context: who received an infusion of autologous T cells expressing the 19‐28z CAR at the Memorial Sloan Kettering Cancer Center (MSKCC). Safety and long‐term outcomes were assessed, as were their associations with demographic, clinical, and disease chara\nRow 8\n  alias: SOFI\n  name: Superresolution Optical Fluctuation Imaging\n  kind: short form\n  document: 18568804\n  context: Superresolution Optical Fluctuation Imaging (SOFI) as initially demonstrated allows for a resolution enhancement in imaging by a factor of square-root of two. Here, we d\nRow 9\n  alias: BMS\n  name: Basso Mouse Scale\n  kind: short form\n  document: 2335873\n  context:  After a moderate spinal cord injury, we observed improvements of locomotor recovery assessed by the Basso Mouse Scale (BMS) in ARSB treated mice, compared to the buffer-treated control group, at 6 weeks after injection. After a severe spinal \nRow 10\n  alias: ZMC\n  name: Zaandam Medical Centre\n  kind: short form\n  document: 10577574\n  context: BACKGROUND In the year 2000, the organizational structure of the ICU in the Zaandam Medical Centre (ZMC) changed from an open to a closed format ICU. The objective of this study was to evaluate the effect of this organizati\nRow 11\n  alias: IHS\n  name: International Headache Society\n  kind: short form\n  document: 24510595\n  context: re unclassified. Overall, 30% of female and 25% of male frequent headache sufferers met International Headache Society (IHS) criteria for migraine (with or without aura). CONCLUSIONS Frequent headache is common in the general population and is\nRow 12\n  alias: MOS\n  name: Medical Outcomes Study\n  kind: short form\n  document: 42373087\n  context: ltidimensional, self-administered, social support survey that was developed for patients in the Medical Outcomes Study (MOS), a two-year study of patients with chronic conditions. This survey was designed to be comprehensive in terms of recent\nRow 13\n  alias: BI\n  name: Barthel Index\n  kind: short form\n  document: 17691617\n  context: UREMENTS Blinded assessors measured ADL independence using the Functional Independence Measure (FIM) and Barthel Index (BI) and balance using the Berg Balance Scale (BBS) at baseline and 4 (directly after intervention completion) and 7 months\nRow 14\n  alias: ET\n  name: Endotoxin Tolerance\n  kind: short form\n  document: 11868606\n  context: en reported in this pathology. Besides that, circulating monocytes in CF patients exhibit a patent Endotoxin Tolerance (ET) state since they show a significant reduction of the inflammatory response to bacterial stimulus. Despite a previous d\nRow 15\n  alias: Leishmania\n  name: Leishmania\n  kind: short form\n  document: 18695970\n  context: The genomic organisation of the gene encoding Leishmania (Leishmania) amazonensis arginase as well as its flanking regions were characterised. The size of the transcribed RNA was determine\nRow 16\n  alias: FDA\n  name: Food and Drug Administration\n  kind: short form\n  document: 3578380\n  context: ize the frequency of postmarket safety events among novel therapeutics approved by the US Food and Drug Administration (FDA), and to examine whether any novel therapeutic characteristics known at the time of FDA approval were associated with i\nRow 17\n  alias: CIDI\n  name: Composite International Diagnostic Interview\n  kind: short form\n  document: 2338488\n  context: Report Scale (ASRS) was developed in conjunction with revision of the WHO Composite International Diagnostic Interview (CIDI). The current report presents data on concordance of the ASRS and of a short-form ASRS screener with blind clinical dia\nRow 18\n  alias: GNW\n  name: Global Neuronal Workspace\n  kind: short form\n  document: 14535322\n  context:  compare these findings to current theoretical models of conscious processing, including the Global Neuronal Workspace (GNW) model according to which conscious access occurs when incoming information is made globally available to multiple brai\nRow 19\n  alias: RNA-seq\n  name: RNA-sequencing\n  kind: short form\n  document: 20018321\n  context: ASTKD5-demonstrated that both helicases and FASTKD2 are required for mitochondrial ribosome biogenesis. RNA-sequencing (RNA-seq) analysis showed that DDX28 and FASTKD2 bound the 16S rRNA. FASTKD5 is required for maturing precursor mRNAs that are n\nRow 20\n  alias: GO\n  name: Gene Ontology\n  kind: short form\n  document: 25186412\n  context: to their function in several different ways: families and subfamilies are annotated with ontology terms (Gene Ontology (GO) and PANTHER protein class), and sequences are assigned to PANTHER pathways. The PANTHER website includes a suite of to\nRow 21\n  alias: ABMS\n  name: American Board of Medical Specialties\n  kind: short form\n  document: 11624482\n  context: CONTEXT Certification by an American Board of Medical Specialties (ABMS) member board is emerging as a measure of physician quality. OBJECTIVE To identify demographic and educational factors \nRow 22\n  alias: Viperin\n  name: Irg1 and Rsad2\n  kind: also known as\n  document: 9433958\n  context: ly in granule cell neurons, we identified three interferon-stimulated genes (ISGs; Ifi27, Irg1 and Rsad2 (also known as Viperin)) that mediated the antiviral effects against different neurotropic viruses. Moreover, we found that the epigenetic sta\nRow 23\n  alias: GOLD\n  name: Global Initiative for Chronic Obstructive Lung Disease\n  kind: short form\n  document: 29564505\n  context: arkers (vs no high biomarkers) were 62% (vs 24%) for those with Global Initiative for Chronic Obstructive Lung Disease (GOLD) grades C-D (n = 558), 98% (vs 64%) in those with a history of frequent exacerbations (n = 127), and 52% (vs 15%) for t\nRow 24\n  alias: MBAN\n  name: Medical Body Area Networks\n  kind: short form\n  document: 11884867\n  context: usly published, it is not clear that newer wireless technologies, including devices used in Medical Body Area Networks (MBAN) have been rigorously tested or disclosed. We undertook a review of the clinical scientific literature and the United S\nRow 25\n  alias: OCT4\n  name: POU5F1\n  kind: also known as\n  document: 6401675\n  context: in their entirety. We studied the genome-wide binding locations of three key regulatory proteins (POU5F1, also known as OCT4; NANOG; and CTCF) in human and mouse embryonic stem cells. In contrast to CTCF, we found that the binding profiles of O\nRow 26\n  alias: NYHA\n  name: New York Heart Association\n  kind: short form\n  document: 4445629\n  context: o be women and to be hypertensive. Low corin was found to be associated with an increase in New York Heart Association (NYHA) functional class and N-terminal pro-B-type natriuretic peptide (NT-proBNP) levels, and a decrease in left ventricular \nRow 27\n  alias: MDD\n  name: Major Depressive Disorder\n  kind: short form\n  document: 10029891\n  context: In Major Depressive Disorder (MDD), the neuroendocrine and immune systems interactions are impaired. We investigated the pro/anti-inflammatory Th1/Th2 cy\nRow 28\n  alias: FISH\n  name: Fluorescence In Situ Hybridization\n  kind: short form\n  document: 3823862\n  context: e groups on the chicken genome sequence assembly. This, together with interspecific Fluorescence In Situ Hybridization (FISH), revealed very high similarities in marker order between the two species for the eight macrochromosomes and the 14 mic\nRow 29\n  alias: SOFA\n  name: Sequential Organ Function Assessment\n  kind: short form\n  document: 26314743\n  context: atory response syndrome (SIRS), defined organ dysfunction as an increase in total Sequential Organ Function Assessment (SOFA) score of ≥ 2, and conceived “qSOFA” (quick SOFA) as a bedside indicator of organ dysfunction. We aimed to (1) determin\nRow 30\n  alias: SLV\n  name: San Luis Valley\n  kind: short form\n  document: 22023404\n  context: y recruited and examined subjects in: Los Angeles, California (AAs; 513 individuals from 42 families); San Luis Valley (SLV), Colorado (HAs; 513 individuals from 30 families); and San Antonio (SA), Texas (HAs; 504 individuals from 58 families)\nRow 31\n  alias: CMAC\n  name: Chinese Medical Academic Conference\n  kind: short form\n  document: 41294031\n  context:  to April 2012), Chinese Medical Current Contents (CMCC) (1995 to April 2012), and Chinese Medical Academic Conference (CMAC) (1994 to April 2012). Searches were completed on English language databases on 1 February 2012 and on Chinese language\nRow 32\n  alias: USOC\n  name: United States Olympic Committee\n  kind: short form\n  document: 641459\n  context: lyzed responses to questions that asked about allergic and respiratory diseases on the United States Olympic Committee (USOC) Medical History Questionnaire that was completed by all athletes who were chosen to represent the US at the 1996 Summe\nRow 33\n  alias: SDQ\n  name: Strengths and Difficulties Questionnaire\n  kind: short form\n  document: 6129301\n  context: LTS Children in the experimental group had a significantly higher decrease in Strengths and Difficulties Questionnaire (SDQ) total scores. Having received the intervention was the strongest predictor of improvement in SDQ total scores. There w\nRow 34\n  alias: VHA\n  name: Veterans Healthcare Administration\n  kind: short form\n  document: 2048139\n  context: 07,437 veterans seen in the Veterans Integrated Service Network 20 (VISN 20) of the Veterans Healthcare Administration (VHA) between 1998 and 2003. For patients treated with any type of IFN (including regular or pegylated IFN) or combination t\nRow 35\n  alias: Scrib\n  name: Scribble\n  kind: short form\n  document: 1241113\n  context: Scribble (Scrib) is a conserved polarity protein required in Drosophila melanogaster for synaptic function, neuroblast differentiation,\nRow 36\n  alias: GO\n  name: Gene Ontology\n  kind: short form\n  document: 23509593\n  context: ells was compared using Affymetrix gene expression arrays and Ca2+ regulated features were identified by Gene Ontology (GO). Changes in [Ca2+]i were determined in Fluo-4 loaded cells. Androgen regulation was confirmed by chromatin immunopreci\nRow 37\n  alias: POU5F1\n  name: OCT4\n  kind: also known as\n  document: 4417177\n  context:  fate directly from human dermal fibroblasts without establishing pluripotency. Ectopic expression of OCT4 (also called POU5F1)-activated haematopoietic transcription factors, together with specific cytokine treatment, allowed generation of cells\nRow 38\n  alias: SBC\n  name: Santa Barbara Channel\n  kind: short form\n  document: 16626846\n  context:  process in the marine ecosystem, we collected crude oil from an active seep area located in the Santa Barbara Channel (SBC) and generated a total of about 52 Gb of raw metagenomic sequence data. The assembled data comprised ~500 Mb, represent\nRow 39\n  alias: ACS\n  name: American Cancer Society\n  kind: short form\n  document: 10010651\n  context: heir treatment outcomes, quality of life, and overall survival. To address these concerns, the American Cancer Society (ACS) convened a group of experts in nutrition, physical activity, and cancer survivorship to evaluate the scientific eviden\nRow 40\n  alias: IL-17A\n  name: IL-17\n  kind: also known as\n  document: 11233339\n  context: T-helper 17 (Th17) cells are characterized by producing interleukin-17 (IL-17, also called IL-17A), IL-17F, IL-21, and IL-22 and potentially TNF- α and IL-6 upon certain stimulation. IL-23, which promotes Th17 cell de\nRow 41\n  alias: TDP-43\n  name: TARDBP\n  kind: also known as\n  document: 16966326\n  context: Genetic mutations in TAR DNA-binding protein 43 (TARDBP, also known as TDP-43) cause amyotrophic lateral sclerosis (ALS), and an increase in the presence of TDP-43 (encoded by TARDBP) in the cytopl\nRow 42\n  alias: MPGA\n  name: Maximal Principal Gait Angle\n  kind: short form\n  document: 7261402\n  context: er to integrate shape and motion, we convert the cyclic pattern into a binary sequence by Maximal Principal Gait Angle (MPGA) fitting in the second method. It does not require alignment and continuously estimates the period using a Phase-locked\nRow 43\n  alias: SB\n  name: Sleeping Beauty\n  kind: short form\n  document: 6910577\n  context: Recently, it has become possible to mobilize the Tc1/mariner transposon, Sleeping Beauty (SB), in mouse somatic cells at frequencies high enough to induce cancer. Tumours result from SB insertional mutagenesis of\nRow 44\n  alias: SPORT\n  name: Spine Patient Outcomes Research Trial\n  kind: short form\n  document: 6767133\n  context: MMARY OF BACKGROUND DATA Data were gathered from the observational cohort of the Spine Patient Outcomes Research Trial (SPORT). Patients in the observational cohort met eligibility requirements identical to those of the randomized cohort, but de\nRow 45\n  alias: TERF2\n  name: TRF2\n  kind: also known as\n  document: 213017\n  context: stering of telomere repeats, telomere compaction and concomitant depletion of the shelterin protein TRF2 (also known as TERF2). These APB-dependent changes correlated with the induction of a DNA damage response at telomeres in APBs as evident by\nRow 46\n  alias: POQR\n  name: Positive Outside Quantitative Range\n  kind: short form\n  document: 80522346\n  context: EG if no MRD was detected by two markers sensitive to 10 −4 ; POS if > 10 −4 , and Positive Outside Quantitative Range (POQR) if positive −4 . Results were available from retrospective testing in 66 ALL97 and 76 ALL97/99 patients, and 204 ALL20\nRow 47\n  alias: NCI\n  name: National Cancer Institute\n  kind: short form\n  document: 5855168\n  context: h priorities as well as the resources and infrastructure needed to advance these fields, the National Cancer Institute (NCI) sponsored a workshop titled \"Cancer Pharmacogenomics: Setting a Research Agenda to Accelerate Translation\" on July 21,\nRow 48\n  alias: GEO\n  name: Gene Expression Ominus\n  kind: short form\n  document: 16806763\n  context: ng a lncRNA-mining approach, we performed lncRNA expression profiling in large CRC cohorts from Gene Expression Ominus (GEO), including GSE39582 test series(N=436), internal validation series (N=117); and two independent validation series GSE1\nRow 49\n  alias: ISGP\n  name: International Society of Gynecologic Pathologists\n  kind: short form\n  document: 20221907\n  context: BACKGROUND Most gynecologists determine therapy based on current International Society of Gynecologic Pathologists (ISGP)/World Health Organization classification of endometrial hyperplasia, the reproducibility of which has been questioned.\nRow 50\n  alias: ISGP\n  name: International Society of Gynecologic Pathologists\n  kind: short form\n  document: 20221907\n  context: nterpreted by each of a panel of 3 gynecologic pathologists who used International Society of Gynecologic Pathologists (ISGP)/World Health Organization criteria. The majority diagnosis was based on diagnostic concordance by at least 2 of the 3 \n",
+ "output": "```json\n[\n{\"row\": 1, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"no\", \"note\": \"PHLDB2 is an alias of LL5β only, not of CLASPs\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"no\", \"note\": \"Parenthetical is the subgenus name in a taxonomic binomial, not a short form\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"no\", \"note\": \"Viperin is an alias of Rsad2 only, not Irg1\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"Document expands SOFA this way (usually 'Failure'), matches in context\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"yes\", \"note\": \"Matches document text; 'Ominus' is a typo for 'Omnibus'\"},\n{\"row\": 49, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 9382,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 1601,
+  "output_tokens_details": {
+   "thinking_tokens": 369
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9382,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1601,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 9382,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 9382
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "events": [
+  {
+   "type": "system",
+   "subtype": "init",
+   "cwd": "/tmp/grading-36d8iloe",
+   "session_id": "76a59efc-e955-470e-8c45-e927d94be6fa",
+   "tools": [],
+   "mcp_servers": [],
+   "model": "claude-opus-5-5",
+   "permissionMode": "auto",
+   "slash_commands": [
+    "compact",
+    "frontend-design:frontend-design",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "terminal_slash_commands": [
+    "doctor",
+    "color",
+    "focus",
+    "reload-plugins"
+   ],
+   "apiKeySource": "none",
+   "claude_code_version": "2.1.353",
+   "output_style": "default",
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "skills": [
+    "deep-research",
+    "frontend-design:frontend-design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "plugins": [
+    {
+     "name": "frontend-design",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+     "source": "frontend-design@claude-plugins-official",
+     "version": "1.1.1"
+    },
+    {
+     "name": "rust-analyzer-lsp",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
+     "source": "rust-analyzer-lsp@claude-plugins-official",
+     "version": "1.0.0"
+    },
+    {
+     "name": "cc-plugin-sec-default",
+     "path": "builtin",
+     "source": "cc-plugin-sec-default@builtin"
+    },
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    },
+    {
+     "name": "cc-plugin-you-should-know",
+     "path": "builtin",
+     "source": "cc-plugin-you-should-know@builtin"
+    }
+   ],
+   "capabilities": [
+    "interrupt_receipt_v1",
+    "interrupt_cancel_queued_v1",
+    "interrupt_send_now_v1",
+    "interrupt_requeue_taken_v1",
+    "msg_lifecycle_v1",
+    "request_marker_lists_v1",
+    "ask_user_question_unanswered_v1",
+    "lifecycle_wakeup_source_v1",
+    "sdk_mcp_tools_list_changed",
+    "sdk_mcp_manifests",
+    "mcp_read_resource_v1",
+    "mcp_tool_ui_meta_v1",
+    "ui_surface_v1",
+    "mcp_call_result_not_for_model_v1",
+    "mcp_call_soft_error_result_v1",
+    "mcp_call_check_permissions_v1",
+    "voice_call_talk_line_v1",
+    "voice_call_talk_line_v1:next",
+    "withdrawn_files_note_v2",
+    "withdrawn_tools_v1",
+    "file_attachments_keep_existing_v1",
+    "ui_pane_widget_v1",
+    "reload_plugins_refuse_if_busy_v1",
+    "get_usage_detached_v1",
+    "ask_remote_control_permission_v1",
+    "mcp_set_servers_starts_in_v1",
+    "rewind_replaces_restart_v1",
+    "rewind_replaces_restart_v2",
+    "rewind_refuse_if_open_elsewhere_v1",
+    "draft_activity_no_model_request_v1",
+    "lifecycle_idle_v1",
+    "comment_images_v1",
+    "rewind_if_unanswered_v1"
+   ],
+   "analytics_disabled": false,
+   "product_feedback_disabled": false,
+   "served_by_anthropic": true,
+   "uuid": "964eb330-0100-48cd-86a8-4caa703b4e74",
+   "sandbox_enabled": false,
+   "memory_paths": {
+    "auto": "/home/terminator/.claude/projects/-tmp-grading-36d8iloe/memory/"
+   },
+   "original_cwd": "/tmp/grading-36d8iloe",
+   "additional_directories": [],
+   "messaging_socket_path": "/run/user/1000/cc-socks/1014838.sock",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "per_turn_effort_active": true,
+   "ultrathink_available": false,
+   "ultrathink_typed_raises": false,
+   "view_mode": "default",
+   "written_at": "2026-12-19T21:13:36.801Z"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 50,
+   "estimated_tokens_delta": 50,
+   "session_id": "76a59efc-e955-470e-8c45-e927d94be6fa",
+   "uuid": "1ff80c2e-65b0-4e1d-84e2-e178c8e048c9"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 150,
+   "estimated_tokens_delta": 100,
+   "session_id": "76a59efc-e955-470e-8c45-e927d94be6fa",
+   "uuid": "c095e854-98d6-48e2-b09f-8e540631f6ea"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 250,
+   "estimated_tokens_delta": 100,
+   "session_id": "76a59efc-e955-470e-8c45-e927d94be6fa",
+   "uuid": "18527aa8-c836-4c10-bf17-487cc9d405e8"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 384,
+   "estimated_tokens_delta": 134,
+   "session_id": "76a59efc-e955-470e-8c45-e927d94be6fa",
+   "uuid": "ed8e54f0-9403-4b25-b9ff-9e67569c2212"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBmuX8NT9sTQDCbzTZg3",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 9382,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9382
+     },
+     "output_tokens": 3,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "76a59efc-e955-470e-8c45-e927d94be6fa",
+   "uuid": "9a70bca2-99cb-4dbe-afcd-9bd626e4601c",
+   "timestamp": "2026-12-19T21:13:41.673Z",
+   "request_id": "req_011CiBmuWzBufFhBiX2r3p86",
+   "thinking_duration_ms": 3470,
+   "thinking_display": "updates"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBmuX8NT9sTQDCbzTZg3",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "```json\n[\n{\"row\": 1, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"no\", \"note\": \"PHLDB2 is an alias of LL5β only, not of CLASPs\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"no\", \"note\": \"Parenthetical is the subgenus name in a taxonomic binomial, not a short form\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"no\", \"note\": \"Viperin is an alias of Rsad2 only, not Irg1\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"Document expands SOFA this way (usually 'Failure'), matches in context\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"yes\", \"note\": \"Matches document text; 'Ominus' is a typo for 'Omnibus'\"},\n{\"row\": 49, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 9382,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9382
+     },
+     "output_tokens": 3,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "76a59efc-e955-470e-8c45-e927d94be6fa",
+   "uuid": "8befad1d-db39-4e39-b777-1c7c4916a098",
+   "timestamp": "2026-12-19T21:13:49.628Z",
+   "request_id": "req_011CiBmuWzBufFhBiX2r3p86"
+  },
+  {
+   "type": "rate_limit_event",
+   "rate_limit_info": {
+    "status": "allowed",
+    "resetsAt": 1797718800,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+     "five_hour": {
+      "utilization": 0.57,
+      "resetsAt": 1797718800,
+      "status": "allowed"
+     },
+     "seven_day": {
+      "utilization": 0.08,
+      "resetsAt": 1798308000,
+      "status": "allowed"
+     }
+    },
+    "usageScopes": {
+     "others": {}
+    }
+   },
+   "uuid": "7b41b622-f551-4c31-bffd-47713a02d116",
+   "session_id": "76a59efc-e955-470e-8c45-e927d94be6fa",
+   "written_at": "2026-12-19T21:13:49.636Z"
+  },
+  {
+   "duration_api_ms": 12391,
+   "stop_reason": "end_turn",
+   "session_id": "76a59efc-e955-470e-8c45-e927d94be6fa",
+   "total_cost_usd": 0.1072138,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9382,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 1601,
+    "output_tokens_details": {
+     "thinking_tokens": 369
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 9382,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1601,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 9382,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 9382
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1601,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 9382,
+     "webSearchRequests": 0,
+     "costUSD": 0.1072138,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 369,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 9382,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "```json\n[\n{\"row\": 1, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 2, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 3, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 4, \"answer\": \"no\", \"note\": \"PHLDB2 is an alias of LL5β only, not of CLASPs\"},\n{\"row\": 5, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 6, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 7, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 8, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 9, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 10, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 11, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 12, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 13, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 14, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 15, \"answer\": \"no\", \"note\": \"Parenthetical is the subgenus name in a taxonomic binomial, not a short form\"},\n{\"row\": 16, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 17, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 18, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 19, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 20, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 21, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 22, \"answer\": \"no\", \"note\": \"Viperin is an alias of Rsad2 only, not Irg1\"},\n{\"row\": 23, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 24, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 25, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 26, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 27, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 28, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 29, \"answer\": \"yes\", \"note\": \"Document expands SOFA this way (usually 'Failure'), matches in context\"},\n{\"row\": 30, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 31, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 32, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 33, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 34, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 35, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 36, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 37, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 38, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 39, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 40, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 41, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 42, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 43, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 44, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 45, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 46, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 47, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 48, \"answer\": \"yes\", \"note\": \"Matches document text; 'Ominus' is a typo for 'Omnibus'\"},\n{\"row\": 49, \"answer\": \"yes\", \"note\": \"\"},\n{\"row\": 50, \"answer\": \"yes\", \"note\": \"\"}\n]\n```",
+   "ttft_ms": 4916,
+   "type": "result",
+   "duration_ms": 12882,
+   "uuid": "6568302e-f84a-44eb-9a65-88a52b482299",
+   "ttft_stream_ms": 1445,
+   "time_to_request_ms": 491,
+   "first_content_frame_ms": 1445,
+   "queued_turn_count": 0,
+   "result_index": 0,
+   "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1601,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 9382,
+     "webSearchRequests": 0,
+     "costUSD": 0.1072138,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 369,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 9382,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "credential_expires_at": "2027-01-13T20:14:47.221Z",
+   "written_at": "2026-12-19T21:13:49.641Z"
+  }
+ ]
+}
