@@ -11,8 +11,18 @@ QUESTION_SAMPLE = 500
 PARAPHRASE_SAMPLE = 40
 # Datasets whose questions are not written from the documents' wording get no paraphrases.
 NO_PARAPHRASES = ("BeIR/nq", "BeIR/arguana")
+# People by role code only (NFR-5); Hemanth keeps the mapping to names.
+WRITERS = ("W1", "W2", "W3")
+LABELLERS = ("L1", "L2")
+SEC_AUTHOR = "F1"
 RESAMPLES = 10_000
 ALPHA = 0.05
 WARNING_POINTS = -2.0
+# Latency on the reference host (RFC-0006 §4, amended 2026-12-19): the limit applies to queries
+# up to SHORT_QUERY_TOKENS Qwen tokens; longer queries are a warning against LONG_QUERY_TARGET_MS.
 P95_LIMIT_MS = 300.0
+SHORT_QUERY_TOKENS = 64
+LONG_QUERY_TARGET_MS = 1_000.0
+# Query-length bands the report shows latency in, in Qwen tokens; None means no upper end.
+LENGTH_BANDS: tuple[tuple[int, int | None], ...] = ((1, 32), (33, 128), (129, None))
 INDEX_USD_PER_MILLION_LIMIT = 0.05

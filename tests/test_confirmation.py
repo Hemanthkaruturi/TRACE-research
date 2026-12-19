@@ -22,7 +22,7 @@ from connectors.results.freeze import refusals, settings
 from connectors.search.domain_runner import run_domain
 from connectors.search.scale_models import ScaleEncoder
 from core.retrieval.aliases import AliasGraph, alias_graph
-from core.retrieval.confirmation import Comparison, compare, decide, domain_average, holm
+from core.retrieval.confirmation import Comparison, compare, decide, domain_average, holm, latency
 from core.retrieval.context import no_frame, title_frame
 from core.retrieval.corpus import Block, Document, Unit, table_units, unitize
 from core.retrieval.domain_scoring import DomainQuestion, Gold, scored
@@ -261,7 +261,15 @@ def test_e15_paired_bootstrap_and_domain_average() -> None:
     assert (value, low, high) == pytest.approx((20.0, 20.0, 20.0))
 
 
-class _CountingEncoder(_Encoder):
+class _DomainEncoder(_Encoder):
+    def tokens(self, text: str) -> int:
+        return len(text.split())
+
+    def cut(self, items: Sequence[str]) -> int:
+        return 0
+
+
+class _CountingEncoder(_DomainEncoder):
     def __init__(self) -> None:
         self.documents: list[str] = []
 
@@ -429,6 +437,7 @@ def _fake_run(domain: str, seed: int) -> dict[str, object]:
                     "per_question": per,
                     "p50_ms": 50.0,
                     "p95_ms": 120.0,
+                    "ms_per_question": {q: 100.0 if i % 2 else 1500.0 for i, q in enumerate(per)},
                     "units": 100,
                     "citations_checked": 40,
                     "citations_invalid": 0,
@@ -447,6 +456,8 @@ def _fake_run(domain: str, seed: int) -> dict[str, object]:
         "cells": cells,
         "device": "cuda",
         "frozen": False,
+        "query_tokens": {f"q{i}": 20 if i % 2 else 200 for i in range(30)},
+        "queries_cut": 0,
     }
 
 
@@ -467,9 +478,25 @@ def test_e18_e19_citations_resolve_and_no_key_reaches_run_files(
     monkeypatch.setattr(domain_sources, "fetch_source", lambda name, asset, cache: files[asset])
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-secret-value")
     domain = domain_sources.beir("BeIR/scifact", tmp_path)
-    result = run_domain(domain, cast(ScaleEncoder, _Encoder()), _offsets, tmp_path / "run")
+    result = run_domain(domain, cast(ScaleEncoder, _DomainEncoder()), _offsets, tmp_path / "run")
     cells = cast(list[dict[str, int]], result["cells"])
     assert all(cell["citations_invalid"] == 0 and cell["citations_checked"] > 0 for cell in cells)
     written = json.dumps(result) + json.dumps(run_environment())
     written += "".join(p.read_text() for p in (tmp_path / "run").glob("*.jsonl"))
     assert "sk-or-secret-value" not in written
+
+
+def test_e21_latency_rule_judges_short_queries_and_warns_on_long_ones() -> None:
+    ms = {"a": 100.0, "b": 200.0, "c": 250.0, "d": 900.0, "e": 1400.0}
+    tokens = {"a": 10, "b": 40, "c": 64, "d": 100, "e": 300}
+    found = latency(ms, tokens)
+    assert [(b.label, b.questions) for b in found.bands] == [
+        ("1–32", 1),
+        ("33–128", 3),
+        ("over 128", 1),
+    ]
+    assert found.short_p95_ms is not None and found.short_p95_ms < 300
+    assert found.long_p95_ms is not None and found.long_p95_ms > 1000
+    report = confirmation_report([_fake_run("BeIR/scifact", 1)], 0.736)
+    assert "S8t's p95" not in report  # short queries take 100 ms, so the limit holds
+    assert "p95 1500 ms on queries over 64 tokens, over the 1000 ms target" in report

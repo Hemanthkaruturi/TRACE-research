@@ -111,10 +111,23 @@ REGISTER = (
     DomainSource(
         "English Wikinews",
         "news",
-        "CC BY 2.5 (2005-09-25 to 2024-12-15), CC BY 4.0 after",
+        "public domain before 2005-09-25; CC BY 2.5 to 2024-12-15; CC BY 4.0 after 2024-12-16",
         "usable",
-        "https://en.wikinews.org/wiki/Wikinews:Copyright",
-        reason="text only; image copyright varies; the fallback if MultiHop-RAG is not cleared",
+        "https://en.wikinews.org/wiki/Wikinews:Copyright (oldid 4991371)",
+        revision="20261201",
+        # Wikimedia publishes SHA-1 ddd5fc56862c0741400297b7ab76bbac52ecdda3 for this file.
+        assets=(
+            (
+                "https://dumps.wikimedia.org/enwikinews/20261201/"
+                "enwikinews-20261201-pages-articles.xml.bz2",
+                "244b51017405cfab4433b8ddb68d7a20be837d219f2569a7b27224ab11a14a1b",
+            ),
+        ),
+        reason=(
+            "the news domain, blind questions only; article text only, since image copyright "
+            "varies; attributed to Wikinews; articles dated 2005-09-25 or 2024-12-16 are "
+            "excluded, because the copyright page states no licence for those days"
+        ),
     ),
     DomainSource(
         "SEC EDGAR 10-K filings",
@@ -130,7 +143,7 @@ REGISTER = (
         "ODC-BY (the authors' release); news text not covered",
         "pending",
         "https://github.com/yixuantt/MultiHop-RAG",
-        reason="third-party news text; pending legal review",
+        reason="third-party news text; an optional extra if legal clears it; not part of G0",
     ),
     DomainSource(
         "LegalBench-RAG: PrivacyQA",

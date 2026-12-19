@@ -29,6 +29,7 @@ created: 2026-12-18
 | E17 | CPU indexing still works | the fixture domain indexed with device "cpu" and with the stub "cuda" | identical units; vectors reused only when unit-text hashes match | NFR-1 | pytest |
 | E18 | Guardrail: citations | every returned unit in the fixture run | resolves to its source, span and version hash | guardrail: citations | pytest |
 | E19 | No names or keys in run files | a fixture run with role codes and an OpenRouter key in the environment | no key, name or contact address in any run file | NFR-5 | pytest |
+| E21 | Latency by query length | per-question times and query lengths of 10, 40, 64, 100 and 300 tokens; a fixture run whose long queries take 1.5 s | bands up to 32, 33–128 and over 128; the decision uses p95 over queries up to 64 tokens; long queries over 1 s are a warning, not a reason | FR-8, FR-10 | pytest |
 | E20 | Manual checks | spec §8 steps 2–4 | as stated there | spec §8 | manual |
 
 ## Scenario catalogue (things real users will do that nobody wrote down)

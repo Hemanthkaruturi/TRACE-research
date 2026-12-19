@@ -22,7 +22,7 @@ approved_by: [karuturihemanth@gmail.com]
 This repo's share of RFC-0006 §2: run five frozen systems on six domains and apply a decision rule fixed before any result, so the default retriever is chosen on documents it was never tuned on.
 
 ## 2. Users and context
-Hemanth reads the report to choose the product default (RFC-0006 §4). Question writers and labellers, named by Hemanth before G0, write and label blind questions. Domains and datasets are those of RFC-0006 §3 row 5, after the licence verdicts in §7.
+Hemanth reads the report to choose the product default (RFC-0006 §4). Question writers (W1–W3) and labellers (L1–L2) write and label blind questions, and F1 writes the SEC questions; Hemanth keeps the mapping from role codes to people. Domains and datasets are those of RFC-0006 §3 row 5, after the licence verdicts in §7.
 
 ## 3. User stories
 - **US-1**: As Hemanth, I want one report that applies the decision rule as written, so the default is chosen without reinterpretation after the results.
@@ -42,7 +42,7 @@ Hemanth reads the report to choose the product default (RFC-0006 §4). Question 
 - **FR-5**: Question sets. Each dataset runs its original questions; a dataset over 500 answerable questions runs a seeded sample of 500, fixed in the run spec. Unanswerable questions (such as MultiHop-RAG's null queries) are excluded from recall.
 - **FR-6**: Paraphrases. For every dataset except BEIR NQ (real search queries) and ArguAna (whole arguments as queries), paraphrases are generated once for a seeded 40-question sample with the existing pipeline and check, keeping all names, on open-weight models. A person reviews them; only accepted ones count. EnterpriseRAG-Bench and Aster 7 v2.1 reuse their reviewed paraphrases.
 - **FR-7**: Blind questions. 20–30 per domain and at least 150 in all, each with its task, writer and labeller recorded by role code. A labeller never labels their own questions. The pool is the five systems' 8K results plus BM25's top 20, shuffled with no system names, plus the labeller's own searches.
-- **FR-8**: Metrics. As RFC-0006 §3 row 8, including distinct files per question and the largest single-file share of the 8K budget, for every system, domain and wording.
+- **FR-8**: Metrics. As RFC-0006 §3 row 8, including distinct files per question and the largest single-file share of the 8K budget, for every system, domain and wording. Latency is reported as p50 and p95 by query length in Qwen tokens (up to 32, 33–128, over 128). The decision uses p95 over queries up to 64 tokens; a p95 over 1 s on longer queries is a warning. The report counts the queries longer than the encoder's 272-token cap.
 - **FR-9**: Statistics. Paired differences against S1 per domain and wording, 95% bootstrap intervals over 10,000 question resamples, improved and worsened counts, clear losses and warnings, Holm-adjusted wins and an equal-weight cross-domain average (RFC-0006 §4).
 - **FR-10**: Decision. The report applies RFC-0006 §4's rule mechanically and states the outcome: S8t default, S7t default with aliases optional, or a named domain needing a generic fix.
 - **FR-11**: Report. Sections in RFC-0006 §2's order, plus the gate records: parser failures per format, units and aliases per domain, and a 50-alias precision sheet per domain.
@@ -75,9 +75,12 @@ A parse failure is counted per format and file, never silently skipped; over 1% 
 
 ## 8. Manual test
 1. `uv run pytest` passes, including AC-1 to AC-12.
-2. Index SciFact on the laptop CPU, then run the five systems on 20 questions; check S1 and S1t index text by hand on 3 units.
+2. Index SciFact and ArguAna on one L4 GPU, then run the five systems with queries on the CPU, reusing those vectors; check S1 and S1t index text by hand on 3 units.
 3. Open one domain's alias sheet and blind labelling sheet; confirm spans and no system names.
 4. Change one setting in the frozen run spec and confirm the runner refuses.
 
 ## 9. Out of scope
 As RFC-0006 §9.
+
+## Changes
+- 2026-12-19: Latency is judged on queries up to 64 tokens and reported by query length, following RFC-0006's amended rule (FR-8). The manual test's dry run indexes on the GPU and queries on the CPU, as constitution 1.1.0 allows. Role codes replace names in §2 (Hemanth)

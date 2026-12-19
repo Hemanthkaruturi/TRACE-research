@@ -169,12 +169,12 @@ def run_domain(
     for system in systems:
         LOG.info("%s: running %s on %d questions", domain.name, system.name, len(domain.questions))
         per_budget: dict[int, dict[str, dict[str, float]]] = {budget: {} for budget in BUDGETS}
-        times = []
+        times: dict[str, float] = {}
         checked = invalid = 0
         with (folder / f"{system.name.lower()}.jsonl").open("w") as returned:
             for question in domain.questions:
                 units, elapsed = _ranked(system, question)
-                times.append(elapsed)
+                times[question.id] = elapsed
                 for budget in BUDGETS:
                     per_budget[budget][question.id] = scored(question, units, budget)
                 for unit in within_budget(units, max(BUDGETS)):
@@ -188,8 +188,9 @@ def run_domain(
                     "system": system.name,
                     "budget": budget,
                     "per_question": scores,
-                    "p50_ms": float(np.percentile(times, 50)),
-                    "p95_ms": float(np.percentile(times, 95)),
+                    "p50_ms": float(np.percentile(list(times.values()), 50)),
+                    "p95_ms": float(np.percentile(list(times.values()), 95)),
+                    "ms_per_question": times,
                     "units": len(system.units),
                     "citations_checked": checked,
                     "citations_invalid": invalid,
@@ -205,5 +206,9 @@ def run_domain(
         "ambiguous_aliases": len(graph.ambiguous),
         "lineage_links": len(graph.lineage),
         "index_costs": costs,
+        # Query length in Qwen tokens, without the instruction prefix, for latency by length.
+        "query_tokens": {q.id: encoder.tokens(q.text) for q in domain.questions},
+        # Queries over the encoder's cap even before the instruction prefix it adds.
+        "queries_cut": encoder.cut([q.text for q in domain.questions]),
         "cells": cells,
     }

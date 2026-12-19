@@ -41,7 +41,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 1. the decision, per the rule, in one paragraph;
 2. one table, with domains as rows and S1t, S7t, S8t and C1 as paired differences against S1 on recall at 8K, with intervals, for original, paraphrased and blind questions;
 3. the alias graph per domain: aliases found, sampled precision, and S8t against S7t;
-4. cost, latency and crowding per system and domain: indexing USD per 1M tokens, p50 and p95, index size, distinct files per question, and the largest share of the 8K budget taken by one file;
+4. cost, latency and crowding per system and domain: indexing USD per 1M tokens, p50 and p95 by query length (up to 32, 33–128 and over 128 tokens), index size, distinct files per question, and the largest share of the 8K budget taken by one file;
 5. a failure analysis for S1 and S8t per domain;
 6. citation-validity and access-control checks;
 7. every warning, listed even when the decision passes.
@@ -53,7 +53,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 | 2 | What stays out of the default? | Heading-path context, the cross-encoder reranker, routing cards and the hierarchy, acronym expansion, flat LambdaMART and the product-match feature. Any can return later with a fresh test. | Confirmed |
 | 3 | Is anything tuned per domain? | No. Splitting rules, fusion weights, model, dimensions, budget and alias rules are frozen. A missing parser for a new format is written once, generically, and recorded. | Confirmed |
 | 4 | Which systems run? | Five in every domain: S1 BM25, S1t BM25 with title context, S7t hybrid Qwen3 with title context, S8t S7t with the alias graph, and C1 BM25 with 256-token windows. No new systems. | Confirmed (Hemanth, 2026-12-18) |
-| 5 | Which datasets? | EnterpriseRAG-Bench (10M and 20M) and Aster 7 v2.1; MultiHop-RAG; LegalBench-RAG; an in-house set on SEC 10-K filings; BEIR NQ; and BEIR SciFact, NFCorpus, FiQA, ArguAna and TREC-COVID. Each passes the licence gate first; anything non-commercial is excluded and anything unclear is escalated. FinanceBench, MS MARCO, TREC-NEWS, Robust04, BioASQ and HERB are excluded. After the licence check: PrivacyQA, NFCorpus, FiQA and TREC-COVID are dropped. MultiHop-RAG waits on legal review; if it is not cleared, the news domain is English Wikinews with blind questions only. | Confirmed (Hemanth, 2026-12-18); verdicts in §7 |
+| 5 | Which datasets? | EnterpriseRAG-Bench (10M and 20M) and Aster 7 v2.1; MultiHop-RAG; LegalBench-RAG; an in-house set on SEC 10-K filings; BEIR NQ; and BEIR SciFact, NFCorpus, FiQA, ArguAna and TREC-COVID. Each passes the licence gate first; anything non-commercial is excluded and anything unclear is escalated. FinanceBench, MS MARCO, TREC-NEWS, Robust04, BioASQ and HERB are excluded. After the licence check: PrivacyQA, NFCorpus, FiQA and TREC-COVID are dropped. The news domain is English Wikinews with blind questions only; MultiHop-RAG becomes an optional extra if legal clears it, and does not block G0 (Hemanth, 2026-12-19). | Confirmed (Hemanth, 2026-12-18); verdicts in §7 |
 | 6 | Which wordings? | Original questions everywhere. Paraphrases where questions copy document wording, generated once with the existing pipeline and its tightened check, keeping all names; a person reviews a 40-question sample per domain, and only accepted paraphrases count. Target: at most 4 rejects in 40. | Confirmed |
 | 7 | Blind questions? | Per domain, someone who has not read the documents writes 20–30 questions from a realistic task, and a second person labels the evidence. At least 150 across the six domains. | Confirmed; staffing open (§10) |
 | 8 | Which metrics? | Primary: recall at an 8,000-token budget. Secondary: recall at 2,000, nDCG@10 and each dataset's published metric. Where the data allows: current recall, all values found, contamination. Always: p50 and p95 on the c3 host, indexing cost on the L4, citation validity and access control, and the two crowding diagnostics for every system and domain. | Confirmed (Hemanth, 2026-12-18) |
@@ -73,14 +73,14 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 | 22 | (RFC-0005) Rules only, or an LLM proposing edges? | Rules only: the plan allows no LLM calls at ingestion for this step. | Confirmed by the plan's text |
 | 23 | (RFC-0005) Where do SKUs and shorthand come from for measurement? | No new package. Only alias kinds the corpora hold are measured; the report counts aliases per kind and per domain, and kinds no corpus holds are reported as untested. | Confirmed by the plan's text |
 | 24 | (RFC-0005) Do acronyms count as aliases on EnterpriseRAG-Bench? | A short form in brackets after a name ("single sign-on (SSO)") is an alias under the bracket rule. Glossary-wide acronym expansion (the dropped S9a) is not. | Confirmed by the plan's text |
-| 25 | Who writes and labels the blind questions, and who writes the SEC questions? | Writers, labellers and the SEC author are named by Hemanth before G0. A labeller never labels questions they wrote. | Confirmed (Hemanth, 2026-12-18); names to follow |
+| 25 | Who writes and labels the blind questions, and who writes the SEC questions? | Writers, labellers and the SEC author are named by Hemanth before G0. A labeller never labels questions they wrote. | Confirmed (Hemanth, 2026-12-18); role codes set 2026-12-19: writers W1, W2, W3; labellers L1, L2; SEC author F1. Hemanth keeps the mapping to people. |
 | 26 | Which languages? | English only this round. | Confirmed (Hemanth, 2026-12-18) |
 | 27 | What identifies us to EDGAR? | A User-Agent with the company name and a role mailbox, given by Hemanth. No EDGAR download runs before it is set. | Confirmed (Hemanth, 2026-12-18); value to follow |
 
 ### Read-back
 - **Confirmed:** rows 1–27.
 - **Tensions:** None; row 19's amendment settles the constitution conflict.
-- **Open decisions:** None. The writers' names and the EDGAR User-Agent are G0 inputs.
+- **Open decisions:** None. The EDGAR User-Agent value is a G0 input; the role codes are set (row 25).
 - **Docs to update after approval:**
   - CONSTITUTION.md (the inference rule, row 19)
   - ARCHITECTURE.md (domain loaders, alias graph, GPU indexing)
@@ -113,7 +113,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
   1. **S8t becomes the default** if all of these hold:
      - no domain shows a clear loss against S1 on recall at 8K, for original, paraphrased or blind questions;
      - the gain averaged across domains is positive with an interval excluding zero;
-     - p95 is at most 300 ms on the c3 host at 10M tokens;
+     - p95 is at most 300 ms on the c3 host at 10M tokens for queries up to 64 tokens; longer queries are reported against a 1 s target as a warning, not a failure, and are not truncated for speed;
      - indexing costs at most $0.05 per 1M tokens.
   2. **The alias graph stays on** if S8t shows no clear loss against S7t in any domain and helps in at least one. Otherwise S7t is the default and the graph becomes an option.
   3. **Title context stays** if S1t shows no clear loss against S1 in any domain.
@@ -163,13 +163,20 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
   - **Dropped by Hemanth:**
     - PrivacyQA: no data licence; the repository's MIT file is copied code boilerplate.
     - NFCorpus: "free to use for academic purposes", other uses by permission of NutritionFacts.org.
-  - **Pending legal review:** MultiHop-RAG. The authors' release is ODC-BY, but the news text is from third-party publishers and no statement covers its copyright.
-  - **Fallback for news, usable:** English Wikinews. Text from 25 September 2005 to 15 December 2024 is CC BY 2.5, later text CC BY 4.0, and earlier text public domain (en.wikinews.org/wiki/Wikinews:Copyright). Images are excluded, since their copyright varies. Wikinews is closed and read-only; its dumps are on dumps.wikimedia.org.
+  - **Optional, pending legal review:** MultiHop-RAG. The authors' release is ODC-BY, but the news text is from third-party publishers and no statement covers its copyright. It does not block G0.
+  - **News, usable:** English Wikinews (en.wikinews.org/wiki/Wikinews:Copyright, oldid 4991371, checked 2026-12-19):
+    - text published before 25 September 2005 is public domain;
+    - text from then until 15 December 2024 is CC BY 2.5;
+    - text after 16 December 2024 is CC BY 4.0;
+    - the page states no licence for articles dated 25 September 2005 or 16 December 2024, so those are excluded;
+    - reuse is attributed to "Wikinews";
+    - images are excluded, since their copyright varies.
+    Wikinews is closed and read-only. The pinned dump is enwikinews-20261201-pages-articles.xml.bz2, with Wikimedia's SHA-1 checked and its sha256 recorded in the register.
   - **Effects:**
     - The `BeIR/*` cards all say CC BY-SA 4.0 and contradict the original sources, so the register cites the originals.
     - LegalBench-RAG runs on CUAD, ContractNLI and MAUD.
     - The specialist domain is SciFact and ArguAna.
-    - The news domain is MultiHop-RAG if legal clears it, otherwise Wikinews with blind questions only. G0 records which.
+    - The news domain is Wikinews with blind questions only. MultiHop-RAG runs as an extra only if legal clears it.
     - EDGAR asks automated clients for a User-Agent naming a company and a contact address (row 27). It is used only for EDGAR.
 - *Citations.* Every unit keeps its source, span and version hash. Citation validity is reported per domain. Access-control checks run where the data has permissions (EnterpriseRAG-Bench, Aster 7) and are marked not applicable elsewhere.
 - *Test questions separate from tuning.* Nothing is tuned; the run spec is committed before any result.
@@ -180,7 +187,7 @@ The method is Hemanth's plan "Cross-domain confirmation plan for the default ret
 - **Paraphrases** on OpenRouter: about $5. The key has $2.29 left of its earlier $10 cap.
 - **Caps:** GCP US$30; OpenRouter US$10, open-weight models only. Every VM is deleted after its run.
 - **People's time** for blind questions and labels is the main cost and needs its own budget (§10).
-- **Data:** SEC filings are fetched with a generic client name and EDGAR's published rate limit. No personal data is collected.
+- **Data:** SEC filings are fetched with the User-Agent of row 27, under 10 requests per second. No personal data is collected.
 
 ## 8. Cross-repo contract (only if classification is `api`)
 N/A, internal.
@@ -195,3 +202,7 @@ N/A, internal.
 
 ## 10. Open questions
 _None._
+
+## Changes
+- 2026-12-19: The latency rule applies to queries up to 64 tokens on the reference host. Longer queries are reported against a 1 s target as a warning, not a failure, and are not truncated for speed. The report gives p50 and p95 by query length (up to 32, 33–128 and over 128 tokens). Before the freeze, S7t and S8t are retimed on the c3 with both full-precision and int8 query encoders. Reason: in the dry run, ArguAna's whole-argument queries took over 1 s on the CPU, while short queries were near the limit (Hemanth)
+- 2026-12-19: The news domain is English Wikinews with blind questions only. MultiHop-RAG becomes an optional extra if legal clears it, and no longer blocks G0. The Wikinews licence was re-checked and its dump pinned. Role codes are set: writers W1–W3, labellers L1–L2, SEC author F1 (Hemanth)

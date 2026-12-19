@@ -6,7 +6,14 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from config.confirmation import ALPHA, INDEX_USD_PER_MILLION_LIMIT, P95_LIMIT_MS, WARNING_POINTS
+from config.confirmation import (
+    ALPHA,
+    INDEX_USD_PER_MILLION_LIMIT,
+    LENGTH_BANDS,
+    P95_LIMIT_MS,
+    SHORT_QUERY_TOKENS,
+    WARNING_POINTS,
+)
 
 
 @dataclass(frozen=True)
@@ -99,6 +106,41 @@ class Decision:
     wins: tuple[Comparison, ...]
 
 
+@dataclass(frozen=True)
+class Band:
+    label: str
+    questions: int
+    p50_ms: float
+    p95_ms: float
+
+
+@dataclass(frozen=True)
+class Latency:
+    """Query latency split by query length; None where no question falls in the range."""
+
+    short_p95_ms: float | None
+    long_p95_ms: float | None
+    bands: tuple[Band, ...]
+
+
+def _p95(values: Sequence[float]) -> float | None:
+    return float(np.percentile(values, 95)) if values else None
+
+
+def latency(ms: Mapping[str, float], tokens: Mapping[str, int]) -> Latency:
+    """ms and tokens are per question: milliseconds to answer and the query's Qwen tokens."""
+    bands = []
+    for low, high in LENGTH_BANDS:
+        times = [ms[q] for q in ms if tokens[q] >= low and (high is None or tokens[q] <= high)]
+        if times:
+            label = f"{low}–{high}" if high is not None else f"over {low - 1}"
+            p50 = float(np.percentile(times, 50))
+            bands.append(Band(label, len(times), p50, float(np.percentile(times, 95))))
+    short = [ms[q] for q in ms if tokens[q] <= SHORT_QUERY_TOKENS]
+    long = [ms[q] for q in ms if tokens[q] > SHORT_QUERY_TOKENS]
+    return Latency(_p95(short), _p95(long), tuple(bands))
+
+
 def _losses(rows: Sequence[Comparison], system: str, against: str) -> list[Comparison]:
     return [r for r in rows if r.system == system and r.against == against and r.clear_loss]
 
@@ -110,7 +152,8 @@ def decide(
     index_usd_per_million: float,
 ) -> Decision:
     """RFC-0006 §4 as written. rows hold every domain and wording; average holds the S8t and
-    S7t cross-domain averages against S1 on the original questions; p95_ms is at 10M tokens."""
+    S7t cross-domain averages against S1 on the original questions; p95_ms is over queries up
+    to SHORT_QUERY_TOKENS tokens on the reference host."""
     reasons: list[str] = []
     lost = _losses(rows, "S8t", "S1")
     title = "dropped" if _losses(rows, "S1t", "S1") else "kept"

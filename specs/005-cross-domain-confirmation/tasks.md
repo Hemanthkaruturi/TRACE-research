@@ -55,17 +55,24 @@ created: 2026-12-18
   - **Done when:** E11 passes; `groundwork.py verify` passes; codemap regenerated
   - **Covers:** FR-11
   - **Carried warning (Hemanth, 2026-12-18):** list in the warnings section, and track across domains, Aster 7 v2.1's S8 with title context against S8 at 8K on paraphrases: evidence recall −5.9 [−12.8, 0.4] while current recall rose +5.3 [0.0, 13.2] (runs/product-haystack-v21-1a54f7b-c3).
-- [ ] **T011** — Laptop dry run: SciFact and ArguAna, all five systems, CPU indexing
+- [x] **T011** — Dry run: SciFact and ArguAna, all five systems; documents embedded on one L4 GPU, queries on the CPU reusing those vectors (constitution 1.1.0)
   - **Files:** none (run folder)
-  - **Done when:** spec §8 steps 2–4 done by hand; the run's report has every section
+  - **Done when:** spec §8 step 2 done by hand; the run's report has every section
+  - **Done (2026-12-19):** runs/gpu2-scifact and runs/gpu2-arguana (L4, commit cb9f84c), runs/dry-scifact-laptop2 and runs/dry-arguana-laptop (CPU queries), report runs/dry-report; S1 and S1t index text checked on 3 SciFact units. Spec §8 steps 3–4 belong to T902.
   - **Covers:** FR-1, FR-4, FR-8, FR-11
 
 ## Gates and runs
+- [ ] **T017** — Before the freeze: retime S7t and S8t on the c3 with full-precision and int8 query encoders; report p50 and p95 by query length
+  - **Files:** none (run folder)
+  - **Done when:** both encoders' latency-by-length tables are in a report from the c3 host
+  - **Covers:** FR-8, NFR-1
 - [ ] **T012** — G0: register revisions, draw samples, write `config/frozen.json`, commit
   - **Files:** config/domains.py, config/frozen.json
   - **Done when:** `--phase register` reports every dataset with revision and verdict; the freeze commit is recorded
   - **Covers:** FR-12, FR-13
-  - **Waiting on:** Hemanth (writer and labeller role codes, EDGAR User-Agent, MultiHop-RAG legal answer)
+  - **Inputs (Hemanth, 2026-12-19):** role codes W1–W3, L1–L2, F1 in `config/confirmation.py`; news is Wikinews, pinned to dump 20261201; MultiHop-RAG no longer blocks G0
+  - **After:** T017
+  - **Waiting on:** Hemanth (the EDGAR User-Agent value)
 - [ ] **T013** — G1: ingest and index every domain on one L4 spot VM; alias precision sheets reviewed
   - **Files:** none (run folder)
   - **Done when:** parser failures under 1% per format and alias precision at least 90% per domain, in the report's gate records

@@ -27,6 +27,8 @@ from entrypoints.cli.pilot import ConfirmationOptions
 
 # The frozen default indexes with full precision (RFC-0006 §3 row 19); the GPU batches more.
 GPU_BATCH = 64
+# Query encoders timed on the reference host; documents are always embedded at full precision.
+QUERY_WEIGHTS = {"full": "onnx/model.onnx", "int8": "onnx/model_quantized.onnx"}
 
 
 def _domain(name: str) -> Domain:
@@ -74,8 +76,12 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         spans: list[tuple[int, int]] = raw.encode(text, add_special_tokens=False).offsets
         return spans
 
-    weights = fetch(QWEN_EMBED, "onnx/model.onnx", CACHE)
-    fetch(QWEN_EMBED, "onnx/model.onnx_data", CACHE)  # read by ONNX Runtime from weights' folder
+    if options.query_weights == "int8" and options.vectors_from is None:
+        raise ValueError("int8 query weights need --vectors-from: documents stay full precision")
+    asset = QUERY_WEIGHTS[options.query_weights]
+    weights = fetch(QWEN_EMBED, asset, CACHE)
+    if options.query_weights == "full":
+        fetch(QWEN_EMBED, "onnx/model.onnx_data", CACHE)  # read by ONNX Runtime beside weights
     batch = GPU_BATCH if options.device == "cuda" else 16
     encoder = ScaleEncoder(
         weights,
@@ -101,7 +107,8 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         "environment": run_environment(),
         "seed": SEED,
         "register": asdict(entry),
-        "weights": f"{QWEN_EMBED.name}@{QWEN_EMBED.revision}/onnx/model.onnx",
+        "weights": f"{QWEN_EMBED.name}@{QWEN_EMBED.revision}/{asset}",
+        "query_weights": options.query_weights,
         "vectors_from": str(options.vectors_from) if options.vectors_from else None,
         "wall_seconds": perf_counter() - begin,
         **result,

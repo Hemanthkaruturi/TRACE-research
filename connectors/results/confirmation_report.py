@@ -6,8 +6,23 @@ from typing import Any
 
 import numpy as np
 
-from config.confirmation import BASELINE, PRIMARY_BUDGET, RESAMPLES, SEED
-from core.retrieval.confirmation import Comparison, Decision, compare, decide, domain_average
+from config.confirmation import (
+    BASELINE,
+    LONG_QUERY_TARGET_MS,
+    PRIMARY_BUDGET,
+    RESAMPLES,
+    SEED,
+    SHORT_QUERY_TOKENS,
+)
+from core.retrieval.confirmation import (
+    Comparison,
+    Decision,
+    Latency,
+    compare,
+    decide,
+    domain_average,
+    latency,
+)
 
 type Run = Mapping[str, Any]
 SECTIONS = (
@@ -70,6 +85,17 @@ def _usd_per_million(run: Run, usd_per_hour: float) -> float | None:
     return float(seconds / 3600 * usd_per_hour / tokens * 1e6)
 
 
+def _latency(run: Run, system: str) -> Latency:
+    cell = _cell(run, system)
+    return latency(cell["ms_per_question"], run["query_tokens"])
+
+
+def _short_p95(runs: Sequence[Run], system: str) -> float:
+    """The slowest domain's p95 over queries up to SHORT_QUERY_TOKENS tokens."""
+    values = [v for run in runs if (v := _latency(run, system).short_p95_ms) is not None]
+    return max(values) if values else float("inf")
+
+
 def _decision(runs: Sequence[Run], rows: list[Comparison], usd_per_hour: float) -> list[str]:
     original = [run for run in runs if _wording(run) == "original"]
     average = {}
@@ -79,7 +105,7 @@ def _decision(runs: Sequence[Run], rows: list[Comparison], usd_per_hour: float) 
             base, other = _recall(run, BASELINE), _recall(run, system)
             gaps[run["domain"]] = {q: other[q] - base[q] for q in base}
         average[system] = domain_average(gaps, SEED, RESAMPLES)
-    p95 = {s: max(_cell(run, s)["p95_ms"] for run in runs) for s in ("S8t", "S7t")}
+    p95 = {s: _short_p95(runs, s) for s in ("S8t", "S7t")}
     costs = [c for run in runs if (c := _usd_per_million(run, usd_per_hour)) is not None]
     decision: Decision = decide(rows, average, p95, max(costs) if costs else float("inf"))
     lines = [f"**{decision.outcome}.** Title context: {decision.title_context}."]
@@ -143,6 +169,26 @@ def _costs(runs: Sequence[Run], usd_per_hour: float) -> list[str]:
                 f"| {run['domain']} | {cell['system']} | {cell['p50_ms']:.0f} "
                 f"| {cell['p95_ms']:.0f} | {files:.1f} | {share:.0%} | {cell['units']:,} |"
             )
+    lines += [
+        "",
+        f"Latency by query length in Qwen tokens: p50 / p95 ms (questions). The limit applies "
+        f"to queries up to {SHORT_QUERY_TOKENS} tokens; longer ones are held to "
+        f"{LONG_QUERY_TARGET_MS:.0f} ms as a warning.",
+        "",
+        "| Domain | Query weights | System | Bands | p95 up to 64 | p95 over 64 | Cut by the cap |",
+        "| --- | --- | --- | --- | ---: | ---: | ---: |",
+    ]
+    for run in runs:
+        for system in ("S7t", "S8t"):
+            found = _latency(run, system)
+            bands = "; ".join(
+                f"{b.label}: {b.p50_ms:.0f} / {b.p95_ms:.0f} ({b.questions})" for b in found.bands
+            )
+            lines.append(
+                f"| {run['domain']} | {run.get('query_weights', 'full')} | {system} | {bands} "
+                f"| {_ms(found.short_p95_ms)} | {_ms(found.long_p95_ms)} "
+                f"| {run.get('queries_cut', '—')} |"
+            )
     lines.append("")
     for run in runs:
         cost = _usd_per_million(run, usd_per_hour)
@@ -156,6 +202,23 @@ def _costs(runs: Sequence[Run], usd_per_hour: float) -> list[str]:
             f"- {run['domain']}, queries on {run.get('device', '?')}: indexing {index}; "
             f"wall time {run.get('wall_seconds', 0):.0f} s."
         )
+    return lines
+
+
+def _ms(value: float | None) -> str:
+    return "—" if value is None else f"{value:.0f}"
+
+
+def latency_warnings(runs: Sequence[Run]) -> list[str]:
+    lines = []
+    for run in runs:
+        for system in ("S7t", "S8t"):
+            slow = _latency(run, system).long_p95_ms
+            if slow is not None and slow > LONG_QUERY_TARGET_MS:
+                lines.append(
+                    f"- {run['domain']}, {system}: p95 {slow:.0f} ms on queries over "
+                    f"{SHORT_QUERY_TOKENS} tokens, over the {LONG_QUERY_TARGET_MS:.0f} ms target"
+                )
     return lines
 
 
@@ -219,7 +282,7 @@ def confirmation_report(runs: Sequence[Run], usd_per_hour: float) -> str:
         _costs(runs, usd_per_hour),
         _failures(runs),
         _integrity(runs),
-        [f"- Carried: {CARRIED}", *decision[cut + 1 :]],
+        [f"- Carried: {CARRIED}", *decision[cut + 1 :], *latency_warnings(runs)],
         _gates(runs),
     )
     for title, section in zip(SECTIONS, body, strict=True):

@@ -53,6 +53,10 @@ class ScaleEncoder:
         self.pooling = pooling
         self.width = width
 
+    def tokens(self, text: str) -> int:
+        """The text's length in this encoder's tokens, up to its cap."""
+        return len(self.tokenizer.encode(text, add_special_tokens=False).ids)
+
     def cut(self, items: Sequence[str]) -> int:
         """How many of the texts are longer than the encoder's cap."""
         return sum(bool(item.overflowing) for item in self.tokenizer.encode_batch(list(items)))
