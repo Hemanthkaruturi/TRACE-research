@@ -77,6 +77,7 @@ def main(
             "domain",
             "report",
             "freeze",
+            "g1",
         ),
         default="laptop",
     )
@@ -123,8 +124,10 @@ def main(
         "--vectors", type=Path, help="RFC-0003 fixes run whose 10M bge-micro vectors to reuse"
     )
     args = parser.parse_args()
-    if (args.benchmark == "confirmation") != (args.phase in {"domain", "report", "freeze"}):
-        parser.error("--phase domain, report and freeze belong to --benchmark confirmation only")
+    if (args.benchmark == "confirmation") != (args.phase in {"domain", "report", "freeze", "g1"}):
+        parser.error(
+            "--phase domain, report, freeze and g1 belong to --benchmark confirmation only"
+        )
     if args.phase == "domain" and (args.domain is None or confirmation is None):
         parser.error("--phase domain needs --domain")
     if args.phase == "report" and (not args.runs or args.usd_per_hour is None):

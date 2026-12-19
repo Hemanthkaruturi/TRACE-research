@@ -13,17 +13,23 @@ from typing import Any
 from threadpoolctl import threadpool_limits
 from tokenizers import Tokenizer
 
-from config.confirmation import FROZEN_SAMPLES, PENDING_AT_FREEZE, SEED
+from config.confirmation import ALIAS_SHEETS, FROZEN_SAMPLES, PENDING_AT_FREEZE, SEED
 from config.domains import LEGALBENCH_SOURCES, DomainSource
 from config.scale_sources import QWEN_EMBED
 from config.sources import ENCODER
+from connectors.corpus.alias_ratings import (
+    give_to_raters,
+    settled_precision,
+    settlement,
+    settlement_sheet,
+)
 from connectors.corpus.annotation_runner import CACHE
 from connectors.corpus.company_domains import ASTER, ERB, aster, enterprise
 from connectors.corpus.domain_sources import Domain, beir, cleared, legalbench_archive
 from connectors.corpus.releases import fetch
 from connectors.corpus.wikinews import NAME as WIKINEWS
 from connectors.corpus.wikinews import wikinews
-from connectors.results.confirmation_report import confirmation_report
+from connectors.results.confirmation_report import alias_precision_rows, confirmation_report
 from connectors.results.environment import run_environment
 from connectors.results.freeze import (
     FROZEN,
@@ -31,11 +37,13 @@ from connectors.results.freeze import (
     check_freeze,
     check_questions,
     question_lines,
+    slug,
     write_freeze,
 )
 from connectors.search.domain_runner import run_domain
 from connectors.search.product_runner import THREADS
 from connectors.search.scale_models import ScaleEncoder
+from core.retrieval.alias_gate import DomainPrecision
 from entrypoints.cli.pilot import ConfirmationOptions
 
 LOG = logging.getLogger(__name__)
@@ -85,13 +93,66 @@ def _with_index_costs(run: dict[str, Any]) -> dict[str, Any]:
     return run | {"index_costs": indexing.get("index_costs"), "index_device": indexing["device"]}
 
 
+def _alias_sheets() -> dict[str, Path]:
+    """Each domain's alias sheet of the current rating round, by domain name."""
+    folder = Path(ALIAS_SHEETS)
+    names = {slug(name): name for name, _ in FROZEN_SAMPLES}
+    return {names[path.stem]: path for path in sorted(folder.glob("*.csv")) if path.stem in names}
+
+
+def rate_aliases(output: Path) -> int:
+    """G1 (RFC-0006 §7): give each sheet to L1 and L2, then build the settlement sheet once
+    both have rated, then write the precision table once every sheet is settled."""
+    sheets = _alias_sheets()
+    if not sheets:
+        raise ValueError(f"No alias sheets in {ALIAS_SHEETS}")
+    waiting = []
+    for name, sheet in sheets.items():
+        if not settlement(sheet).exists():
+            copies = give_to_raters(sheet)
+            try:
+                settlement_sheet(sheet)
+            except ValueError as unrated:
+                waiting.append(f"{name}: {unrated}")
+                LOG.info("%s: waiting for %s", name, ", ".join(c.name for c in copies))
+    precision = {}
+    for name, sheet in sheets.items():
+        try:
+            precision[name] = settled_precision(sheet)
+        except ValueError as unsettled:
+            waiting.append(f"{name}: {unsettled}")
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "g1-aliases.md").write_text(
+        "\n".join(
+            [
+                "# G1 alias precision",
+                "",
+                *alias_precision_rows(precision),
+                "",
+                *(f"- Waiting: {item}" for item in waiting),
+            ]
+        )
+        + "\n"
+    )
+    return 0
+
+
+def _settled() -> dict[str, DomainPrecision]:
+    """Settled precision for the report; a domain still being rated is left out."""
+    return {
+        name: settled_precision(sheet)
+        for name, sheet in _alias_sheets().items()
+        if settlement(sheet).exists()
+    }
+
+
 def write_report(options: ConfirmationOptions) -> int:
     """The report over finished domain runs (spec 005 FR-11)."""
     runs = [
         _with_index_costs(json.loads((run / "results.json").read_text())) for run in options.runs
     ]
     options.output.mkdir(parents=True, exist_ok=True)
-    report = confirmation_report(runs, options.usd_per_hour or 0.0)
+    report = confirmation_report(runs, options.usd_per_hour or 0.0, _settled())
     (options.output / "report.md").write_text(report)
     return 0
 
@@ -116,6 +177,8 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         return write_report(options)
     if options.phase == "freeze":
         return freeze(git_commit)
+    if options.phase == "g1":
+        return rate_aliases(options.output)
     if not git_commit:
         raise ValueError("A local Git commit is required for scored benchmark runs")
     if options.domain is None:

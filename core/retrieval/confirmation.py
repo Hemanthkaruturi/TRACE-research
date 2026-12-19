@@ -150,10 +150,12 @@ def decide(
     average: Mapping[str, tuple[float, float, float]],
     p95_ms: Mapping[str, float],
     index_usd_per_million: float,
+    alias_failed: Sequence[str] = (),
 ) -> Decision:
     """RFC-0006 §4 as written. rows hold every domain and wording; average holds the S8t and
     S7t cross-domain averages against S1 on the original questions; p95_ms is over queries up
-    to SHORT_QUERY_TOKENS tokens on the reference host."""
+    to SHORT_QUERY_TOKENS tokens on the reference host. alias_failed names the domains whose
+    alias graph failed G1 after the one fix round allowed: the graph then fails rule 2."""
     reasons: list[str] = []
     lost = _losses(rows, "S8t", "S1")
     # Rule 3, amended 2026-12-19: titles stay only if neither BM25 nor S8 loses clearly by them.
@@ -194,7 +196,9 @@ def decide(
         )
     elif not alias_helps:
         reasons.append("the alias graph helps in no domain")
-    if passes("S8t") and not alias_lost and alias_helps:
+    if alias_failed:
+        reasons.append("the alias graph failed G1 in " + ", ".join(sorted(alias_failed)))
+    if passes("S8t") and not alias_lost and alias_helps and not alias_failed:
         return Decision("S8t is the default", tuple(reasons), title, warnings, wins)
     if not _losses(rows, "S7t", "S1") and passes("S7t"):
         outcome = "S7t is the default, with the alias graph as an option"

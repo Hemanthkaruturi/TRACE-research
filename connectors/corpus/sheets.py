@@ -5,16 +5,15 @@ import csv
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 
-from config.confirmation import PARAPHRASE_SAMPLE, SEED
+from config.confirmation import ALIAS_SAMPLE, PARAPHRASE_SAMPLE, SEED
 from core.retrieval.aliases import AliasGraph
 from core.retrieval.corpus import Document, Unit, stable_order
 from core.retrieval.domain_scoring import DomainQuestion
 
-ALIAS_SAMPLE = 50
 POOL_BM25 = 20
 
 
-def _write(path: Path, header: Sequence[str], rows: Iterable[Sequence[object]]) -> None:
+def write_sheet(path: Path, header: Sequence[str], rows: Iterable[Sequence[object]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as sheet:
         writer = csv.writer(sheet)
@@ -29,7 +28,7 @@ def paraphrase_sample(questions: Sequence[DomainQuestion]) -> list[DomainQuestio
 
 
 def review_sheet(path: Path, pairs: Sequence[tuple[DomainQuestion, str]]) -> None:
-    _write(
+    write_sheet(
         path,
         (
             "question_id",
@@ -54,7 +53,7 @@ def accepted(path: Path) -> set[str]:
 
 
 def blind_form(path: Path, domain: str, writer: str, rows: int = 30) -> None:
-    _write(
+    write_sheet(
         path,
         ("domain", "writer", "task", "question"),
         ((domain, writer, "", "") for _ in range(rows)),
@@ -97,7 +96,7 @@ def labelling_sheet(
         )
         for row, unit in enumerate(units, 1)
     ]
-    _write(
+    write_sheet(
         path,
         (
             "question_id",
@@ -129,6 +128,6 @@ def alias_sheet(
         text = documents[item.document].text
         context = text[max(0, item.start - 120) : item.end + 120].replace("\n", " ")
         rows.append((item.alias, item.name, item.kind, item.scope, item.document, context, ""))
-    _write(
+    write_sheet(
         path, ("alias", "name", "kind", "scope", "document", "context", "correct (yes or no)"), rows
     )

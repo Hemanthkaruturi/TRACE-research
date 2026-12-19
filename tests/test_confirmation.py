@@ -13,10 +13,16 @@ import numpy as np
 import pytest
 
 from config.domains import REGISTER
-from connectors.corpus import domain_sources
+from connectors.corpus import alias_ratings, domain_sources
 from connectors.corpus.company_domains import accepted_rewrites
 from connectors.corpus.domain_sources import kept_passages, sampled
-from connectors.corpus.sheets import accepted, labelling_sheet, paraphrase_sample, review_sheet
+from connectors.corpus.sheets import (
+    accepted,
+    labelling_sheet,
+    paraphrase_sample,
+    review_sheet,
+    write_sheet,
+)
 from connectors.corpus.web_text import html_blocks
 from connectors.corpus.wikinews import read_dump
 from connectors.results import freeze
@@ -29,6 +35,7 @@ from connectors.results.environment import run_environment
 from connectors.results.freeze import refusals, settings
 from connectors.search.domain_runner import run_domain
 from connectors.search.scale_models import ScaleEncoder
+from core.retrieval.alias_gate import Precision
 from core.retrieval.aliases import AliasGraph, alias_graph
 from core.retrieval.confirmation import Comparison, compare, decide, domain_average, holm, latency
 from core.retrieval.context import no_frame, title_frame
@@ -706,3 +713,51 @@ def test_e29_a_surname_needs_the_whole_capitalised_name() -> None:
         ("Cameron", "David Cameron"),
         ("Jefferson", "Thomas Jefferson"),
     }
+
+
+def _rated_copy(sheet: Path, rater: str, answers: list[str]) -> None:
+    rows = list(csv.DictReader(alias_ratings.rater_copy(sheet, rater).open(newline="")))
+    for row, answer in zip(rows, answers, strict=True):
+        row[alias_ratings.ANSWER] = answer
+    with alias_ratings.rater_copy(sheet, rater).open("w", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def test_e30_g1_settles_two_raters_and_passes_at_45_of_50(tmp_path: Path) -> None:
+    sheet = tmp_path / "legal.csv"
+    kinds = ["definition"] * 30 + ["person"] * 10 + ["short form"] * 10
+    header = ["alias", "name", "kind", "scope", "document", "context", alias_ratings.ANSWER]
+    write_sheet(
+        sheet, header, [[f"A{i}", f"N{i}", k, "local", "d", "c", ""] for i, k in enumerate(kinds)]
+    )
+    alias_ratings.give_to_raters(sheet)
+    _rated_copy(sheet, "L1", ["yes"] * 50)
+    with pytest.raises(ValueError, match="answer yes or no"):
+        alias_ratings.settlement_sheet(sheet)  # L2 has not rated yet
+    _rated_copy(sheet, "L2", ["no"] * 5 + ["yes"] * 45)
+    settled = alias_ratings.settlement_sheet(sheet)
+    with pytest.raises(ValueError, match="answer yes or no"):
+        alias_ratings.settled_precision(sheet)  # five disagreements still open
+    rows = list(csv.DictReader(settled.open(newline="")))
+    for row in rows[:5]:
+        row[alias_ratings.SETTLED] = "no"
+    write_sheet(settled, list(rows[0]), [list(row.values()) for row in rows])
+    found = alias_ratings.settled_precision(sheet)
+    assert (found.overall.correct, found.overall.rated, found.overall.passes) == (45, 50, True)
+    assert found.by_kind["definition"] == Precision(25, 30)
+    assert found.by_kind["person"] == Precision(10, 10)
+    assert (
+        not Precision(44, 50).passes and Precision(11, 12).passes and not Precision(10, 12).passes
+    )
+
+
+def test_e30_an_alias_graph_failing_g1_cannot_be_the_default() -> None:
+    rows = [_row(f"d{i}", 5, 2, 8) for i in range(6)]
+    rows += [_row(f"d{i}", 2, 1, 3, against="S7t", p=0.001) for i in range(6)]
+    args = (rows, {"S8t": (5.0, 3.0, 7.0), "S7t": (4.0, 2.0, 6.0)}, {"S8t": 250, "S7t": 240}, 0.02)
+    assert decide(*args).outcome == "S8t is the default"
+    failed = decide(*args, alias_failed=["LegalBench-RAG"])
+    assert failed.outcome.startswith("S7t is the default")
+    assert "the alias graph failed G1 in LegalBench-RAG" in failed.reasons

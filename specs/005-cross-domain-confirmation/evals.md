@@ -38,6 +38,7 @@ created: 2026-12-18
 | E27 | Subsampled corpus | 100 ten-token passages, two of them gold, a 200-token limit, given in two orders | both gold passages kept, 20 passages in all, and the same set from either order | FR-5 | pytest |
 | E28 | Frozen question samples | a two-question sample frozen for one domain, then the same sample, a one-question sample, and a domain never frozen | the same sample passes; the changed one and the unfrozen domain are refused | FR-12 | pytest |
 | E29 | Alias spans (G1 amendment) | a contract with whole names, descriptions ("a Delaware Corporation"), generic names ("the Company", "Section 8"), a term defined in quotes, a phrase tail ("Subsidiary of Parent") and a name inside its alias; a text with partial and whole person names | only the whole names survive, document-scoped and never expanded; only the whole person names give surnames | FR-3 | pytest |
+| E30 | G1 alias rating | a 50-alias sheet rated by L1 and by L2 on their own, with five disagreements settled as wrong; sheets at 44/50, 11/12, 10/12; a decision where one domain's alias graph failed G1 | no settlement before both rate, no precision while a row is unsettled; 45 of 50 passes by domain with each kind's share; 44/50 and 10/12 fail, 11/12 passes; S8t is not the default and the reason names the domain | FR-3, FR-10 | pytest |
 | E20 | Manual checks | spec §8 steps 2–4 | as stated there | spec §8 | manual |
 
 ## Scenario catalogue (things real users will do that nobody wrote down)

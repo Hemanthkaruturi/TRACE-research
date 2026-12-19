@@ -14,6 +14,7 @@ from config.confirmation import (
     SEED,
     SHORT_QUERY_TOKENS,
 )
+from core.retrieval.alias_gate import DomainPrecision
 from core.retrieval.confirmation import (
     Comparison,
     Decision,
@@ -99,7 +100,12 @@ def _short_p95(runs: Sequence[Run], system: str) -> float:
     return max(values) if values else float("inf")
 
 
-def _decision(runs: Sequence[Run], rows: list[Comparison], usd_per_hour: float) -> list[str]:
+def _decision(
+    runs: Sequence[Run],
+    rows: list[Comparison],
+    usd_per_hour: float,
+    precision: Mapping[str, DomainPrecision],
+) -> list[str]:
     original = [run for run in runs if _wording(run) == "original"]
     average = {}
     for system in ("S8t", "S7t"):
@@ -110,7 +116,8 @@ def _decision(runs: Sequence[Run], rows: list[Comparison], usd_per_hour: float) 
         average[system] = domain_average(gaps, SEED, RESAMPLES)
     p95 = {s: _short_p95(runs, s) for s in ("S8t", "S7t")}
     costs = [c for run in runs if (c := _usd_per_million(run, usd_per_hour)) is not None]
-    decision: Decision = decide(rows, average, p95, max(costs) if costs else float("inf"))
+    failed = [domain for domain, found in precision.items() if not found.overall.passes]
+    decision: Decision = decide(rows, average, p95, max(costs) if costs else float("inf"), failed)
     lines = [f"**{decision.outcome}.** Title context: {decision.title_context}."]
     lines += [f"- {reason}" for reason in decision.reasons]
     for system, (value, low, high) in average.items():
@@ -143,7 +150,26 @@ def _differences(runs: Sequence[Run], rows: list[Comparison]) -> list[str]:
     return [*lines, "", "Title context on S8 (rule 3):", "", *title_rows(rows)]
 
 
-def _aliases(runs: Sequence[Run], rows: list[Comparison]) -> list[str]:
+def alias_precision_rows(precision: Mapping[str, DomainPrecision]) -> list[str]:
+    """G1's settled alias precision by domain and by alias kind (45 of 50 to pass)."""
+    if not precision:
+        return ["Sampled precision: not rated yet (G1)."]
+    lines = [
+        "Sampled precision, settled by L1 and L2 (G1 passes at 45 of 50):",
+        "",
+        "| Domain | Precision | G1 | By kind |",
+        "| --- | --- | --- | --- |",
+    ]
+    for domain, found in sorted(precision.items()):
+        kinds = "; ".join(f"{kind} {share}" for kind, share in found.by_kind.items())
+        verdict = "pass" if found.overall.passes else "fail"
+        lines.append(f"| {domain} | {found.overall} | {verdict} | {kinds} |")
+    return lines
+
+
+def _aliases(
+    runs: Sequence[Run], rows: list[Comparison], precision: Mapping[str, DomainPrecision]
+) -> list[str]:
     lines = [
         "| Domain | Wording | Aliases by kind | Ambiguous | Lineage | S8t − S7t |",
         "| --- | --- | --- | ---: | ---: | ---: |",
@@ -159,7 +185,7 @@ def _aliases(runs: Sequence[Run], rows: list[Comparison]) -> list[str]:
             f"| {run['domain']} | {_wording(run)} | {kinds} | {run['ambiguous_aliases']} "
             f"| {run['lineage_links']} | {_fmt(alias)} |"
         )
-    return [*lines, "", "Sampled precision: from each domain's alias sheet once reviewed (G1)."]
+    return [*lines, "", *alias_precision_rows(precision)]
 
 
 def _costs(runs: Sequence[Run], usd_per_hour: float) -> list[str]:
@@ -307,7 +333,13 @@ def _gates(runs: Sequence[Run]) -> list[str]:
     return lines
 
 
-def confirmation_report(runs: Sequence[Run], usd_per_hour: float) -> str:
+def confirmation_report(
+    runs: Sequence[Run],
+    usd_per_hour: float,
+    precision: Mapping[str, DomainPrecision] | None = None,
+) -> str:
+    """precision is each domain's settled G1 alias precision, by domain name."""
+    precision = precision or {}
     rows = comparisons(runs)
     lines = ["# Cross-domain confirmation", ""]
     if not all(run.get("frozen") for run in runs):
@@ -316,12 +348,12 @@ def confirmation_report(runs: Sequence[Run], usd_per_hour: float) -> str:
             "nothing (spec 005 FR-12).",
             "",
         ]
-    decision = _decision(runs, rows, usd_per_hour)
+    decision = _decision(runs, rows, usd_per_hour, precision)
     cut = decision.index("<!-- warnings -->")
     body = (
         decision[:cut],
         _differences(runs, rows),
-        _aliases(runs, rows),
+        _aliases(runs, rows, precision),
         _costs(runs, usd_per_hour),
         _failures(runs),
         _integrity(runs),

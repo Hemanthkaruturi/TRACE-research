@@ -87,9 +87,13 @@ def question_lines(questions: Iterable[DomainQuestion]) -> str:
     )
 
 
+def slug(domain: str) -> str:
+    """A domain's name as a file name: "BeIR/nq" is beir-nq, as on question and alias sheets."""
+    return "".join(c if c.isalnum() else "-" for c in domain.lower()).strip("-")
+
+
 def question_file(domain: str, wording: str) -> Path:
-    slug = "".join(c if c.isalnum() else "-" for c in domain.lower()).strip("-")
-    return QUESTIONS / f"{slug}--{wording}.jsonl"
+    return QUESTIONS / f"{slug(domain)}--{wording}.jsonl"
 
 
 def write_freeze(

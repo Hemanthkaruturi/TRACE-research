@@ -10,6 +10,12 @@ SEED = 20261218
 # G1 re-rating after the alias amendment draws fresh sheets with a new seed, so the rated
 # aliases are not the ones the fix was designed on (Hemanth, 2026-12-19).
 ALIAS_SHEET_SEED = 20261219
+# G1 alias check (Hemanth, 2026-12-19): 50 sampled aliases per domain, rated by L1 and L2 on
+# their own and settled together; a domain passes at 45 of 50 correct. The sheets of the
+# current rating round:
+ALIAS_SAMPLE = 50
+ALIAS_PASS_CORRECT = 45
+ALIAS_SHEETS = "runs/g1-alias-sheets-2"
 # Changes to the frozen run spec after G0 that are not crash fixes, each with its gate.
 AMENDMENTS = (
     "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects "

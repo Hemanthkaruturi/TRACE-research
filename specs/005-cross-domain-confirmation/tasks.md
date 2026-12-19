@@ -82,6 +82,10 @@ created: 2026-12-18
   - **Files:** core/retrieval/aliases.py, config/confirmation.py, connectors/corpus/sheets.py, connectors/results/freeze.py, tests/test_confirmation.py, config/frozen.json
   - **Done when:** E29 passes; `runs/g1-alias-sheets-2/` holds a sheet per domain; `config/frozen.json` names the amended commit and lists the amendment
   - **Covers:** FR-3, FR-12
+- [x] **T020** — G1 rating step: rater copies, settlement sheet, settled precision by domain and kind, and a G1 failure in the decision
+  - **Files:** core/retrieval/alias_gate.py, connectors/corpus/alias_ratings.py, connectors/results/confirmation_report.py, core/retrieval/confirmation.py, confirmation_track.py, entrypoints/cli/pilot.py, config/confirmation.py
+  - **Done when:** E30 passes; `--phase g1` gives each sheet to L1 and L2, builds settlement sheets once both have rated, and writes `g1-aliases.md` once settled
+  - **Covers:** FR-10, FR-11
 - [ ] **T013** — G1: ingest and index every domain on one L4 spot VM; alias precision sheets reviewed. Indexing runs on the frozen code; no retrieval result is read or kept until G1 passes on the re-rated sheets (T019)
   - **Files:** none (run folder)
   - **Done when:** parser failures under 1% per format and alias precision at least 90% per domain, in the report's gate records
