@@ -1,0 +1,576 @@
+{
+ "name": "judge-blind-enterpriserag-bench-20m-manager-01",
+ "started": "2026-12-19T22:00:43.326243+00:00",
+ "model": "claude-opus-5-5",
+ "claude_code_version": "2.1.353",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "tools": [],
+ "mcp_servers": [],
+ "prompt": "Below is a question and passages from a document collection. Label each passage \"relevant\" if it states something the answer needs, \"partly relevant\" if it is on the topic but does not give what the answer needs, or \"not relevant\". Judge each passage on its own text.\n\nQuestion: What did we offer BrightWave in credits or extra evaluation time, and did it help get the deal closed?\n\n[1] Title: Re: BrightWave evaluation — credit + short extension to close? | Location: dsid_9a6609aa0d6944d6a0d8774bb6652490, characters 5173-5974\n, Redwood Inference\\n', 'From: Priya Natarajan <priya@redwood.ai>\\nTo: Sasha Patel <sasha@brightwave.ai>, Jordan Hughes <j.hughes@brightwave.ai>\\nCc: Karthik Iyer <karthik@redwood.ai>, Laura Bennett <laura@redwood.ai>, Marcus Lin <marcus@redwood.ai>\\nDate: 2026-06-30T10:15:00-07:00\\nSubject: Final — BrightWave 30d extension + $5k conversion credit (next steps)\\n\\nHi Sasha / Jordan — thanks for the patience. Quick recap and final offer we can commit to today:\\n\\nOffer:\\n- 30-day trial extension effective immediately.\\n- One-time usage credit of $5,000 applied as account-level promo credit.\\n- Condition: Sign 12-month contract by 2026-07-10 or provide a PO with equivalent commitment.\\n- Alternate split (if you need $6k): we can do $4k upfront + $2k contingent rebate; let us know preference.\\n\n\n[2] Title: Request: bump trial credits for Acme Robotics POC (large context / high TPM) | Location: dsid_b84df39e427f47789dc0de4644e80a0d, characters 1610-2562\n---\nFrom: Marissa Cole <marissa.cole@redwood.com>\nTo: Sean Gallagher <sean.gallagher@redwood.com>, Rohan Mehta <rohan.mehta@redwood.com>, Tessa Morgan <tessa.morgan@redwood.com>\nDate: Mon, 2 Mar 2026 08:17:00 -0700\nSubject: Fwd: Request: higher trial credits for POC — approval needed\n\nTeam — forwarding Acme's request. Key ask: bump initial free credit pool to cover ~30 days of stress testing: 10k token contexts, bursty parallel runs (estimated ~3M tokens total across the POC).\n\nWhy it matters: this is a product-led sign-up with clear purchase momentum; if they can complete the benchmarks we expect mid-six-figure ARR with Dedicated or Private in 6–9 months.\n\nQuestions for approvals:\n- Sean: ok to offer a one-time promo credit tied to deal ACME-POC-2026-01?\n- Rohan: any concerns on rate limiting or recommending a variant (quantized model) to control cost while matching quality?\n- Tessa: process for issuing credits + promo code and tracking?\n\n[3] Title: Request to pause demo timer during purchasing approval | Location: dsid_2f75517b3b224233b8693f7c9e685dcc, characters 2485-3403\nyou pause the demo timer?\\\\n\\\\nLaura / Camila — forwarding Samir's note from Veridian Health (DEAL-VER-1427). They hit a procurement review that will likely take another week.\\\\n\\\\nRequest: can we either (1) freeze the demo timer for 7 days (quick, low-risk), or (2) authorize a temporary 7,500-token credit against the deal while the PO clears? They attached the procurement email (purchase-approval-stub.pdf) showing the review status.\\\\n\\\\nContext: Veridian is mid-PoC, engineering is actively testing EHR integration; losing the sandbox would materially slow the deal. If we grant credits, I'd like to tie it to a simple one-page acknowledgement (we can send trial-extension-agreement.pdf) and record in the deal notes.\\\\n\\\\nCan you confirm approval and the preferred mechanism? I can enable Option A immediately if you want to avoid extra steps.\\\\n\\\\n—Connor\", \"From: Laura Bennett <laura_bennett@redwood.com>\\\\nT\n\n[4] Title: Midcycle capacity bridge and credit accordion — BrightWave renewal/expansion | Location: dsid_a1c117089b474ca795c48a3bf076f35e, characters 865-1629\nental commit) but care about predictable latency during the holiday push. Happy to jump on a quick call this week.\\\\n\\\\nThanks,\\\\nSylvie Moreau\\\\nHead of ML Products | BrightWave\\\\nSylvie.moreau@brightwave.com\\\\n\\\\nAttachment: BrightWave_MonthlyUsage_2027Q3.csv\\\\n', 'From: tessa_morgan@redwood.ai\\\\nTo: Sylvie Moreau <sylvie.moreau@brightwave.com>\\\\nCc: ben_carter@redwood.ai, naomi_feldman@redwood.ai, priyom_das@redwood.ai\\\\nDate: Mon, 29 Nov 2027 10:02:00 -0800\\\\nSubject: Re: Renewal + midcycle top-up — need options\\\\n\\\\nHi Sylvie — thanks for the usage file, that’s helpful. Quick summary of practical options we can put on the table; I’ll keep bullets so it’s easy to route to finance/procurement: \\\\n\\\\n- 90-day Bridge Credits (recommended): add an increm\n\n[5] Title: NeonLaunch pilot credits, packaging options & one-off exception | Location: dsid_d7d955c8646a4468afec06093c09b523, characters 3631-4602\nto month-1 Dedicated invoice if conversion occurs in 90 days.\\n  * Tier B (Standard cohort): 25k promo credits per company + 10% conversion credit.\\n  * Sponsor package: cohort-level invoice showing credit issuance for reimbursement.\\n\\n- Exception ask: We can allow promo credits to be stacked with a one-time conversion discount but only under a signed addendum and a cap (no more than 50% of promo value rolled).\\n\\n- Financials / Accounting note: Finance will require a DocuSign addendum that: 1) lists credit amounts, 2) notes conversion cap, and 3) states that unused promo credits expire after 90 days unless explicitly rolled by a signed commitment.\\n\\nRecommended next steps:\\n1) Approve the exception path (I recommend approving a one-time extra credit bonus of 10% for early cohorts to help conversion).\\n2) Send the addendum template to NeonLaunch for signature and confirm per-company invoicing requirements.\\n\\nHubSpot: https://hubspot.redwood.ai/deals/DEAL\n\n[6] Title: finance | Location: dsid_9d3e0d10157b453ca4b132ae7a9c531c, characters 0-900\nMaya (Finance): Hey team, batch invoice job for 2026-03-22 produced duplicates and dropped some reserved-capacity credits for customer BrightWave. Seeing 2 invoices with same invoice_id and one missing a -$3,750 credit line.\nSam (Billing): Ugh, I see the dup too. invoice_id 2026-03-BW-0042 appears twice with different totals. One is $18,250, one is $14,500.\nJorge (Billing-ops): Quick sanity check: did the nightly retry run concurrently? We had a transient S3 timeout at 03:12. BillingBot posted a retry at 03:13.\nBillingBot: job=billing.batch_invoicer status=partial_fail rows_processed=1,024 errors=1 retry_triggered=true\nMaya (Finance): Attached is the CSV diff I generated: BrightWave lines show missing reserved_capacity_credit row in the second invoice. I can attach to the support ticket if we decide to issue a credit note.\nSam (Billing): Can we diff the raw usage blob for the account? If\n\n[7] Title: Meteorica - Quickstart credits & deployment fit | Location: dsid_67215af01c564efbbd9fc7fbd01f83ce, characters 1805-2760\na self-serve PLG first pass or do you need an enterprise-only pilot?\\n[01:06] Jordan: prefer PLG to get devs started — free credits, SDKs — but for customers that require data residency we might need VPC or on-prem later. so initial evaluation should be hosted but with clear migration path to dedicated/private.\\n\\n[01:18] Samir: that's exactly what our PLG flow is for — we give sandbox credits, sample SDKs in JS/Python, and typical time-to-first-token for a basic generator call is under 2 minutes from signup if you follow the quickstart. sample code, curl, and a small notebook are included.\\n[01:32] Ethan: when you say \"under 2 minutes\" — that includes sign-up, grabbing API key, and running the first request?\\n[01:36] Rae: yes, sign up, create an org, we provision credits, the SDK auto config, and you can hit the endpoints. we also provide a one-click sample in the console. most teams on our PLG path hit first response within 90–120 seconds.\n\n[8] Title: Request: Lunara pilot credit + temporary rate waiver (exec approval) | Location: dsid_8e6c753b08444568838ef964c65c8bda, characters 854-1593\nto convert or sign a small proof-of-concept contract by week 8 or credits are exhausted\\\\n\\\\nAttachments: Mutual action plan (draft), usage estimates.\\\\n\\\\nCan I get an approval nod to proceed? I want to avoid dropping into a full discount review if possible — this package is structured to be short-lived and tied to clear milestones.\\\\n\\\\nThanks,\\\\nJordan\\\\nAccount Executive, Redwood Inference\\\\njordan.blake@redwood.com\\\\n+1 415-555-0192\\\\n\\\\n---\\\\nAttachment stubs: Lunara_MutualActionPlan.pdf (pdf), usage-estimates-lunara.csv (csv)\\\\n', 'From: Elliot Graves <elliot@lunaralabs.com>\\\\nTo: Jordan Blake <jordan.blake@redwood.com>\\\\nCc: Tris Wang <tris@lunaralabs.com>\\\\nDate: Mon, 9 Nov 2026 10:03:00 -0800\\\\nSubject: Re: Lunara pilot\n\n[9] Title: sales | Location: dsid_7bc4c003a2204587a52bf7110c59026f, characters 1652-2629\nEmma: legal — any special waiver needs an addendum to the MSA with a clear expiration and recoup clause. If we offer credits that amortize over 12 months, include an early-termination recoup schedule (pro rata). Also need to call out KMS/data residency obligations for on‑prem.\n\ncthomas_acme: thanks, team. Priority for us: try before we commit long term. KMS integration and having the platform fee waived during evaluation are both important. If waiver isn't possible, a simple 3‑month credit that doesn't require a full 12mo commit would work too. Also: can you confirm if KMS integration requires extra licensing/engineering fees?\n\nSanjay: KMS short answer: integration included but depends on customer HSM/connector. If ACME wants HSM-backed keys on their side we typically run an integration sprint (2–3 engineer days). Engineering fee estimate: $8k one‑time. If they use customer-managed KMS with standard API endpoints, we don't charge extra for the control-plane side.\n\n[10] Title: Preserve evaluation access through procurement delay | Location: dsid_6668d787a6f54719b2848adf6a2bf484, characters 4311-5113\n\\n\\nMarcus\\nVP, Sales Operations\\n--\\nAttachment: provisional-credit-approval.pdf\", \"From: Priya Natarajan <priya_natarajan@redwood.ai>\\nTo: Sara Gomez <sara@lumenhealth.ai>, LumenHealth Procurement <procurement@lumenhealth.ai>, Tom Lee <tlee@lumenhealth.ai>\\nCc: Ben Carter <ben_carter@redwood.ai>, Karthik Iyer <karthik_iyer@redwood.ai>, Marcus Lin <marcus_lin@redwood.ai>\\nDate: Fri, 13 Aug 2027 10:03:00 -0700\\nSubject: RE: Preserve evaluation access through procurement delay\\n\\nHi Sara / team —\\n\\nGood news: we've approved a provisional credit to preserve your evaluation while procurement completes the PO. Details below:\\n\\n- What we're granting: 72 hours of token credits (equivalent to $1,200) applied to your sandbox environment.\\n- Conditions: credits are provisional and tied to deal LHN-\n\n[11] Title: Observability add-on commercial reframe & concession path — Brightline | Location: dsid_18916cebcadd415598f914ffba3fce64, characters 5522-6305\nand a firm usage-floor at 70%.\\n\\nNext steps:\\n1) Confirm whether procurement can accept the 15% / 12-month + $12k onboarding credit.\\n2) If yes, we'll send a clean SOW and redlined SLA before the call and schedule a 30-minute decision call on Wednesday 2028-03-21 at 13:00 PT.\\n\\nI've attached an updated pricing PDF and a draft SOW (SOW-Brightline-draft.docx) for review. Ben / Naomi / Jordan will be on the call.\\n\\nRegards,\\nLaura Bennett\\nEnterprise Account Executive\\\\Redwood Inference\\nlaura_bennett@redwood.ai\\n+1 (415) 555-0192\\n\\n-----Original message-----\\nOn Mon, Mar 12, 2028 at 10:30 AM Ben Carter <ben_carter@redwood.ai> wrote:\\n> Laura / Naomi —\\n> \\n> Quick internal note and recommended concession path before the call with Brightline:\\n> \\n> 1) Discounting: Bright\n\n[12] Title: Re: Request for extra trial credits — AtlasAI pilot accounts | Location: dsid_77f7739b6d1f41ec9153092b1ec4cc1c, characters 0-840\n[\"From: Ryan Torres <ryan@atlasai.com>\\nTo: Stephanie Nguyen <stephanie_nguyen@redwood.com>\\nDate: 2026-10-15T09:12:00-07:00\\nSubject: Pilot run — can we get more trial credits?\\n\\nHi Stephanie,\\n\\nThanks again for the ramp-up credits last week — the team has been running a multi-model pilot across three internal teams and we've burned through the allocation faster than expected. Could we get an additional $500 in trial credits (or 250k tokens) to finish a final round of evaluation?\\n\\nWe're aiming to decide by the end of the month and would love Redwood to be part of the final shortlist. If you need details on usage patterns I can share logs.\\n\\nBest,\\nRyan\\nRyan Torres\\nCTO, AtlasAI\\nryan@atlasai.com\\n\\n--\\nAttachment: acct_profile.pdf (pdf, 120KB)\", \"From: Stephanie Nguyen <stephanie_nguyen@redwood.com>\\nTo: Ryan Torres <ryan\n\n[13] Title: Re: BrightWave evaluation — credit + short extension to close? | Location: dsid_9a6609aa0d6944d6a0d8774bb6652490, characters 2549-3442\nn\\nDeal summary:\\n- Account: BrightWave Analytics (mid-market ML analytics)\\n- ARR intent: 12-month pilot -> expected expansion to enterprise plan if pilot succeeds\\n- Ask: 30-day extension + $6k usage credit (proposed by me as a balanced figure)\\n- Timeline: customer can provide PO/signature by 2026-07-10 if incentive approved\\n\\nWhy now: customer is in final vendor shortlist and needs a short-run stress test to sign. This is an end-of-quarter acceleration opportunity.\\n\\nRequested approvals:\\n1) Sales Ops (Laura) to confirm contract/credit wording and MOP template.\\n2) Finance (Marcus) to clear $6k promo credit cap and delivery method.\\n\\nAttachments: none yet — will attach credit terms once Sales Ops provides standard template.\\n\\nThanks for a quick look — can we get an OK today?\\n\\nPriya\\n', 'From: Laura Bennett <laura@redwood.ai>\\nTo: Priya Natarajan <priya@redwood.ai>, Karth\n\n[14] Title: Request: Lunara pilot credit + temporary rate waiver (exec approval) | Location: dsid_8e6c753b08444568838ef964c65c8bda, characters 1594-2398\n— proposal for credits + temporary rate waiver\\\\n\\\\nJordan —\\\\n\\\\nThanks for the quick follow-up. The team is seeing a 3x token surge when we batch nightly evaluation runs; without more runway the POC data will be incomplete.\\\\n\\\\nThe $40k top-up + 6-week 25% temporary rate waiver would keep us running the full set and allow the ML team to finish the evaluation and a final integration pass. If we can get that in writing (Mutual Action Plan + a short SOW), we can commit to a purchase decision test by week 8.\\\\n\\\\nElliot\\\\nVP Product, Lunara Labs\\\\nelliot@lunaralabs.com\\\\n\\\\n---\\\\nNo attachments in this reply.\\\\n', 'From: Jordan Blake <jordan.blake@redwood.com>\\\\nTo: Marissa Cole <marissa.cole@redwood.com>, Aditya Rao <aditya.rao@redwood.com>, Pr iyom Das <priyom.das@redwood.com>\\\\nDate: Tue, 10\n\n[15] Title: Re: BrightWave evaluation — credit + short extension to close? | Location: dsid_9a6609aa0d6944d6a0d8774bb6652490, characters 0-920\n[\"From: Sasha Patel <sasha@brightwave.ai>\\nTo: Priya Natarajan <priya@redwood.ai>\\nDate: 2026-06-26T08:05:00-07:00\\nSubject: Quick ask — 30d extension + evaluation credit to close\\n\\nHi Priya,\\n\\nThanks again for the demo last week. Jordan and I ran a short integration pass and we can get the internal stakeholders across the finish line if we can buy another 30 days of evaluation and a small usage credit to stress-test the full ingestion pipeline. Specifically: 30-day extension on the trial + an upfront $8k usage buffer (we'll only charge what we use).\\n\\nOur headcount approval for a pilot is locked behind two bench tests that will run in that window. If we can get the extension + credit, I can commit to a buying timetable (legal/PO) by mid-July. Is that something Redwood can provide for a mid-market pilot?\\n\\nAppreciate any quick signal — we're in EOW review and want to include Redwood in the short list.\\n\n\n[16] Title: FounderForge pilot: free-tier grant request — verification & issuance | Location: dsid_4c68797f8dca4617a6313d0a6c372e56, characters 1727-2674\nand collect a few items before we can mint per-founder credits. To keep this low-friction, here's the checklist and the exact link we'll use to issue credits once items are verified: \\n\\nChecklist (what we need from you):\\n- Signed program MOU that confirms cohort dates and access (PDF)\\n- Roster with founder names + primary emails (CSV or PDF)\\n- Cap table snapshot or founder attestations (redacted is fine)\\n- Confirmation that credits are for product evaluation / prototyping (not production)\\n\\nSelf-serve issuance link (internal): https://console.redwood.ai/credits/selfserve/issue?promo=founderforge\\nHubSpot deal id (internal) will be created when we approve.\\n\\nNext steps: if you can reply with the signed MOU and a roster file, I'll route to Ben for final eligibility sign-off and then we can push the issuance link to you. If you'd rather we generate one issuance token for the cohort manager that you then distribute, let me know.\\n\n\n[17] Title: MSA redlines: confidentiality / trade secret carve-out — proposed compromise | Location: dsid_5ce0647163834482b0c99f498eacd687, characters 0-1060\n[\"From: Dan Lewis <dan.lewis@brightwave.com>\\nTo: Stephanie Nguyen <stephanie_nguyen@redwood.com>\\nCc: Julia Cho <julia.cho@brightwave.com>, legal@brightwave.com\\nDate: Sun, 10 May 2026 09:12:00 -0700\\nSubject: MSA redlines — liability carve-outs for confidentiality/trade secrets\\n\\nHi Stephanie,\\n\\nThanks again for walking us through Redwood's platform yesterday. Our legal team did a pass on the MSA and posted a couple of redlines focused on the limitation of liability and exclusions. The key ask from our side: carve out breaches of confidentiality and misappropriation of trade secrets from the liability cap.\\n\\nHigh level: BrightWave is asking that any willful or negligent disclosure of customer data, or any proven misappropriation of BrightWave trade secrets, be excluded from the cap such that BrightWave can pursue full recovery of damages and injunctive relief. We understand vendors resist unlimited liability; our counsel recommends full carve-out for these categories (standard market position for analytics vendors handling proprietary data\n\n[18] Title: Lucent Bridge Systems - Integration Framing and Onramp | Location: dsid_251fd8625084446a8e9242e4359c3d0c, characters 10326-11214\n[19:00] [19:10] Maya: Quick commercial ask — do you offer trial credits or partner discounts for early pilots?\n[19:18] Jordan: Yes, we typically provide credits and a partner discount for an initial pilot. We'll include specific numbers in the deck.\n\n[20:00] Arjun: A technical question — how do you handle KV eviction across GPU restarts and node failures? We saw some notes but want the failure modes documented.\n[20:12] Priya: The KV cache is mostly in-memory on the serving nodes; we persist critical segments for longer-term reuse depending on configuration. On restarts we have a warmup prefetch and fallback to model recomputation. We'll share a failure mode doc.\n\n[22:00] Sophie: From GTM, what's the typical time to revenue for partners that do a pilot?\n[22:10] Jordan: Usually 3-6 months from pilot start to first paid deal, depends on your pipeline. We'll include case studies.\n\n[19] Title: eng-platform | Location: dsid_7e5c6d2238b14018831a8cf5c3c3e447, characters 0-922\nEve: midday async — quick 3-line standup (what I did / blocker / today)\nEve: did: merged gw-proxy PR that adds header-forwarding for downstream auth.\nEve: blocker: noticed intermittent 401s in staging when cookie rotation hits, unsure if it's timing or cache.\nEve: today: monitor canary, add extra logs around token refresh path.\n\nSam: nice, saw the PR — thanks. I ran a short smoke on staging and saw 1x 429 during a burst. :eyes:\nSam: did you see anything in the gateway metrics?\n\nMaria: I dove into the logs earlier — the 401s line up with a 50ms spike in KV cache miss on the auth service.\nMaria: stack trace snippet: \n```\nAuthClient.getUserFromCookie -> cache.get(cookie) -> timeout\nError: KVTimeout at 50ms\n```\nMaria: hypothesis: our token-smoothing (backoff) is too aggressive and retries are tripping rate-limiter.\n\nJon: @Maria can you paste the exact KV config? I want to compare with prod defaults.\n\nMaria: confi\n\n[20] Title: Riverstone - Insights & Telemetry Orientation | Location: dsid_35e52eff302a433ea4326ee9498f8b96, characters 8525-9437\nForecast view will show baseline and post-Optimize forecast; we include conservative and optimistic bands.\\n[07:36] Samir: Do you offer SOC2?\\n[07:39] Maya: Yes, we'll share SOC2 Type II, ISO bytes and our compliance pack. Also we support SAML SSO and RBAC per org.\\n[07:49] Aisha: One more — do you have developer SDKs so we can add headers for route mapping?\\n[07:54] Leo: Yes, SDKs for Java, Python, Node — header examples are in the docs. Many customers instrument at the edge to capture product context.\\n[08:04] Tom: Okay what's the timeline to get a pilot running if we want Dedicated?\\n[08:08] Maya: For Dedicated it's typically 2-6 weeks depending on provisioning and approvals; hosted pilot can be immediate — we can spin up routes in days. Private on-prem takes longer.\\n[08:20] Priya: Cost — do you offer trial credits or discounted pilot pricing?\\n[08:24] Maya: We do pilot credits and reduced pilot\n\n[21] Title: Request: Lumenix pilot top-up + POC term exception | Location: dsid_73165d5d133b4625b9109ae2026ee966, characters 2549-3496\ncom>\\\\nTo: Vivek Kulkarni <vivek.kulkarni@redwood.com>\\\\nCc: laura_bennett@redwood.com, marcus_lin@redwood.com\\\\nDate: Mon, 7 May 2028 08:20:00 -0700\\\\nSubject: Re: Lumenix pilot - request for additional credits and short extension\\\\n\\\\nVivek / Laura —\\\\n\\\\nI reviewed the notes and the attached snapshot. Lumenix is a strategic, repeatable vertical use case for us (edge inference + costly token patterns). We should be willing to bend here to keep momentum into procurement. My ask: approve a one-time concession of 40k total pilot credits and a 45-day extension. Conditions: require a procurement LOI/PO within 30 days of pilot close or credits are considered used and not refundable, and include a clause that any production usage must move to paid capacity.\\\\n\\\\nOperationally: Deal Desk to log the exception against RDW-4521 and attach the evaluation report; Finance to note as a non-recurring concession. I think Marketing can get a success\n\n[22] Title: Customer request: US-only model routing + disallow fallback (ACME) | Location: dsid_d91feb3fb3f440eeb351d543393c8c8c, characters 823-1799\n2.pdf):\\n- Enforce routing to model-x-us-v1 only (no automatic fallback).\\n- Ensure traffic stays in US regions (no cross-region failover).\\n- Provide audit logs showing model variant and region for each request.\\n\\nQuestions I need from engineering/product/legal before I reply to Sally:\\n1) Feasibility: can we implement a per-account \"no-fallback + region lock + forced model\" config, and how invasive is it?\\n2) Availability/risk: what happens during outages in us-west2/us-east1? Any way to keep customers protected if the single-region capacity is exhausted?\\n3) Cost/ops: estimated engineering lead time and run cost delta (reserved capacity, warm standby, etc.).\\n4) Compliance: what contract clauses or assurances do we need to offer?\\n\\nACME is on a potential expansion path (Deal ID DEAL-8341). Marissa — this is an active renewal/expansion conversation; we should consider whether this requires Dedicated/Private or if hosted can be made acceptable.\\n\\nCan each of\n\n[23] Title: Re: BrightWave evaluation — credit + short extension to close? | Location: dsid_9a6609aa0d6944d6a0d8774bb6652490, characters 5974-6708\n\\nAttachments: brightwave_credit_terms_v1.pdf (terms), signed_mop_template.docx (signature-ready). Please review, sign the MOP, and return to me and Laura. Once signed, we will apply the credit and extend the eval window.\\n\\nNext steps:\\n1) Confirm which credit structure you prefer (single $5k or split $4k/$2k).\\n2) Sign and return the MOP by 2026-07-10 to trigger credit.\\n3) I will schedule a 30-min kickoff to walk through the ingestion checklist once credit is live.\\n\\nHappy to hop on a quick call if any of this needs clarification — we want to make this frictionless.\\n\\nBest,\\nPriya Natarajan\\nAccount Executive, Redwood Inference\\npri ya@redwood.ai\\nAttachments: brightwave_credit_terms_v1.pdf, signed_mop_template.docx\\n']\n\n[24] Title: Uptime calculation for May 14 partial degradation / credit request | Location: dsid_d609ac1fc3fd404999ceaaaa39646be5, characters 3658-4631\npre-announce for that window.\\n- Appendix A (partial degradation credits) indicates fractional credits when availability is reduced but not fully down; the formula uses weighted minutes of reduced availability.\\n\\nI attached the raw service logs (service-metrics-0514.log) and a brief calc worksheet. Based on our standard formula, the event translates to a 10% prorated credit on the monthly hosting component for the affected route.\\n\\nRecommendation: Offer BrightWave the 10% credit for May\\'s hosting line and document the root cause as \"third-party network provider outage; partial degradation\". We should include the log excerpt and our minutes-weighted calc when we respond.\\n\\n-Marissa\\nSenior Reliability Engineer, Redwood Inference\\nmarissa_cole@redwoodinference.com\\n\\n> On Fri, May 15, 2026 at 10:03 AM Hannah Schmitt <hannah_schmitt@redwoodinference.com> wrote:\\n> > Marissa / Rishi — forwarding BrightWave\\'s request...\\n', 'From: Rishi Malhotra <rishi_malhot\n\n[25] Title: Carelane pilot: request to extend pilot window while vendor onboarding completes | Location: dsid_a31530f6db49428a8eb49ce39cc5d654, characters 2662-3578\nWe get these fairly often with healthcare customers. A couple of notes from finance/ops:\\n\\n- We can approve a short, time-boxed extension of 7 calendar days on the pilot without additional credits.\\n- Alternatively, we can issue a one-time $500 credit (applies towards usage) as a goodwill interim — requires an email confirmation from the customer that PO is in process and an expectation date.\\n- If they want more than 7 days or higher credit, we escalate to Marissa for exception.\\n\\nRishi — what’s Carelane leaning toward? Also please attach the HubSpot deal link and the PO draft so we can record the decision.\\n\\nKimberly\\nRevenue Operations Manager | Redwood Inference\\n', 'From: Rishi Malhotra <rishi.malhotra@redwood.com>\\nTo: Samira Khan <samira.khan@carelane.com>\\nCc: Kimberly Park <kimberly.park@redwood.com>, Marissa Cole <marissa.cole@redwood.com>\\nDate: Fri, 2 Oct 2026 10:08:00 -0700\\nSubject: Re:\n\n[26] Title: Re: BrightWave evaluation — credit + short extension to close? | Location: dsid_9a6609aa0d6944d6a0d8774bb6652490, characters 3442-4304\nik Iyer <karthik@redwood.ai>\\nCc: Sasha Patel <sasha@brightwave.ai>\\nDate: 2026-06-27T13:45:00-07:00\\nSubject: RE: Fwd: BrightWave — request for 30d + usage credit (need approval)\\n\\nThanks Priya — FYI attaching the standard credit terms and our MOP template. Two quick operational notes:\\n- We prefer to issue trial credits as account-level promo credits (applied immediately) rather than post-bill rebates for simplicity.\\n- For credits > $5k we need finance sign-off and legal counterparty review.\\n\\nProposed tweak: If finance pushes back we can split as $3k account credit now + $3k SKU-level rebate on production usage within 90 days after signed contract. That structure has closed before.\\n\\nSee attached: brightwave_credit_terms_v1.pdf, signed_mop_template.docx\\n\\nLaura Bennett\\nSales Operations\\nRedwood Inference\\n', 'From: Marcus Lin <marcus@redwood\n\n[27] Title: Re: Request for extra trial credits — AtlasAI pilot accounts | Location: dsid_77f7739b6d1f41ec9153092b1ec4cc1c, characters 1630-2451\nwe get more trial credits?\\n\\nThanks Stephanie — that helps. The team set up separate accounts to parallelize tests; emails are r.singh@atlasai.com and m.kim@atlasai.com. We'll consolidate once we move to full eval but need more headroom to finish cross-team comparisons. Appreciate the quick help.\\n\\nRyan\\n\\n> On Oct 15, 2026, at 10:05 AM, Stephanie Nguyen <stephanie_nguyen@redwood.com> wrote:\\n> > Thanks for the note, Ryan — glad the pilot is going well. I can add a one-time $300 credit...\\n\", 'From: Neha Kapoor <neha_kapoor@redwood.com>\\nTo: Stephanie Nguyen <stephanie_nguyen@redwood.com>, Dylan Brooks <dylan_brooks@redwood.com>\\nDate: 2026-10-15T11:40:00-07:00\\nSubject: Re: Pilot run — can we get more trial credits? — automated review flag\\n\\nHi team,\\n\\nAutomated credit-policy monitor flagged AtlasAI (acct\n\n[28] Title: support | Location: dsid_d87814e3d36049b3a08bbcec799c7b9e, characters 516-1222\nmaria: What they get back is a big SSE stream but it ends like:\n```\ndata: {\"event\":\"delta\",\"payload\":{\"tokens\":[{\"text\":\"...\",\"role\":\"assistant\"}]}}\ndata: {\"event\":\"delta\",\"payload\":{\"tokens\":[{\"text\":\"more text\"}]}}\ndata: {\"event\":\"delta\",\"payload\":{\"tokens\":[{\"text\":\"truncated\"}]}}\n<data stream cuts off here — socket closed by upstream>\n```\n\nalex_support: Do we have any gateway logs for that time range? Also which runtime variant were they hitting (quantized vs fp16)?\n\nmaria: They said runtime rwd-v1-quant (dedicated), around 2025-11-12T13:02:10Z. Their nginx logs show: `upstream prematurely closed connection while reading response header from upstream` and ALB recorded a 504 at the same minute.\n\n[29] Title: POC amendment: pay-as-you-go top-up vs seat-credit conversion | Location: dsid_f83b391107c7451eb55410c208abec31, characters 903-1698\ne prefer the simplest path that doesn't require a full legal addendum, but we can sign a short amendment if required.\\n\\nAttached: short evaluation-summary.pdf (latest burn rate + test plan).\\n\\nBest,\\nAnita Rao\\nHead of Product, BrightBeam.ai\\n---\\nAttachment: evaluation-summary.pdf (1.2MB)\\n\", \"From: Sofia Ivanova <sofia@redwood.com>\\nTo: Anita Rao <anita@brightbeam.ai>\\nCc: BrightBeam Engineering <eng@brightbeam.ai>\\nDate: 2026-10-01T11:05:00-07:00\\nSubject: Re: Quick ask — 3wk POC extension or credit top-up?\\n\\nHi Anita — really glad the demo landed well. Short answer: both paths are possible. Quick options below so you can pick and we can get legal/ops moving.\\n\\nOption A — 3-week timebox extension (no model/throughput changes)\\n- Fixed extension: +3 weeks from 2026-10-15 to 2026\n\n[30] Title: eng-platform | Location: dsid_7e5c6d2238b14018831a8cf5c3c3e447, characters 0-908\nEve: midday async — quick 3-line standup (what I did / blocker / today)\nEve: did: merged gw-proxy PR that adds header-forwarding for downstream auth.\nEve: blocker: noticed intermittent 401s in staging when cookie rotation hits, unsure if it's timing or cache.\nEve: today: monitor canary, add extra logs around token refresh path.\n\nSam: nice, saw the PR — thanks. I ran a short smoke on staging and saw 1x 429 during a burst. :eyes:\nSam: did you see anything in the gateway metrics?\n\nMaria: I dove into the logs earlier — the 401s line up with a 50ms spike in KV cache miss on the auth service.\nMaria: stack trace snippet: \n```\nAuthClient.getUserFromCookie -> cache.get(cookie) -> timeout\nError: KVTimeout at 50ms\n```\nMaria: hypothesis: our token-smoothing (backoff) is too aggressive and retries are tripping rate-limiter.\n\nJon: @Maria can you paste the exact KV config? I want to compare with prod defaults.\n\n[31] Title: BrightCloud case study — marketing + credit approval (escalation) | Location: dsid_c6ff17435e564d96b038aa94d1d978b8, characters 1720-2704\nnPrelim response: we can consider a one-time commercial credit in exchange for the case study + logo usage. The amount you propose (30%) is outside our standard delegated approvals and will require a pricing exception and marketing sign-off. Ive attached a draft SOW and a short pricing exception form to start the paper trail.\\\\n\\\\nTwo paths that would help speed approval:\\\\n- Option A: 20% one-time credit + $10k co-marketing fund (internal standard cap), or\\\\n- Option B: 30% one-time credit conditional on a 12-month renewal commitment and co-signed publicity consent (exec approval required).\\\\n\\\\nCan you confirm which path BrightCloud prefers? If you want Option B, we'll need formal sign-off from our leadership and legal to finalize language. If you can send logo assets and a draft one-page case study, Marketing will begin the review.\\\\n\\\\nI'll loop in Marketing + Deal Desk internally for approvals.\\\\n\\\\nBest,\\\\nJonas Weber\\\\nEnterprise Sales Manager\\\\nRedwood Inference\n\n[32] Title: Renewal: Dedicated pool expansion + credit request (Bluefin Analytics) | Location: dsid_cb04a87761aa4936a078f011fa832205, characters 3640-4526\nshi Malhotra <rishi.malhotra@redwood.com>\\nDate: Thu, 16 Apr 2026 08:30:00 -0700\\nSubject: Fwd: Bluefin asks 30% credit — need urgent approval\\n\\nTeam —\\n\\nForwarding Bluefin’s reply. They’ve asked for a 30% one-time credit on the renewal (first three months). PO timing looks like EoM (04/30). Key negotiation levers I’m proposing:\\n\\n- Offer 15–18% one-time credit + $50k onboarding credit in exchange for a 12-month firm commit, 30-day payment terms, and a QBR cadence.\\n- Include an explicit SLO clause: p95 latency not to exceed prior dedicated trial by more than 5% post-migration, with remediation credits if failed.\\n\\nWhy this matters: this deal is a strategic reference—Bluefin is in healthcare analytics and will be vocal about performance and cost. If we lose the price conversation, they may split capacity and the case for a dedicated pool weakens.\\n\\nCan we get a finance\n\n[33] Title: Request: elevated POC credits + extended evaluation window for OmniFin | Location: dsid_bd1b7bba2a864eebb11d6bf8eeee4689, characters 2669-3612\nfacts:\\n- Opportunity: platform evaluation for low-latency trading infra, potential ARR ~1.2M within 12 months if successful.\\n- Timeline: customer demo on 2027-06-01; they need SSO and SOC2 evidence to satisfy procurement/security.\\n- Current PLG limits: 30k / 30d.\\n\\nDeal desk recommendation: approve a one-time 100k token credit + 90-day extension. Conditions: signed addendum (trial addendum with usage limits), SSO test tenant provisioned, security checklist closed. Finance should tag credits as promotional one-off and legal to prepare addendum.\\n\\nUpside / rationale: this is a high-velocity POC with strong conversion signal; the uplift is one-off and can be instrumented to force a commercial decision (i.e., after 90d we move to paid reserved or sunset access).\\n\\nIf approved, I’ll coordinate DocuSign and add the tracking metadata (deal DF-6123). Requesting signoff today to meet the customer timeline.\\n\\nThanks,\\nAditya\\nSenior\n\n[34] Title: Uptime calculation for May 14 partial degradation / credit request | Location: dsid_d609ac1fc3fd404999ceaaaa39646be5, characters 1806-2618\n\\n1) Did Redwood treat 02:05-02:27 UTC as scheduled maintenance for that customer or as a partial degradation?\\n2) If partial degradation, what credit amount (percent of monthly invoice) would our standard calc produce?\\n\\nI'll keep BrightWave in the loop but please mark internal notes sensitive if legal/negotiation required.\\n\\nThanks,\\nHannah Schmitt\\nAccount Executive, Redwood Inference\\nhannah_schmitt@redwoodinference.com\\n\\nOn Fri, May 15, 2026 at 09:12 AM Oliver Barnes <oliver.barnes@brightwave.ai> wrote:\\n> Hi Hannah —\\n> \\n> We ran our end-of-week checks...\\n\", 'From: Marissa Cole <marissa_cole@redwoodinference.com>\\nTo: Hannah Schmitt <hannah_schmitt@redwoodinference.com>, rishi_malhotra@redwoodinference.com\\nCc: Oliver Barnes <oliver.barnes@brightwave.ai>\\nDate: Fri, 15 May 2026 12:48:00 -07\n\n[35] Title: GCP Marketplace onboarding + billing review (Redwood Inference) | Location: dsid_6c4c1c875e704f09b4d791d64d7bc7e5, characters 24653-25686\n[23:49] Cole Summers: For Dedicated overage, would we meter tokens or something else? Because customers might still care about tokens, not GPU hours.\n\n[23:59] Miguel Alvarez: If the overage is “extra usage beyond included”, tokens is okay. If it’s “extra capacity”, maybe hours. But tokens is more straightforward given your product.\n\n[24:12] Cole Summers: Great. We’ll think through included vs overage.\n\n[24:16] Chris Osei: I want to make sure we leave with concrete outputs. Cole will send a proposed mapping table and example payloads. Anika and Miguel will send docs and constraints. Ben will share screenshots/wireframes.\n\n[24:31] Stephanie Nguyen: One question: in GCP marketplace, do customers expect to get credits / trial? We offer free credits on our website; does marketplace support that?\n\n[24:41] Priya Shah: Marketplace trials exist in some contexts but not universally. Many partners handle trials outside marketplace or do a low-cost starter plan. If you want a trial, we can discuss, but it may complicate approval.\n\n[36] Title: Request: elevated POC credits + extended evaluation window for OmniFin | Location: dsid_bd1b7bba2a864eebb11d6bf8eeee4689, characters 973-1784\ncan make an exception here? This is a strategic procurement for us — if the POC goes well we expect to convert to a reserved deployment and ~1.2M ARR within 12 months.\\n\\nBest,\\nSara Kline\\nHead of Platform Engineering\\nOmniFin\\n\\nAttachments: OmniFin_requirements.xlsx (spreadsheet)\\n', 'From: Kimberly Park <kimberly@redwood.com>\\nTo: deal-desk@redwood.com; aditya_rao@redwood.com\\nCc: marissa_cole@redwood.com\\nDate: 2027-04-04T10:05:00-07:00\\nSubject: Fwd: Request: larger POC credits and extended trial window for evaluation\\n\\nForwarding OmniFin request — customer is asking for a one-time uplift (150k tokens) + 120-day extension and SSO test tenant. They have a June 1 internal demo and note potential ARR ~1.2M if we win production.\\n\\nQuick context: OmniFin is a mid-market fintech prospect we’ve been\n\n[37] Title: Midcycle capacity bridge and credit accordion — BrightWave renewal/expansion | Location: dsid_a1c117089b474ca795c48a3bf076f35e, characters 0-865\n['From: Sylvie Moreau <sylvie.moreau@brightwave.com>\\\\nTo: tessa_morgan@redwood.ai\\\\nCc: procurement@brightwave.com\\\\nDate: Sun, 28 Nov 2027 09:14:00 -0800\\\\nSubject: Renewal + midcycle top-up — need options\\\\n\\\\nHi Tessa,\\\\n\\\\nWe’re kicking off our renewal planning and expect to exceed our committed capacity sooner than anticipated — looks like demand spiked in Q3 (attached usage). Our contract renews Feb 15, 2028, but we need a short-term top-up to avoid throttling through December/January.\\\\n\\\\nCan you share: 1) a short-term top-up path that won’t force a full annual commit, 2) what co-terming options look like if we wanted to move the renewal to Mar 31 to sync with our fiscal year, and 3) whether there’s any one-off credit or bridging structure you can offer for midcycle growth?\\\\n\\\\nWe’re sensitive to pricing (finance will push back on a big increm\n\n[38] Title: Private Offer: AstraNova — exception request (SLA credits, partner commission, onboarding credit) | Location: dsid_31162958076344978b3a64b64bcbc143, characters 8160-9023\nRe: EXEC DECISION REQUEST: AstraNova private offer — one-time exceptions\\n\\nApproved with conditions — thanks for the concise brief. Approve the conditional exception as recommended by Deal Desk and Finance:\\n- Partner commission: 30% of net after platform fee.\\n- Onboarding credit: capped at $15,000 retroactive to first invoice.\\n- Payment terms: net45.\\n- SLA credits: cap 5% MRC/month; require two consecutive billing windows breach before credits apply; limit total credits to 10% over any rolling 12-month period.\\n- Condition: must include explicit minimum usage gates in SOW.\\n\\nLegal: add indemnity/limitation language around telemetry-based measurements and require annual audit right. Once legal confirms redlines we will publish the private offer.\\n\\nAditya Rao\\nChief Revenue Officer\\nRedwood Inference\\n\\n-----Original message attached above-----']\n\n[39] Title: BrightCloud case study — marketing + credit approval (escalation) | Location: dsid_c6ff17435e564d96b038aa94d1d978b8, characters 2704-3422\n\\\\n\\\\nAttachments: SOW_v2.pdf (draft), pricing_exception_form.pdf (blank)\\\\n\", \"From: Jonas Weber <jonas.weber@redwoodinference.com>\\\\nTo: Marissa Cole <marissa.cole@redwoodinference.com>, Karthik Iyer <karthik.iyer@redwoodinference.com>\\\\nCc: Vivek Kulkarni <vivek.kulkarni@redwoodinference.com>\\\\nDate: Wed, 19 Aug 2026 08:46:00 -0700\\\\nSubject: Fwd: BrightCloud case study — need marketing + deal desk sign-off\\\\n\\\\nTeam — forwarding BrightCloud's request. Summary / ask:\\\\n- BrightCloud requests 30% one-time credit (~$45k) in exchange for a 1-page case study, logo use, and press release rights.\\\\n- They can sign a short MOU and move quickly; want turnaround this week.\\\\n\\\\nMy suggested commercial tradeoffs:\\\\n\n\n[40] Title: Approval: one-time trial voucher to close Frostline (EOQ) | Location: dsid_5507932509a344b1b6abfad3d59ed768, characters 0-885\n[\"From: Grace O'Connor <grace.oconnor@redwoodinference.com>\\nTo: Marissa Cole <marissa.cole@redwoodinference.com>, Ben Carter <ben.carter@redwoodinference.com>, Stephanie Nguyen <stephanie.nguyen@redwoodinference.com>\\nDate: Fri, 18 Dec 2026 16:12:00 -0800\\nSubject: Approval: one-time trial voucher to close Frostline (EOQ)\\n\\nTeam,\\n\\nQuick context: Frostline (Sally Turner) is in PO/contract review and is asking for a short runway to finish integration tests. ACV is USD 420k ARR if they convert after trial. They were a tough sale on latency and total cost — we won on predictable qps and routing flexibility. They’re a strong reference in fintech (so value beyond ARR).\\n\\nAsk: Can we approve a one-time promotional voucher: $5,000 in consumption credits plus 90 days of trial window (applies to text gen + embeddings), with the attached one-page voucher and standard trial T&Cs?\n\n[41] Title: eng-ml | Location: dsid_3a3a08bb2b3f49979db819e63c194749, characters 846-1839\nOS token behavior shifted by quant. Did we change stop-token handling in the quantized runtime?\nsophia: runtime uses the same stop-token list. But q8 kernel mapping changed logits scaling slightly (per compile report). Might affect EOS probs.\nmike: quick experiment results: with `max_new_tokens=256` and strict schema checking, retry-with-prompting reduces failures by 2.9% but increases latency 80ms p50.\nclaire: right — retries help but double-invoking tool is risky for side effects. We need idempotent guard and dedupe logic server-side.\naj: what about post-gen healing? we already have `parse_rescue` that runs a tolerant JSON repair. Does it kick in for these suffix cases?\nmike: currently `parse_rescue` trims trailing tokens after last `}` and reparse, but if extra text contains `{` or partial braces it fails. In this bucket it's usually plain text so rescue succeeds ~60%.\nsophia: logs show a small set where the model outputs a JSON with a field duplicated due to rounding: \"qty\":\n\n[42] Title: Request for additional compliance credits for private VPC pilot | Location: dsid_1232fb9f9bbf4e80b430d24b0b84a538, characters 0-981\n['From: Emma Lane <emma@cairnhealth.com>\\nTo: Tessa Morgan <tessa_morgan@redwood.ai>\\nCc: procurement@cairnhealth.com\\nDate: Mon, 12 Oct 2026 09:15:00 -0700\\nSubject: Request: extra credits for private VPC pilot (security review)\\n\\nHi Tessa,\\n\\nThanks again for the help during the demo last week. Our security team is running a deeper validation of the Private/VPC POC and asked us to exercise a fuller data flow (audit logs + payload hashing) which pushed our evaluation over the credits we were originally given.\\n\\nWe need a short extension / top-up of credits to complete the compliance run — roughly 7 to 10 days — so we can produce the artifacts they asked for (network diagram, ingestion logs, and end-to-end traces). Without a few extra GPU hours the trial will stall and the security review will time out.\\n\\nAttached is the compliance checklist they sent. Can Redwood provide an additional, limited credit extension tied to SOC2 evidence access? Also let me know if you\n\n[43] Title: Midcycle capacity bridge and credit accordion — BrightWave renewal/expansion | Location: dsid_a1c117089b474ca795c48a3bf076f35e, characters 3482-4348\n-up — need options\\\\n\\\\nTessa — this is exactly the level of detail we need, thank you. A couple of follow-ups from finance/procurement: \\\\n\\\\n- Procurement asked whether the bridge credit option can be capped at a fixed $ amount (so they can treat it like a PO).\\\\n- Can you confirm whether the 18% uplift is applied to token price or to committed GPU-hour units? We model our budget at a token granularity.\\\\n- If we annualize at renewal and convert the bridge, what’s the maximum retro credit we can expect (we’d like a conservative floor number for our CFO).\\\\n\\\\nWe’d like to take option A (extend to Mar 31) if you can make the bridge convertible and PO-friendly. Call at 11:00 AM PT tomorrow works for me.\\\\n\\\\n—Sylvie\\\\n\\\\n', 'From: ben_carter@redwood.ai\\\\nTo: Sylvie Moreau <sylvie.moreau@brightwave.com>, tessa_morgan@redwood.ai\\\\nCc: naomi_feldman@redwood\n\n[44] Title: Request: bump trial credits for Acme Robotics POC (large context / high TPM) | Location: dsid_b84df39e427f47789dc0de4644e80a0d, characters 1972-2935\ncover ~30 days of stress testing: 10k token contexts, bursty parallel runs (estimated ~3M tokens total across the POC).\n\nWhy it matters: this is a product-led sign-up with clear purchase momentum; if they can complete the benchmarks we expect mid-six-figure ARR with Dedicated or Private in 6–9 months.\n\nQuestions for approvals:\n- Sean: ok to offer a one-time promo credit tied to deal ACME-POC-2026-01?\n- Rohan: any concerns on rate limiting or recommending a variant (quantized model) to control cost while matching quality?\n- Tessa: process for issuing credits + promo code and tracking?\n\nAttaching their scope and our TPM calc.\n\nThanks —\nMarissa\n\n[Attachment: estimated_tpm_calculation.xlsx]\n\n---\nFrom: Sean Gallagher <sean.gallagher@redwood.com>\nTo: Marissa Cole <marissa.cole@redwood.com>, Rohan Mehta <rohan.mehta@redwood.com>, Tessa Morgan <tessa.morgan@redwood.com>\nDate: Mon, 2 Mar 2026 09:03:00 -0700\nSubject: Re: Fwd: Request: higher trial credits for\n\n[45] Title: Request to expand orderform throughput + reprice for Q1 ramp | Location: dsid_8114f880988c40128aded1d48a11f849, characters 0-935\n['From: Elena Ruiz <elena.ruiz@brightwave.com>\\nTo: Alex Martinez <alex.martinez@redwood.com>\\nCc: Sam Carter <sam.carter@brightwave.com>\\nDate: Tue, 1 Dec 2026 09:15:00 -0800\\nSubject: Request: add throughput & pricing for Q1 ramp\\n\\nAlex —\\n\\nThanks again for the demo last week. We had an internal planning sync and want to accelerate our ramp in Q1. Specifically: we need to add an additional 250K generation tokens/month (on top of the committed tier) and would like to understand the commercial impact if we bring that forward to Jan 1.\\n\\nHigh-level asks:\\n- Can Redwood add the extra throughput as an amendment to our existing Order Form (deal BW-8421)?\\n- If so, what is the delta to monthly fees and any impact to implementation schedule?\\n- We prefer an amendment rather than a brand new order; please share a marked-up redline and an estimate.\\n\\nI attached a short request doc that summarizes expected consumption patterns\n\n[46] Title: Lucent Bridge Systems - Integration Framing and Onramp | Location: dsid_251fd8625084446a8e9242e4359c3d0c, characters 10153-11192\n, region pinning is supported. For Private on-prem it's obviously local. For hosted we have EU regions and can pin traffic. We'll note the extra cost for region isolation.\n\n[19:00] [19:10] Maya: Quick commercial ask — do you offer trial credits or partner discounts for early pilots?\n[19:18] Jordan: Yes, we typically provide credits and a partner discount for an initial pilot. We'll include specific numbers in the deck.\n\n[20:00] Arjun: A technical question — how do you handle KV eviction across GPU restarts and node failures? We saw some notes but want the failure modes documented.\n[20:12] Priya: The KV cache is mostly in-memory on the serving nodes; we persist critical segments for longer-term reuse depending on configuration. On restarts we have a warmup prefetch and fallback to model recomputation. We'll share a failure mode doc.\n\n[22:00] Sophie: From GTM, what's the typical time to revenue for partners that do a pilot?\n[22:10] Jordan: Usually 3-6 months from pilot start to first paid deal, depends on your pipeline. We'll\n\n[47] Title: Ironbark Spark | Location: dsid_45b5fb60260f407185abfb801d7d5b7a, characters 1628-1970\nthat shows cost parity, we'll convert.\"\n- Current sentiment: warm, but passive — needs nudge and low-risk onboarding help.\n- AE notes: consider \"trial top-up\" promo (one-time extra credits) + templated guide for support-bot flows.\n- SE notes: provided code snippet for caching prefixes; flagged that further docs/examples would help traction.\n\n[48] Title: GCP Marketplace onboarding + billing review (Redwood Inference) | Location: dsid_6c4c1c875e704f09b4d791d64d7bc7e5, characters 24786-25824\n, not GPU hours.\n\n[23:59] Miguel Alvarez: If the overage is “extra usage beyond included”, tokens is okay. If it’s “extra capacity”, maybe hours. But tokens is more straightforward given your product.\n\n[24:12] Cole Summers: Great. We’ll think through included vs overage.\n\n[24:16] Chris Osei: I want to make sure we leave with concrete outputs. Cole will send a proposed mapping table and example payloads. Anika and Miguel will send docs and constraints. Ben will share screenshots/wireframes.\n\n[24:31] Stephanie Nguyen: One question: in GCP marketplace, do customers expect to get credits / trial? We offer free credits on our website; does marketplace support that?\n\n[24:41] Priya Shah: Marketplace trials exist in some contexts but not universally. Many partners handle trials outside marketplace or do a low-cost starter plan. If you want a trial, we can discuss, but it may complicate approval.\n\n[24:56] Stephanie Nguyen: We’ll keep it simple for now.\n\n[24:59] Ben Carter: Another thing: we have a dedicated onboarding docs page. Is\n\n[49] Title: sales | Location: dsid_f4f9de8dd581471ba66302768f3a719b, characters 1909-2850\n.google.com/file/d/1nimbus_caiq.xlsx — shared with team and the buyer confirmed eu-west1.\nkevin_security: Got the file. Starting answers now. I'll flag any technical blockers (SSO/KMS) and call out items that need design input from @sanjay_se.\nmaria_sales: Great. I'll note this in the deal tracker and ping the buyer that we're on it. If they press on SLA wording or dedicated capacity terms, I'll escalate.\nkevin_security: Quick note while I dig in: Question 27 (Logging) — do we commit to log retention >90d for POC? We usually default to 30d for POCs unless customer purchases extended retention. Marking as \"needs product confirmation\".\nsanjay_se: For POC we can offer default 30d. If they need 90d for evaluation, we can add a temporary retention policy in the staging environment; need approval for extra storage.\nsecurity_bot: Action logged: INC-3427 -> kevin_security (owner), assignee_group -> security-ops, due -> 2024-04-02T23:59\n\n[50] Title: Renewal triage & MAP: BrightPath capacity uplift + ROI benchmarks | Location: dsid_6623f152ba5c4f1eb5ebb5055d7a69c2, characters 5475-6431\nreport_q2.pdf). Key points below to make review quick for procurement:\\n\\nExecutive summary:\\n- Recommended contract: 12-month term, committed 2.4B tokens (avg ~200M/mo) with 3 months of burst credits (up to +50% of monthly commit) and a reserved slot guarantee during peak windows.\\n- Pricing: 18% unit discount vs hosted list for committed volume; committed pricing locked for 12 months + 6 months of price protection for any agreed uplift within that window.\\n- Dedicated trial option: 3-month trial on 2x A100-equivalent reserved GPUs (migration playbook included). We will credit migration fees up to $25k to de-risk.\\n- ROI snapshot: at projected run-rate (~220M/mo), committed scenario B reduces monthly spend by ~18% and yields estimated total saving of ~$310k over 12 months vs pure burst credits. Detailed line items in MAP appendix.\\n\\nOperational guardrails and next steps:\\n1) We propose a 30-min handshake call next Tue (Sep 22) 10:00–10:30am\n\n[51] Title: Re: BrightWave evaluation — credit + short extension to close? | Location: dsid_9a6609aa0d6944d6a0d8774bb6652490, characters 1726-2549\nn\\nIf that works for you we can get this approved internally today and I will send the credit terms + signature-ready MOP for your legal team. Im cc'ing Karthik for quick manager approval.\\n\\nNext steps: Confirm you accept the above structure and I'll route for ops/finance.\\n\\nThanks,\\nPriya Natarajan\\nAccount Executive, Redwood Inference\\npri ya@redwood.ai\\n\", 'From: Priya Natarajan <priya@redwood.ai>\\nTo: Karthik Iyer <karthik@redwood.ai>, Laura Bennett <laura@redwood.ai>\\nCc: Sasha Patel <sasha@brightwave.ai>, Jordan Hughes <j.hughes@brightwave.ai>\\nDate: 2026-06-27T09:00:00-07:00\\nSubject: Fwd: BrightWave — request for 30d + usage credit (need approval)\\n\\nKarthik / Laura — forwarding the ask from BrightWave (summary below). Would like to get a quick playbook approval so we can commit and not lose momentum.\\\n\n[52] Title: MAP orientation: cadence, success metrics, and decision checkpoints | Location: dsid_82ebed24916e4a7abc5bd4b537edd5f6, characters 3415-4329\nPOC: Rishi will own the questionnaire response and follow up on any evidence requests.\\n- Next steps for this week:\\n  * We (Redwood) will populate the MAP tracker with concrete milestones and owners (attached tracker link).\\n  * Calyx to confirm dataset slice and provide a test account or sample payloads by EOD Wednesday.\\n  * Rishi to start the security questionnaire and flag any items that require compliance team sign-off.\\n\\nShared links: HubSpot deal: https://hubspot.com/deals/DEAL-2026-047 | MAP tracker: https://drive.google.com/open?id=MAP_tracker_ABC123\\n\\nAttachments: evaluation_scope.pdf (copied to drive)\\n\\nIf you prefer a different time for the recurring slot we can adjust, but having a standing weekly checkpoint will help keep the evaluation sprint on schedule.\\n\\nCheers,\\n\\nSoogin Lee\\nSenior Sales Manager | Redwood Inference\\n', \"From: Ben Carter <ben.carter@redwood.com>\\nTo: Soojin Lee\n\n[53] Title: Re: Referral program — tracking, split mechanics, and deal protection | Location: dsid_7264f28758a847338b228c78c8985ceb, characters 0-913\n['From: Nora Patel <nora@bluearc.io>\\nTo: lauren_bishop <lauren_bishop@redwood.ai>\\nCc: BlueArc Legal <legal@bluearc.io>\\nDate: Sat, 18 Apr 2026 09:12:00 -0700\\nSubject: Referral program proposal — split mechanics & tracking\\nAttachments: bluearc-referral-term-draft.xlsx (xlsx)\\n\\nHi Lauren,\\n\\nThanks again for the demo last week — the integration looks like a great fit for our analytics customers. As discussed, I put together a short draft (attached) that lays out the referral split we typically use for ISV partners and a simple lead-tracking workflow so we don’t get misaligned on credits. High-level: 20% first-year rev-share OR a flat referral fee per closed ARR (your preference), partner-registered leads get exclusive deal protection for 60 days, and credit is assigned via a HubSpot partner token on the initial opportunity.\\n\\nCan you confirm whether Redwood prefers rev-share or flat referral fees\n\n[54] Title: Request: pilot runway augmentation for Acme Robotics | Location: dsid_8bb1012d67084e8491f1184943a4c0da, characters 0-985\n['From: Dylan Brooks <dylan.brooks@redwood.ai>\\nTo: Kimberly Park <kimberly.park@redwood.ai>, Marissa Cole <marissa.cole@redwood.ai>\\nDate: Mon, 14 Jun 2026 09:12:00 -0700\\nSubject: Pilot ask: additional runway & credits for Acme Robotics\\n\\nKim / Marissa —\\n\\nQuick background: Acme hit the PLG free-credit limit faster than expected because their data ingest was delayed and they only started heavy inference this week. They’re mid-PoC on a robotics control use case that, if successful, could convert to a $480k ARR production contract in H2. Customer says they need an extra 4 weeks to finish integration and another ~50k free-token equivalent to complete evaluation tests.\\n\\nWhat I tried so far: tightened evaluation scope, suggested throttling to keep within credits, and offered a discounted overage estimate — not enough; they say the timeline is the blocker. Deal desk flagged this as outside standard PLG policy and asked for exec signoff.\\n\\nAsk: can we approve a one-time,\n\n[55] Title: Request: Lunara pilot credit + temporary rate waiver (exec approval) | Location: dsid_8e6c753b08444568838ef964c65c8bda, characters 2399-3282\nNov 2026 08:30:00 -0800\\\\nSubject: Fwd: Lunara pilot — exec approval request (credits + short rate waiver)\\\\n\\\\nMarissa / Aditya / Pr iyom —\\\\n\\\\nForwarding thread. Quick summary: Lunara requests a one-off $40k credit top-up and a 6-week 25% temporary rate waiver on the pilot. They will commit to an internal purchasing decision by week 8; their evaluation depends on completing scheduled batch runs.\\\\n\\\\nWhy I think this is reasonable:\\\\n- Short duration, clearly scoped to the pilot\\\\n- Expected to accelerate conversion; HubSpot shows an ARR projection of $180k in year one if we close\\\\n- Credits are non-recoupable but limited; waiver limited to pilot window\\\\n\\\\nAsk: approval to offer the package + permission for me to sign the mutual action plan and route a short SOW through legal. If you need finance input, happy to set up a 15-min.\\\\n\\\\nForwarded message below.\\\\n\\\\nJ\n\n[56] Title: Exhibit B pricing stabilizer: trigger definition & proposed redline | Location: dsid_8de97b11030e49b1a8f3edbcb7ad24be, characters 2912-3826\n.ai\\nCc: marissa.cole@redwood.ai\\nDate: Mon, 30 Jul 2028 13:05:00 -07:00\\nSubject: Fwd: Exhibit B pricing stabilizer — need quick legal redline\\n\\nKarthik — forwarding Brightwave's redline and our proposed商业 note above. TL;DR: we agreed to two consecutive calendar months, 10 business day contest window, and limit retroactivity to 30 days prior to notice. Commercial wants a 3-trigger escalator/credit path.\\n\\nCan you:\\n1) Confirm the notice/cure wording is legally safe (avoid open-ended audit obligations);\\n2) Draft concrete language for: measurement authority, contest process, and 3-trigger escalator mechanics (we'll offer either a one-time capacity credit or temporary surcharge by mutual agreement);\\n3) Keep it consumer-friendly — Brightwave is sensitive to retroactive charges.\\n\\nDeadline: EOD today if possible — they want to get this into their contract round this week.\\n\\nThanks,\\nLaura\\n\", 'From:\n\n[57] Title: Request: Sprint bridge credit for early ramp — VP/CFO signoff | Location: dsid_2227843915f6440c91fcd1ee31eabfe7, characters 0-911\n['From: Olga Petrov <olga.petrov@redwood.com>\\nTo: Marissa Cole <marissa.cole@redwood.com>, Lauren Bishop <lauren.bishop@redwood.com>\\nCc: Markus Klein <markus.klein@redwood.com>\\nDate: Mon, 16 Aug 2026 09:12:00 -0700\\nSubject: Request: Sprint bridge credit for early ramp — VP/CFO signoff\\n\\nHi team,\\n\\nQuick summary: Clearsight (pilot account) is requesting a short-term subsidy to bridge Q3 onboarding while their usage ramps. The ask is a $45k credit applied over the first 60 days of production to offset higher-than-expected ingestion costs and keep the pilot timeline intact. They signaled that without help they will pause the pilot and re-evaluate alternative providers.\\n\\nWhy this is time-sensitive:\\n- Customer go-live scheduled 8/30; procurement needs commercial terms for SOW and PO.\\n- Forecasted incremental revenue in Q4 looks like ~$250k ARR if we keep to the original timeline.\\n\\nProposal (\n\n[58] Title: Request: pilot runway augmentation for Acme Robotics | Location: dsid_8bb1012d67084e8491f1184943a4c0da, characters 4477-5408\nredwood.ai>, Dylan Brooks <dylan.brooks@redwood.ai>\\nDate: Tue, 15 Jun 2026 09:05:00 -0700\\nSubject: Re: Fwd: Pilot ask: additional runway & credits for Acme Robotics\\n\\nApproved (one-time exception): 4-week extension + 50,000 token-equivalent credit, limited to the Acme Robotics PoC project. Conditions:\\n- Must receive a one-paragraph acceptance note from Acme (Sylvia or Jordan) that acknowledges this is a one-time exception and confirms the success criteria.\\n- Credits will be applied only to the project environment; deal desk will set consumption guardrails.\\n- Two-week progress checkpoint; if no measurable progress, credits are rescinded.\\n\\nKim, Dylan — I’ll log this in Deal Desk and issue an internal exception memo. Please get the acceptance email from Acme and I’ll route the credits.\\n\\n-Aditya\\n', 'From: Kimberly Park <kimberly.park@redwood.ai>\\nTo: Sylvia Roberts <sylvia.roberts@acme.ai>, Jordan Meyer <jordan\n\n[59] Title: Exhibit B pricing stabilizer: trigger definition & proposed redline | Location: dsid_8de97b11030e49b1a8f3edbcb7ad24be, characters 4850-5811\nvoices issued in the 30-day lookback before Notice date; no other retrospective billing.\\n- Escalator: after three stabilization triggers in a rolling 12-month window, Brightwave may elect (i) a one-time 15% capacity credit applied to the next billing month, or (ii) negotiate a temporary surcharge up to 10% (defined by a simple calculator) to preserve provisioning. Either option must be mutually agreed in good faith within 30 days of the third trigger notice.\\n\\nRedwood\\'s redline file: Brightwave_Redline_ExhibitB_v3.pdf attached. I\\'ve kept the language operational and constrained liability. If you want, I can prepare a short summary paragraph for Andrew to make the commercial tradeoff explicit.\\n\\nKarthik Iyer\\nAssociate General Counsel | Redwood Inference\\n\\nAttachments: Karthik_ExhibitB_LineEdits.pdf\\n', \"From: laura.bennett@redwood.ai\\nTo: Andrew Huang <andrew.huang@brightwave.com>, contracts@brightwave.com\\nCc: marissa.cole@redwood.ai, karth\n\n[60] Title: Re: Request for extra trial credits — AtlasAI pilot accounts | Location: dsid_77f7739b6d1f41ec9153092b1ec4cc1c, characters 4199-5016\n_nguyen@redwood.com>, Neha Kapoor <neha_kapoor@redwood.com>\\nDate: 2026-10-15T13:35:00-07:00\\nSubject: Re: Pilot run — can we get more trial credits? — automated review flag\\n\\nQuick internal note: HubSpot shows AtlasAI as MQL but no closed-won pipeline. There was an inbound SDR touch (Sept) and a product demo (Oct 1) from our AE, but no signed commitment. I agree with Neha — flag looks legitimate.\\n\\nSuggested response to the customer: offer the $300 one-time credit if they can:\\n- confirm the three pilot users (emails) and\\n- provide a short note of intended use OR\\n- sign a 30-day evaluation PO for $750 (applied to first month).\\n\\nI'll draft a reply for Stephanie to send to Ryan. \\n\\n-Dylan\\n\\n--\\nAttachment: (none)\", \"From: Stephanie Nguyen <stephanie_nguyen@redwood.com>\\nTo: Ryan Torres <ryan@atlasai\n\n[61] Title: BrightCloud case study — marketing + credit approval (escalation) | Location: dsid_c6ff17435e564d96b038aa94d1d978b8, characters 6097-6850\necs.\\\\n\\\\n—Marissa\\\\nMarissa Cole\\\\nDirector, Marketing Programs\\\\nRedwood Inference\\\\n\\\\nAttachments: Brand_Guidelines.pdf, publicity_release_template.docx\\\\n', 'From: Karthik Iyer <karthik.iyer@redwoodinference.com>\\\\nTo: Jonas Weber <jonas.weber@redwoodinference.com>, Marissa Cole <marissa.cole@redwoodinference.com>\\\\nCc: Vivek Kulkarni <vivek.kulkarni@redwoodinference.com>\\\\nDate: Thu, 20 Aug 2026 13:27:00 -0700\\\\nSubject: Re: Fwd: BrightCloud case study — need marketing + deal desk sign-off\\\\n\\\\nJonas/Marissa — quick pricing note: our delegated approval for one-time commercial credits for pilots tops out at 20% or $25k (whichever is lower) for this customer tier. The 30% BrightCloud requested exceeds my approval limits.\\\\n\\\\nOptions I see\n\n[62] Title: Request: short extension + onboarding credits for Westbridge POC | Location: dsid_7451841d2ebc410596f58cd4b35ffaa9, characters 1762-2698\ninternal approval because it affects promotional allowances for the quarter. I'm looping in Marissa and Ben to scope the ask and recommend terms. If we can align on a short set of conditions (commit-to-review date, success criteria, and a follow-up commercial cadence), I expect we can expedite.\\n\\nProposed conditional approach for internal discussion:\\n- 2-week extension to the POC (start date stays the same, end +14 days)\\n- Bonus onboarding credits: $20k one-time (applied to hosted usage)\\n- Condition: Westbridge executes the updated SOW and schedules a commercial review by Sep 10, 2027; if we see the agreed KPIs, we cadence to a purchase decision.\\n\\nBen / Marissa — quick thoughts? If you're OK I'll pull together an approval memo for Marissa to sign and route to execs.\\n\\nBest,\\nHannah\\nAccount Exec, Redwood Inference\\n\", \"From: Marissa Cole <marissa.cole@redwood.ai>\\nTo: hannah.schmitt@redwood.ai, ben.carter@redwood.ai\n\n[63] Title: POC amendment: pay-as-you-go top-up vs seat-credit conversion | Location: dsid_f83b391107c7451eb55410c208abec31, characters 3393-4224\nprefers minimal legal friction. Options A/B/C priced ~6–7k.\\n\\nQuestion: do we approve a $250 goodwill credit on top of Option B to keep this moving, or do we require the addendum for the timebox? The account is strategic (engineering-heavy buyer), likely to convert if the PoC shows low-latency consistency.\\n\\nI can approve the credits up to $1,000 per quota but anything that looks like a percent discount on future committed pricing I'd prefer to escalate.\\n\\nThanks for the quick read,\\nSofia\\n\", \"From: Soojin Lee <soojin@redwood.com>\\nTo: Sofia Ivanova <sofia@redwood.com>\\nCc: Vivek Kulkarni <vivek@redwood.com>\\nDate: 2026-10-01T15:40:00-07:00\\nSubject: Re: FWD: BrightBeam — POC extension/credit options (quick review)\\n\\nSofia — thanks for the note. I think approving a small $250–$500 goodwill credit alongside Option B\n\n[64] Title: Request: short extension + onboarding credits for Westbridge POC | Location: dsid_7451841d2ebc410596f58cd4b35ffaa9, characters 2698-3687\n\\nDate: Wed, 18 Aug 2027 08:45:00 -0700\\nSubject: Fwd: Request: short extension + onboarding credits for Westbridge POC\\n\\nHannah / Ben — thanks for the heads-up. I reviewed the usage and pipeline notes; Westbridge is a strategic target in our enterprise vertical and the broader ARR opportunity is real, but we need to guard promo leakage this quarter.\\n\\nSummary & recommendation for exec review:\\n- Ask: 30-day extension (they asked 30d; Hannah countered 14d) + ~$25k requested credits.\\n- Recommendation: Approve a 14-day extension + $20k onboarding credit, conditional on the updated SOW and a signed commit-to-review by Sep 10. Offer a 10% first-year volume discount if Westbridge converts to a 6-month reserved capacity within 60 days after the POC.\\n- Financial impact: $20k credit + 10% discount on first-year estimated consumption (~$15k expected NRR reduction in Q3).\\n- Upside: materially higher likelihood of converting to a committed reserved contract; prevention of churn on\n\n[65] Title: Re: BrightWave evaluation — credit + short extension to close? | Location: dsid_9a6609aa0d6944d6a0d8774bb6652490, characters 4304-5173\n.ai>\\nTo: Laura Bennett <laura@redwood.ai>, Priya Natarajan <priya@redwood.ai>\\nCc: Karthik Iyer <karthik@redwood.ai>\\nDate: 2026-06-29T16:20:00-07:00\\nSubject: RE: BrightWave — request for 30d + usage credit (finance input)\\n\\nQuick finance take after reviewing the playbook and expected ARR:\\n- Approve a maximum of $5,000 total credit for this deal (we will honor up to $5k applied as account credit).\\n- Approval conditional on: signed 12-month agreement executed by 2026-07-10 OR a PO demonstrating intent to commit to 12 months with billing terms agreed.\\n- If customer needs $6k floor per sales ask, we prefer split structure: $4k upfront credit + $2k contingent rebate payable after the first invoice, subject to usage thresholds.\\n\\nPlease confirm which route you want to go so finance can log the promo and generate the accounting memo.\\n\\nMarcus Lin\\nFinance\n\n[66] Title: Re: BrightWave evaluation — credit + short extension to close? | Location: dsid_9a6609aa0d6944d6a0d8774bb6652490, characters 920-1726\n\\nBest,\\nSasha Patel\\nDirector of ML Systems\\nBrightWave Analytics\\n\", \"From: Priya Natarajan <priya@redwood.ai>\\nTo: Sasha Patel <sasha@brightwave.ai>\\nCc: Karthik Iyer <karthik@redwood.ai>\\nDate: 2026-06-26T11:30:00-07:00\\nSubject: Re: Quick ask — 30d extension + evaluation credit to close\\n\\nHi Sasha — great to hear and thanks for the clear ask.\\n\\nShort answer: yes, we can help close this. Proposed structure to unblock you quickly:\\n- 30-day extension to your current eval window.\\n- One-time usage credit of up to $6,000 (applies to generation/embedding tokens only).\\n- Condition: sign an annual contract (12 months) at standard mid-market terms by 2026-07-10.\\n- Credit delivery: applied as a pre-paid trial credit on your account; any unused portion expires at the end of the 30-day extension.\\\n\n[67] Title: customer-success | Location: dsid_fd9cd06ecc4f409c8d048aac629225f2, characters 1035-2070\nLead): Agreed: offer targeted credits + priority enablement. Draft message for customers: \"We experienced a provisioning delay affecting your onboarding. Root cause, mitigation, and next steps are below. We're offering a one-time account credit and a dedicated enablement session to get you back on track.\" Thoughts?\nPriya (Solutions): Add specifics: timeframe, what we did to fix, what they might need to re-run (e.g., re-trigger webhook or re-upload CSV). Also include an opt-in link for immediate enablement slots.\nLevi (SRE): RCA short form we can share: \"At 08:54 UTC, the eu-west provisioning worker experienced a memory leak triggered by malformed bulk webhook payloads which caused queue processing to stall. We restarted the worker and patched input validation at 09:12 UTC; queue drained by 09:18 UTC. No data loss; some email sends timed out and will be retried.\"\nSam (CS Ops): I'm drafting the outbound now. Proposed subject: \"Service update: Onboarding provisioning delay — immediate next steps\". Draft below for feedback:\n\n[68] Title: Co-sell onboarding: sponsorship fund, demo credits, and clawback exception request | Location: dsid_c97f6a8e0edd4d63bd3fe5b98bd5cc29, characters 4583-5446\n\\\\n- Could we standardize an \"early-conversion\" credit refund rule? If a demo converts to a paid account inside 60 days, can any unused credits be credited toward first invoice rather than subject to clawback? Procurement prefers credit-to-invoice routing when conversions are rapid.\\\\n- On the 9-month window: would Redwood be open to a 12-month expiration if BrightStack commits to two joint events (one field webinar and one trade demo) during that period?\\\\n\\\\nIf those two small changes are doable we can route the MAP internally and get back to you with a signed SOW next week.\\\\n\\\\nThanks — Elena\\\\n', \"From: ben_carter <ben_carter@redwood.com>\\\\nTo: Elena Ruiz <elena@brightstack.com>, camila_reyes@redwood.com, markus_klein@redwood.com\\\\nCc: lauren_bishop@redwood.com, contracts@brightstack.com\\\\nDate: Tue, 24 Aug 2026 15:03:00 -07:00\\\\nSubject: Re: MAP\n\n[69] Title: BrightCloud case study — marketing + credit approval (escalation) | Location: dsid_c6ff17435e564d96b038aa94d1d978b8, characters 0-897\n[\"From: Elena Park <ep@brightcloud.ai>\\\\nTo: Jonas Weber <jonas.weber@redwoodinference.com>\\\\nDate: Mon, 17 Aug 2026 10:05:00 -0700\\\\nSubject: Case study + co-marketing for pilot — request for credit\\\\n\\\\nHi Jonas,\\\\n\\\\nThanks again — the pilot with Redwood has been great. We're seeing latency improvements on our embedding pipeline and the platform stability has been a pleasant surprise. Our CMO asked whether Redwood would consider a commercial credit or rebate on the pilot invoice in exchange for a public case study and use of our logo across Redwood marketing (website, one press announcement).\\\\n\\\\nHigh-level ask: one-time credit equal to 30% of the pilot invoice (approx $45k) in return for:\\\\n- A 1-page case study and 150-word quoted blurb approved by BrightCloud,\\\\n- Rights to use our logo and quote in a press release, hero banner, and a joint webinar (coordinated timeline),\\\\n- A\n\nReply with only a JSON array with one {\"passage\": <number>, \"label\": \"relevant\", \"partly relevant\" or \"not relevant\", \"reason\": \"<short reason>\"} object per passage, in order.",
+ "output": "```json\n[\n{\"passage\": 1, \"label\": \"relevant\", \"reason\": \"Final offer to BrightWave: 30-day extension plus a $5k conversion credit, with conditions\"},\n{\"passage\": 2, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics trial credits\"},\n{\"passage\": 3, \"label\": \"not relevant\", \"reason\": \"About Veridian Health\"},\n{\"passage\": 4, \"label\": \"partly relevant\", \"reason\": \"BrightWave renewal bridge credits; a later deal, not the evaluation offer\"},\n{\"passage\": 5, \"label\": \"not relevant\", \"reason\": \"About NeonLaunch\"},\n{\"passage\": 6, \"label\": \"not relevant\", \"reason\": \"BrightWave invoice billing error, unrelated to the evaluation offer\"},\n{\"passage\": 7, \"label\": \"not relevant\", \"reason\": \"About Meteorica\"},\n{\"passage\": 8, \"label\": \"not relevant\", \"reason\": \"About Lunara\"},\n{\"passage\": 9, \"label\": \"not relevant\", \"reason\": \"About ACME\"},\n{\"passage\": 10, \"label\": \"not relevant\", \"reason\": \"About LumenHealth\"},\n{\"passage\": 11, \"label\": \"not relevant\", \"reason\": \"About Brightline, a different customer\"},\n{\"passage\": 12, \"label\": \"not relevant\", \"reason\": \"About AtlasAI\"},\n{\"passage\": 13, \"label\": \"relevant\", \"reason\": \"Internal deal summary: 30-day extension plus $6k credit proposed, PO by 2026-07-10\"},\n{\"passage\": 14, \"label\": \"not relevant\", \"reason\": \"About Lunara\"},\n{\"passage\": 15, \"label\": \"partly relevant\", \"reason\": \"BrightWave's original ask ($8k plus 30 days), not what was offered\"},\n{\"passage\": 16, \"label\": \"not relevant\", \"reason\": \"About FounderForge\"},\n{\"passage\": 17, \"label\": \"not relevant\", \"reason\": \"BrightWave MSA liability redlines, not credits\"},\n{\"passage\": 18, \"label\": \"not relevant\", \"reason\": \"About Lucent Bridge\"},\n{\"passage\": 19, \"label\": \"not relevant\", \"reason\": \"Engineering standup\"},\n{\"passage\": 20, \"label\": \"not relevant\", \"reason\": \"About Riverstone\"},\n{\"passage\": 21, \"label\": \"not relevant\", \"reason\": \"About Lumenix\"},\n{\"passage\": 22, \"label\": \"not relevant\", \"reason\": \"About ACME routing\"},\n{\"passage\": 23, \"label\": \"relevant\", \"reason\": \"Final offer next steps: $5k or $4k/$2k split, MOP signature by 2026-07-10\"},\n{\"passage\": 24, \"label\": \"not relevant\", \"reason\": \"BrightWave SLA outage credit, not the evaluation offer\"},\n{\"passage\": 25, \"label\": \"not relevant\", \"reason\": \"About Carelane\"},\n{\"passage\": 26, \"label\": \"partly relevant\", \"reason\": \"Internal Sales Ops credit structure options for BrightWave; not the final offer\"},\n{\"passage\": 27, \"label\": \"not relevant\", \"reason\": \"About AtlasAI\"},\n{\"passage\": 28, \"label\": \"not relevant\", \"reason\": \"Support issue\"},\n{\"passage\": 29, \"label\": \"not relevant\", \"reason\": \"About BrightBeam, a different customer\"},\n{\"passage\": 30, \"label\": \"not relevant\", \"reason\": \"Engineering standup\"},\n{\"passage\": 31, \"label\": \"not relevant\", \"reason\": \"About BrightCloud, a different customer\"},\n{\"passage\": 32, \"label\": \"not relevant\", \"reason\": \"About Bluefin\"},\n{\"passage\": 33, \"label\": \"not relevant\", \"reason\": \"About OmniFin\"},\n{\"passage\": 34, \"label\": \"not relevant\", \"reason\": \"BrightWave SLA credit question, not the evaluation offer\"},\n{\"passage\": 35, \"label\": \"not relevant\", \"reason\": \"GCP marketplace\"},\n{\"passage\": 36, \"label\": \"not relevant\", \"reason\": \"About OmniFin\"},\n{\"passage\": 37, \"label\": \"partly relevant\", \"reason\": \"BrightWave later renewal request; implies it became a customer but gives no evaluation offer details\"},\n{\"passage\": 38, \"label\": \"not relevant\", \"reason\": \"About AstraNova\"},\n{\"passage\": 39, \"label\": \"not relevant\", \"reason\": \"About BrightCloud\"},\n{\"passage\": 40, \"label\": \"not relevant\", \"reason\": \"About Frostline\"},\n{\"passage\": 41, \"label\": \"not relevant\", \"reason\": \"ML engineering\"},\n{\"passage\": 42, \"label\": \"not relevant\", \"reason\": \"About Cairn Health\"},\n{\"passage\": 43, \"label\": \"partly relevant\", \"reason\": \"BrightWave renewal bridge credit discussion, a later deal\"},\n{\"passage\": 44, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics\"},\n{\"passage\": 45, \"label\": \"partly relevant\", \"reason\": \"BrightWave has an existing order form (BW-8421), suggesting a deal closed, but no link to the evaluation credit\"},\n{\"passage\": 46, \"label\": \"not relevant\", \"reason\": \"About Lucent Bridge\"},\n{\"passage\": 47, \"label\": \"not relevant\", \"reason\": \"About Ironbark\"},\n{\"passage\": 48, \"label\": \"not relevant\", \"reason\": \"GCP marketplace\"},\n{\"passage\": 49, \"label\": \"not relevant\", \"reason\": \"Security questionnaire\"},\n{\"passage\": 50, \"label\": \"not relevant\", \"reason\": \"About BrightPath, a different customer\"},\n{\"passage\": 51, \"label\": \"partly relevant\", \"reason\": \"BrightWave thread forwarding the request for approval, without offer details\"},\n{\"passage\": 52, \"label\": \"not relevant\", \"reason\": \"About Calyx MAP\"},\n{\"passage\": 53, \"label\": \"not relevant\", \"reason\": \"Referral program\"},\n{\"passage\": 54, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics\"},\n{\"passage\": 55, \"label\": \"not relevant\", \"reason\": \"About Lunara\"},\n{\"passage\": 56, \"label\": \"not relevant\", \"reason\": \"Brightwave pricing stabilizer, unrelated to evaluation credits\"},\n{\"passage\": 57, \"label\": \"not relevant\", \"reason\": \"About Clearsight\"},\n{\"passage\": 58, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics\"},\n{\"passage\": 59, \"label\": \"not relevant\", \"reason\": \"Brightwave contract escalator, unrelated\"},\n{\"passage\": 60, \"label\": \"not relevant\", \"reason\": \"About AtlasAI\"},\n{\"passage\": 61, \"label\": \"not relevant\", \"reason\": \"About BrightCloud\"},\n{\"passage\": 62, \"label\": \"not relevant\", \"reason\": \"About Westbridge\"},\n{\"passage\": 63, \"label\": \"not relevant\", \"reason\": \"About BrightBeam\"},\n{\"passage\": 64, \"label\": \"not relevant\", \"reason\": \"About Westbridge\"},\n{\"passage\": 65, \"label\": \"relevant\", \"reason\": \"Finance approval: max $5k credit or $4k/$2k split, conditional on a 12-month contract\"},\n{\"passage\": 66, \"label\": \"relevant\", \"reason\": \"Initial offer to BrightWave: 30-day extension plus up to $6k credit, with conditions\"},\n{\"passage\": 67, \"label\": \"not relevant\", \"reason\": \"Onboarding incident credits\"},\n{\"passage\": 68, \"label\": \"not relevant\", \"reason\": \"About BrightStack\"},\n{\"passage\": 69, \"label\": \"not relevant\", \"reason\": \"About BrightCloud\"}\n]\n```",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 32500,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 2999,
+  "output_tokens_details": {
+   "thinking_tokens": 432
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 32500,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2999,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 32500,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 32500
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "events": [
+  {
+   "type": "system",
+   "subtype": "init",
+   "cwd": "/tmp/grading-rxotgmll",
+   "session_id": "3feeeec5-45cc-4b8f-9f1e-003131334967",
+   "tools": [],
+   "mcp_servers": [],
+   "model": "claude-opus-5-5",
+   "permissionMode": "auto",
+   "slash_commands": [
+    "compact",
+    "frontend-design:frontend-design",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "terminal_slash_commands": [
+    "doctor",
+    "color",
+    "focus",
+    "reload-plugins"
+   ],
+   "apiKeySource": "none",
+   "claude_code_version": "2.1.353",
+   "output_style": "default",
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "skills": [
+    "deep-research",
+    "frontend-design:frontend-design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "plugins": [
+    {
+     "name": "frontend-design",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+     "source": "frontend-design@claude-plugins-official",
+     "version": "1.1.1"
+    },
+    {
+     "name": "rust-analyzer-lsp",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
+     "source": "rust-analyzer-lsp@claude-plugins-official",
+     "version": "1.0.0"
+    },
+    {
+     "name": "github",
+     "path": "/home/terminator/.claude/plugins/synced/5a1bb69d-c646-45b6-b057-9f0c9242dc08_c6387915-b8b5-425d-b3d0-96b6de5a0ed1/8cc1afaf-f7a8-48ad-be6f-c3d096b6329e",
+     "source": "github@synced"
+    },
+    {
+     "name": "cc-plugin-sec-default",
+     "path": "builtin",
+     "source": "cc-plugin-sec-default@builtin"
+    },
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    },
+    {
+     "name": "cc-plugin-you-should-know",
+     "path": "builtin",
+     "source": "cc-plugin-you-should-know@builtin"
+    }
+   ],
+   "capabilities": [
+    "interrupt_receipt_v1",
+    "interrupt_cancel_queued_v1",
+    "interrupt_send_now_v1",
+    "interrupt_requeue_taken_v1",
+    "msg_lifecycle_v1",
+    "request_marker_lists_v1",
+    "ask_user_question_unanswered_v1",
+    "lifecycle_wakeup_source_v1",
+    "sdk_mcp_tools_list_changed",
+    "sdk_mcp_manifests",
+    "mcp_read_resource_v1",
+    "mcp_tool_ui_meta_v1",
+    "ui_surface_v1",
+    "mcp_call_result_not_for_model_v1",
+    "mcp_call_soft_error_result_v1",
+    "mcp_call_check_permissions_v1",
+    "voice_call_talk_line_v1",
+    "voice_call_talk_line_v1:next",
+    "withdrawn_files_note_v2",
+    "withdrawn_tools_v1",
+    "file_attachments_keep_existing_v1",
+    "ui_pane_widget_v1",
+    "reload_plugins_refuse_if_busy_v1",
+    "get_usage_detached_v1",
+    "ask_remote_control_permission_v1",
+    "mcp_set_servers_starts_in_v1",
+    "rewind_replaces_restart_v1",
+    "rewind_replaces_restart_v2",
+    "rewind_refuse_if_open_elsewhere_v1",
+    "draft_activity_no_model_request_v1",
+    "lifecycle_idle_v1",
+    "comment_images_v1",
+    "rewind_if_unanswered_v1"
+   ],
+   "analytics_disabled": false,
+   "product_feedback_disabled": false,
+   "served_by_anthropic": true,
+   "uuid": "6ac08f52-2ede-4a2e-9680-00640f68fa22",
+   "sandbox_enabled": false,
+   "memory_paths": {
+    "auto": "/home/terminator/.claude/projects/-tmp-grading-rxotgmll/memory/"
+   },
+   "original_cwd": "/tmp/grading-rxotgmll",
+   "additional_directories": [],
+   "messaging_socket_path": "/run/user/1000/cc-socks/1041693.sock",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "per_turn_effort_active": true,
+   "ultrathink_available": false,
+   "ultrathink_typed_raises": false,
+   "view_mode": "default",
+   "written_at": "2026-12-19T22:00:43.597Z"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 50,
+   "estimated_tokens_delta": 50,
+   "session_id": "3feeeec5-45cc-4b8f-9f1e-003131334967",
+   "uuid": "d9dc78e4-33a4-4e9c-9af3-900751b22d23"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 150,
+   "estimated_tokens_delta": 100,
+   "session_id": "3feeeec5-45cc-4b8f-9f1e-003131334967",
+   "uuid": "46668b9e-399a-4031-b85f-c084c7c61053"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 250,
+   "estimated_tokens_delta": 100,
+   "session_id": "3feeeec5-45cc-4b8f-9f1e-003131334967",
+   "uuid": "45e42d38-184a-4511-a6aa-2cd31b71b072"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 446,
+   "estimated_tokens_delta": 196,
+   "session_id": "3feeeec5-45cc-4b8f-9f1e-003131334967",
+   "uuid": "99056cce-bb95-49ec-adec-0f24765cf7e5"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBqVtgD2dm5G64Rz7Lhn",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS7Q0KEAgkGAI4AUIIdGhpbmtpbmcSDFTQf/fMzOdb3gA8GxoMl4kN3bWBVucyhbHsIjAvKBiARQpwx5vr7c7+607+rhuy6MwtVOsTdQYeT658RStHjFXZzlxWnbYg3FlGnqIqig0ZE0Q4FmjfXOqRFlzv0p+Y7/1+Ie/2LHFAdlq5BQaniY/3j8gK7NHAzfW5rWxZa2wgCoe6rqnxcrDOZyO0ejMbcQ4C6eIjGkpycmMY1CdqQ+8UNAdSFzdUhqKR/1sLlVJwZAF6USda/FWJr4ptZgZmyn/ywPDH5hnvRRXSuUkq9WK4vT0yJYvCWcWX9vyIyy0t3oZiE38cRtEMKjyp1I3j7lWFHuGsijplyYsCvFw8uilGfScPXrHWNsPHCO/4tPqAuB/0NornR8TvEiZRzAUuBTpdLxeADla6WlYnlRuDAesthhYjJLvoXb9OvkHbj3qI2AUjDwUjuEkloYGyE0cY2mGn8pfjEiw/Qy15l0HoKaViBcS8U1dUoZKrpP61fNtJ1aAJho76JgqEtihBlCF7A5rd93wqdUchw2VAKmlsgfZ9YIRfe+tiDPobsMEkrpx5U8EBmO7gFcku25gRX9dBAutAfW9poDgKnQTuwQsVdt+W9KgOdDTt+PRHUdZjy5K9MeoDOyv1rQF+6QWMiHZZtXZI9FXb/qIL3ii3rcTVVJhzW93MdfO1pLtlVHxnf4yIzs07yYmhIABek+915+gQVSPAb3EwWGml4tCZmwTLway9bXd/Q8MC8XtdVMNnYCdDIYp1NyFI3usus8hahepEntsGG3BmhAv4YNGdsCUeIj95bxZ7q45UgeEqGbNLps6i5n8ReE5Txuqsft60gwgh59Aho1KW/77IH2v/+mXCIQoeftQAJYLiYR+bxCTT8LjaFcxRPDIkX4lrWarr1K9y3yuscqI7zW2mpdIfyoFV8QYsJdfNDiQs7GonmsXAKURqXLhd934fgfMlOlHCS+yiOcj4gNY5BOlOYMGS/isj5tl7Y+95b4/qcK2Buv95Ismg4kMqYkrpxUUk/MKrooY+Z1qQ/CCsLCAXGosDkHk+NFHua1MdnBpBOU7iiVJ3Hp+kNy+3CmrVvwNNrSibMOUogZiqMAeg2Iod1pRuOJxBHgyfscUFqMUPq2nHKYVJ38lGataomweSkQyXItlhTMzwbOe+MgR/KoJw4Qy7ksyJjzEr7JuoisYk41vPh2e4XSLdTLyLYsQcON58iFptmuPmtrfUAew/ciwZff3ipPJmQWdSR5HEZHp5aW9sAkAYJUvpLXxnJmGHCbFq2VBPqgnjiIQkNowcjWq6KH+M86Wu+DtPguAepzkDNdNjNPRADT7rFjnEkPXgl8uVnygGfELLLKq3HPn0F9DKLHjjSdqSKMe87X0oSe9J5LfhP3BZxWHF+s/iFP6PALQzCgabcc7np2EBmB0gtVxvDw7kyHruu8TK96/3cXd7FX/NHaF5GP2+mcDrehfKOEtiaIpgTckJ+mOUucUatfsaPoXACzIOL2jKkDZ7A4JEP1ywYvvvMm0lvkMeitb313/OfcXFwMvKWGdIIivgqN7XeV5n+vJY0AXczy4uTNZ25CuC7CgHZvfIUd4YQntGXfke8T0ZYVMBCQFARGZt/pLmMTmomPmIUx7g3mxF3Gfye42qvu4J5pjItIYgRzgpjbjrCJTGmvHjuUAcwJjEzZzRGf93s8M3q8paBoV5bLicsmmLJaAw2zoo039Dh2bIoKOhxV8YnI9tJ0Lyz2KlGySjFkbArx573MeedJu2ZOyiTNmysgJLCc3qhz1UfVqCMwSlrDJHAqasRzNBdRlF2IbuP6YC5ybrfR6czw6QOPA8vfs6H1fhnBFQXDDh6RJyg3lfiTphsq6//Vma6+vdY7+dS5bKVk73lE7OLbLapP9FhIP6NvYXZiQh8QUPSH77ronWbGmPx/az2BGa5pJYQ613WJoMOli0Byqd4QYSHNlf5j45ROIUbQYyz+NXIF7f1altuQpBNNQ+kO43VEZThuXGQncaAU4FQcYMsG5So8do/e/onAzgyWhpKy9M8s5ypyCt9+G60NQZeSkuBRMA/fuY7F/4GNiaxFaUF9abvbg9E7j+wM93sdqK16+hfvHgZOdEhIQCsVfcdkeqWyJ6xKH/QaD3U2CoNvL+WeG1hdgttExevtjKFOCogT/lLXLvEm5aTcWO8pM4zZEX5TwkldyvM/nc5f3Jwe7Q7C8gF4XRPkJvPronIJX6QqmQqZQ9jC6yTgeIGmEu5hRKkrTHI0mPag8XWfukDMq54xpNgSs8o5pIXFRuklF4a9MVonhZeBb3sDVzqwA/NfDHuqVCHupsxZROTqa60EqZ9NhIQhGaSo8YAQ=="
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 32500,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 32500
+     },
+     "output_tokens": 2,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "3feeeec5-45cc-4b8f-9f1e-003131334967",
+   "uuid": "454bb51b-74c2-49d4-a244-523dc2ccbaae",
+   "timestamp": "2026-12-19T22:00:49.063Z",
+   "request_id": "req_011CiBqVtXXu4Xrw16uwUTZH",
+   "thinking_duration_ms": 4178,
+   "thinking_display": "updates"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBqVtgD2dm5G64Rz7Lhn",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "```json\n[\n{\"passage\": 1, \"label\": \"relevant\", \"reason\": \"Final offer to BrightWave: 30-day extension plus a $5k conversion credit, with conditions\"},\n{\"passage\": 2, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics trial credits\"},\n{\"passage\": 3, \"label\": \"not relevant\", \"reason\": \"About Veridian Health\"},\n{\"passage\": 4, \"label\": \"partly relevant\", \"reason\": \"BrightWave renewal bridge credits; a later deal, not the evaluation offer\"},\n{\"passage\": 5, \"label\": \"not relevant\", \"reason\": \"About NeonLaunch\"},\n{\"passage\": 6, \"label\": \"not relevant\", \"reason\": \"BrightWave invoice billing error, unrelated to the evaluation offer\"},\n{\"passage\": 7, \"label\": \"not relevant\", \"reason\": \"About Meteorica\"},\n{\"passage\": 8, \"label\": \"not relevant\", \"reason\": \"About Lunara\"},\n{\"passage\": 9, \"label\": \"not relevant\", \"reason\": \"About ACME\"},\n{\"passage\": 10, \"label\": \"not relevant\", \"reason\": \"About LumenHealth\"},\n{\"passage\": 11, \"label\": \"not relevant\", \"reason\": \"About Brightline, a different customer\"},\n{\"passage\": 12, \"label\": \"not relevant\", \"reason\": \"About AtlasAI\"},\n{\"passage\": 13, \"label\": \"relevant\", \"reason\": \"Internal deal summary: 30-day extension plus $6k credit proposed, PO by 2026-07-10\"},\n{\"passage\": 14, \"label\": \"not relevant\", \"reason\": \"About Lunara\"},\n{\"passage\": 15, \"label\": \"partly relevant\", \"reason\": \"BrightWave's original ask ($8k plus 30 days), not what was offered\"},\n{\"passage\": 16, \"label\": \"not relevant\", \"reason\": \"About FounderForge\"},\n{\"passage\": 17, \"label\": \"not relevant\", \"reason\": \"BrightWave MSA liability redlines, not credits\"},\n{\"passage\": 18, \"label\": \"not relevant\", \"reason\": \"About Lucent Bridge\"},\n{\"passage\": 19, \"label\": \"not relevant\", \"reason\": \"Engineering standup\"},\n{\"passage\": 20, \"label\": \"not relevant\", \"reason\": \"About Riverstone\"},\n{\"passage\": 21, \"label\": \"not relevant\", \"reason\": \"About Lumenix\"},\n{\"passage\": 22, \"label\": \"not relevant\", \"reason\": \"About ACME routing\"},\n{\"passage\": 23, \"label\": \"relevant\", \"reason\": \"Final offer next steps: $5k or $4k/$2k split, MOP signature by 2026-07-10\"},\n{\"passage\": 24, \"label\": \"not relevant\", \"reason\": \"BrightWave SLA outage credit, not the evaluation offer\"},\n{\"passage\": 25, \"label\": \"not relevant\", \"reason\": \"About Carelane\"},\n{\"passage\": 26, \"label\": \"partly relevant\", \"reason\": \"Internal Sales Ops credit structure options for BrightWave; not the final offer\"},\n{\"passage\": 27, \"label\": \"not relevant\", \"reason\": \"About AtlasAI\"},\n{\"passage\": 28, \"label\": \"not relevant\", \"reason\": \"Support issue\"},\n{\"passage\": 29, \"label\": \"not relevant\", \"reason\": \"About BrightBeam, a different customer\"},\n{\"passage\": 30, \"label\": \"not relevant\", \"reason\": \"Engineering standup\"},\n{\"passage\": 31, \"label\": \"not relevant\", \"reason\": \"About BrightCloud, a different customer\"},\n{\"passage\": 32, \"label\": \"not relevant\", \"reason\": \"About Bluefin\"},\n{\"passage\": 33, \"label\": \"not relevant\", \"reason\": \"About OmniFin\"},\n{\"passage\": 34, \"label\": \"not relevant\", \"reason\": \"BrightWave SLA credit question, not the evaluation offer\"},\n{\"passage\": 35, \"label\": \"not relevant\", \"reason\": \"GCP marketplace\"},\n{\"passage\": 36, \"label\": \"not relevant\", \"reason\": \"About OmniFin\"},\n{\"passage\": 37, \"label\": \"partly relevant\", \"reason\": \"BrightWave later renewal request; implies it became a customer but gives no evaluation offer details\"},\n{\"passage\": 38, \"label\": \"not relevant\", \"reason\": \"About AstraNova\"},\n{\"passage\": 39, \"label\": \"not relevant\", \"reason\": \"About BrightCloud\"},\n{\"passage\": 40, \"label\": \"not relevant\", \"reason\": \"About Frostline\"},\n{\"passage\": 41, \"label\": \"not relevant\", \"reason\": \"ML engineering\"},\n{\"passage\": 42, \"label\": \"not relevant\", \"reason\": \"About Cairn Health\"},\n{\"passage\": 43, \"label\": \"partly relevant\", \"reason\": \"BrightWave renewal bridge credit discussion, a later deal\"},\n{\"passage\": 44, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics\"},\n{\"passage\": 45, \"label\": \"partly relevant\", \"reason\": \"BrightWave has an existing order form (BW-8421), suggesting a deal closed, but no link to the evaluation credit\"},\n{\"passage\": 46, \"label\": \"not relevant\", \"reason\": \"About Lucent Bridge\"},\n{\"passage\": 47, \"label\": \"not relevant\", \"reason\": \"About Ironbark\"},\n{\"passage\": 48, \"label\": \"not relevant\", \"reason\": \"GCP marketplace\"},\n{\"passage\": 49, \"label\": \"not relevant\", \"reason\": \"Security questionnaire\"},\n{\"passage\": 50, \"label\": \"not relevant\", \"reason\": \"About BrightPath, a different customer\"},\n{\"passage\": 51, \"label\": \"partly relevant\", \"reason\": \"BrightWave thread forwarding the request for approval, without offer details\"},\n{\"passage\": 52, \"label\": \"not relevant\", \"reason\": \"About Calyx MAP\"},\n{\"passage\": 53, \"label\": \"not relevant\", \"reason\": \"Referral program\"},\n{\"passage\": 54, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics\"},\n{\"passage\": 55, \"label\": \"not relevant\", \"reason\": \"About Lunara\"},\n{\"passage\": 56, \"label\": \"not relevant\", \"reason\": \"Brightwave pricing stabilizer, unrelated to evaluation credits\"},\n{\"passage\": 57, \"label\": \"not relevant\", \"reason\": \"About Clearsight\"},\n{\"passage\": 58, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics\"},\n{\"passage\": 59, \"label\": \"not relevant\", \"reason\": \"Brightwave contract escalator, unrelated\"},\n{\"passage\": 60, \"label\": \"not relevant\", \"reason\": \"About AtlasAI\"},\n{\"passage\": 61, \"label\": \"not relevant\", \"reason\": \"About BrightCloud\"},\n{\"passage\": 62, \"label\": \"not relevant\", \"reason\": \"About Westbridge\"},\n{\"passage\": 63, \"label\": \"not relevant\", \"reason\": \"About BrightBeam\"},\n{\"passage\": 64, \"label\": \"not relevant\", \"reason\": \"About Westbridge\"},\n{\"passage\": 65, \"label\": \"relevant\", \"reason\": \"Finance approval: max $5k credit or $4k/$2k split, conditional on a 12-month contract\"},\n{\"passage\": 66, \"label\": \"relevant\", \"reason\": \"Initial offer to BrightWave: 30-day extension plus up to $6k credit, with conditions\"},\n{\"passage\": 67, \"label\": \"not relevant\", \"reason\": \"Onboarding incident credits\"},\n{\"passage\": 68, \"label\": \"not relevant\", \"reason\": \"About BrightStack\"},\n{\"passage\": 69, \"label\": \"not relevant\", \"reason\": \"About BrightCloud\"}\n]\n```"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 32500,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 32500
+     },
+     "output_tokens": 2,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "3feeeec5-45cc-4b8f-9f1e-003131334967",
+   "uuid": "a1e1cf61-ea54-4ce1-955a-f8b42ff6de0b",
+   "timestamp": "2026-12-19T22:01:06.120Z",
+   "request_id": "req_011CiBqVtXXu4Xrw16uwUTZH"
+  },
+  {
+   "type": "rate_limit_event",
+   "rate_limit_info": {
+    "status": "allowed",
+    "resetsAt": 1797729600,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+     "five_hour": {
+      "utilization": 0.06,
+      "resetsAt": 1797729600,
+      "status": "allowed"
+     },
+     "seven_day": {
+      "utilization": 0.3,
+      "resetsAt": 1798146000,
+      "status": "allowed"
+     }
+    },
+    "usageScopes": {
+     "others": {}
+    }
+   },
+   "uuid": "11fcbed5-c784-40f8-a747-a1b320757397",
+   "session_id": "3feeeec5-45cc-4b8f-9f1e-003131334967",
+   "written_at": "2026-12-19T22:01:06.129Z"
+  },
+  {
+   "duration_api_ms": 22134,
+   "stop_reason": "end_turn",
+   "session_id": "3feeeec5-45cc-4b8f-9f1e-003131334967",
+   "total_cost_usd": 0.3201178,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 32500,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2999,
+    "output_tokens_details": {
+     "thinking_tokens": 432
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 32500,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2999,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 32500,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 32500
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2999,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 32500,
+     "webSearchRequests": 0,
+     "costUSD": 0.3201178,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 432,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 32500,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "```json\n[\n{\"passage\": 1, \"label\": \"relevant\", \"reason\": \"Final offer to BrightWave: 30-day extension plus a $5k conversion credit, with conditions\"},\n{\"passage\": 2, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics trial credits\"},\n{\"passage\": 3, \"label\": \"not relevant\", \"reason\": \"About Veridian Health\"},\n{\"passage\": 4, \"label\": \"partly relevant\", \"reason\": \"BrightWave renewal bridge credits; a later deal, not the evaluation offer\"},\n{\"passage\": 5, \"label\": \"not relevant\", \"reason\": \"About NeonLaunch\"},\n{\"passage\": 6, \"label\": \"not relevant\", \"reason\": \"BrightWave invoice billing error, unrelated to the evaluation offer\"},\n{\"passage\": 7, \"label\": \"not relevant\", \"reason\": \"About Meteorica\"},\n{\"passage\": 8, \"label\": \"not relevant\", \"reason\": \"About Lunara\"},\n{\"passage\": 9, \"label\": \"not relevant\", \"reason\": \"About ACME\"},\n{\"passage\": 10, \"label\": \"not relevant\", \"reason\": \"About LumenHealth\"},\n{\"passage\": 11, \"label\": \"not relevant\", \"reason\": \"About Brightline, a different customer\"},\n{\"passage\": 12, \"label\": \"not relevant\", \"reason\": \"About AtlasAI\"},\n{\"passage\": 13, \"label\": \"relevant\", \"reason\": \"Internal deal summary: 30-day extension plus $6k credit proposed, PO by 2026-07-10\"},\n{\"passage\": 14, \"label\": \"not relevant\", \"reason\": \"About Lunara\"},\n{\"passage\": 15, \"label\": \"partly relevant\", \"reason\": \"BrightWave's original ask ($8k plus 30 days), not what was offered\"},\n{\"passage\": 16, \"label\": \"not relevant\", \"reason\": \"About FounderForge\"},\n{\"passage\": 17, \"label\": \"not relevant\", \"reason\": \"BrightWave MSA liability redlines, not credits\"},\n{\"passage\": 18, \"label\": \"not relevant\", \"reason\": \"About Lucent Bridge\"},\n{\"passage\": 19, \"label\": \"not relevant\", \"reason\": \"Engineering standup\"},\n{\"passage\": 20, \"label\": \"not relevant\", \"reason\": \"About Riverstone\"},\n{\"passage\": 21, \"label\": \"not relevant\", \"reason\": \"About Lumenix\"},\n{\"passage\": 22, \"label\": \"not relevant\", \"reason\": \"About ACME routing\"},\n{\"passage\": 23, \"label\": \"relevant\", \"reason\": \"Final offer next steps: $5k or $4k/$2k split, MOP signature by 2026-07-10\"},\n{\"passage\": 24, \"label\": \"not relevant\", \"reason\": \"BrightWave SLA outage credit, not the evaluation offer\"},\n{\"passage\": 25, \"label\": \"not relevant\", \"reason\": \"About Carelane\"},\n{\"passage\": 26, \"label\": \"partly relevant\", \"reason\": \"Internal Sales Ops credit structure options for BrightWave; not the final offer\"},\n{\"passage\": 27, \"label\": \"not relevant\", \"reason\": \"About AtlasAI\"},\n{\"passage\": 28, \"label\": \"not relevant\", \"reason\": \"Support issue\"},\n{\"passage\": 29, \"label\": \"not relevant\", \"reason\": \"About BrightBeam, a different customer\"},\n{\"passage\": 30, \"label\": \"not relevant\", \"reason\": \"Engineering standup\"},\n{\"passage\": 31, \"label\": \"not relevant\", \"reason\": \"About BrightCloud, a different customer\"},\n{\"passage\": 32, \"label\": \"not relevant\", \"reason\": \"About Bluefin\"},\n{\"passage\": 33, \"label\": \"not relevant\", \"reason\": \"About OmniFin\"},\n{\"passage\": 34, \"label\": \"not relevant\", \"reason\": \"BrightWave SLA credit question, not the evaluation offer\"},\n{\"passage\": 35, \"label\": \"not relevant\", \"reason\": \"GCP marketplace\"},\n{\"passage\": 36, \"label\": \"not relevant\", \"reason\": \"About OmniFin\"},\n{\"passage\": 37, \"label\": \"partly relevant\", \"reason\": \"BrightWave later renewal request; implies it became a customer but gives no evaluation offer details\"},\n{\"passage\": 38, \"label\": \"not relevant\", \"reason\": \"About AstraNova\"},\n{\"passage\": 39, \"label\": \"not relevant\", \"reason\": \"About BrightCloud\"},\n{\"passage\": 40, \"label\": \"not relevant\", \"reason\": \"About Frostline\"},\n{\"passage\": 41, \"label\": \"not relevant\", \"reason\": \"ML engineering\"},\n{\"passage\": 42, \"label\": \"not relevant\", \"reason\": \"About Cairn Health\"},\n{\"passage\": 43, \"label\": \"partly relevant\", \"reason\": \"BrightWave renewal bridge credit discussion, a later deal\"},\n{\"passage\": 44, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics\"},\n{\"passage\": 45, \"label\": \"partly relevant\", \"reason\": \"BrightWave has an existing order form (BW-8421), suggesting a deal closed, but no link to the evaluation credit\"},\n{\"passage\": 46, \"label\": \"not relevant\", \"reason\": \"About Lucent Bridge\"},\n{\"passage\": 47, \"label\": \"not relevant\", \"reason\": \"About Ironbark\"},\n{\"passage\": 48, \"label\": \"not relevant\", \"reason\": \"GCP marketplace\"},\n{\"passage\": 49, \"label\": \"not relevant\", \"reason\": \"Security questionnaire\"},\n{\"passage\": 50, \"label\": \"not relevant\", \"reason\": \"About BrightPath, a different customer\"},\n{\"passage\": 51, \"label\": \"partly relevant\", \"reason\": \"BrightWave thread forwarding the request for approval, without offer details\"},\n{\"passage\": 52, \"label\": \"not relevant\", \"reason\": \"About Calyx MAP\"},\n{\"passage\": 53, \"label\": \"not relevant\", \"reason\": \"Referral program\"},\n{\"passage\": 54, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics\"},\n{\"passage\": 55, \"label\": \"not relevant\", \"reason\": \"About Lunara\"},\n{\"passage\": 56, \"label\": \"not relevant\", \"reason\": \"Brightwave pricing stabilizer, unrelated to evaluation credits\"},\n{\"passage\": 57, \"label\": \"not relevant\", \"reason\": \"About Clearsight\"},\n{\"passage\": 58, \"label\": \"not relevant\", \"reason\": \"About Acme Robotics\"},\n{\"passage\": 59, \"label\": \"not relevant\", \"reason\": \"Brightwave contract escalator, unrelated\"},\n{\"passage\": 60, \"label\": \"not relevant\", \"reason\": \"About AtlasAI\"},\n{\"passage\": 61, \"label\": \"not relevant\", \"reason\": \"About BrightCloud\"},\n{\"passage\": 62, \"label\": \"not relevant\", \"reason\": \"About Westbridge\"},\n{\"passage\": 63, \"label\": \"not relevant\", \"reason\": \"About BrightBeam\"},\n{\"passage\": 64, \"label\": \"not relevant\", \"reason\": \"About Westbridge\"},\n{\"passage\": 65, \"label\": \"relevant\", \"reason\": \"Finance approval: max $5k credit or $4k/$2k split, conditional on a 12-month contract\"},\n{\"passage\": 66, \"label\": \"relevant\", \"reason\": \"Initial offer to BrightWave: 30-day extension plus up to $6k credit, with conditions\"},\n{\"passage\": 67, \"label\": \"not relevant\", \"reason\": \"Onboarding incident credits\"},\n{\"passage\": 68, \"label\": \"not relevant\", \"reason\": \"About BrightStack\"},\n{\"passage\": 69, \"label\": \"not relevant\", \"reason\": \"About BrightCloud\"}\n]\n```",
+   "ttft_ms": 5527,
+   "type": "result",
+   "duration_ms": 22597,
+   "uuid": "5d8d0f9e-7970-4471-94e1-1b60326b1150",
+   "ttft_stream_ms": 1348,
+   "time_to_request_ms": 464,
+   "first_content_frame_ms": 1348,
+   "queued_turn_count": 0,
+   "result_index": 0,
+   "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2999,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 32500,
+     "webSearchRequests": 0,
+     "costUSD": 0.3201178,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 432,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 32500,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "credential_expires_at": "2027-01-17T04:31:40.754Z",
+   "written_at": "2026-12-19T22:01:06.134Z"
+  }
+ ]
+}

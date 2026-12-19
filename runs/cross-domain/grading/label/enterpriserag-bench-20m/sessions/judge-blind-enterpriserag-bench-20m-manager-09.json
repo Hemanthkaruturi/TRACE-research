@@ -1,0 +1,616 @@
+{
+ "name": "judge-blind-enterpriserag-bench-20m-manager-09",
+ "started": "2026-12-19T22:04:40.566449+00:00",
+ "model": "claude-opus-5-5",
+ "claude_code_version": "2.1.353",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "tools": [],
+ "mcp_servers": [],
+ "prompt": "Below is a question and passages from a document collection. Label each passage \"relevant\" if it states something the answer needs, \"partly relevant\" if it is on the topic but does not give what the answer needs, or \"not relevant\". Judge each passage on its own text.\n\nQuestion: What is the current status of our SOC 2 Type II report, bridge letter, and the latest penetration test remediation?\n\n[1] Title: SOC 2 Type II coverage clarification + renewal milestone plan | Location: dsid_6883e242d79547cc96bcdac00d18ee17, characters 0-991\n[\"From: Danielle Roe <danielle.roe@clearhealth.com>\\nTo: Kimberly Park <kimberly.park@redwood.ai>\\nCc: Eric Mills <eric.mills@clearhealth.com>\\nDate: Fri, 31 Jul 2027 09:12:00 -0700\\nSubject: SOC2 Type II and renewal documents needed by Aug 20\\n\\nHi Kimberly,\\n\\nWe're in the final stages of ClearHealth's contract renewal and procurement committee briefs. Two quick asks to confirm whether Redwood can meet our renewal timeline: 1) Can you provide the latest SOC 2 Type II report (full report PDF) and confirm the audit coverage window (start/end dates)? We need to know whether the report covers our EU-data processing in addition to US services. 2) If the most recent Type II report doesn't fully cover our renewal window, can Redwood provide a bridge letter (signed) that commits coverage or describes compensating controls?\\n\\nOur procurement committee will meet on Aug 22 and needs final compliance docs by Aug 20 COB. Please also share a procurement checklist (DPA, subprocessor list,\n\n[2] Title: Request: Bridge letter + delegated signer for post-report coverage (SOC 2 Type II) | Location: dsid_bf1a0dc309c540d2a8f923788ad88483, characters 3474-4428\nThanks — I put together an evidence-index spreadsheet and a short controls-summary (see attached list). Highlights for BluePeak:\n\n- KMS/HSM: We use AWS KMS with customer-managed keys for production encryption; HSM-backed keys for signing tokens. Policy excerpt and recent KMS key rotation log (redacted) included.\n- Backups: Daily snapshot cadence for DBs with 90-day retention; weekly full backups archived to S3-IA.\n- Pen test: Most recent penetration test 2026-09-14 (summary + remediation tracker). Full report is restricted; we can share CVE/obs remediation summary.\n- Change mgmt: Snapshot of changelog for infra changes (last 90 days) with approvals metadata (ticket ids).\n\nAttachments (to internal): evidence-index-20261209.xlsx, bridge-draft-20261209.docx\n\nI'll refine the spreadsheet to a BluePeak-facing view (remove internal ticket IDs) and send the sanitized version to Tessa this morning.\n\nKarthik\nHead of Applied Security\nRedwood Inference\n\n[3] Title: Bridge letter / interim coverage clarification for SOC 2 period gap (Sunrise Systems) | Location: dsid_d0caf5aab989414386058f9f84204471, characters 0-953\n[\"From: Elena Rossi <elena.rossi@sunrise-systems.com>\\nTo: Ben Carter <ben.carter@redwood.com>\\nDate: Fri, 30 Jun 2028 08:14:00 -0700\\nSubject: Request: bridge letter to cover post-report SOC 2 gap\\n\\nHi Ben,\\n\\nThanks for taking this. Sunrise Systems is in the final stages of procurement for a platform contract and our security team and auditors have asked for an interim attestation (bridge letter) because Redwood's SOC 2 Type II report ends 2023-12-31. They want written confirmation of controls coverage for the period between the report end date and our contract start (targeted 2028-07-15).\\n\\nKey asks from our side:\\n- A one-page bridge letter confirming there were no changes in scope that would materially affect the asserted controls for the period 2024-01-01 through 2028-07-15 (or clearly listing any exceptions).\\n- Evidence pointers (what artifacts you can provide): e.g., KMS rotation logs, change-control summaries, incident logs, up\n\n[4] Title: Request: Provisional coverage bridge note for SOC 2 Type II post-report gap | Location: dsid_07c38b550bdf433ba8b6a0b4c2eaaa3b, characters 2648-3379\nwithin the next 24 hours.\\n\\nThanks,\\nPriya Natarajan\\nSenior Sales Operations\\nRedwood Inference\\n\", \"From: karthik_iyer <karthik_iyer@redwood.ai>\\nTo: Priya Natarajan <priya_natarajan@redwood.ai>, kimberly_park <kimberly_park@redwood.ai>, marissa_cole <marissa_cole@redwood.ai>\\nCc: Hannah Lee <h.lee@umbratek.com>\\nDate: Thu, 1 Apr 2027 13:15:00 -07:00\\nSubject: Re: Request: provisional bridge note to cover post-report period (SOC 2 Type II)\\n\\nPriya / team / Hannah — attaching the draft bridgenote and a short period summary for the SOC 2 window that ended 2026-12-31.\\n\\nAttachments: redwood_bridge_template_draft_v1.pdf; soc2-period-summary-20261231.xlsx (stubbed files attached to thread)\\n\\nSummary / what we'll provide:\n\n[5] Title: Formulate: Order Form security exhibit — redlines & evidence cadence | Location: dsid_c254df1b1a7b41d6aa8fb13b91833207, characters 4815-5737\n@redwood.inference.com>\\nTo: Megan Torres <m.torres@formulatehealth.com>\\nCc: Laura Bennett <laura_bennett@redwood.inference.com>, Karthik Iyer <karthik_iyer@redwood.inference.com>\\nDate: 2026-12-29T10:14:00-08:00\\nSubject: Re: Order form redlines — security exhibit questions\\n\\nHi Megan — thanks for the redlines and the timeline. Apologies for the short delay; wanted to make sure we had legal + infra alignment before replying. Summary of our positions (attached redline + SOC 2 attestation):\\n\\n- SOC 2: We will provide the SOC 2 Type II report covering the most recent period. If you need a signed attestation letter instead for procurement, we\\'ll supply that as well. See SOC2_Attestation_2026.pdf attached.\\n- Pen testing: We can agree to \"one tenant-scoped penetration test per 12-month period with at least 30 days\\' notice\" executed in a Redwood-managed staging environment. Proposed staging window: a mutually\n\n[6] Title: SOC 2 exception closure — management response & customer assurance | Location: dsid_5f5edf974ed248f18d6a99fe0f3384c7, characters 0-1021\n['From: Amir Shah <amir.shah@clearwater-pay.com>\\nTo: vanessa.ortiz@redwood.com\\nCc: Lisa Tran <ltran@clearwater-pay.com>\\nDate: Fri, 20 Nov 2026 09:12:00 -0800\\nSubject: SOC 2 Type II report + clarification on control exception\\n\\nVanessa —\\n\\nThanks for the materials you shared earlier. Our security team has a couple of follow-ups after reviewing the redacted SOC 2 Type II (thank you for that). Two items we need clarified before we can sign off in our vendor assessment: 1) there is a control exception listed under CC6 (change control) observed during the audit period ending 2025-09-30 — can you confirm whether that exception remained open into the current calendar year? 2) if the exception closed, do you have the management response and evidence we can attach to our procurement record?\\n\\nWe realize some artifacts may be sensitive — a redacted management response or a bridge letter stating the exception status would be fine. Also, can you confirm the exact audit coverage dates for the report we received?\n\n[7] Title: Post-demo: SOC 2 Type II report, bridge letter, and trust portal access | Location: dsid_99d87fb145f548d2a0c2daaa75f27b06, characters 906-1686\nlooping Monica (security) and Ben (portal onboarding) to help with artifact upload and access.\\n\\nIf there are any specific redaction rules or a minimum artifact list you need from us for reciprocity, send them over and we’ll prep.\\n\\nThanks — I’ll follow up Thursday if I don’t hear back.\\n\\nBest,\\nVivek Kulkarni\\nDirector, Sales Engineering\\nRedwood Inference\\n\", 'From: Lena Ortiz <lena.ortiz@medilabs.com>\\nTo: Vivek Kulkarni <vivek@redwood.ai>\\nCc: medilabs_security@medilabs.com, Tom Reynolds <tom.reynolds@procure.medilabs.com>\\nDate: Thu, 01 Jul 2027 09:05:00 -0700\\nSubject: Re: Post-demo: SOC 2 Type II report, bridge letter, and trust portal access\\n\\nThanks Vivek — good demo. Quick answers: \\n\\n- Timeline: Procurement is aiming to complete our vendor review by July\n\n[8] Title: Renewal request: SOC 2 Type II artifacts for procurement gating and audit-period clarification | Location: dsid_c5d593a854864afc8bf6fbaa78b6a4b6, characters 2641-3673\n2024.xlsx) that procurement teams often accept alongside the full report.\\n\\n2) Audit-period note: the current Type II window ends 2025-07-31. Greenline’s renewal on 2025-10-01 falls outside that window. For procurement gating we offer a standard bridge/interim attestation that confirms there have been no material changes in controls since the last report. The bridge is not a full audit but is commonly accepted by procurement and legal as temporary coverage until the next report is available.\\n\\n3) Turnaround and attachments: \\n- I can prepare the bridge-letter draft (SOC2_bridge_letter_template.pdf) and the attestation within 48 business hours.\\n- Legal will need to sign the bridge letter; once signed we can provide PDF and DocuSign-ready copy.\\n\\nNext steps: Chloe/Ben, please confirm that Greenline will accept a bridge letter + attestation summary alongside the Type II PDF to unblock the PO. Alicia, if procurement needs a formal Rider/PO clause, let us know and we’ll involve Legal directly.\\n\\nThanks,\\nPriya Natara\n\n[9] Title: SOC 2 Type II report request — audit window clarification & secure transfer | Location: dsid_54f2a13f27b642ca9b2b6da0005f2d58, characters 3625-4336\n\\\\n\\\\n—Irene\\\\nIrene Choi\\\\nDirector, Security & Compliance | Redwood Inference\\\\nirene_choi@redwood.com\\\\n+1 (415) 555-0123\\\\n\\\\n', 'From: Irene Choi <irene_choi@redwood.com>\\\\nTo: Marissa Cole <marissa_cole@redwood.com>, Ben Carter <ben_carter@redwood.com>, Naomi Feldman <naomi_feldman@redwood.com>\\\\nDate: Sat, 21 Nov 2026 09:41:00 -08:00\\\\nSubject: Fwd: SOC 2 Type II report request — prepare report + bridge letter (ACME)\\\\n\\\\nTeam — forwarding Acme’s request. TL;DR: they want Jun 1, 2025–May 31, 2026 coverage. Our report is Jan–Dec 2025. Please prepare Option A (report + bridge letter) ASAP. Details: \\\\n\\\\nAction items:\\\\n- Marissa: pull the redacted PDF of Redwood_SOC2_TypeII_2025_Report (redaction\n\n[10] Title: SOC 2 Type II report request — audit window clarification & secure transfer | Location: dsid_54f2a13f27b642ca9b2b6da0005f2d58, characters 0-972\n['From: Priya Shah <security@acme.com>\\\\nTo: Irene Choi <irene_choi@redwood.com>\\\\nDate: Sat, 21 Nov 2026 09:14:00 -0800\\\\nSubject: SOC 2 Type II report request — audit period clarification\\\\n\\\\nHi Irene,\\\\n\\\\nHope you’re well. We’re preparing our vendor risk review for an internal audit and need your SOC 2 Type II report and any accompanying bridge letter or explanation of coverage. A couple of specific asks so we can map coverage quickly:\\\\n\\\\n- Required audit window: Jun 1, 2025 — May 31, 2026. Please confirm whether your most recent Type II report covers that window or, if not, provide a bridge letter that explains coverage and any scope differences.\\\\n- If you cannot provide a full report for that window, please indicate which of the following you can provide instead: (a) most recent Type II report + bridge letter, (b) control evidence samples for the requested window, (c) attestation from your security lead.\\\\n- Delivery: we prefer a secure transfer (S\n\n[11] Title: SOC 2 exception closure — management response & customer assurance | Location: dsid_5f5edf974ed248f18d6a99fe0f3384c7, characters 4703-5723\nII report).\\n- Finding: one CC6 exception limited to a single release where change documentation was incomplete.\\n- Remediation: pipeline validation gate deployed 2025-11-14; mandatory checklist enforcement; monthly sampling / audits starting 2026-01-10.\\n- Current status: exception closed as of 2025-11-14; controls in place and operating since Jan 2026.\\n\\nAttachments included for your review: SOC2_TypeII_2025_redacted.pdf, Management_Response_SOC2_Findings_20261124.pdf, Remediation_Gantt_Clearwater_v1.xlsx. We also drafted a bridge letter (short, signable) and will finalize it if this package meets your needs.\\n\\nIf you'd like, Stephanie (Compliance Lead) can provide a brief recorded statement confirming the closure and the ongoing monitoring cadence. We can add a paragraph to the bridge letter noting Redwood's monitoring and reporting cadence to help your procurement team feel comfortable.\\n\\nLet me know if anything needs more redaction or if you prefer an alternative artifact. We can also set up a 20-\n\n[12] Title: Post-demo: SOC 2 Type II report, bridge letter, and trust portal access | Location: dsid_99d87fb145f548d2a0c2daaa75f27b06, characters 0-905\n[\"From: Vivek Kulkarni <vivek@redwood.ai>\\nTo: Lena Ortiz <lena.ortiz@medilabs.com>\\nCc: Monica Patel <monica@redwood.ai>, Ben Carter <ben@redwood.ai>\\nDate: Wed, 30 Jun 2027 14:12:00 -0700\\nSubject: Post-demo: SOC 2 Type II report, bridge letter, and trust portal access\\n\\nHey Lena — thanks again for your time today. Quick recap and proposed next steps from our side after the product demo: \\n\\n- Ask: Can you share the SOC 2 Type II report (or a redacted extract) and a signed bridge letter for the current reporting period? Procurement indicated they need evidence for the security review.\\n- Portal: We'd prefer to exchange artifacts via your trust portal. If that’s not possible this week, please confirm an SFTP fallback and the preferred encryption (we support AES-256).\\n- Timeline: Would a delivery window of July 5–7 work for Medilabs (report + bridge letter + any DSQ responses)?\\n- Contacts:\n\n[13] Title: Request: SOC 2 Type II / bridge letter to complete Finova procurement | Location: dsid_4b9e25b1588041fe935603cc234b8151, characters 1705-2625\nFinova Bank.\\n\\nCan we commit to producing a bridge letter + evidence index by EOD Sep 22? If not, what is the quickest realistic delivery cadence? This is time-sensitive — procurement is the gating item. Marcus, can engineering pull the control evidence lists Vivek will need?\\n\\nShort answers appreciated so I can update Elena.\\n\\nThanks,\\nRachel Kim\\nSenior Account Executive | Redwood Inference\\nMobile: +1 (415) 555-0192\\n\\nOn Mon, 20 Sep 2026 at 09:12, Elena Gomez <elena.gomez@finova.com> wrote:\\n> Hi Rachel,\\n> \\n> Thanks again for the demo last week — the team was impressed with the latency numbers. Procurement is moving quickly and I need to close the security checklist to keep us on track for the Sep 30 pilot kickoff. Can you please share: 1) the latest SOC 2 Type II report (audit period requested: 2025-01-01 to 2025-12-31) or 2) a bridge letter or attestation if the Type II is still in flight?\\n> \\n>\n\n[14] Title: Latest SOC 2 package — which files are authoritative? | Location: dsid_771ee307165943d9b546c0ab3da54661, characters 0-878\n[\"From: Claire Dawson <claire.dawson@bluepeak.com>\\\\nTo: Aditya Rao <aditya@redwood.ai>\\\\nCc: Ibrahim Khan <ibrahim.khan@bluepeak.com>\\\\nDate: Thu, 1 Oct 2026 09:12:00 -0700\\\\nSubject: Request for latest SOC 2 package and bridge\\\\n\\\\nHi Aditya,\\\\n\\\\nWe're finalizing our vendor security review for Q4 and need the canonical SOC 2 Type II package and any bridge letter covering gaps between reports. On your vendor portal I see two PDFs with different filenames and timestamps (one labeled 2024-07 and another labeled 2026-09). Procurement wants the most recent authoritative files and a short note that explains which file supersedes the other.\\\\n\\\\nCan you confirm:\\\\n- Which file is the current, authoritative SOC 2 Type II?\\\\n- Do you have a bridge attestation that covers any audit-period gap?\\\\n- Auditor name and audit period (start/end) for the authoritative report?\\\\n\\\\\n\n[15] Title: Request: Provisional coverage bridge note for SOC 2 Type II post-report gap | Location: dsid_07c38b550bdf433ba8b6a0b4c2eaaa3b, characters 0-872\n[\"From: Hannah Lee <h.lee@umbratek.com>\\nTo: Priya Natarajan <priya_natarajan@redwood.ai>\\nCc: security@umbratek.com\\nDate: Thu, 1 Apr 2027 09:12:00 -0700\\nSubject: Request: provisional bridge note to cover post-report period (SOC 2 Type II)\\n\\nHi Priya,\\n\\nThanks for the quick intro on the call earlier. To finish our internal review we need a provisional bridge note (bridgenote / interim attestation) that covers the period after Redwood's most recent SOC 2 Type II report.\\n\\nA few specifics from our side:\\n- Report end date: 2026-12-31 (we have a copy of the Type II report).\\n- Coverage requested: 2027-01-01 through 2027-03-31 (Q1).\\n- What we need from you: a signed bridge letter that states there were no material control changes and a short evidence pack (controls changed list, last configuration snapshot, and confirmation on KMS rotations since the report)\n\n[16] Title: SOC 2 exception closure — management response & customer assurance | Location: dsid_5f5edf974ed248f18d6a99fe0f3384c7, characters 5723-6566\nminute call tomorrow to walk through the artifacts live.\\n\\nThanks,\\nVanessa\\n\\nAttachments: SOC2_TypeII_2025_redacted.pdf; Management_Response_SOC2_Findings_20261124.pdf; Remediation_Gantt_Clearwater_v1.xlsx\", \"From: Amir Shah <amir.shah@clearwater-pay.com>\\nTo: vanessa.ortiz@redwood.com\\nCc: Lisa Tran <ltran@clearwater-pay.com>, stephanie.nguyen@redwood.com\\nDate: Sat, 28 Nov 2026 15:45:00 -0800\\nSubject: Re: Management response & evidence (draft) — SOC 2 CC6 exception\\n\\nVanessa / team —\\n\\nThank you, this package looks good and addresses our questions. A couple of quick follow-ups before we close on our end: 1) Please send the bridge letter as a signed PDF (it can be signed by Stephanie). 2) Can you add one sentence to the management response confirming that the monthly sampling results are available to customers on request (we\n\n[17] Title: Type II delivery window, bridge letter and procurement gating items | Location: dsid_6f1e0794875f40ae9b685c1cc0b9cf45, characters 0-881\n[\"From: Aditya Rao <aditya.rao@redwoodinference.com>\\nTo: Emma Li <emma.li@aurelia-sys.com>, Procurement Team <procurement@aurelia-sys.com>\\nCc: Lauren Bishop <lauren.bishop@redwoodinference.com>, Evelyn Hart <evelyn.hart@redwoodinference.com>\\nDate: Mon, 15 Sep 2025 09:12:00 -0700\\nSubject: Type II delivery window, bridge letter and procurement gating items\\n\\nHi Emma —\\n\\nThanks again for taking the call last week. Per our discussion about Aurelia's upcoming renewal and expansion, attaching the most recent SOC 2 Type II report (redacted) and a draft bridge-letter template we can sign to cover the gap until your renewal effective date.\\n\\nQuick summary:\\n- SOC 2 Type II report covers the period 2023-08-01 through 2024-07-31 (auditor: Clearpath Audit LLP).\\n- We can provide a signed bridge letter that affirms controls are maintained post-reporting period and will cover\n\n[18] Title: Request: Hosted API penetration test report — secure delivery options | Location: dsid_f474fb4cb3324bfb81595b0d27fd5523, characters 0-918\n[\"From: Tessa Reynolds <security@acme-biomed.com>\\nTo: stephanie_nguyen@redwood.com\\nDate: Tue, 25 Aug 2026 09:12:00 -0700\\nSubject: Request: Hosted API penetration test report (latest)\\n\\nHi Stephanie,\\n\\nWe're preparing for our SOC 2 Type II evidence collection and need the most recent penetration test report for Redwood's hosted API environment (production). Can you confirm the scope (network, auth, multi-tenant isolation) and provide: \\n\\n- The latest full penetration test report (redacted as appropriate)\\n- A remediation status summary (open/closed with dates)\\n- Any attestation that multi-tenant separation was tested\\n\\nWe'd prefer a secure transfer method — presigned URL, gated download, or a secure file portal. If you require an NDA or additional paperwork, let me know and we'll expedite. Timeline: ideally within 7 business days.\\n\\nThanks,\\nTessa Reynolds\\nSecurity Manager, Acme Biomed\\nsecurity@\n\n[19] Title: Request: SOC 2 Type II / bridge letter to complete Finova procurement | Location: dsid_4b9e25b1588041fe935603cc234b8151, characters 0-921\n['From: Elena Gomez <elena.gomez@finova.com>\\nTo: Rachel Kim <rachel.kim@redwoodinference.com>\\nCc: procurement@finova.com, Tom Liu <tom.liu@finova.com>\\nDate: Mon, 20 Sep 2026 09:12:00 -0700\\nSubject: SOC 2 Type II report request + audit period clarification\\n\\nHi Rachel,\\n\\nThanks again for the demo last week — the team was impressed with the latency numbers. Procurement is moving quickly and I need to close the security checklist to keep us on track for the Sep 30 pilot kickoff. Can you please share: 1) the latest SOC 2 Type II report (audit period requested: 2025-01-01 to 2025-12-31) or 2) a bridge letter or attestation if the Type II is still in flight?\\n\\nIf a bridge letter is possible, we need wording confirming the controls in scope and the audit period covered, plus a short index of evidence locations. Ideally we’d have the bridge letter by Sep 22 to complete our procurement review.\\n\\nAttaching the\n\n[20] Title: Security follow-up: SOC2 availability, DDQ kickoff, and portal access | Location: dsid_a52999406a5c4a72aa4d50eebcbc5dca, characters 3552-4405\nEOD Wednesday 2026-09-01 so their procurement window can keep moving.\\n\\nI'll own the DDQ answers — plan to pull in Engineering for the encryption and data locality items. I estimate initial responses in 3 business days but will try for 48 hours on the high-priority questions.\\n\\nThanks — Priyom\\n\", \"From: Marissa Cole <marissa.cole@redwood.com>\\nTo: Anna Lopez <anna.lopez@meditrust.com>, Priyom Das <priyom.das@redwood.com>\\nCc: Ben Carter <ben.carter@redwood.com>\\nDate: 2026-09-01T10:20:00-07:00\\nSubject: Re: Quick recap + security next steps\\n\\nAnna — thanks, all. Short update and artifacts attached below.\\n\\n- SOC 2 Type II: Our most recent Type II report (covering 2025-07 to 2026-07) is ready but under a controlled distribution (nondisclosure). We can provide it via the Trust Portal.\\n- Bridge letter: attached is a signed bridge letter (\n\n[21] Title: Penetration assessment — firm credentials, report validity window, and remediation status | Location: dsid_7829104c03e84aaa8c165f608fc8864d, characters 0-1003\n[\"From: AcmeCorp Security <security@acmecorp.com>\\nTo: mina_haddad@redwood.com\\nDate: Mon, 2 Feb 2026 09:12:00 -0800\\nSubject: Request: Pen test report validity and remediation evidence\\n\\nHi Mina,\\n\\nWe are finalizing our vendor risk assessment for Redwood as part of contract close and have a couple quick asks on the penetration testing evidence you provided:\\n\\n- Can you confirm the date of the pen test and whether your vendor's methodology maps to NIST SP 800-115 or OWASP ASVS?\\n- Our SOC 2 scope requires a report that is no older than 12 months at time of contract signature; please confirm the report validity window and whether there are any supplemental attestations.\\n- We also need a remediation status update: which findings were rated critical/high and what mitigations are complete vs. in-progress.\\n\\nIf you can share either the full report or an executive summary plus a remediation tracker, that should suffice for our security team. We are on a tight timeline — goal is to finalize\n\n[22] Title: Management response: SOC 2 control deviation and evidence handoff | Location: dsid_309f0d0b32224c839fb6e98ebb0de08f, characters 5560-6478\n6 before the audit period closed; therefore, our position is that the exception was remediated within the audit period. We will still provide a short bridge letter if you prefer explicit language for your auditor.\\\\n\\\\nProposed language tweak (if you need explicit date-first wording):\\\\n\"Remediation activities were completed and validated on 2026-05-31 prior to the close of the SOC 2 Type II audit period (ending 2026-05-31). No customer data loss was detected and successful verification records are included in the attached logs.\"\\\\n\\\\nAttachments uploaded to shared Drive: remediation_plan_v1.pdf, control_logs_202605.zip, INF-4521-postmortem.pdf. Link above.\\\\n\\\\nIf GreenFin wants Legal to sign a bridge letter, please confirm and we\\'ll circulate the draft to our Legal (cc Rishi) for signature.\\\\n\\\\n—Monica\\\\nMonica Patel\\\\nDirector, Trust & Compliance, Redwood Inference\\\\nmonica_patel@redwoodinference.com\n\n[23] Title: SOC 2 Overview (One‑Pager) — Draft | Location: dsid_9a9fa048505849fa9388b4af79c678d4, characters 5871-7047\nWhat we can provide (typical SOC 2 evidence set)\n- SOC 2 Type II report (under NDA)\n- Customer-facing security overview and FAQ\n- Subprocessor overview and security addendum/DPA materials (as applicable)\n- Supporting policy summaries or additional evidence as approved (restricted items may require additional review)\n\nWhat we do not provide\n- Raw internal logs, source code, or highly sensitive internal security tooling details\n- Customer-specific attestations outside the report scope without formal review/approval\n\nSuggested RFP language (customer-safe)\n“Redwood Inference maintains a SOC 2 Type II attestation report covering security controls relevant to the operation of its cloud services. The report is available to qualified customers and prospects under NDA upon request.”\n\nInternal notes (remove before customer distribution)\n- Validate the exact Trust Services Criteria included in the current report before sending externally (Security-only vs Security+Availability+Confidentiality).\n- Ensure the stated report period matches the latest issued report.\n- Ensure links in outbound emails point to the current Evidence Request Playbook and the latest Security FAQ.\n\n[24] Title: SOC 2 Type II — requested scope, minimal evidence bundle & delivery plan | Location: dsid_7d8028ecc0e1420cbb653e04ce21cabb, characters 0-897\n[\"From: BrightAudit LLP <auditor@brightaudit.com>\\\\nTo: priya.natarajan@redwood.ai\\\\nCc: marissa.cole@redwood.ai, ben.carter@redwood.ai\\\\nDate: Thu, 01 Oct 2026 09:12:00 -0700\\\\nSubject: SOC 2 Type II report + evidence request (Acme scope)\\\\n\\\\nHi Priya,\\\\n\\\\nWe are the external auditors coordinating Acme Digital's due diligence for their vendor risk review. Acme has asked for Redwood's most recent SOC 2 Type II report and supporting artifacts covering the 2025 calendar-year audit period. Please confirm the following so we can finalize our intake: \\\\n\\\\n1) SOC 2 report: PDF version of the Type II report (confidential).\\\\n2) Bridge letter: If your most recent report covers a period that does not fully overlap 2025 (or if there is a gap), a short bridge letter outlining continuity or the next report timing is acceptable.\\\\n3) Minimal evidence bundle: a packaged set of artifact samples (\n\n[25] Title: Request: Bridge letter + delegated signer for post-report coverage (SOC 2 Type II) | Location: dsid_bf1a0dc309c540d2a8f923788ad88483, characters 4430-5294\n----\nFrom: tessa.morgan@redwood.ai\nTo: Evan Brooks <evan.brooks@bluepeak.com>, Sara Lin <sara.lin@bluepeak.com>\nCc: laura.bennett@redwood.ai, karthik_iyer@redwood.ai, irene.choi@redwood.ai\nDate: Thu, 10 Dec 2026 11:45:00 -08:00\nSubject: Re: Request for bridge affirmation + evidence index (SOC 2 Type II)\n\nEvan / Sara — thanks for the patience. Attached is a draft bridge affirmation and a BluePeak-facing evidence index. Summary:\n\n- Bridge affirmation: narrow language confirming controls active as of 2026-12-01 and noting there are no material control regressions since the 2023-10-31 report period. Laura will sign on behalf of Redwood.\n- Evidence index: sanitized items for external sharing (KMS summary, backup retention table, pentest summary & remediation dates, change mgmt snapshot).\n\nAttachments: bridge-draft-20261209.docx, evidence-index-20261209.xlsx\n\n[26] Title: Request: SOC 2 Type II / bridge letter to complete Finova procurement | Location: dsid_4b9e25b1588041fe935603cc234b8151, characters 6317-7230\nlkarni <vivek.kulkarni@redwoodinference.com>, Neha Kapoor <neha.kapoor@redwoodinference.com>, Rachel Kim <rachel.kim@redwoodinference.com>\\nDate: Tue, 21 Sep 2026 11:05:00 -0700\\nSubject: Re: Fwd: SOC 2 Type II report request + audit period clarification\\n\\nTeam — I’ll take the first pass at the bridge letter wording. Notes:\\n- We can confirm the audit period (2025-01-01 to 2025-12-31) and list the control categories in scope (CCM/Trust Services Criteria: Security, Availability, Confidentiality).\\n- Bridge letters must avoid implying the audit is complete — we should state the audit is in progress and provide the date of most recent control observation.\\n- I will coordinate with our auditor (Crowe LLP) to ensure wording is acceptable.\\n\\nI’ll draft the letter and upload along with an evidence index template (evidence-index-template.csv) to the shared drive. Expect initial drafts by Sep 22 morning.\\n\\\n\n[27] Title: Request: Post-report assurance addendum for SOC 2 coverage (SpectraHealth) | Location: dsid_8c13a181a05540ef9880373843809d4c, characters 5230-6116\ndata subsystems from the SOC 2 scope?\\\\n\\\\n2) Exceptions: if there were any low-severity config changes or one-off maintenance items after 2023-05-31 that required rollback and were remediated, would those be considered exceptions to disclose? If so, can you indicate how you\\'d present those (redacted, summarized)?\\\\n\\\\n3) Evidence format: our auditor prefers single PDFs where possible. Would you be able to bundle network diagram + firewall snapshot + short evidence index into one PDF for submission?\\\\n\\\\nAlso — can you re-send the original SOC 2 report PDF (we had a truncated copy on our side).\\\\n\\\\nThanks,\\\\nElena\\\\n\\\\nOn Tue, May 21, 2028 at 11:30 AM Marissa Cole <marissa_cole@redwood.com> wrote:\\\\n> Hi Elena — thanks, Lukas.\\\\n> \\\\n> Attached is a draft bridge letter (bridge_letter_draft_20280521.docx) that covers the full SOC 2 scope included in the 2023 Type II report\n\n[28] Title: Request: SOC 2 Type II post-report assurance for procurement (Kestrel Finance) | Location: dsid_c3a3716c365c451ea417481320c8361f, characters 2905-3683\nGRC) to validate language and attachments.\\n\\nI'll also drop our SOC 2 packet here: https://drive.google.com/open?id=redwood-soc2-packet-2025 — it contains the full Type II report and control mapping.\\n\\nBest,\\nOlga Petrov\\nHead of Vendor Security & Compliance\\nRedwood Inference\\n\\n---\\nAttachment: Redwood_SOC2_TypeII_20250101-20251231.pdf (PDF stub)\\n\", \"From: Maya Thompson <maya.thompson@kestrelfinance.com>\\nTo: Olga Petrov <olga.petrov@redwood.com>\\nCc: Legal Intake <legal@kestrelfinance.com>\\nDate: Fri, 26 Jun 2026 09:05:00 -0700\\nSubject: Re: Request: SOC 2 Type II post-report assurance for procurement\\n\\nHi Olga —\\n\\nAppreciate the quick reply and the plan. A few clarifications from our side:\\n- Management bridge letter is acceptable for initial procurement sign\n\n[29] Title: Auth controls & SOC2 evidence — requested clarifications | Location: dsid_dbc2cf3f02714dbc85373af96c3aa1b0, characters 0-960\n[\"From: Tom Reynolds <tom.reynolds@medalign.com>\\nTo: ben_carter@redwood.ai\\nCc: security@medalign.com\\nDate: Sun, 9 May 2027 09:12:00 -0700\\nSubject: Request: SOC 2 Type II report + control artifacts\\n\\nHi Ben,\\n\\nWe're starting our formal vendor security assessment for Redwood. Can you please provide the latest SOC 2 Type II report and a bridge letter if the coverage period doesn't include Q1 2027? In addition to the report, our security team has asked for a few discrete artifacts to validate controls referenced in your report:\\n\\n- Evidence of MFA enforcement for all production accounts (timestamped proof or rollout plan + enforcement date)\\n- A time-limited auth-log slice (user auths + successful/failed outcomes) covering a two-week window we can agree on\\n- Recent access review summary (who performed reviews and any critical remediation)\\n\\nWe may follow up with an encrypted upload link. Timeline: we'd like these by EOD Wednesday (May 12) to\n\n[30] Title: Security report validity + evidence request | Location: dsid_37d5a561c6bd4cafa834d81ef24935ae, characters 0-897\n[\"From: Maya Levin <maya.levin@finserv.com>\\nTo: Olga Petrov <olga_petrov@redwood.com>\\nDate: Tue, 4 Aug 2026 09:12:00 -0700\\nSubject: Security report validity + evidence request\\n\\nHi Olga,\\n\\nWe're reconciling vendor attestation coverage for our Q3 vendor risk review. The copy of Redwood's SOC 2 Type II that we have in our vault is dated with an audit period that ends 2025-12-31 and shows Report ID #RWD-2025-12. Can you confirm whether that is the most current report?\\n\\nTwo follow-ups:\\n- If there is a newer Type II, please share the PDF and any bridge letter attesting continuity while the next report is prepared.\\n- If the report was reissued or corrected, please confirm the audit period and the new Report ID. We need to update our records and the attestation expiry in our GRC tool.\\n\\nAlso, our security team will want a few supporting artifacts (or links): KMS key rotation policy\n\n[31] Title: Post-demo: SOC 2 status, pen-test report request & vuln disclosure plan | Location: dsid_b26bc638743b415793b122aeb41f225e, characters 0-927\n['From: Kimberly Park <kimberly.park@redwood.com>\\nTo: Sara Li <sara.li@medivault.com>\\nCc: Aditya Rao <aditya.rao@redwood.com>, Vanessa Ortiz <vanessa.ortiz@redwood.com>\\nDate: Tue, 11 May 2027 09:12:00 -0700\\nSubject: Post-demo: SOC 2 status, pen-test report request & vuln disclosure plan\\n\\nHi Sara — thanks again for your time this morning. Quick recap and proposed next steps so we can keep the security review moving: \\n\\n1) SOC 2 status\\n- You asked for SOC 2 Type II evidence. We can share our SOC 2 summary report and the secure artifact portal link. If you need the full opinion letter, we can provide it under an NDA.\\n\\n2) Pen test / vulnerability reports\\n- We can share a redacted pen-test summary immediately. Full handback (raw report) requires a standard NDA and an internal review to remove customer-specific findings.\\n- Proposed disclosure SLA: acknowledge critical issues within 48 hours, remediation plan\n\n[32] Title: Azure listing scope mapping — SOC2 / pen-test attestation and DPA annex | Location: dsid_192accf0196b4ae1a1f15074c05009c6, characters 1779-2658\n2_Redacted_Redwood_2026.pdf (will attach), penetration_test_attestation_2026.docx (will attach)\", \"From: Linda Chu <linda.chu@microsoft.com>\\\\nTo: Marcus Lin <marcus.lin@redwood.com>\\\\nCc: Azure Partner Center <partnercenter@microsoft.com>\\\\nDate: Tue, 13 Oct 2026 10:18:00 -07:00\\\\nSubject: Re: Azure listing scope mapping — artifacts we should assemble\\\\n\\\\nHi Marcus,\\\\n\\\\nThanks for the clear list — that's exactly what we need. A couple of quick notes from the Marketplace intake side:\\\\n\\\\n- SOC 2: we accept a redacted Type II report plus a separate scope statement. Please ensure there is a cover letter from your compliance team confirming redactions.\\\\n- Pen test: an attestation letter on vendor letterhead stating date and scope is ideal. An executive summary PDF is acceptable if it includes testing scope and remediation status.\\\\n- DPA: we can either accept your D\n\n[33] Title: Security follow-up: SOC2 availability, DDQ kickoff, and portal access | Location: dsid_a52999406a5c4a72aa4d50eebcbc5dca, characters 0-890\n['From: Priyom Das <priyom.das@redwood.com>\\nTo: Anna Lopez <anna.lopez@meditrust.com>\\nCc: Marissa Cole <marissa.cole@redwood.com>, Ben Carter <ben.carter@redwood.com>\\nDate: 2026-08-29T15:12:00-07:00\\nSubject: Quick recap + security next steps\\n\\nAnna — thanks again for taking time today. Quick recap from our demo and the items you asked to see next: \\n\\n- SOC 2: you asked whether we have a current Type II report and an interim bridge letter if the full report is not yet public.\\n- DDQ / vendor questionnaire: you mentioned a security team DDQ (spreadsheet) and a couple of custom questions around GDPR data residency and data retention.\\n- Trust portal access: you asked for an invite to our security evidence portal so your team can pull artifacts.\\n\\nNext steps I propose: \\n1) I’ll confirm what’s available publicly (SOC 2 Type II report) and share a one-page summary of coverage\n\n[34] Title: Request: Hosted API penetration test report — secure delivery options | Location: dsid_f474fb4cb3324bfb81595b0d27fd5523, characters 6113-6495\nnstephanie_nguyen@redwood.com\\n+1 (415) 555-0123\\n\\nAttachments: redwood_pt_report_2024_v1.pdf; redwood_pt_finding_index.csv\\n\\nOn Thu, 27 Aug 2026 at 08:30, stephanie_nguyen <stephanie_nguyen@redwood.com> wrote:\\n> Grace / Ben —\\n> \\n> Tessa from Acme Biomed has asked for the latest hosted API penetration test report and remediation status; they need this for SOC 2 evidence...']\n\n[35] Title: SOC 2 Type II: audit-window endpoints and snapshot mapping for Finex Health | Location: dsid_d7175a9a8392429882b4c693f4fc6a78, characters 4535-5333\ns require a signed bridge letter attached to the SOC 2 package (preferably as a PDF or DocuSign).\\\\n\\\\n- Also please confirm which SOC 2 Type II report you will attach: the latest period we requested ends on 2026-09-30. If you could specify the report cover dates and the bridge-letter signatory, we can circulate internally.\\\\n\\\\nThanks,\\\\nEmily Cho\\\\nCompliance Manager, Finex Health\\\\n\", 'From: Vanessa Ortiz <vanessa.ortiz@redwoodinference.com>\\\\nTo: Emily Cho <emily.cho@finexhealth.com>, Jordan Meyers <jordan.meyers@liaisonaudit.com>\\\\nCc: Marissa Cole <marissa.cole@redwoodinference.com>, Ben Carter <ben.carter@redwoodinference.com>\\\\nDate: 2026-10-14T15:45:00-07:00\\\\nSubject: Re: Clarification on SOC 2 Type II period endpoints for Finex Health\\\\n\\\\nEmily — understood. To be explicit:\\\\\n\n[36] Title: Request: SOC 2 Type II / bridge letter to complete Finova procurement | Location: dsid_4b9e25b1588041fe935603cc234b8151, characters 3469-4543\nShort version: we do not yet have a finalized Type II report for 2025 available to share; the audit is in progress and the auditor’s final report is expected Q4. However, we can produce a formal bridge letter that: 1) confirms the audit period and scope, 2) describes the current state of controls as of a specific date, and 3) references an evidence index.\\n\\nProposed internal plan & timeline (target):\\n- Today (Sep 20): Laura drafts bridge letter language and the generic template (uses SOC2-bridge-letter-template.docx).\\n- Sep 21 morning: Marcus extracts evidence artifacts for in-scope control families (access logs, change control tickets, patching cadence records) and produces an evidence-index.csv.\\n- Sep 22 EOD: Finalize bridge letter signed by Security/Legal and provide evidence index + a short explanatory note for procurement.\\n\\nRisks: full Type II report will not be ready by Sep 22; if procurement insists on the final auditor report we will need an extension. Also need Neha to review wording for any legal exposure.\\n\\nMarcus — can you confirm you have\n\n[37] Title: Post-call: SkyBridge security discovery & evidence path (SOC 2 / retention / pen test) | Location: dsid_425423aaa88844d5adfdc42d8765510c, characters 1435-1960\nWhat we can provide (short answer)\n- SOC 2 Type II executive summary + control mappings to common DDQ questions (attached: redwood-soc2-summary.pdf).\n- Audit log exports via CSV/Parquet with tamper-evident checksums; retention configurable up to 10 years for Dedicated/Private customers.\n- DPA redline we can accept most redlines; see attached redline (redwood-dpa-redline.docx).\n- Pen test: we can provide a redacted report and remediation timeline; full unredacted reports are available under an NDA for strategic partners.\n\n[38] Title: Renewal request: SOC 2 Type II artifacts for procurement gating and audit-period clarification | Location: dsid_c5d593a854864afc8bf6fbaa78b6a4b6, characters 0-980\n[\"From: Alicia Gomez <alicia.gomez@greenlinehealth.com>\\nTo: Chloe Martin <chloe.martin@redwoodinference.com>\\nDate: Mon, 15 Sep 2025 09:12:00 -0700\\nSubject: SOC 2 Type II for renewal / expansion PO gating\\n\\nHi Chloe,\\n\\nWe're preparing the renewal + expansion PO (Greenline Health / Redwood expansion) and procurement needs the most recent SOC 2 Type II report, plus confirmation on whether a bridge letter will be required. Our renewal is scheduled for 2025-10-01 and finance is asking for clear coverage dates to avoid a hold on the PO.\\n\\nCould you confirm: \\n- latest Type II report date and the audit period covered (start/end),\\n- whether Redwood provides a bridge/interim attestation if the report coverage doesn’t include our renewal date, and\\n- an estimate for when we can get artifacts (PDF + attestation summary) so our legal/procurement team can attach them to the PO?\\n\\nWe appreciate a quick turnaround—procurement has a close of business target next Thursday.\\n\n\n[39] Title: MSA security exhibit: proposed moderated inspection and pen-test windows | Location: dsid_509e45fa4c1a4834b3b4e1c8dd5bd0dd, characters 1713-2811\n\\n\\nLaura / Ben / Monica — looping you in for legal + sec input. Carmen (external) is asking for a narrower audit right and explicit operational restrictions on pen tests and evidence delivery. I\\'ll suggest a middle path to avoid long negotiation cycles:\\n\\n1) Moderated inspection model (\"inspection-lite\"): contract language that limits Audit Rights to receipt of:\\n   - Latest SOC 2 Type II report (or SOC 2 bridge letter) and an executive summary of any open remediation items;\\n   - Limited access to artifacts via a ticketed evidence queue (monthly ticket turnarounds);\\n   - No source-code review and no unfettered on-site access except by written request and mutual agreement.\\n\\n2) Pen test windows: offer 2 planned external penetration-test windows per year (customer-requestable), plus an option for an ad-hoc test for high-severity incidents. Notice: 14-45 day window depending on whether tests are internal vs. third-party external. All testing to occur in staging; ephemeral credentials only; scope to exclude customer data.\\n\\n3) Operational owners: Monica as evidence owner and Ben\n\n[40] Title: Post-demo: SOC 2 Type II report, bridge letter, and trust portal access | Location: dsid_99d87fb145f548d2a0c2daaa75f27b06, characters 2562-3451\nrecap and proposed next steps from our side after the product demo: ...\\n', 'From: Monica Patel <monica@redwood.ai>\\nTo: Lena Ortiz <lena.ortiz@medilabs.com>\\nCc: Vivek Kulkarni <vivek@redwood.ai>, Ben Carter <ben@redwood.ai>\\nDate: Thu, 01 Jul 2027 11:40:00 -0700\\nSubject: Re: Post-demo: SOC 2 Type II report, bridge letter, and trust portal access\\n\\nLena — thanks for the quick turnaround and the artifact checklist. Attached is a provisional bridge letter (bridge_letter_redwood_signed.pdf) and a short SOC2 summary sheet (Redwood_SOC2_T2_summary.pdf) that highlights the period and auditor. The full report is available but we typically share a redacted PDF via the trust portal.\\n\\nBen — can you open the trust portal upload for medilabs and confirm a user account for lena.ortiz@medilabs.com? If the portal provisioning takes longer than 48 hours, Ben — please provide SFTP details\n\n[41] Title: Request: SOC 2 Type II / bridge letter to complete Finova procurement | Location: dsid_4b9e25b1588041fe935603cc234b8151, characters 8001-9048\n:\\n\\n- Bridge letter: We will provide a signed bridge letter that confirms the audit period (2025-01-01 to 2025-12-31), the Trust Services Criteria in scope (Security, Availability, Confidentiality), and a statement that the Type II audit is currently in progress. Delivery: Sep 22 EOD PT.\\n- Evidence index: initial evidence-index.csv with artifact locations (S3/Jira/Drive pointers) delivered Sep 21 noon PT; final index will accompany the bridge letter on Sep 22.\\n- Type II final report: expected Q4 when the auditor issues the final report. If Finova requires the auditor’s final report rather than a bridge letter, please let us know and we’ll request procurement extension but cannot guarantee a Q3 delivery.\\n\\nIf you need specific control artifacts to be attached to the response packet, tell us which control IDs in your questionnaire are most critical and Marcus will prioritize.\\n\\nAppreciate your flexibility — we’ll get the bridge letter and index to you by Sep 22.\\n\\nBest,\\nRachel Kim\\nSenior Account Executive | Redwood Inference\\\n\n[42] Title: Request: Hosted API penetration test report — secure delivery options | Location: dsid_f474fb4cb3324bfb81595b0d27fd5523, characters 2771-3642\npt_scope_summary.txt (stub)\\n\\nOn Tue, 25 Aug 2026 at 09:12, Tessa Reynolds <security@acme-biomed.com> wrote:\\n> We're preparing for our SOC 2 Type II evidence collection and need the most recent penetration test report for Redwood's hosted API environment (production). Can you confirm the scope (network, auth, multi-tenant isolation) and provide: ...\", \"From: stephanie_nguyen <stephanie_nguyen@redwood.com>\\nTo: grace_oconnor@redwood.com, ben_carter@redwood.com\\nDate: Thu, 27 Aug 2026 08:30:00 -0700\\nSubject: Internal: PT report delivery for Acme Biomed — presign + redactions\\n\\nGrace / Ben —\\n\\nTessa from Acme Biomed has asked for the latest hosted API penetration test report and remediation status; they need this for SOC 2 evidence. They asked for secure transfer — they didn't specify SSO, so presigned URL is acceptable. Please action items below: \\n\\n- Ben\n\n[43] Title: Provisioning SOC 2 Type II (gated by NDA) — AtlasPayments | Location: dsid_bbd97697cd6b413a89c4af23097acb85, characters 0-948\n[\"From: Sara Thomas <sara.thomas@atlaspayments.com>\\nTo: kimberly_park@redwood.com\\nCc: procurement@atlaspayments.com\\nDate: Tue, 18 Apr 2028 10:12:00 -0700\\nSubject: Request for SOC 2 Type II (audit period & NDA)\\n\\nHi Kimberly,\\n\\nWe are about to kick off procurement for an expanded payments integration and need to collect your most recent SOC 2 Type II report (or a bridge letter if applicable). A couple quick asks so we can track internally:\\n\\n- Can you confirm the audit period covered by your latest Type II?\\n- Our security team requires the report to be shared under an executed NDA — can you send your standard NDA or confirm next steps for gating the document?\\n- If the Type II does not cover our target window (we're aiming to go live in June), would you be able to provide a bridge letter or interim statement?\\n\\nWe can countersign your NDA electronically; attaching our procurement contact for logistics.\\n\\nThanks,\\nSara Thomas\\\n\n[44] Title: Request: Bridge letter + delegated signer for post-report coverage (SOC 2 Type II) | Location: dsid_bf1a0dc309c540d2a8f923788ad88483, characters 0-1025\nFrom: Evan Brooks <evan.brooks@bluepeak.com>\nTo: tessa.morgan@redwood.ai\nCc: sara.lin@bluepeak.com\nDate: Wed, 09 Dec 2026 08:31:00 -0800\nSubject: Request for bridge affirmation + evidence index (SOC 2 Type II)\n\nHi Tessa,\n\nThanks for the recent SOC 2 Type II report — appreciated. Our security team has a gap between your report end date (2023-10-31) and our procurement window. They asked whether Redwood can provide a short bridge affirmation (post-report coverage) that:\n\n- Confirms there have been no material changes to controls since 2023-10-31, or\n- If changes exist, documents compensating controls and remediation timelines, and\n- Includes an evidence index we can use for our SIG/CAIQ review.\n\nCan you provide a signed bridge letter (PDF) and an evidence index with the following items highlighted: KMS/HSM usage, backup & retention windows, latest penetration test date & report owner, and change management snapshots? We prefer a delegated signer (VP/Head of Security or Legal) who can sign within 5 business days.\n\n[45] Title: Security exhibit onboarding and ordered evidence delivery | Location: dsid_09c3768061a143e089088b031cb75038, characters 1884-3004\n\\n   - Provide latest SOC 2 Type II attestation and control summary within 10 business days of counter-signature.\\n   - Deliver a one-page controls mapping that highlights customer-facing protections (encryption, network segmentation, RBAC).\\n2) Phase B (staged pen test):\\n   - Schedule a limited penetration test window (recommended 30–45 day lead time) in a staging environment; Redwood provides scoped access and sampling rules.\\n   - Results shared as a redacted executive summary plus remediation timeline. Full findings can be reviewed under NDA / secure share if needed.\\n3) Phase C (operational evidence cadence):\\n   - First 8 weeks: weekly artifact bundle (SOC logs summary, change-control snapshot, incident posture summary) while onboarding is active.\\n   - Ongoing: monthly evidence packet (attestation updates, patching summary, pen-test status) and ad-hoc items as agreed in the exhibit.\\n\\nContract asks we usually see and our proposals:\\n- Limit inspection to \"sampled evidence\" and tenant-level sampling rather than broad unbounded inspection.\\n- Pen test notice: 30 days preferred; Redwood will offer\n\n[46] Title: MedCore: follow-up on retention / deletion SLAs and SOC 2 questionnaire | Location: dsid_a6be3cbc7b2641c7a003561c7ba8d1c3, characters 5624-6676\nquestionnaire?doc=MEDCORE-2026. We prefer the completed PDF + any SOC-related evidence (control descriptions, prior remediation notes).\\n\\n2) SOC 2 evidence: Redwood's most recent SOC 2 Type II report is in progress (testing window closed May 2026). We can share the current controls matrix and an interim bridge letter by Jun 18. The final Type II report is expected Q4 2026.\\n\\n3) Retention & deletion: short answers from Security/SE below — detailed doc attached.\\n\\n- Active store deletion: we can meet a 5 business-day confirmation SLA for deletion from active object stores for the workloads MedCore will designate as PHI, given the following: MedCore must identify the objects/ids or provide a manifest. Deletion requests without manifest may require additional time for search.\\n- Backups: our standard snapshot lifecycle purges encrypted snapshots after 90 days. Immutable archival backups (offsite vault) have a 365-day retention by default. Due to immutability and distributed snapshot replication, on-request deletion from those archives is\n\n[47] Title: Post-call: stakeholder map + evidence timeline (MediSys) | Location: dsid_2c96b7ebe5fd43078ad30bd86cce9f01, characters 866-1833\n.\\n- Procurement: procurement@medisys.com — PO and contractual redlines.\\n- Engineering lead / integrator: TBD (you mentioned a platform PM who will validate networking and routing).\\n\\nRequested evidence list (we committed to deliver)\\n- SOC 2 Type II report (redacted) — summary + link to full report under NDA.\\n- Penetration test executive summary (latest): scope, severity matrix, remediation status.\\n- Sample audit logs + retention window and log format (small sanitized extract).\\n- Data retention & deletion policy (how customer data is stored/retained/erased).\\n\\nProposed timeline\\n- Aug 17: deliver SOC2 summary + pen test exec summary + evidence tracker (spreadsheet with owners).\\n- Aug 19: hand off audit log sample and data-retention doc.\\n- Aug 24: follow-up call for security walk-through and procurement checklist.\\n\\nAction items (owners)\\n- Redwood: package SOC2 summary, pen-test summary, sample audit logs, and populate evidence_request_tracker\n\n[48] Title: Post-report interval affirmation request — SolarTek | Location: dsid_815b753480c14345a081f772dd759b69, characters 0-665\nFrom: Maya Patel <maya.patel@solartek.com>\nTo: Chloe Martin <chloe.martin@redwood.com>\nCc: Security Team <security@solartek.com>\nDate: Wed, 15 Apr 2026 09:12:00 -0700\nSubject: Request for post-report interval affirmation (SOC 2 Type II)\n\nHi Chloe,\n\nHope you’re doing well. We're in the final stages of our vendor security review and need a short \"affirmation\" or bridge letter confirming there haven't been any relevant control regressions since Redwood's SOC 2 Type II report period ended (report end date: 2025-12-31). Our audit window extends to 2026-04-30, so we need confirmation that controls have been in place through that date or any exceptions documented.\n\n[49] Title: Request: Provisional coverage bridge note for SOC 2 Type II post-report gap | Location: dsid_07c38b550bdf433ba8b6a0b4c2eaaa3b, characters 5111-5984\nthe evidence index: the KMS rotation note and change-control highlights are the most important. If you can include a one-page bullet list of the Q1 vulnerability remediation posture (top 5 fix items), that will speed internal approval.\\n\\nIf you can get the final signed bridgenote into DocuSign with procurement included by Apr 5, we’ll be able to close our review and move to PO issuance the same week.\\n\\nAppreciate the quick coordination — let me know if you need anything else from our side.\\n\\nBest,\\nHannah\\n\\nOn Thu, Apr 1, 2027 at 1:15 PM karthik_iyer <karthik_iyer@redwood.ai> wrote:\\n> Priya / team / Hannah — attaching the draft bridgenote and a short period summary for the SOC 2 window that ended 2026-12-31.\\n>\\n> Attachments: redwood_bridge_template_draft_v1.pdf; soc2-period-summary-20261231.xlsx (stubbed files attached to thread)\\n>\\n> Summary / what we'\n\n[50] Title: Request: Bridge letter + delegated signer for post-report coverage (SOC 2 Type II) | Location: dsid_bf1a0dc309c540d2a8f923788ad88483, characters 1027-1770\nBest,\nEvan Brooks\nSenior Security Analyst, BluePeak Systems\nE: evan.brooks@bluepeak.com\nT: +1 415-555-0191\n\n----\nFrom: tessa.morgan@redwood.ai\nTo: laura.bennett@redwood.ai, karthik_iyer@redwood.ai\nCc: irene.choi@redwood.ai\nDate: Wed, 09 Dec 2026 10:02:00 -08:00\nSubject: Fwd: Request for bridge affirmation + evidence index (SOC 2 Type II)\n\nLaura / Karthik — forwarding BluePeak's ask. Quick summary: they want a short bridge letter covering the gap since our SOC 2 Type II period (report attached) and an evidence index that highlights KMS, backups, pentest, and change mgmt snapshots. They asked for a delegated signer (VP/Sec or Legal) and a 5-business-day turnaround.\n\nAttachments: Redwood_SOC2_TypeII_20231031.pdf (from compliance folder)\n\n[51] Title: Residual-period attestation request for SOC 2 Type II gap | Location: dsid_ed5d986d3c1246cc9a4e24d96e6d1273, characters 3438-4336\na clean, one-page attestation draft. Suggested next steps: review for language, approve, then I can send signed PDF via DocuSign or secure email.\\n\\nAttachments referenced: SOC2-TypeII-Redwood-2027-01-31.pdf (report)\\nredwood_residual_attestation_draft_20270831.docx (draft)\\n\\n- Dev\\n\\n--- Forwarded message ---\\nFrom: compliance@redwood.com\\nDate: Tue, 31 Aug 2027 09:50:00 -07:00\\nSubject: Residual attestation standard wording\\nTo: dev_patel@redwood.com\\n\\nSuggested clause: \"Redwood Inference confirms that, to the best of its knowledge, there have been no material changes to the controls relevant to the security and availability trust services criteria since the end date of the referenced SOC 2 Type II report (2027-01-31). Where changes have occurred, Redwood has implemented compensating controls and monitoring as described in the attached summary.\"\\n', 'From: Elaine Park <elaine@ceval\n\n[52] Title: Request: Bridge letter + delegated signer for post-report coverage (SOC 2 Type II) | Location: dsid_bf1a0dc309c540d2a8f923788ad88483, characters 0-1037\nFrom: Evan Brooks <evan.brooks@bluepeak.com>\nTo: tessa.morgan@redwood.ai\nCc: sara.lin@bluepeak.com\nDate: Wed, 09 Dec 2026 08:31:00 -0800\nSubject: Request for bridge affirmation + evidence index (SOC 2 Type II)\n\nHi Tessa,\n\nThanks for the recent SOC 2 Type II report — appreciated. Our security team has a gap between your report end date (2023-10-31) and our procurement window. They asked whether Redwood can provide a short bridge affirmation (post-report coverage) that:\n\n- Confirms there have been no material changes to controls since 2023-10-31, or\n- If changes exist, documents compensating controls and remediation timelines, and\n- Includes an evidence index we can use for our SIG/CAIQ review.\n\nCan you provide a signed bridge letter (PDF) and an evidence index with the following items highlighted: KMS/HSM usage, backup & retention windows, latest penetration test date & report owner, and change management snapshots? We prefer a delegated signer (VP/Head of Security or Legal) who can sign within 5 business days.\n\nBest,\nEvan\n\n[53] Title: Request: SOC 2 Type II post-report assurance for procurement (Kestrel Finance) | Location: dsid_c3a3716c365c451ea417481320c8361f, characters 0-980\n[\"From: Maya Thompson <maya.thompson@kestrelfinance.com>\\nTo: Olga Petrov <olga.petrov@redwood.com>\\nDate: Thu, 25 Jun 2026 10:12:00 -0700\\nSubject: Request: SOC 2 Type II post-report assurance for procurement\\n\\nHi Olga,\\n\\nKestrel's procurement team is finalizing our vendor review and asked for an assurance letter that covers the period between your most recent SOC 2 Type II report end date and today. Our contract committee requires either: (1) a formal bridge letter from your auditor or a management assertion confirming there have been no material changes to control environment since the report end date, or (2) confirmation of which controls changed and compensating controls/evidence.\\n\\nThe SOC 2 report we have on file is dated 01/01/2025 - 12/31/2025, so there is a gap through today. Could you confirm:\\n- Whether Redwood can provide a signed bridge letter (auditor or management) covering 01/01/2026 - 06/30/2026 (or alternative period).\\n- If a bridge letter isn\n\n[54] Title: Bridge letter / interim coverage clarification for SOC 2 period gap (Sunrise Systems) | Location: dsid_d0caf5aab989414386058f9f84204471, characters 4618-5615\ninterim format and included a short artifacts bundle we can provide:\\n- Bridge_Letter_Draft_Sunrise_20280630.docx (draft wording)\\n- evidence-KMS-logs-2028-06.zip (summary only)\\n- Redwood_SOC2_TypeII_20231231.pdf (already shared)\\n\\nDraft summary of proposed wording (excerpt):\\n\"Redwood Inference confirms that, between 2024-01-01 and 2028-07-31, there were no material changes to the in-scope services that would adversely affect the design or operating effectiveness of the controls described in Redwood\\'s SOC 2 Type II report dated 2023-12-31, except as noted below (if any). This letter is provided solely for the benefit of Sunrise Systems and the stated auditors for the purpose of procurement review and does not constitute a re-issuance of the SOC report.\"\\n\\nAsk: can Legal confirm the excerpt above is acceptable, and confirm who should sign (General Counsel vs. Head of Trust). Also confirm if we need to add the link to our availability dashboard or provide a screenshot instead.\\n\\\n\n[55] Title: Request: SOC 2 Type II post-report assurance for procurement (Kestrel Finance) | Location: dsid_c3a3716c365c451ea417481320c8361f, characters 4599-5484\nn>\\n> Kestrel's procurement team is finalizing our vendor review and asked for an assurance letter that covers the period between your most recent SOC 2 Type II report end date and today.\\n\", \"From: Olga Petrov <olga.petrov@redwood.com>\\nTo: Maya Thompson <maya.thompson@kestrelfinance.com>\\nCc: Markus Klein <markus.klein@redwood.com>, Marissa Cole <marissa.cole@redwood.com>, Legal <legal@redwood.com>\\nDate: Tue, 29 Jun 2026 15:05:00 -07:00\\nSubject: Re: Request: SOC 2 Type II post-report assurance for procurement\\n\\nHi Maya —\\n\\nAttached is a draft management bridge letter and a one-page control summary for Kestrel's review. Key points in the draft:\\n- Confirms SOC 2 Type II period 01/01/2025 - 12/31/2025 and provides management assertion covering 01/01/2026 - 06/30/2026 that there were no material changes to controls in scope.\\n- Notes that no new subservice organizations\n\n[56] Title: Recap & next steps — SOC 2 Type II, bridge letter, and portal access | Location: dsid_6ebaff0fa9f945e88525f567d16fde5e, characters 0-833\n['From: Priyom Das <priyom.das@redwood.com>\\\\nTo: Daniel Park <daniel.park@clarisys.com>, security@clarisys.com\\\\nCc: Ben Carter <ben.carter@redwood.com>\\\\nDate: Sat, 3 Apr 2027 14:05:00 -0400\\\\nSubject: Recap & next steps — SOC 2 Type II and portal access\\\\n\\\\nThanks for taking the time earlier, Daniel — good conversation. Quick recap and proposed next steps so we have alignment: \\\\n\\\\nCall recap (30m):\\\\n- Clarisys is evaluating Redwood for chat + embeddings across two products (internal and customer-facing).\\\\n- Primary compliance asks: SOC 2 Type II report, bridge letter for our procurement review, and a completed vendor security questionnaire (VSQ).\\\\n- Data residency: US multiregion acceptable (we\\'re covered).\\\\n\\\\nAction items / asks (from Redwood):\\\\n1) Could you confirm whether the latest SOC 2 Type II report is\n\n[57] Title: Bridge note & evidence request to cover SOC 2 report gap (follow-up) | Location: dsid_80ef930652d14b00acd5ed1fa65e3266, characters 4477-5327\n: Mon, 17 Aug 2026 09:13:00 -0700\\nSubject: Re: Request: short-term bridge note and supporting evidence\\n\\nHi Daniel — thanks for the clear ask. Short answer: yes, we can provide a bridge note and the supporting artifacts you listed. Planned deliverables: \\n\\n- Draft one-page bridge note (BridgeNote_Draft_v1.docx) — delivery to you by Aug 19 (we can accelerate if needed).\\n- Final SOC 2 Type II PDF: SOC2_T2_20260101-20261231_Redwood-Inference.pdf (attached).\\n- KMS rotation summary: KMS_rotation_log_202601-202608.csv (redacted, attached).\\n- Change management summary (Q2): Change_Management_Summary_Q2-2026.pdf (attached).\\n\\nIrene's team will scrub the KMS export and confirm redactions. Hannah (cc) — can Legal confirm whether we should include a CISO signature line or simply provide the bridgenote as an attestation from Redwood Security?\\\n\n[58] Title: Security follow-up: SOC2 availability, DDQ kickoff, and portal access | Location: dsid_a52999406a5c4a72aa4d50eebcbc5dca, characters 2675-3551\nfields)\\n', \"From: Priyom Das <priyom.das@redwood.com>\\nTo: Marissa Cole <marissa.cole@redwood.com>, Ben Carter <ben.carter@redwood.com>\\nDate: 2026-08-30T11:22:00-07:00\\nSubject: Fwd: Meditrust security follow-ups — bridge letter + portal invite (action)\\n\\nMarissa / Ben — forwarding Anna's asks. Short tasks: \\n\\n- Marissa: can you confirm the status of the SOC 2 Type II deliverable and, if the final report isn't publishable yet, prepare a short bridge letter (signed by an authorized officer). I attached a previous bridge-letter example for reference.\\n- Ben: please provision Trust Portal read-only access for two reviewers (anna.lopez@meditrust.com, security@meditrust.com) and set 30-day expiry. Also attach the SOC 2 artifact bundle once Marissa confirms what we can provide.\\n\\nTiming: Anna prefers to see the portal invite + either the Type II or bridge letter by\n\n[59] Title: Security & procurement kickoff — evidence checklist for PO setup | Location: dsid_4bd3dfa93862411eb61a1a08a7149795, characters 2548-3350\n\\nanna.kovacs@kestrelhealth.com\\n\\nAttachments: SOC2_TypeII_2025.pdf; ISO27001_Cert_2024.pdf; PenTest_Summary_2026.pdf; Kestrel_onboarding_short.docx\\n', 'From: Laura Bennett <laura_bennett@redwood.com>\\nTo: Karthik Iyer <karthik_iyer@redwood.com>, Marissa Cole <marissa_cole@redwood.com>\\nDate: Wed, 15 Sep 2026 08:03:22 -0700\\nSubject: Re: Security & procurement kickoff — evidence checklist for PO setup\\n\\nKarthik / Marissa —\\n\\nReceived Anna’s package and opened the attachments. A few items for Finance/legal to note before PO:\\n- SOC 2 looks current; we should request the bridge letter for controls since the report is from Q4 2025.\\n- Pen test exec summary is OK for initial PO routing; request full report only if we need a deeper technical review (we can flag in the purchase order notes).\\n\n\n[60] Title: Latest SOC 2 package — which files are authoritative? | Location: dsid_771ee307165943d9b546c0ab3da54661, characters 3379-4357\n\\\\n\\\\n\"Redwood Inference\\'s authoritative SOC 2 Type II is the reissued report titled \\'Redwood_SOC2_TypeII_2026-09_reissue.pdf\\'. The original July 2024 PDF was superseded because the auditor\\'s report section contained an imprecise audit-period statement (a formatting error that incorrectly referenced a calendar month). The reissue corrects that language only; there were no additional control testing changes or new audit procedures. The bridge letter (Bridge_Letter_2026-Q3.pdf) is a management-attested document signed by Redwood leadership and co-signed by the auditor (Kessler & Frye LLP) to confirm continuous coverage through the reissue date.\"\\\\n\\\\nAuditor: Kessler & Frye LLP\\\\nAudit period: 2025-04-01 to 2026-07-31 (as corrected in the reissue)\\\\nReissue published: 2026-09-28\\\\n\\\\nWe have attached the reissued report and the bridge letter. The bridge is signed by Redwood\\'s CFO and includes the auditor confirmation page.\\\\n\\\\nIf procurement prefers an auditor\n\n[61] Title: Request: Post-report assurance addendum for SOC 2 coverage (SpectraHealth) | Location: dsid_8c13a181a05540ef9880373843809d4c, characters 2597-3519\nTue, 21 May 2028 11:30:00 -0700\\\\nSubject: Draft: Bridge letter + evidence plan (SpectraHealth)\\\\n\\\\nHi Elena — thanks, Lukas.\\\\n\\\\nAttached is a draft bridge letter (bridge_letter_draft_20280521.docx) that covers the full SOC 2 scope included in the 2023 Type II report. The draft follows common auditor expectations: it confirms the report scope and states that Redwood is not aware of unremediated control exceptions affecting the in-scope control objectives for the period from 2023-06-01 to 2028-05-24. If any exceptions are necessary to disclose we will call them out with compensating controls and remediation timelines.\\\\n\\\\nPlanned evidence package we can provide alongside the signed bridge letter:\\\\n1) Network diagram (production boundaries) — network_diagram_202805.pdf\\\\n2) Firewall rules snapshot (current) — firewall_rules_snapshot_20280524.txt\\\\n3) KMS key rotation log (customer-data keys) — kms_rotation\n\nReply with only a JSON array with one {\"passage\": <number>, \"label\": \"relevant\", \"partly relevant\" or \"not relevant\", \"reason\": \"<short reason>\"} object per passage, in order.",
+ "output": "```json\n[\n{\"passage\": 1, \"label\": \"partly relevant\", \"reason\": \"Customer request for the SOC 2 report and bridge letter; no status given\"},\n{\"passage\": 2, \"label\": \"relevant\", \"reason\": \"Gives the latest pen test date (2026-09-14) with a remediation tracker and a bridge letter draft\"},\n{\"passage\": 3, \"label\": \"partly relevant\", \"reason\": \"Customer request citing a report end date; no Redwood status\"},\n{\"passage\": 4, \"label\": \"relevant\", \"reason\": \"Draft bridge note for the SOC 2 window ending 2026-12-31\"},\n{\"passage\": 5, \"label\": \"partly relevant\", \"reason\": \"Commits to providing a SOC 2 report or attestation and pen test terms; no specific status\"},\n{\"passage\": 6, \"label\": \"partly relevant\", \"reason\": \"Customer question about an exception; no status\"},\n{\"passage\": 7, \"label\": \"partly relevant\", \"reason\": \"Thread on report and bridge exchange; no status details\"},\n{\"passage\": 8, \"label\": \"relevant\", \"reason\": \"States the Type II window ends 2025-07-31 and gives bridge letter turnaround\"},\n{\"passage\": 9, \"label\": \"relevant\", \"reason\": \"States the report covers Jan–Dec 2025 and a bridge letter is being prepared\"},\n{\"passage\": 10, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 11, \"label\": \"relevant\", \"reason\": \"Exception closed, remediation status, and bridge letter drafted\"},\n{\"passage\": 12, \"label\": \"partly relevant\", \"reason\": \"Asks for a report and bridge letter; no status\"},\n{\"passage\": 13, \"label\": \"partly relevant\", \"reason\": \"Request and timeline ask; no status\"},\n{\"passage\": 14, \"label\": \"partly relevant\", \"reason\": \"Customer question about which file is authoritative\"},\n{\"passage\": 15, \"label\": \"partly relevant\", \"reason\": \"Customer request citing a report end date of 2026-12-31\"},\n{\"passage\": 16, \"label\": \"partly relevant\", \"reason\": \"Customer follow-up asking for a signed bridge letter\"},\n{\"passage\": 17, \"label\": \"relevant\", \"reason\": \"States the report period (2023-08 to 2024-07), the auditor, and the bridge letter template\"},\n{\"passage\": 18, \"label\": \"partly relevant\", \"reason\": \"Request for a pen test report and remediation status\"},\n{\"passage\": 19, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 20, \"label\": \"relevant\", \"reason\": \"Type II covering 2025-07 to 2026-07 is ready and a signed bridge letter is attached\"},\n{\"passage\": 21, \"label\": \"partly relevant\", \"reason\": \"Request for pen test validity and remediation status\"},\n{\"passage\": 22, \"label\": \"relevant\", \"reason\": \"Remediation completed 2026-05-31 within the audit period; bridge letter offered\"},\n{\"passage\": 23, \"label\": \"partly relevant\", \"reason\": \"Generic SOC 2 one-pager; no current status\"},\n{\"passage\": 24, \"label\": \"partly relevant\", \"reason\": \"Auditor request only\"},\n{\"passage\": 25, \"label\": \"relevant\", \"reason\": \"Draft bridge affirmation, pen test remediation dates, and report period\"},\n{\"passage\": 26, \"label\": \"relevant\", \"reason\": \"Bridge letter drafting, audit period, and auditor\"},\n{\"passage\": 27, \"label\": \"partly relevant\", \"reason\": \"Customer follow-up questions\"},\n{\"passage\": 28, \"label\": \"relevant\", \"reason\": \"Shares the 2025 Type II report packet\"},\n{\"passage\": 29, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 30, \"label\": \"partly relevant\", \"reason\": \"Customer asks whether a report ending 2025-12-31 is current\"},\n{\"passage\": 31, \"label\": \"partly relevant\", \"reason\": \"Offers a SOC 2 summary and redacted pen test; no status details\"},\n{\"passage\": 32, \"label\": \"partly relevant\", \"reason\": \"Lists artifact requirements and attachments; no status\"},\n{\"passage\": 33, \"label\": \"partly relevant\", \"reason\": \"Recap of asks; no status\"},\n{\"passage\": 34, \"label\": \"partly relevant\", \"reason\": \"Pen test report attachment referenced; no remediation status\"},\n{\"passage\": 35, \"label\": \"partly relevant\", \"reason\": \"Customer asks which report and signatory; no answer shown\"},\n{\"passage\": 36, \"label\": \"relevant\", \"reason\": \"Type II audit in progress, final expected Q4; bridge letter plan\"},\n{\"passage\": 37, \"label\": \"partly relevant\", \"reason\": \"Generic list of what can be provided\"},\n{\"passage\": 38, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 39, \"label\": \"partly relevant\", \"reason\": \"Contract proposal on evidence and pen test windows\"},\n{\"passage\": 40, \"label\": \"relevant\", \"reason\": \"Signed provisional bridge letter and SOC 2 summary attached\"},\n{\"passage\": 41, \"label\": \"relevant\", \"reason\": \"Bridge letter delivery date and Type II final expected Q4\"},\n{\"passage\": 42, \"label\": \"partly relevant\", \"reason\": \"Internal pen test delivery logistics\"},\n{\"passage\": 43, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 44, \"label\": \"partly relevant\", \"reason\": \"Customer request citing report end date 2023-10-31\"},\n{\"passage\": 45, \"label\": \"partly relevant\", \"reason\": \"Contract evidence cadence plan; no status\"},\n{\"passage\": 46, \"label\": \"relevant\", \"reason\": \"Type II in progress, bridge letter by Jun 18, final report Q4 2026\"},\n{\"passage\": 47, \"label\": \"partly relevant\", \"reason\": \"Committed deliverables timeline; no actual status\"},\n{\"passage\": 48, \"label\": \"partly relevant\", \"reason\": \"Customer request citing report end date 2025-12-31\"},\n{\"passage\": 49, \"label\": \"partly relevant\", \"reason\": \"Customer follow-up on draft bridge note\"},\n{\"passage\": 50, \"label\": \"partly relevant\", \"reason\": \"Internal forward referencing the 2023-10-31 report\"},\n{\"passage\": 51, \"label\": \"relevant\", \"reason\": \"Report ending 2027-01-31 and residual attestation draft\"},\n{\"passage\": 52, \"label\": \"partly relevant\", \"reason\": \"Customer request (duplicate)\"},\n{\"passage\": 53, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 54, \"label\": \"relevant\", \"reason\": \"Bridge letter draft wording and report date\"},\n{\"passage\": 55, \"label\": \"relevant\", \"reason\": \"Draft management bridge letter covering 2026 H1 and report period\"},\n{\"passage\": 56, \"label\": \"partly relevant\", \"reason\": \"Recap of asks; no status\"},\n{\"passage\": 57, \"label\": \"relevant\", \"reason\": \"Final 2026 Type II PDF and bridge note delivery\"},\n{\"passage\": 58, \"label\": \"partly relevant\", \"reason\": \"Internal task assignment; no status\"},\n{\"passage\": 59, \"label\": \"relevant\", \"reason\": \"SOC 2 from Q4 2025 current, bridge needed, 2026 pen test summary\"},\n{\"passage\": 60, \"label\": \"relevant\", \"reason\": \"Authoritative reissued report, audit period, and signed bridge letter\"},\n{\"passage\": 61, \"label\": \"relevant\", \"reason\": \"Draft bridge letter and evidence plan\"}\n]\n```",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 29475,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 3968,
+  "output_tokens_details": {
+   "thinking_tokens": 1381
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 29475,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3968,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 29475,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 29475
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "events": [
+  {
+   "type": "system",
+   "subtype": "init",
+   "cwd": "/tmp/grading-d3h6w7f3",
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "tools": [],
+   "mcp_servers": [],
+   "model": "claude-opus-5-5",
+   "permissionMode": "auto",
+   "slash_commands": [
+    "compact",
+    "frontend-design:frontend-design",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "terminal_slash_commands": [
+    "doctor",
+    "color",
+    "focus",
+    "reload-plugins"
+   ],
+   "apiKeySource": "none",
+   "claude_code_version": "2.1.353",
+   "output_style": "default",
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "skills": [
+    "deep-research",
+    "frontend-design:frontend-design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "plugins": [
+    {
+     "name": "frontend-design",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+     "source": "frontend-design@claude-plugins-official",
+     "version": "1.1.1"
+    },
+    {
+     "name": "rust-analyzer-lsp",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
+     "source": "rust-analyzer-lsp@claude-plugins-official",
+     "version": "1.0.0"
+    },
+    {
+     "name": "github",
+     "path": "/home/terminator/.claude/plugins/synced/5a1bb69d-c646-45b6-b057-9f0c9242dc08_c6387915-b8b5-425d-b3d0-96b6de5a0ed1/8cc1afaf-f7a8-48ad-be6f-c3d096b6329e",
+     "source": "github@synced"
+    },
+    {
+     "name": "cc-plugin-sec-default",
+     "path": "builtin",
+     "source": "cc-plugin-sec-default@builtin"
+    },
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    },
+    {
+     "name": "cc-plugin-you-should-know",
+     "path": "builtin",
+     "source": "cc-plugin-you-should-know@builtin"
+    }
+   ],
+   "capabilities": [
+    "interrupt_receipt_v1",
+    "interrupt_cancel_queued_v1",
+    "interrupt_send_now_v1",
+    "interrupt_requeue_taken_v1",
+    "msg_lifecycle_v1",
+    "request_marker_lists_v1",
+    "ask_user_question_unanswered_v1",
+    "lifecycle_wakeup_source_v1",
+    "sdk_mcp_tools_list_changed",
+    "sdk_mcp_manifests",
+    "mcp_read_resource_v1",
+    "mcp_tool_ui_meta_v1",
+    "ui_surface_v1",
+    "mcp_call_result_not_for_model_v1",
+    "mcp_call_soft_error_result_v1",
+    "mcp_call_check_permissions_v1",
+    "voice_call_talk_line_v1",
+    "voice_call_talk_line_v1:next",
+    "withdrawn_files_note_v2",
+    "withdrawn_tools_v1",
+    "file_attachments_keep_existing_v1",
+    "ui_pane_widget_v1",
+    "reload_plugins_refuse_if_busy_v1",
+    "get_usage_detached_v1",
+    "ask_remote_control_permission_v1",
+    "mcp_set_servers_starts_in_v1",
+    "rewind_replaces_restart_v1",
+    "rewind_replaces_restart_v2",
+    "rewind_refuse_if_open_elsewhere_v1",
+    "draft_activity_no_model_request_v1",
+    "lifecycle_idle_v1",
+    "comment_images_v1",
+    "rewind_if_unanswered_v1"
+   ],
+   "analytics_disabled": false,
+   "product_feedback_disabled": false,
+   "served_by_anthropic": true,
+   "uuid": "04b0d9a0-fb83-4340-9f17-85fd12e30683",
+   "sandbox_enabled": false,
+   "memory_paths": {
+    "auto": "/home/terminator/.claude/projects/-tmp-grading-d3h6w7f3/memory/"
+   },
+   "original_cwd": "/tmp/grading-d3h6w7f3",
+   "additional_directories": [],
+   "messaging_socket_path": "/run/user/1000/cc-socks/1045762.sock",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "per_turn_effort_active": true,
+   "ultrathink_available": false,
+   "ultrathink_typed_raises": false,
+   "view_mode": "default",
+   "written_at": "2026-12-19T22:04:40.826Z"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 50,
+   "estimated_tokens_delta": 50,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "338915c8-6f19-4272-bbff-e1baafa0f3b3"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 150,
+   "estimated_tokens_delta": 100,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "8294d9a8-0761-4025-9081-b046abb5f577"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 300,
+   "estimated_tokens_delta": 150,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "72c674db-fe46-4eec-ba8f-57b8afb06d66"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 450,
+   "estimated_tokens_delta": 150,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "6691cea9-eb2b-475b-b315-9c29f6032536"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 550,
+   "estimated_tokens_delta": 100,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "2120645c-ca56-4f51-845f-cbfbec9925d4"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 750,
+   "estimated_tokens_delta": 200,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "deed859b-c012-424c-956f-7ca087c112a5"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 900,
+   "estimated_tokens_delta": 150,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "083bda79-0dc9-41aa-9471-c30eb17db9df"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1100,
+   "estimated_tokens_delta": 200,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "d2453fd0-df89-4d28-aca1-67c1390ae797"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1250,
+   "estimated_tokens_delta": 150,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "68b65d3b-467a-4ac0-9620-7587b394d8a9"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBqoQFvhw5EzmWs7k9GY",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 29475,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 29475
+     },
+     "output_tokens": 8,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "40add4a8-a374-45e4-86e0-f9b68d4c491c",
+   "timestamp": "2026-12-19T22:04:53.574Z",
+   "request_id": "req_011CiBqoQ7jvgKR7hL31VW59",
+   "thinking_duration_ms": 11328,
+   "thinking_display": "updates"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBqoQFvhw5EzmWs7k9GY",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "```json\n[\n{\"passage\": 1, \"label\": \"partly relevant\", \"reason\": \"Customer request for the SOC 2 report and bridge letter; no status given\"},\n{\"passage\": 2, \"label\": \"relevant\", \"reason\": \"Gives the latest pen test date (2026-09-14) with a remediation tracker and a bridge letter draft\"},\n{\"passage\": 3, \"label\": \"partly relevant\", \"reason\": \"Customer request citing a report end date; no Redwood status\"},\n{\"passage\": 4, \"label\": \"relevant\", \"reason\": \"Draft bridge note for the SOC 2 window ending 2026-12-31\"},\n{\"passage\": 5, \"label\": \"partly relevant\", \"reason\": \"Commits to providing a SOC 2 report or attestation and pen test terms; no specific status\"},\n{\"passage\": 6, \"label\": \"partly relevant\", \"reason\": \"Customer question about an exception; no status\"},\n{\"passage\": 7, \"label\": \"partly relevant\", \"reason\": \"Thread on report and bridge exchange; no status details\"},\n{\"passage\": 8, \"label\": \"relevant\", \"reason\": \"States the Type II window ends 2025-07-31 and gives bridge letter turnaround\"},\n{\"passage\": 9, \"label\": \"relevant\", \"reason\": \"States the report covers Jan–Dec 2025 and a bridge letter is being prepared\"},\n{\"passage\": 10, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 11, \"label\": \"relevant\", \"reason\": \"Exception closed, remediation status, and bridge letter drafted\"},\n{\"passage\": 12, \"label\": \"partly relevant\", \"reason\": \"Asks for a report and bridge letter; no status\"},\n{\"passage\": 13, \"label\": \"partly relevant\", \"reason\": \"Request and timeline ask; no status\"},\n{\"passage\": 14, \"label\": \"partly relevant\", \"reason\": \"Customer question about which file is authoritative\"},\n{\"passage\": 15, \"label\": \"partly relevant\", \"reason\": \"Customer request citing a report end date of 2026-12-31\"},\n{\"passage\": 16, \"label\": \"partly relevant\", \"reason\": \"Customer follow-up asking for a signed bridge letter\"},\n{\"passage\": 17, \"label\": \"relevant\", \"reason\": \"States the report period (2023-08 to 2024-07), the auditor, and the bridge letter template\"},\n{\"passage\": 18, \"label\": \"partly relevant\", \"reason\": \"Request for a pen test report and remediation status\"},\n{\"passage\": 19, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 20, \"label\": \"relevant\", \"reason\": \"Type II covering 2025-07 to 2026-07 is ready and a signed bridge letter is attached\"},\n{\"passage\": 21, \"label\": \"partly relevant\", \"reason\": \"Request for pen test validity and remediation status\"},\n{\"passage\": 22, \"label\": \"relevant\", \"reason\": \"Remediation completed 2026-05-31 within the audit period; bridge letter offered\"},\n{\"passage\": 23, \"label\": \"partly relevant\", \"reason\": \"Generic SOC 2 one-pager; no current status\"},\n{\"passage\": 24, \"label\": \"partly relevant\", \"reason\": \"Auditor request only\"},\n{\"passage\": 25, \"label\": \"relevant\", \"reason\": \"Draft bridge affirmation, pen test remediation dates, and report period\"},\n{\"passage\": 26, \"label\": \"relevant\", \"reason\": \"Bridge letter drafting, audit period, and auditor\"},\n{\"passage\": 27, \"label\": \"partly relevant\", \"reason\": \"Customer follow-up questions\"},\n{\"passage\": 28, \"label\": \"relevant\", \"reason\": \"Shares the 2025 Type II report packet\"},\n{\"passage\": 29, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 30, \"label\": \"partly relevant\", \"reason\": \"Customer asks whether a report ending 2025-12-31 is current\"},\n{\"passage\": 31, \"label\": \"partly relevant\", \"reason\": \"Offers a SOC 2 summary and redacted pen test; no status details\"},\n{\"passage\": 32, \"label\": \"partly relevant\", \"reason\": \"Lists artifact requirements and attachments; no status\"},\n{\"passage\": 33, \"label\": \"partly relevant\", \"reason\": \"Recap of asks; no status\"},\n{\"passage\": 34, \"label\": \"partly relevant\", \"reason\": \"Pen test report attachment referenced; no remediation status\"},\n{\"passage\": 35, \"label\": \"partly relevant\", \"reason\": \"Customer asks which report and signatory; no answer shown\"},\n{\"passage\": 36, \"label\": \"relevant\", \"reason\": \"Type II audit in progress, final expected Q4; bridge letter plan\"},\n{\"passage\": 37, \"label\": \"partly relevant\", \"reason\": \"Generic list of what can be provided\"},\n{\"passage\": 38, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 39, \"label\": \"partly relevant\", \"reason\": \"Contract proposal on evidence and pen test windows\"},\n{\"passage\": 40, \"label\": \"relevant\", \"reason\": \"Signed provisional bridge letter and SOC 2 summary attached\"},\n{\"passage\": 41, \"label\": \"relevant\", \"reason\": \"Bridge letter delivery date and Type II final expected Q4\"},\n{\"passage\": 42, \"label\": \"partly relevant\", \"reason\": \"Internal pen test delivery logistics\"},\n{\"passage\": 43, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 44, \"label\": \"partly relevant\", \"reason\": \"Customer request citing report end date 2023-10-31\"},\n{\"passage\": 45, \"label\": \"partly relevant\", \"reason\": \"Contract evidence cadence plan; no status\"},\n{\"passage\": 46, \"label\": \"relevant\", \"reason\": \"Type II in progress, bridge letter by Jun 18, final report Q4 2026\"},\n{\"passage\": 47, \"label\": \"partly relevant\", \"reason\": \"Committed deliverables timeline; no actual status\"},\n{\"passage\": 48, \"label\": \"partly relevant\", \"reason\": \"Customer request citing report end date 2025-12-31\"},\n{\"passage\": 49, \"label\": \"partly relevant\", \"reason\": \"Customer follow-up on draft bridge note\"},\n{\"passage\": 50, \"label\": \"partly relevant\", \"reason\": \"Internal forward referencing the 2023-10-31 report\"},\n{\"passage\": 51, \"label\": \"relevant\", \"reason\": \"Report ending 2027-01-31 and residual attestation draft\"},\n{\"passage\": 52, \"label\": \"partly relevant\", \"reason\": \"Customer request (duplicate)\"},\n{\"passage\": 53, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 54, \"label\": \"relevant\", \"reason\": \"Bridge letter draft wording and report date\"},\n{\"passage\": 55, \"label\": \"relevant\", \"reason\": \"Draft management bridge letter covering 2026 H1 and report period\"},\n{\"passage\": 56, \"label\": \"partly relevant\", \"reason\": \"Recap of asks; no status\"},\n{\"passage\": 57, \"label\": \"relevant\", \"reason\": \"Final 2026 Type II PDF and bridge note delivery\"},\n{\"passage\": 58, \"label\": \"partly relevant\", \"reason\": \"Internal task assignment; no status\"},\n{\"passage\": 59, \"label\": \"relevant\", \"reason\": \"SOC 2 from Q4 2025 current, bridge needed, 2026 pen test summary\"},\n{\"passage\": 60, \"label\": \"relevant\", \"reason\": \"Authoritative reissued report, audit period, and signed bridge letter\"},\n{\"passage\": 61, \"label\": \"relevant\", \"reason\": \"Draft bridge letter and evidence plan\"}\n]\n```"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 29475,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 29475
+     },
+     "output_tokens": 8,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "uuid": "a57a504a-136c-412b-ba53-c2ea39ec79a1",
+   "timestamp": "2026-12-19T22:05:11.385Z",
+   "request_id": "req_011CiBqoQ7jvgKR7hL31VW59"
+  },
+  {
+   "type": "rate_limit_event",
+   "rate_limit_info": {
+    "status": "allowed",
+    "resetsAt": 1797729600,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+     "five_hour": {
+      "utilization": 0.22,
+      "resetsAt": 1797729600,
+      "status": "allowed"
+     },
+     "seven_day": {
+      "utilization": 0.31,
+      "resetsAt": 1798146000,
+      "status": "allowed"
+     }
+    },
+    "usageScopes": {
+     "others": {}
+    }
+   },
+   "uuid": "4719eb1e-0215-40cc-8e53-13fbc1839aa6",
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "written_at": "2026-12-19T22:05:11.396Z"
+  },
+  {
+   "duration_api_ms": 30378,
+   "stop_reason": "end_turn",
+   "session_id": "051400be-d058-4b39-8a22-cede1e7d2beb",
+   "total_cost_usd": 0.3152978,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 29475,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 3968,
+    "output_tokens_details": {
+     "thinking_tokens": 1381
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 29475,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3968,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 29475,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 29475
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 3968,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 29475,
+     "webSearchRequests": 0,
+     "costUSD": 0.3152978,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1381,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 29475,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "```json\n[\n{\"passage\": 1, \"label\": \"partly relevant\", \"reason\": \"Customer request for the SOC 2 report and bridge letter; no status given\"},\n{\"passage\": 2, \"label\": \"relevant\", \"reason\": \"Gives the latest pen test date (2026-09-14) with a remediation tracker and a bridge letter draft\"},\n{\"passage\": 3, \"label\": \"partly relevant\", \"reason\": \"Customer request citing a report end date; no Redwood status\"},\n{\"passage\": 4, \"label\": \"relevant\", \"reason\": \"Draft bridge note for the SOC 2 window ending 2026-12-31\"},\n{\"passage\": 5, \"label\": \"partly relevant\", \"reason\": \"Commits to providing a SOC 2 report or attestation and pen test terms; no specific status\"},\n{\"passage\": 6, \"label\": \"partly relevant\", \"reason\": \"Customer question about an exception; no status\"},\n{\"passage\": 7, \"label\": \"partly relevant\", \"reason\": \"Thread on report and bridge exchange; no status details\"},\n{\"passage\": 8, \"label\": \"relevant\", \"reason\": \"States the Type II window ends 2025-07-31 and gives bridge letter turnaround\"},\n{\"passage\": 9, \"label\": \"relevant\", \"reason\": \"States the report covers Jan–Dec 2025 and a bridge letter is being prepared\"},\n{\"passage\": 10, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 11, \"label\": \"relevant\", \"reason\": \"Exception closed, remediation status, and bridge letter drafted\"},\n{\"passage\": 12, \"label\": \"partly relevant\", \"reason\": \"Asks for a report and bridge letter; no status\"},\n{\"passage\": 13, \"label\": \"partly relevant\", \"reason\": \"Request and timeline ask; no status\"},\n{\"passage\": 14, \"label\": \"partly relevant\", \"reason\": \"Customer question about which file is authoritative\"},\n{\"passage\": 15, \"label\": \"partly relevant\", \"reason\": \"Customer request citing a report end date of 2026-12-31\"},\n{\"passage\": 16, \"label\": \"partly relevant\", \"reason\": \"Customer follow-up asking for a signed bridge letter\"},\n{\"passage\": 17, \"label\": \"relevant\", \"reason\": \"States the report period (2023-08 to 2024-07), the auditor, and the bridge letter template\"},\n{\"passage\": 18, \"label\": \"partly relevant\", \"reason\": \"Request for a pen test report and remediation status\"},\n{\"passage\": 19, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 20, \"label\": \"relevant\", \"reason\": \"Type II covering 2025-07 to 2026-07 is ready and a signed bridge letter is attached\"},\n{\"passage\": 21, \"label\": \"partly relevant\", \"reason\": \"Request for pen test validity and remediation status\"},\n{\"passage\": 22, \"label\": \"relevant\", \"reason\": \"Remediation completed 2026-05-31 within the audit period; bridge letter offered\"},\n{\"passage\": 23, \"label\": \"partly relevant\", \"reason\": \"Generic SOC 2 one-pager; no current status\"},\n{\"passage\": 24, \"label\": \"partly relevant\", \"reason\": \"Auditor request only\"},\n{\"passage\": 25, \"label\": \"relevant\", \"reason\": \"Draft bridge affirmation, pen test remediation dates, and report period\"},\n{\"passage\": 26, \"label\": \"relevant\", \"reason\": \"Bridge letter drafting, audit period, and auditor\"},\n{\"passage\": 27, \"label\": \"partly relevant\", \"reason\": \"Customer follow-up questions\"},\n{\"passage\": 28, \"label\": \"relevant\", \"reason\": \"Shares the 2025 Type II report packet\"},\n{\"passage\": 29, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 30, \"label\": \"partly relevant\", \"reason\": \"Customer asks whether a report ending 2025-12-31 is current\"},\n{\"passage\": 31, \"label\": \"partly relevant\", \"reason\": \"Offers a SOC 2 summary and redacted pen test; no status details\"},\n{\"passage\": 32, \"label\": \"partly relevant\", \"reason\": \"Lists artifact requirements and attachments; no status\"},\n{\"passage\": 33, \"label\": \"partly relevant\", \"reason\": \"Recap of asks; no status\"},\n{\"passage\": 34, \"label\": \"partly relevant\", \"reason\": \"Pen test report attachment referenced; no remediation status\"},\n{\"passage\": 35, \"label\": \"partly relevant\", \"reason\": \"Customer asks which report and signatory; no answer shown\"},\n{\"passage\": 36, \"label\": \"relevant\", \"reason\": \"Type II audit in progress, final expected Q4; bridge letter plan\"},\n{\"passage\": 37, \"label\": \"partly relevant\", \"reason\": \"Generic list of what can be provided\"},\n{\"passage\": 38, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 39, \"label\": \"partly relevant\", \"reason\": \"Contract proposal on evidence and pen test windows\"},\n{\"passage\": 40, \"label\": \"relevant\", \"reason\": \"Signed provisional bridge letter and SOC 2 summary attached\"},\n{\"passage\": 41, \"label\": \"relevant\", \"reason\": \"Bridge letter delivery date and Type II final expected Q4\"},\n{\"passage\": 42, \"label\": \"partly relevant\", \"reason\": \"Internal pen test delivery logistics\"},\n{\"passage\": 43, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 44, \"label\": \"partly relevant\", \"reason\": \"Customer request citing report end date 2023-10-31\"},\n{\"passage\": 45, \"label\": \"partly relevant\", \"reason\": \"Contract evidence cadence plan; no status\"},\n{\"passage\": 46, \"label\": \"relevant\", \"reason\": \"Type II in progress, bridge letter by Jun 18, final report Q4 2026\"},\n{\"passage\": 47, \"label\": \"partly relevant\", \"reason\": \"Committed deliverables timeline; no actual status\"},\n{\"passage\": 48, \"label\": \"partly relevant\", \"reason\": \"Customer request citing report end date 2025-12-31\"},\n{\"passage\": 49, \"label\": \"partly relevant\", \"reason\": \"Customer follow-up on draft bridge note\"},\n{\"passage\": 50, \"label\": \"partly relevant\", \"reason\": \"Internal forward referencing the 2023-10-31 report\"},\n{\"passage\": 51, \"label\": \"relevant\", \"reason\": \"Report ending 2027-01-31 and residual attestation draft\"},\n{\"passage\": 52, \"label\": \"partly relevant\", \"reason\": \"Customer request (duplicate)\"},\n{\"passage\": 53, \"label\": \"partly relevant\", \"reason\": \"Customer request only\"},\n{\"passage\": 54, \"label\": \"relevant\", \"reason\": \"Bridge letter draft wording and report date\"},\n{\"passage\": 55, \"label\": \"relevant\", \"reason\": \"Draft management bridge letter covering 2026 H1 and report period\"},\n{\"passage\": 56, \"label\": \"partly relevant\", \"reason\": \"Recap of asks; no status\"},\n{\"passage\": 57, \"label\": \"relevant\", \"reason\": \"Final 2026 Type II PDF and bridge note delivery\"},\n{\"passage\": 58, \"label\": \"partly relevant\", \"reason\": \"Internal task assignment; no status\"},\n{\"passage\": 59, \"label\": \"relevant\", \"reason\": \"SOC 2 from Q4 2025 current, bridge needed, 2026 pen test summary\"},\n{\"passage\": 60, \"label\": \"relevant\", \"reason\": \"Authoritative reissued report, audit period, and signed bridge letter\"},\n{\"passage\": 61, \"label\": \"relevant\", \"reason\": \"Draft bridge letter and evidence plan\"}\n]\n```",
+   "ttft_ms": 12810,
+   "type": "result",
+   "duration_ms": 30635,
+   "uuid": "24f2f664-9e9f-440e-bb0c-b09ea782b4c2",
+   "ttft_stream_ms": 1482,
+   "time_to_request_ms": 257,
+   "first_content_frame_ms": 1482,
+   "queued_turn_count": 0,
+   "result_index": 0,
+   "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 3968,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 29475,
+     "webSearchRequests": 0,
+     "costUSD": 0.3152978,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1381,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 29475,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "credential_expires_at": "2027-01-17T04:31:40.754Z",
+   "written_at": "2026-12-19T22:05:11.400Z"
+  }
+ ]
+}

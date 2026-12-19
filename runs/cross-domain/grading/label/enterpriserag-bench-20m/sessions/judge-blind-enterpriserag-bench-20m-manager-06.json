@@ -1,0 +1,632 @@
+{
+ "name": "judge-blind-enterpriserag-bench-20m-manager-06",
+ "started": "2026-12-19T22:03:07.730248+00:00",
+ "model": "claude-opus-5-5",
+ "claude_code_version": "2.1.353",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "tools": [],
+ "mcp_servers": [],
+ "prompt": "Below is a question and passages from a document collection. Label each passage \"relevant\" if it states something the answer needs, \"partly relevant\" if it is on the topic but does not give what the answer needs, or \"not relevant\". Judge each passage on its own text.\n\nQuestion: How have we handled customer requests to opt out of model training and to limit telemetry use in recent DPA redlines?\n\n[1] Title: DPA redline: telemetry opt-out + SummitMetrics subprocessor exception | Location: dsid_e534438c12f941f58073afbe112a1b3f, characters 838-1688\n\\n3) No training: we need an explicit clause that customer data will not be used to train models or be included in downstream training datasets.\\\\n\\\\nFor the pilot we could accept a narrow exception that keeps SummitMetrics as an analytics subprocessor if they provide SOC 2 Type II evidence, sign a subprocessor addendum that prohibits model training and limits retention to 30 days, and agrees to no cross-customer joins on PII.\\\\n\\\\nCan you route this to product/security and let us know what’s feasible (and how long sign-off will take)? We’re aiming to kick the pilot the week of Nov 15.\\\\n\\\\nAttachment: ClearWave_DPA_Redline_v3.docx (docx, 82KB)\\\\n\\\\nRegards,\\\\nClaire Zhang\\\\nHead of Partnerships\\\\nClearWave Health\\\\n', \"From: Aisha Rahman <aisha_rahman@redwood.com>\\\\nTo: Olga Petrov <olga_petrov@redwood.com>, Grace O'Connor <grace_oconnor\n\n[2] Title: GreenPoint: data use, no-train opt-out and subprocessors | Location: dsid_b0630d1a217540959ac3d2f4b5822b01, characters 5348-6411\n: Fwd: Redlines — suggested DPA language for no-train and data export\\\\n\\\\nEvelyn/Marco — forwarding with redlined language and a few operational notes. High-level comments: make the \\\\\"No-Train\\\\\" clause explicit and operationalize it with definitions and audit rights. I\\'ve included suggested clause text below; feel free to pull into your DPA.\\\\n\\\\n-- Suggested clause excerpts (for insertion into Section 6):\\\\n\\\\\"No-Training Commitment\\\\\": Redwood will not use Customer Data (defined as prompts, responses, embeddings, logs, or other content submitted by Customer or its End Users) for the purpose of training, improving, or evaluating models that are used to provide services to any third party, except as may be required by law. This commitment includes derived features and embeddings.\\\\n\\\\n\\\\\"Data Export and Retention\\\\\": Customer may request a full export of Customer Data. Redwood will provide the export within 30 days in a machine-readable format. Default retention for prompt/response logs is 30 days for hosted customers; customers may shorten or\n\n[3] Title: MSA & Order Form: IP assignment, training carveouts and evidence request | Location: dsid_8295775d1abf4d02bccdac21a989fc3a, characters 1768-2839\nuse outputs and to productize them. We don't typically assign title to generated outputs, but we can propose tailored language for customers who require assignment for specific productized artifacts.\\n\\n2) Training opt-out: We can offer an opt-out for training on Dedicated and Private deployments. For the hosted API, we can agree not to use customer-provided data or customer-specific generated outputs for future model training without explicit consent; however, a limited feedback license for aggregated telemetry is typical (helps maintain service quality).\\n\\n3) Telemetry / evidence: We can produce redacted request/response traces and retention metadata as part of an evidence package. Ben in Ops will confirm what we can export and timing.\\n\\nI'll loop in Laura for legal language and Ben for the telemetry artifacts. Attached is a short proposed alternative for the IP/training paragraphs that Laura can review.\\n\\n—Priyom\\nPriyom Das\\nHead of Sales, Redwood Inference\\n[Attachment: redwood_proposed_ip_language.docx (DOCX, 12 KB)]\\n\\n-----\\nFrom: Laura Bennett\n\n[4] Title: Re: DPA - roles, telemetry, embeddings & subprocessors | Location: dsid_3de738e78e8249639211b77808690c0d, characters 898-1755\non our behalf? If telemetry is used for model training/quality, we need an opt-out path.\\n\\n3) Subprocessors & transfers: Please provide the current subprocessor list and confirm whether any subprocessors store embeddings outside the US (SCCs, EU transfers).\\n\\n4) Retention & deletion: We need confirmation that embeddings and underlying content can be deleted and that you support API-driven deletion with contractual retention limits.\\n\\nWe circled/highlighted specific clauses in the redline. If you can address these points and send a clean DPA or DocuSign-ready version, that would speed exec. Can we get responses by EOD Friday?\\n\\nThanks,\\nJonathan Welsh\\nSenior Counsel — Acme Medical\\n[jon.welsh@acmemedical.com]\\n\\n[attachment: ACME_DPA_redline_v3.pdf (PDF)]', \"From: Soojin Lee <soojin.lee@redwood.ai>\\nTo: Jonathan Welsh <jon.welsh@acmemedical.\n\n[5] Title: Clarify IP & Training Clauses — Skyline MSA redlines | Location: dsid_121c82aca77f4d8f8d0e31cf03825064, characters 3665-4852\ngives Skyline a clear, perpetual, transferable right to use outputs for their business purposes (including productization), while carving out Redwood’s right to use de-identified telemetry for diagnostics and model improvement. Suggested text: \"Customer is granted a perpetual, worldwide license to outputs; Redwood retains a separate right to use aggregated/de-identified telemetry for model quality and security.\"\\n\\n- Training opt-out: We can offer a contract-level opt-out (checked on Order Form) that prevents Redwood from incorporating customer-labeled inputs into training datasets for base model updates. We will still retain short-term ephemeral cache for serving (KV cache) per performance needs, with specified retention <= 30 days.\\n\\n- Evidence/assurance: propose an appendix that outlines telemetry types collected, retention windows, and an audit protocol (quarterly report + ability to request redaction/wipe requests under defined SLA).\\n\\nI attached a redlined Order Form with the opt-out checkbox and sample appendix. If Skyline needs assignment of title (rather than license) for outputs we should flag that as a commercial exception and run it through Exec (that’s a\n\n[6] Title: Order form & MSA — clarifying output ownership, training use, and feedback license | Location: dsid_5aeed3f9a1c8486492e19eaf4935baab, characters 1842-2856\n<ben_carter@redwood.com>\\nDate: Sat, 9 Aug 2025 11:05:00 -0700\\nSubject: Re: Order form & MSA — clarifying output ownership, training use, and feedback license\\n\\nThanks, Hannah — appreciate the clear callouts. Quick thoughts from our side: \\n\\n- We want strong ownership language around Outputs since product teams will be building features on top of the generated content. A carveout allowing Redwood to use aggregated telemetry is probably OK, but we need assurance that \"de-identified\" means irreversible aggregation (no re-identification).\\n- Training opt-out: we expect an explicit checkbox on the order form for customers who want to opt out of model training. Does the proposed snippet show that?\\n- Feedback license: we need the license to be non-transferable and limited to use for improving Redwood\\'s service to CloudScribe only (not broader commercialization) — can you confirm?\\n\\nI attached our annotated redlines (CloudScribe_Redlines_annotated.docx) with inline comments. Can we do a call Monday 8\n\n[7] Title: Re: AtlasCloud — Order Form redlines re: output & training | Location: dsid_7b191b7a301d4b0fbb413c1e2de073cc, characters 4689-5712\n, 16 Jan 2026 08:47:00 -08:00\\\\nSubject: Re: Fwd: AtlasCloud redlines — Order Form (IP + training)\\\\n\\\\nMonica — adding practical negotiation points based on risk:\\\\n\\\\n- Accepting Customer Output ownership is low risk provided we explicitly carve out model artifacts and any anonymized telemetry used solely for platform improvements. Must ensure Exhibit A (definitions) is precise.\\\\n- For the feedback/training clause, include a short exception enabling Redwood to use anonymous, aggregated metrics for product improvements (explicitly excludes prompts/outputs). Avoid any language that permits indefinite retention of raw prompts.\\\\n- Procurement asked for SOC2 and dataflow — provide SOC2 Type II PDF and a sanitized high-level dataflow diagram. Add the evidence-request-checklist.xlsx to the packet and offer a non-prod teleconference with our security team if needed.\\\\n\\\\nAlso recommend we propose a middle-ground clause: \\\\\"Customer may opt-out of Training; Redwood may retain aggregated, non-identifying telemetry\n\n[8] Title: MSA: downstream productization carveouts & training opt-out — AmberTech | Location: dsid_dc19db97e7ce46d3bbcd9b535aa57fa6, characters 2585-3478\nInference\\\\nlogan.wright@redwood.com', 'From: Laura Bennett <laura_bennett@redwood.com>\\\\nTo: Logan Wright <logan.wright@redwood.com>, Sophie Lane <sophie.lane@ambertech.com>\\\\nCc: Karthik Iyer <karthik_iyer@redwood.com>\\\\nDate: Wed, 15 Mar 2028 11:22:00 -0700\\\\nSubject: Re: MSA redlines: downstream productization carveouts & training opt-out (AmberTech)\\\\n\\\\nHi all,\\\\n\\\\nThanks, Logan and Sophie. I reviewed AmberTech\\'s redlines and propose the following concise clause we can insert under a new Section 3.4 (Customer Output & Training):\\\\n\\\\n\\\\\"Customer Output Use; Training Opt-Out. Customer retains title to Customer Content and any Outputs generated from Customer Content. Redwood and its service providers shall not (a) incorporate Customer Content or Outputs into any models or datasets used for training, fine-tuning, or improving models; nor (b) enable third parties to productize\n\n[9] Title: Re: Model training opt-outs, subprocessors & cross-border transfer language | Location: dsid_4a9a21e2a2284aa2ab48215a83d96a6c, characters 0-924\nFrom: Asha Menon <asha.menon@helixsys.com>\nTo: priyom.das@redwood.ai\nCc: contracts@helixsys.com\nDate: Thu, 03 Dec 2026 09:15:00 -0800\nSubject: DPA: training opt-out + subprocessors\n\nHi Priyom,\n\nThanks for the demo last week. Legal had a couple of follow-ups on the DPA you shared: primarily (1) an explicit opt-out for our customer data to be used for model training or improvement, (2) a current subprocessor roster and a process for notifying changes, and (3) cross-border transfer language — we need clarity on countries and SSC/standard contractual clauses.\n\nI've attached our initial redlines to the DPA (Helix_DPA_redlines_20261203.pdf). Can you confirm whether Redwood can accept a categorical prohibition on using Helix customer data for model training (we can allow aggregated/anonymous telemetry if needed) and provide a current list of subprocessors with locations? Also, we'll need an executed DPA with DocuSign.\n\n[10] Title: Derived-content governance & productization constraints — Order Form redlines | Location: dsid_1cec90a23f8d478f90dcd7af430440fe, characters 4847-5869\nno raw customer content). We won\\'t provide model weights or proprietary training datasets.\\\\n\\\\nSuggested short redline (for Order Form, Exhibit A):\\\\n\\\\\"Model Training. Vendor shall not perform Model Training using Customer Content or Customer Generated Outputs, except where Customer has provided explicit, written opt-in for a defined training engagement. Notwithstanding the foregoing, Vendor may collect and retain operational telemetry limited to: (i) request latency; (ii) error rates; (iii) anonymized usage fingerprints; provided that such telemetry is not included in Model Training datasets used to produce commercially distributed model features.\\\\\"\\\\n\\\\nI attached OrderForm_Redline_for_legal.docx with tracked changes. Danielle — if this looks reasonable I can flag the redline to our contracts counsel for a final pass. Karthik — recommend we keep the call for 8/1 to close the few open items.\\\\n\\\\n-Ben\\\\nSenior Manager, Contracts & GTM Ops\\\\nRedwood Inference\\\\n\\\\nAttachment: OrderForm_Redline_for_legal\n\n[11] Title: LLM data use & transfers — DPA review and clarifications | Location: dsid_a3bd0b5d512b4d2184b8d7a737ebfde6, characters 1723-2633\nrthik.iyer@redwood.com>, Laura Bennett <laura.bennett@redwood.com>\\\\nDate: Wed, 12 Nov 2025 11:45:00 -0800\\\\nSubject: Re: Questions on LLM data use & transfer — DPA review and clarifications\\\\n\\\\nMichael —\\\\n\\\\nAppreciate the clear list. We're happy to accommodate a strict no‑training option for Aurelia; we offer an explicit opt‑out that prevents customer prompts/responses from being used for model improvement. To make progress quickly, suggested next steps:\\\\n\\\\n- Karthik, can you draft a short DPA annex that outlines the no‑training commitment language and a templated attestation for subprocessors?\\\\n- Laura, can you prepare the latest subprocessor attestation and the SCCs we hold?\\\\n- Michael, would you be available for a 30–45 minute call tomorrow to walk legal teams through the technical controls (log isolation, retention, and attestation)?\\\\n\\\\nWe can also provide a limited credit if the DPA\n\n[12] Title: DPA: subprocessor evidence request + runtime telemetry opt-out (proposal) | Location: dsid_f88ac411b8794033af5264c199a6d82d, characters 854-1759\nguarantees no analytics export for our runtime requests (we call this a telemetry opt-out). They asked whether you can support a per-account runtime flag or some contractual exhibit to enforce this.\\\\n\\\\nProcurement also asked for a proposed redline so they can move quickly. We're trying to keep training/data-use language narrow (no model training or downstream analytics for our runtime data).\\\\n\\\\nWe can jump on a quick sync if helpful — our legal is on the thread (contracts@novamed.com). DocuSign queue is waiting once we confirm these pieces.\\\\n\\\\nAppreciate the quick turnaround — target for signing is end of month.\\\\n\\\\nThanks,\\\\nLiam O'Connell\\\\nDirector, Platform Procurement\\\\nNovaMed Health\\\\n\\\\nAttachments: None in this message\\\\n\", \"From: Kimberly Park <kimberly.park@redwoodinference.com>\\\\nTo: Olga Petrov <olga.petrov@redwoodinference.com>, Marcus Lin <marcus.lin@redwoodinference.com\n\n[13] Title: Re: Model training opt-outs, subprocessors & cross-border transfer language | Location: dsid_4a9a21e2a2284aa2ab48215a83d96a6c, characters 926-1569\nGoal: get a countersigned DPA by Dec 20 to stay on track for the Q1 rollout.\n\nBest,\nAsha Menon\nSenior Counsel – Privacy\nHelix Systems\n[Attachment: Helix_DPA_redlines_20261203.pdf]\n\n---\n\nFrom: priyom.das@redwood.ai <priyom.das@redwood.ai>\nTo: Asha Menon <asha.menon@helixsys.com>\nCc: ben.carter@redwood.ai, lauren.bishop@redwood.ai\nDate: Mon, 07 Dec 2026 11:02:00 -0800\nSubject: Re: DPA: training opt-out + subprocessors\n\nAsha —\n\nThanks for the redlines and the clear timeline. We can accommodate a strong carve-out for your customer data from being used to train or improve our underlying models. To be precise, Redwood proposes the following:\n\n[14] Title: Proposed carveouts: feedback & usage paths | Location: dsid_88238b4237554e698981032d4ae06dbe, characters 0-899\n['From: Lena Ortiz <lena.ortiz@cloudwave.com>\\\\nTo: ben_carter <ben.carter@redwood.com>\\\\nCc: Michael Doyle <mdoyle@cloudwave.com>\\\\nDate: Tue, 5 Jun 2028 09:07:00 -0700\\\\nSubject: CloudWave MSA: redlines around output ownership & training use\\\\n\\\\nBen — attaching our marked MSA. High level asks: \\\\n- CloudWave retains title to all customer outputs and artifacts produced by the service. No assignment to vendor.\\\\n- No model training/fine-tuning on CloudWave data; any use of customer data for model improvement must be explicit opt-in and limited to anonymized telemetry.\\\\n- Feedback license must be narrowly scoped: limited, non-exclusive, non-transferable, solely for improving Redwood’s service for CloudWave, with options for opt-out.\\\\n- Retention limits for logs and a clear deletion process on contract termination.\\\\n\\\\nWe flagged specific redlines in the attached CloudWave_MSA_redline\n\n[15] Title: Output license scope and training exemption path | Location: dsid_c0847b9a4e684c47b24304e78ce22af4, characters 952-1772\nRedwood will supply) to satisfy our security review.\\n\\nI attached our redlines (altum_redlines_marked.pdf) — can you confirm what tradeoffs Redwood can accept? Also, we have a tight procurement window (aiming to sign the week of 11/20).\\n\\nRegards,\\nSam Chen\\nHead of Product Ops | Altum AI\\nattachments: altum_redlines_marked.pdf (pdf)\\n', 'From: Dylan Brooks <dylan_brooks@redwood.com>\\nTo: Ben Carter <ben_carter@redwood.com>, Laura Bennett <laura_bennett@redwood.com>\\nCc: Marissa Cole <marissa_cole@redwood.com>\\nDate: 2028-11-09T10:05:00-08:00\\nSubject: Fwd: Questions about output ownership and training use in MSA/Order Form\\n\\nForwarding Altum\\'s redlines — main asks: assignment of outputs, training opt-out toggle, 12-month feedback sunset, evidence checklist.\\n\\nNotes for legal/sales:\\n- Altum is sensitive\n\n[16] Title: Clarify IP & Training Clauses — Skyline MSA redlines | Location: dsid_121c82aca77f4d8f8d0e31cf03825064, characters 1769-2888\nto grant customers a perpetual, worldwide, nonexclusive license to outputs, with customers retaining title to their uploaded customer content. We have flexibility on customer-attribution language but assignment of title for model-generated outputs is not our default.\\n- Training & feedback: we offer an opt-out from using customer inputs for model training at the enterprise level (usually documented on the Order Form). We can provide confirmation of retention windows and telemetry practices in an SOC2+ appendix.\\n\\nProposed next steps:\\n1) Connor (legal) and Karthik (product/ops) — can you review Sarah’s redlines and propose redline language that: a) preserves Redwood’s ability to operate and improve models while b) gives Skyline contractual assurances on training opt-out and telemetry?\\n2) Sarah — would you be available for a 30-min call tomorrow (11/2) to walk legal through the specific clauses you care most about?\\n3) I’ll prepare a short one-pager summarizing our standard output license and training opt-out offering so procurement has a clear checkbox to accept on the Order Form.\\n\\nAttachment: none\n\n[17] Title: Re: Model training opt-outs, subprocessors & cross-border transfer language | Location: dsid_4a9a21e2a2284aa2ab48215a83d96a6c, characters 952-1903\nDPA by Dec 20 to stay on track for the Q1 rollout.\n\nBest,\nAsha Menon\nSenior Counsel – Privacy\nHelix Systems\n[Attachment: Helix_DPA_redlines_20261203.pdf]\n\n---\n\nFrom: priyom.das@redwood.ai <priyom.das@redwood.ai>\nTo: Asha Menon <asha.menon@helixsys.com>\nCc: ben.carter@redwood.ai, lauren.bishop@redwood.ai\nDate: Mon, 07 Dec 2026 11:02:00 -0800\nSubject: Re: DPA: training opt-out + subprocessors\n\nAsha —\n\nThanks for the redlines and the clear timeline. We can accommodate a strong carve-out for your customer data from being used to train or improve our underlying models. To be precise, Redwood proposes the following:\n\n- Redwood will not use Helix Systems' Customer Data (as defined in the DPA) to train, fine-tune, or improve any models that could reproduce or infer Helix data.\n- Redwood may collect aggregated telemetry and service metrics for platform health (not customer content). We can add explicit examples in the DPA.\n\nI've attached our line\n\n[18] Title: Petrichor Education - Security gating & deployment intake | Location: dsid_e31abb83fc2e449e84cd699380f9fbd6, characters 5000-6047\nprocessing region. hosted has region options but we need to verify exact SLA for geo-locking in contract.\n\n[06:30] Jordan: compliance checks — any regulatory flavors? you mentioned FERPA, anything else like state-level data laws?\n[06:38] Marta: primarily FERPA, plus a couple state privacy laws. we need support for data deletion requests too.\n\n[06:50] Samir: deletion — can we purge conversation data on demand and get confirmation?\n[06:56] Priya: yes, we support data deletion workflows. for hosted we can delete records and you can request audit evidence. with private/dedicated you have faster control and can remove local caches/keys. note: model KV caches are ephemeral but we'll document retention.\n\n[07:20] Samir: about model fine-tuning or logs used for training — we have a strict ban on using customer data for model training. how is that enforced?\n[07:28] Priya: by default we don't use customer data to train public models. we have contracts and settings that opt-out of telemetry; for enterprise we can disable telemetry and training\n\n[19] Title: MSA redline: service title vs usage rights — proposed path | Location: dsid_7bd59c014bc14116a84ce6903981304f, characters 1723-2651\nlaura_bennett@redwood.com, ben_carter@redwood.com\\\\nCc: karthik_iyer@redwood.com\\\\nDate: Wed, 21 Oct 2026 11:04:00 -07:00\\\\nSubject: Fwd: MSA redline — Clarifying output title and training use\\\\n\\\\nLaura / Ben — forwarding HelioWorks’ redlines. High level notes from my side:\\\\n\\\\n- Output ownership: HelioWorks is pushing for assignment of outputs. That’s not how we normally operate for hosted APIs; we grant customers broad rights to outputs but we can’t assign title to us (Redwood needs rights to use aggregated telemetry to maintain the service).\\\\n- Training prohibition: they want a hard ban. We can offer a strict opt-out of training using customer-provided prompts/outputs (per-deal setting), plus an operational attest that we do not feed identifiable customer content into model training pipelines. We should define what \"aggregate telemetry\" means in the doc (tokens/latency/anon perf traces).\\\\n- Feedback license:\n\n[20] Title: Clarify: prohibition on adaptive model training and cross-border subprocessor transfers | Location: dsid_4bac641e1a444bc58ae181b15f4ecf8a, characters 6627-7683\nprocessor transfers\\\\n\\\\nVivek —\\\\n\\\\nThanks for the quick response and the attachments. Procurement and security reviewed the redline and they have three follow-ups:\\\\n\\\\n• Aggregated telemetry definition: Please add a non-exhaustive list in the DPA of the fields considered telemetry vs content. We need explicit confirmation that request/response text, embeddings, and prompt metadata are not captured for training unless opted in.\\\\n\\\\n• Retention windows: 30 days for content logs is acceptable only if you provide an explicit deletion attestation and make sure cached KV is ephemeral. Can you confirm whether ephemeral KV caches are flushed on tenant inactivity or termination? Specify maximum retention.\\\\n\\\\n• \\\\\"No derivatives\\\\\" language: Procurement requests a clause that prevents Redwood from creating derivative works from Customer Content that could be offered elsewhere; i.e., no model artifacts or weights derived from MedSolv data.\\\\n\\\\nWe also need the SOC 2 audit schedule and a sample deletion attestation. If you can incorporate these\n\n[21] Title: Re: Model training opt-outs, subprocessors & cross-border transfer language | Location: dsid_4a9a21e2a2284aa2ab48215a83d96a6c, characters 1571-2471\n- Redwood will not use Helix Systems' Customer Data (as defined in the DPA) to train, fine-tune, or improve any models that could reproduce or infer Helix data.\n- Redwood may collect aggregated telemetry and service metrics for platform health (not customer content). We can add explicit examples in the DPA.\n\nI've attached our line-by-line response (redline_response_helix_priyom_20261207.pdf) and a current subprocessor matrix (Subprocessor_Matrix_Helix_20261210.xlsx) — note: majority of subprocessors are cloud infra providers and a small set of managed logging/monitoring vendors. We flag that some subprocessors operate in EU/US/SG; for cross-border transfers we propose SCCs + our Data Processing Addendum.\n\nCCing Ben (Head of Legal Ops) and Lauren (Security & Privacy) to confirm the technical guardrails for non-training usage and how we'll implement a hard opt-out for Helix on your tenant.\n\n[22] Title: Contract redline: inference telemetry & data isolation exception request | Location: dsid_f76c7bae1c834c34918ea1f022e6d4cf, characters 0-932\n['From: Alex Morgan <alex@ingestai.com>\\nTo: grace_oconnor@redwood.com\\nCc: ingestai-legal@ingestai.com\\nDate: Fri, 01 Jun 2028 09:08:00 -0700\\nSubject: IngestAI redline: runtime telemetry and data isolation\\n\\nHi Grace,\\n\\nThanks for the demo yesterday — team was impressed by the latency profile. Legal ran a pass on the DPA and returned a short set of redlines. The core ask they pushed back on is telemetry: they want to receive more granular telemetry for debugging (partial prompt hash, anonymized IP ranges, and request-level latency with model variant identifiers) and to allow a 30-day retention window for that telemetry in our analytics subsystem.\\n\\nThey understand this is outside the standard telemetry retention and are asking for an exception in our DPA Exhibit for this account only (pilot phase). They also requested confirmation of which subprocessors would touch telemetry (specifically any third-party analytics\n\n[23] Title: Order form & MSA — clarifying output ownership, training use, and feedback license | Location: dsid_5aeed3f9a1c8486492e19eaf4935baab, characters 956-1841\nidentified telemetry for product improvement unless the customer opts-out (opt-out path in order form);\\n\\n2) Training / feedback license: we propose separating a short feedback license (time-limited, nonexclusive) from the training permission. The order form currently conflates these. Our proposed orderform snippets (attached) split the items and offer an explicit opt-out for model training.\\n\\nCan you ask your legal team to review the highlighted sections and confirm whether they can accept the carveouts (customer Outputs vs Redwood telemetry)? If helpful, we can do a 30-min sync this week.\\n\\nAttachments: Redwood_MSA_v3_redlines.pdf (pdf), OrderForm_CloudScribe_v2.docx (docx)\\n\\nThanks —\\nHannah Schmitt\\nHead of Sales Operations\\nRedwood Inference\\n\\n---\\n', 'From: Alex Garcia <alex.garcia@cloudscribe.com>\\nTo: Hannah Schmitt <hannah_schmitt@redwood.com>\\nCc: Ben Carter\n\n[24] Title: GreenPoint: data use, no-train opt-out and subprocessors | Location: dsid_b0630d1a217540959ac3d2f4b5822b01, characters 2708-3664\ninternal model training corpus.\\\\n\\\\n2) Contractual opt-out for model improvement\\\\n- Option A (No-Train): Redwood will not use any Customer Data (prompts, responses, embeddings, or derived artifacts) to train, fine-tune, or evaluate models for the purpose of model improvement. This is a contractual commitment we can add to Section 6 of the DPA.\\\\n- Option B (Metadata-only learning): for customers who opt-in, we may collect high-level telemetry (latency, error rates) in aggregated, non-identifying form — never prompt/response text.\\\\n\\\\n3) Prompt/response ownership and export\\\\n- Customers retain ownership of their prompts and generated outputs. We can add an explicit clause that grants the customer perpetual export rights and a copy-on-request process for data export within 30 days of request.\\\\n\\\\n4) Subprocessors\\\\n- Primary subprocessors: cloud provider (GCP/US-west), observability vendor (LogStream Inc.), metrics ingestion (TelemetryCo).\n\n[25] Title: GreenPoint: data use, no-train opt-out and subprocessors | Location: dsid_b0630d1a217540959ac3d2f4b5822b01, characters 4612-5348\nAccounts\\\\nRedwood Inference\\\\nT: (415) 555-0134\\\\n[attachment: Redwood_DPA_v3.pdf]\\\\n\\\\nOn Wed, Jan 28, 2026 at 09:14 AM Evelyn Shaw <evelyn.shaw@greenpoint.ai> wrote:\\\\n> Hi Karthik,\\\\n> \\\\n> Thanks for the demo last week — GreenPoint liked the latency profile and observability. Before we proceed to procurement, Legal wants to clarify how Redwood treats customer prompts/responses and whether we can get a firm \\\\\"no-training\\\\\" or \\\\\"no-model-improvement\\\\\" commitment for our workspace...', 'From: Monica Patel <monica_patel@redwood.ai>\\\\nTo: Evelyn Shaw <evelyn.shaw@greenpoint.ai>, Marco Rojas <mrojas@procure.greenpoint.ai>\\\\nCc: karthik_iyer@redwood.ai, neha_kapoor@redwood.ai\\\\nDate: Fri, 30 Jan 2026 15:20:00 -0800\\\\nSubject\n\n[26] Title: Re: DPA - roles, telemetry, embeddings & subprocessors | Location: dsid_3de738e78e8249639211b77808690c0d, characters 7504-8423\n, Rishi Malhotra <rishi.malhotra@redwood.ai>, Marissa Cole <marissa.cole@redwood.ai>\\nDate: Wed, 18 Feb 2026 19:45:00 -0800\\nSubject: Re: DPA redline + questions on roles/telemetry/embeddings\\n\\nJonathan — great, thanks. Laura will update the clean copy with the exact sentence on embeddings and explicit telemetry opt-out implementation notes. We will also attach the subprocessor annex and include a 30-day notification clause for non-emergency additions.\\n\\nNext steps:\\n- Laura: finalize clean DPA and include the requested sentence on embeddings and the telemetry opt-out operational note.\\n- Ops: prepare subprocessor annex and a short note on how telemetry opt-out is enforced (pseudonymization + flag to exclude data from training pipelines).\\n- I will upload the clean DPA to DocuSign and send the execution link to you by EOD Thursday. Our expected sign flow: Acme GC signs, then Redwood Countersign via DocuS\n\n[27] Title: GreenPoint: data use, no-train opt-out and subprocessors | Location: dsid_b0630d1a217540959ac3d2f4b5822b01, characters 1807-2707\nredwood.ai\\\\nTo: Evelyn Shaw <evelyn.shaw@greenpoint.ai>, Marco Rojas <mrojas@procure.greenpoint.ai>\\\\nCc: Monica Patel <monica_patel@redwood.ai>, neha_kapoor@redwood.ai\\\\nDate: Thu, 29 Jan 2026 10:05:00 -0800\\\\nSubject: Re: Initial questions — data use & model improvement opt-out\\\\n\\\\nEvelyn, thanks — glad GreenPoint is evaluating Redwood. I\\'ve put answers inline and attached our latest DPA draft for review (Redwood_DPA_v3.pdf). High-level summary up front: we offer an explicit contractual \\\\\"no-training/no-model-improvement\\\\\" option as part of our enterprise DPA (no extra charge). Details below.\\\\n\\\\n1) Segregation and default behavior\\\\n- By default (hosted API), we isolate customer workspaces and store prompt/response logs for a limited retention window to support billing, troubleshooting, and abuse detection. Default settings do not automatically feed customer data into Redwood\\'s\n\n[28] Title: Clarification: IP & Training Rights in Order Form / MSA | Location: dsid_979c2939545f43139fab495ea4188d72, characters 902-1970\nfor model training or product improvements requires explicit opt-in.\\\\n\\\\n2) Training / data use. KilnTech cannot agree to any clause that allows provider training on customer data by default. We requested a carve-out: Redwood may use de-identified, aggregated telemetry for monitoring/bug fixes, but not for model training or deploying customer data into training sets unless KilnTech opts in via a separate agreement.\\\\n\\\\n3) Feedback license. We suggested limiting any license to non-exclusive, non-commercial use for providing/operating the service, and allowing Redwood to derive aggregated statistics but not retain or repurpose raw customer prompts/outputs.\\\\n\\\\nCan you confirm Redwood\\'s positions on the three points above, and whether you can accept the redlines in the attached Order Form? If you have proposed alternative language, please send it over so our counsel can review. We would like to keep the procurement timeline this week if possible.\\\\n\\\\nThanks — appreciate a quick turnaround.\\\\n\\\\nBest,\\\\nSamantha Li\\\\nDirector, Strategic Programs\\\\nKil\n\n[29] Title: Redlines: IP scope, training opt-ins, and evidence handoff | Location: dsid_534033fce87c4540afaa243c9ce1a9ed, characters 0-893\n['From: Hannah Schmitt <hannah@redwood.com>\\\\nTo: Kelsey Martin <kelsey@novum.com>\\\\nDate: Mon, 2 Nov 2026 09:15:00 -0800\\\\nSubject: Notes on your redlines: IP scope & training language\\\\n\\\\nKelsey —\\\\n\\\\nThanks for sending the redlines. I skimmed the MSA/order form and highlighted three areas we should align on before we route to procurement/legal: (1) output ownership and whether \\\\\"productization\\\\\" of customer outputs is allowed, (2) training/data use (opt-in vs. telemetry-only permit), and (3) evidence you need from us to satisfy your security/compliance checks.\\\\n\\\\nHigh-level responses:\\\\n- Redwood can accept a narrow customer \\\\\"productization\\\\\" carveout for outputs derived from the customer\\'s inputs, provided we retain a non-exclusive, anonymized telemetry license to improve the service (not to create derivative models that compete with a customer).\\\\n- For training: we\n\n[30] Title: ACME: DPA telemetry retention & subprocessor carveout - Product/Sec review | Location: dsid_05fe93ed79a34080874e3cb0e5bc7bdb, characters 2368-3291\n\\'s requested timeline):\\n- Product: feasibility and whether we can accept 12 months for aggregated/perf-only telemetry or propose a compromise retention window and wording. Also confirm whether a customer-level opt-out can be added.\\n- Security: redline language for the DPA that addresses permitted telemetry fields, pseudonymization, and vendor attestation requirements (SOC2 evidence vs contractual attestation).\\n\\nI attached ACME\\'s redline and their telemetry_fields.xlsx. I\\'m going to propose we prepare a counter-redline that: keeps request text out of what is stored; allows aggregated identifiers for routing; and enumerates allowed subprocessors and required attestations. But want your take.\\n\\nThanks — Soojin\\nSenior Manager, Strategic Accounts\\nRedwood Inference\\n\\n---\\n', 'From: Dev Patel <dev_patel@redwood.com>\\nTo: Soojin Lee <soojin@redwood.com>, lauren_bishop <lauren_bishop@redwood.com>\\nCc: priyom\n\n[31] Title: DPA redline: telemetry opt-out + SummitMetrics subprocessor exception | Location: dsid_e534438c12f941f58073afbe112a1b3f, characters 1688-2496\n@redwood.com>, Ben Carter <ben_carter@redwood.com>, Laura Bennett <laura_bennett@redwood.com>\\\\nCc: claire@clearwavehealth.com\\\\nDate: Wed, 3 Nov 2027 10:03:00 -0800\\\\nSubject: Fwd: DPA redline: telemetry opt-out & subprocessor ask\\\\n\\\\nFolks — forwarding ClearWave's redline and ask. TL;DR: customer wants telemetry opt-out + either remove SummitMetrics or allow a narrow 30-day pilot exception with SOC2 + no-training + 30d retention.\\\\n\\\\nWhat I need:\\\\n- Security sign-off (Olga) on whether we can grant the pilot exception and what evidence we require.\\\\n- Product estimate (Grace) for a per-customer telemetry opt-out toggle and a runtime/policy to exclude SummitMetrics for specific customers.\\\\n- Legal redline language (Ben/Laura) for a subprocessor addendum and the no-training clause.\\\\n\\\\nTime is\n\n[32] Title: Cost ops / SLA routing and DPA execution playback | Location: dsid_a2c31bba3d534c7b8d6cc13b4a619a19, characters 8677-9567\n33:00 Speaker 4 (Sofia): A legal nuance — DPA has a data minimization clause that references training data. We want assurance that customer requests and PII won't be used for Redwood model training.\n33:14 Speaker 1 (Jordan): Redwood's default is no training on customer data for Hosted customers unless explicitly opted-in; we'll put that in DPA. For Dedicated/Private it's always opt-in if you ask. We'll add explicit language.\n33:28 Speaker 4 (Sofia): Great, please sentence that in the redline.\n\n36:05 Speaker 2 (Mark): Onboarding checklist ask: can you provide a sample runbook and a timeline for each onboarding lane (pilot-hosted, pilot-dedicated, full go-live)?\n36:15 Speaker 3 (Priya): Yes. We'll share a three-lane runbook: hosted pilot (2–3 weeks), dedicated pilot (4–6 weeks), private/on-prem (8–12 weeks). These are ballparks; exact times depend on KMS, SSO, and test workloads.\n\n[33] Title: Petrichor Education - Security gating & deployment intake | Location: dsid_e31abb83fc2e449e84cd699380f9fbd6, characters 5707-6579\n[07:20] Samir: about model fine-tuning or logs used for training — we have a strict ban on using customer data for model training. how is that enforced?\n[07:28] Priya: by default we don't use customer data to train public models. we have contracts and settings that opt-out of telemetry; for enterprise we can disable telemetry and training pipelines entirely and produce an attestation.\n\n[07:48] Jordan: question about audit logs format — do you export to Splunk/Datadog?\n[07:53] Priya: yes, we provide syslog/forwarders and S3 export; integrations include Splunk, Datadog, ELK — we'll share the export schema.\n\n[08:10] Marta: can we get a live demo of the RBAC mapping and SAML flow? that would help our identity team.\n[08:17] Jordan: yes — we can schedule an identity-focused demo with our SEs; priya can lead it and show SCIM mapping, role sync and provisioning flows.\n\n[34] Title: MSA + Order Form: confirm content-use carveouts and productization handoff | Location: dsid_2712cde211c747d5894db81c24250c6e, characters 904-1894\nyou require a blanket opt-out of any model improvement (training), or would a scoped opt-out limited to customer-owned data plus an audit/evidence path work?\\n- For feedback: your redline proposes a wide feedback license for Redwood to use customer feedback \"for any purpose\" — please confirm whether a narrower feedback license (product improvement only, non-sublicensable) would be acceptable.\\n\\nTo speed ops validation, Ben and Karthik are looped in to outline operational controls (audit logs, telemetry retention, private deployment options) and an evidence checklist we can attach to the order form if needed.\\n\\nIf you can respond with the preferred option on output title + training by EOD Thursday (12 Jul), we will produce two alternate snippets (Assignment vs. License + carveouts) and a short MAP for procurement.\\n\\nAttachments: Redwood_MSA_Redlines_v2.docx (docx)\\n\\nBest,\\n\\nLauren Bishop\\nSenior Sales Counsel\\nRedwood Inference\\nlauren.bishop@redwoodinference.com\\n+1 415-\n\n[35] Title: Output license scope and training exemption path | Location: dsid_c0847b9a4e684c47b24304e78ce22af4, characters 2604-3597\nownership and training use in MSA/Order Form\\n\\nDylan / Laura —\\n\\nHigh-level counterproposals we can present to Altum that are reasonably low-risk operationally:\\n\\nA) Output rights: Offer a nonexclusive, perpetual, worldwide license to use, reproduce, and distribute outputs for Altum\\'s product(s). If Altum wants assignment for a narrow class of \\\\\"productized features\\\\\" we can carve that out but require additional fees and an escrow holdback for 6 months to cover model rollback/defect remediation.\\n\\nB) Training opt-out: Add a per-orderform boolean (checkbox) that disables Redwood\\'s use of Altum-provided prompts/data for model training/weight updates. Default is opt-in; customers can request opt-out which requires a 30-day operational lead to apply to model training pipelines.\\n\\nC) Feedback license: Limit to a 12-month royalty-free license for aggregated, deidentified improvements (no attribution), with a contractual notice requirement and option to terminate on breach.\\n\\\n\n[36] Title: Derived-content governance & productization constraints — Order Form redlines | Location: dsid_1cec90a23f8d478f90dcd7af430440fe, characters 1809-2856\n, Monica Patel <monica_patel@redwood.com>\\\\nDate: Mon, 30 Jul 2028 18:03:00 -07:00\\\\nSubject: Re: Order Form redlines — productization & training / initial proposal\\\\n\\\\nThanks Danielle — and thanks for the clear framing and the redline doc. Internal quick take and proposed path forward: \\\\n\\\\n1) We agree with AtlasHealth’s intent to protect customer outputs from being used to train models that are productized and sold back to customers.\\\\n2) Operational telemetry: we typically collect aggregated latency/error metrics and anonymized prompt/response hashes for debugging — we can commit to keeping those telemetry types out of any training dataset used for public model releases.\\\\n3) Compromise proposal (draft language included below): allow a limited, anonymized feedback license solely for service improvement (non-exclusive, royalty-free) and expressly prohibit use of customer-provided content and generated outputs for model training that creates commercial derivative features without explicit opt-in.\\\\n\\\\nDraft redline snippet (high\n\n[37] Title: Re: DPA - roles, telemetry, embeddings & subprocessors | Location: dsid_3de738e78e8249639211b77808690c0d, characters 6618-7504\n-tune, or improve any public or shared models without Customer\\'s prior written consent.\"\\n\\n2) Telemetry opt-out: Acme will take the enterprise telemetry opt-out for model training. Please confirm how that opt-out is implemented operationally and whether it impacts platform support (e.g., we accept a potential loss of fine-grained debugging data).\\n\\n3) Subprocessors: please provide the full annex of subprocessors and a timeline for notifying us of new subprocessors (we typically require 30 days\\' notice unless emergency).\\n\\nIf you can incorporate these clarifications into the clean copy, we should be able to sign. Please send the DocuSign link once ready — target: our GC signs by Friday, 20 Feb.\\n\\nThanks,\\nJonathan\\n\\n[No attachments]', 'From: Soojin Lee <soojin.lee@redwood.ai>\\nTo: Jonathan Welsh <jon.welsh@acmemedical.com>\\nCc: Laura Bennett <laura.bennett@redwood.ai>\n\n[38] Title: MSA: downstream productization carveouts & training opt-out — AmberTech | Location: dsid_dc19db97e7ce46d3bbcd9b535aa57fa6, characters 0-860\n['From: Sophie Lane <sophie.lane@ambertech.com>\\\\nTo: Logan Wright <logan.wright@redwood.com>\\\\nCc: AmberTech Contracts <contracts@ambertech.com>, Laura Bennett <laura_bennett@redwood.com>\\\\nDate: Tue, 14 Mar 2028 09:12:00 -0700\\\\nSubject: MSA redlines: downstream productization carveouts & training opt-out (AmberTech)\\\\n\\\\nHi Logan,\\\\n\\\\nAttaching our redlined MSA (AmberTech_MSA_redline.docx) — please see the sections we flagged under Section 3 (Use of Outputs) and Section 7 (Data & Training).\\\\n\\\\nHigh level asks from our side:\\\\n- Explicit carveout preventing Redwood from allowing outputs to be productized by third parties (we want downstream productization controls and attribution limits).\\\\n- An explicit opt-out that prevents our customer content from being used to train or fine-tune models (PII and proprietary prompts).\\\\n- A short telemetry/\n\n[39] Title: Order form & MSA — clarifying output ownership, training use, and feedback license | Location: dsid_5aeed3f9a1c8486492e19eaf4935baab, characters 4750-5705\n-orderform-snippets.txt (txt)\\n\\nOn Sat, Aug 9, 2025 at 09:12 AM Hannah Schmitt <hannah_schmitt@redwood.com> wrote:\\n> Alex — attaching our latest MSA + order form with redlines (Redwood_MSA_v3_redlines.pdf, OrderForm_CloudScribe_v2.docx). Two quick asks to help move legal along: \\n> \\n> 1) Output ownership: CloudScribe requested a broad \\\\\"ownership of outputs\\\\\" line. We are fine with granting customers title to Outputs they receive from the Service for their internal business use, but we need to limit downstream productization and public resale without explicit agreement. Please confirm if the CloudScribe team can accept the attached clause that: \\n>    - Gives the customer ownership to Outputs generated from their Customer Data and prompts;\\n>    - Carves out Redwood\\'s right to use aggregated, de-identified telemetry for product improvement unless the customer opts-out (opt-out path in order form);\\n> \\n> 2) Training / feedback license:\n\n[40] Title: GreenPoint: data use, no-train opt-out and subprocessors | Location: dsid_b0630d1a217540959ac3d2f4b5822b01, characters 0-869\n['From: Evelyn Shaw <evelyn.shaw@greenpoint.ai>\\\\nTo: karthik_iyer@redwood.ai\\\\nCc: GreenPoint Legal <legal@greenpoint.ai>, Marco Rojas <mrojas@procure.greenpoint.ai>\\\\nDate: Wed, 28 Jan 2026 09:14:00 -0800\\\\nSubject: Initial questions — data use & model improvement opt-out\\\\n\\\\nHi Karthik,\\\\n\\\\nThanks for the demo last week — GreenPoint liked the latency profile and observability. Before we proceed to procurement, Legal wants to clarify how Redwood treats customer prompts/responses and whether we can get a firm \\\\\"no-training\\\\\" or \\\\\"no-model-improvement\\\\\" commitment for our workspace. A few specific asks from our side: \\\\n\\\\n- Can you confirm that prompts/responses submitted to the hosted API are segregated per account and not used to train Redwood models by default?\\\\n- Do you offer a contractual opt-out for model improvement (i.e., we would explicitly\n\n[41] Title: LLM data use & transfers — DPA review and clarifications | Location: dsid_a3bd0b5d512b4d2184b8d7a737ebfde6, characters 0-895\n['From: Michael Torres <michael.torres@aureliahealth.com>\\\\nTo: Vanessa Ortiz <vanessa.ortiz@redwood.com>\\\\nCc: Aurelia Health Legal <legal@aureliahealth.com>\\\\nDate: Wed, 12 Nov 2025 09:03:00 -0800\\\\nSubject: Questions on LLM data use & transfer — DPA review\\\\n\\\\nVanessa —\\\\n\\\\nThanks again for the quick turnaround on the DPA. I reviewed the redline and have a few open items we need clarified before our legal counsel will sign:\\\\n\\\\n1) No‑training / model improvement: the current DPA language is a little fuzzy about whether customer prompts/responses may be used to improve models. We need an explicit \\\\\"no model training or improvement\\\\\" commitment unless we opt in.\\\\n\\\\n2) Prompt/response ownership: our security folks want an unambiguous statement that all prompt content and generated responses remain customer property and are not used to claim downstream IP.\\\\n\\\\n3) Subprocessor\n\n[42] Title: DPA redline: telemetry opt-out + SummitMetrics subprocessor exception | Location: dsid_e534438c12f941f58073afbe112a1b3f, characters 7073-8027\nu, 4 Nov 2027 17:45:00 -0800\\\\nSubject: RE: DPA redline: telemetry opt-out & subprocessor ask\\\\n\\\\nClaire — thanks for the clearest ask. Internal alignment update and next steps: \\\\n\\\\n1) Security (Olga) and Product (Grace) are willing to support a time-boxed pilot exception provided SummitMetrics supplies SOC 2 Type II evidence and signs a narrow subprocessor addendum that contains: explicit no-training language, retention capped at 30 days for ClearWave telemetry, and audit/logging commitments.\\\\n2) Product will implement a per-customer telemetry opt-out flag and a routing rule to prevent forwarding to SummitMetrics for specific accounts; they will also produce a list of \\\\\"required events\\\\\" we cannot turn off for safety. Estimate: ~2–3 sprints for the engineering work.\\\\n3) Legal (Ben/Laura) — please find attached a draft subprocessor addendum we will propose; Ben, can you push the addendum + the redline into DocuSign once you and Laura\n\n[43] Title: DPA redline: telemetry opt-out + SummitMetrics subprocessor exception | Location: dsid_e534438c12f941f58073afbe112a1b3f, characters 3304-4372\nline: telemetry opt-out & subprocessor ask\\\\n\\\\nThanks for the summary, Aisha. Quick security read: the proposed path is plausible but comes with conditions. High-level stance: we can consider a scoped exception for the pilot if SummitMetrics demonstrates the following and we codify controls in a subprocessor addendum: \\\\n\\\\n- Evidence: latest SOC 2 Type II (or equivalent) + completed security questionnaire (they uploaded a doc but we need the report).\\\\n- No model training: explicit contractual clause preventing use of customer data for model training or derivation; we should define \\\\\"training\\\\\" and prohibit any offline model builds from exported telemetry.\\\\n- Data minimization & retention: retention capped at 30 days for telemetry coming from ClearWave, documented in the addendum.\\\\n- Access controls: support for customer-scoped keys / dedicated tenant separation for telemetry when possible.\\\\n- Audit hooks: SummitMetrics must agree to produce access logs on request for the pilot and allow a short security review.\\\\n\\\\nOpen technical risks: Summit\n\n[44] Title: Clarification: IP & Training Rights in Order Form / MSA | Location: dsid_979c2939545f43139fab495ea4188d72, characters 2805-3880\n). We do not want a broad perpetual assignment.\\\\n\\\\n- Training / data use: Redwood’s default policy is NOT to train models on customer-specific prompts/outputs unless customer explicitly opts in. We can accept a clause that prohibits using Customer Data or Outputs to train models, with an exception for de-identified, aggregated telemetry used for safety and reliability monitoring. We can also offer a paid opt-in program for customers who want their data to be used to improve models (explicit written consent, separate SOW).\\\\n\\\\n- Feedback license: We can accept a narrow feedback license for: (i) using de-identified and aggregated feedback to improve the service; and (ii) performing internal analytics. We will not retain or repurpose raw prompts/outputs for commercial model training without an opt-in.\\\\n\\\\nLaura — can you please propose redline snippets (short, trackable edits) I can send to Samantha? Maya — FYI on the opt-in train-for-features product path; happy to discuss pricing/track. Samantha — I’ll aim to get proposed language over by EOD Pacific and a\n\n[45] Title: Clarify: prohibition on adaptive model training and cross-border subprocessor transfers | Location: dsid_4bac641e1a444bc58ae181b15f4ecf8a, characters 9422-10212\nby Tue 2027-03-22 to keep MedSolv on the March 31 procurement timeline. HubSpot deal: https://hubspot.example.com/deal/D-48291.\\\\n\\\\nAttachments: previously sent DPA_redline_medsolv_v1.pdf, redlined_subprocessors_list.csv\\\\n\\\\nCheers,\\\\nVivek\\\\nVP, Product Strategy\\\\nRedwood Inference\\\\n\\\\nOn Wed, Mar 17, 2027 at 10:24 AM Leah Brown <leah.brown@medsolv.com> wrote:\\\\n> Vivek —\\\\n> \\\\n> Thanks for the quick response and the attachments. Procurement and security reviewed the redline and they have three follow-ups:\\\\n> \\\\n> • Aggregated telemetry definition: Please add a non-exhaustive list in the DPA of the fields considered telemetry vs content. We need explicit confirmation that request/response text, embeddings, and prompt metadata are not captured for training unless opted in.\\\\\n\n[46] Title: Telemetry opt-out, prompt/response ownership and telemetry routing (Medicore) | Location: dsid_3be2b45196414cad9b187551da3ed448, characters 1641-2691\nhave options to meet each ask; below is a short operational summary. I'll loop in David (ops) and Karthik (policy/legal) for detail and timing.\\n\\nHigh-level answers: \\n- No-training: Yes — we offer an explicit contract clause and a tenant-level runtime flag that prevents requests from being routed into any model-improvement pipelines. This is available for Hosted and Dedicated modes.\\n- Telemetry opt-out: We can suppress tenant-identifying telemetry and provide an opt-out mode that still allows anonymized system health signals. Telemetry for billing (token counts) can be provided in aggregate only.\\n- KMS residency: We support onshore KMS integrations (customer-managed) for Dedicated and Private deployments; Hosted customers can use onshore KMS via dedicated capacity or private deployment options.\\n- Proof of deletion & audit: We can export an audit bundle (timestamped events, deletion confirmations, subprocessor access logs) and provide a signed attestation.\\n\\nAction items from our side:\\n1) David to propose an ops runbook (how opt\n\n[47] Title: Sapphire Harbor Ops | Location: dsid_e312cfbed0c149f39f147813ace0ff09, characters 377-1528\nnotes:\nLead profile: SMB, product = fleet ops + customer support, want LLM to summarize incident reports and triage tickets.\nPrimary concern: data privacy + retention. Legal wants explicit controls, ability to opt-out and to delete prompt history on demand.\nAsked: \"Do you persist raw prompts? For how long? Can we disable storage per workspace/user?\"\nAE notes: prefers hosted_api for speed of rollout; price-sensitive but willing to pay for retention guarantees.\nSE notes: walked through hosted defaults - suggested short-term retention + redact PII at ingestion layer. Customer asked for examples of API flags to opt-out.\nCustomer quote on call: \"We cannot have our customers' PII show up in training or logs - lawyers will not approve otherwise.\"\nRequested artifacts: retention SLA language, sample API params for prompt-scrubbing, short runbook for responding to deletion requests.\nPotential blockers: legal wants vendor to sign a DPA with explicit retention terms; product team needs code examples for opt-out toggle in UI.\nCompetitive note: they evaluated OpenAI but worried about training/usage opt-out complexity; want simple checkbox at works\n\n[48] Title: Telemetry opt-out, prompt/response ownership and telemetry routing (Medicore) | Location: dsid_3be2b45196414cad9b187551da3ed448, characters 3444-4420\nn\\nBelow is an operational summary to make the commitments concrete. Attaching the current subprocessor inventory for your review.\\n\\nRuntime enforcement (no-training + telemetry opt-out):\\n- Tenant flag: We have a per-tenant runtime flag \"no_model_learning\" instantiated at request ingress. When set, the request path bypasses any learning/experimentation endpoints and writes only into ephemeral caches with a TTL of 1 hour (configurable by agreement).\\n- KV cache & prefix caching: For latency-sensitive workloads we still use ephemeral KV caches; these are not persisted to training pipelines.\\n- Telemetry: We separate telemetry into billing metrics (aggregated token counts) and telemetry-flags for health/debug. Opt-out removes tenant-id from all non-billing telemetry streams and writes anonymized buckets to a separate retention pipeline.\\n- Audit & deletion flow: Deletion request triggers: (1) mark items as deleted (index), (2) purge ephemeral caches and permanent\n\n[49] Title: Re: AtlasCloud — Order Form redlines re: output & training | Location: dsid_7b191b7a301d4b0fbb413c1e2de073cc, characters 1736-2666\nCloud redlines — Order Form (IP + training)\\\\n\\\\nForwarding AtlasCloud's redlines — key asks: customer output ownership + no training without consent. Procurement asked for SOC2 + dataflow. Sasha wants turnaround on counter language.\\\\n\\\\nCan legal weigh in on three points:\\\\n- Accept customer ownership of generated output (yes/no / suggested language)\\\\n- Narrow feedback license vs. blanket training opt-out — what compromises preserve product telemetry while addressing customer risk?\\\\n- Any operational gating (Dedicated/Private options) we should propose if we can't accept their default?\\\\n\\\\nI attached their pdf. Quick responses appreciated — we should get back to them within 48 hours.\\\\n\\\\nThanks,\\\\nBen Carter\\\\nEnterprise Account Executive | Redwood Inference\\\\nMobile: +1 415-555-0132\\\\nattachments: AtlasCloud_OrderForm_redlines.pdf\\\\n\", 'From: monica_patel@redwood.com\\\\nTo: ben.carter@redwood.com, laura_bennett\n\n[50] Title: DPA redline: telemetry opt-out + SummitMetrics subprocessor exception | Location: dsid_e534438c12f941f58073afbe112a1b3f, characters 0-838\n['From: Claire Zhang <claire@clearwavehealth.com>\\\\nTo: Aisha Rahman <aisha_rahman@redwood.com>\\\\nCc: contracts@clearwavehealth.com\\\\nDate: Tue, 2 Nov 2027 09:12:00 -0800\\\\nSubject: DPA redline: telemetry opt-out & subprocessor ask\\\\n\\\\nHi Aisha,\\\\n\\\\nThanks again for the demo last week. Attached is our proposed DPA redline (ClearWave_DPA_Redline_v3.docx) — three asks in particular we need to resolve before the pilot:\\\\n\\\\n1) Telemetry opt-out: we need language that allows our customers to opt out of telemetry/analytics collection for their workspace by default.\\\\n2) Subprocessor: SummitMetrics is a 3rd-party analytics vendor Redwood uses. ClearWave cannot have SummitMetrics process telemetry related to our protected health flows; we need them removed as a subprocessor or an explicit exception limited to a 30-day pilot scope.\\\n\n[51] Title: Sapphire Harbor Ops | Location: dsid_e312cfbed0c149f39f147813ace0ff09, characters 1010-2099\nquote on call: \"We cannot have our customers' PII show up in training or logs - lawyers will not approve otherwise.\"\nRequested artifacts: retention SLA language, sample API params for prompt-scrubbing, short runbook for responding to deletion requests.\nPotential blockers: legal wants vendor to sign a DPA with explicit retention terms; product team needs code examples for opt-out toggle in UI.\nCompetitive note: they evaluated OpenAI but worried about training/usage opt-out complexity; want simple checkbox at workspace level.\nAction items assigned: Avery - share retention FAQ + pricing impact; Ravi - prepare demo of disable-logging flag and outline of audit logs; follow-up wk of 2026-03-08.\nInternal: estimate small pilot (1k-5k API calls/day) during trial; likely upgrade if retention/opt-out answers are satisfactory.\n\nblockers:\nLegal wants explicit prompt deletion guarantees\nNeed per-user opt-out/consent UI\nClarify whether prompts are used for model training\n\nnext_step:\nSend focused doc on hosted retention defaults + opt-out API examples; schedule 30-min follow-up with AE+SE\n\n[52] Title: Derived-content governance & productization constraints — Order Form redlines | Location: dsid_1cec90a23f8d478f90dcd7af430440fe, characters 0-962\n['From: Danielle Reyes <danielle@atlashealth.com>\\\\nTo: Karthik Iyer <karthik_iyer@redwood.com>, Ben Carter <ben_carter@redwood.com>\\\\nCc: Laura Bennett <laura_bennett@redwood.com>\\\\nDate: Mon, 30 Jul 2028 16:12:00 -0700\\\\nSubject: Order Form redlines — productization & training / initial proposal\\\\n\\\\nHi Karthik / Ben / Laura,\\\\n\\\\nThanks again for the demo last week. Procurement asked me to attach a set of proposed redlines to the Order Form focused specifically on productization and training use of customer outputs. High level: AtlasHealth needs to ensure vendor cannot use our customer data or outputs to further train models that could be productized into third-party features. We are open to narrow operational telemetry for reliability/diagnostics, but want explicit non-use language for model training and a limited feedback license (read: for service improvement only, non-exclusive, non-commercial).\\\\n\\\\nKey asks in the attached:\\\\n- No training\n\n[53] Title: Re: AtlasCloud — Order Form redlines re: output & training | Location: dsid_7b191b7a301d4b0fbb413c1e2de073cc, characters 0-909\n[\"From: Sasha Li <sasha.li@atlascloud.com>\\\\nTo: ben.carter@redwood.com\\\\nCc: Tom Geller <tom.geller@atlascloud.com>, legal@atlascloud.com\\\\nDate: Thu, 15 Jan 2026 09:12:00 -0800\\\\nSubject: AtlasCloud redlines — Order Form (IP + training)\\\\n\\\\nBen,\\\\n\\\\nThanks again for the demo last week — excited to move forward. Please find attached a marked-up Order Form from our procurement team. Two high-level asks from legal that are blocking signature:\\\\n\\\\n1) We need explicit language that AtlasCloud retains title to all Customer Output (definitions and examples attached).\\\\n2) AtlasCloud must opt-out of any training or model improvement uses of our content — no rights to use prompts/outputs/feedback for model training or improvement without separate written consent.\\\\n\\\\nWe appreciate Redwood's position on telemetry and product improvement, so we included a proposed narrow feedback license (Section 7.4)\n\n[54] Title: Clarify IP & Training Clauses — Skyline MSA redlines | Location: dsid_121c82aca77f4d8f8d0e31cf03825064, characters 0-935\n['From: Sarah Hendrix <sarah.hendrix@skylinehealth.com>\\nTo: Naomi Feldman <naomi.feldman@redwoodinference.com>\\nCc: legal@skylinehealth.com, Mike Olson <mike.olson@skylinehealth.com>\\nDate: 2026-11-01T09:15:00-08:00\\nSubject: Skyline MSA redlines — output/training sections\\n\\nHi Naomi,\\n\\nThanks for the call last week. Attached are the redlines our legal team proposed to the MSA (attachment: Skyline_MSA_redlines_v3.docx). The key items that triggered follow-up here are:\\n- Section 4 (Output ownership): we want explicit assignment of title to outputs created by the service when generated from our inputs.\\n- Section 7 (Training & Feedback): we need an opt-out for model retraining on customer inputs and explicit restrictions on telemetry/feedback usage.\\n\\nCan you confirm whether Redwood is willing to provide customer-assigned title for outputs produced by customer prompts, and whether there is a standard carve-out language\n\n[55] Title: Redlines: IP scope, training opt-ins, and evidence handoff | Location: dsid_534033fce87c4540afaa243c9ce1a9ed, characters 894-1722\npropose a telemetry-only license by default and an explicit opt-in checkbox on the order form to allow model retraining with customer data. That makes the operational flow cleaner and preserves customer choice.\\\\n- Evidence handoff: we can provide SOC 2 attestation, redacted telemetry samples, and a short technical attestation describing retention and purge policies. I can assemble a two-week delivery plan.\\\\n\\\\nCan you confirm which of the redline clauses are must-haves vs. nice-to-haves for Novum? If you can mark those, we’ll prioritize the proposed language.\\\\n\\\\nAttached: Novum-redlines_MSA_v1.docx (received).\\\\n\\\\nThanks — talk soon,\\\\nHannah\\\\nHannah Schmitt\\\\nAccount Executive, Redwood Inference\\\\nwork: 415-555-0192\\\\n\\\\n---\\\\n', 'From: Kelsey Martin <kelsey@novum.com>\\\\nTo: Hannah Schmitt <hannah@redwood.com>\n\n[56] Title: GreenPoint: data use, no-train opt-out and subprocessors | Location: dsid_b0630d1a217540959ac3d2f4b5822b01, characters 870-1807\nprohibit Redwood from using our data to improve models or internal training corpora)? If so, is that an add-on or included in the enterprise DPA?\\\\n- What subprocessors do you use for telemetry, logging, and model hosting (we are particularly concerned about third-party model inference providers and metrics ingestion)?\\\\n- Cross-border transfer: we have EU customers and want to understand whether any data is processed outside the US and what safeguards are in place (SCCs, encryption-at-rest, customer-managed keys).\\\\n\\\\nAttached is GreenPoint\\'s standard DPA questionnaire — Legal would appreciate a point-by-point response or a redline of your DPA.\\\\n\\\\nCan we schedule a short call with someone from your privacy/security team this week? Marco is coordinating procurement.\\\\n\\\\nThanks,\\\\nEvelyn\\\\nEvelyn Shaw\\\\nHead of Data Governance\\\\nGreenPoint Analytics\\\\n\\\\n[attachment: GreenPoint_DPA_Questions.docx]', 'From: karthik_iyer@\n\n[57] Title: Derived-content governance & productization constraints — Order Form redlines | Location: dsid_1cec90a23f8d478f90dcd7af430440fe, characters 3856-4847\nKarthik Iyer <karthik_iyer@redwood.com>, Danielle Reyes <danielle@atlashealth.com>\\\\nCc: Laura Bennett <laura_bennett@redwood.com>, Monica Patel <monica_patel@redwood.com>\\\\nDate: Tue, 31 Jul 2028 08:22:00 -07:00\\\\nSubject: Re: Order Form redlines — productization & training / legal redline suggestion\\\\n\\\\nKarthik / Danielle — quick legal-oriented redline suggestion attached. My notes:\\\\n\\\\n- Replace \\\\\"train\\\\\" with defined term \\\\\"Model Training\\\\\" and define as any process that adjusts model weights or parameters using Customer Content or Customer Generated Outputs.\\\\n- Add exclusion language that allows operational telemetry (explicitly enumerated: request latency, error rates, anonymized prompt/response fingerprints) for debugging and performance monitoring and confirm those items will not be used for Model Training that results in commercialized features.\\\\n- Add audit clause: on reasonable notice, we will provide an evidentiary summary showing how telemetry is handled (\n\n[58] Title: Re: Model training opt-outs, subprocessors & cross-border transfer language | Location: dsid_4a9a21e2a2284aa2ab48215a83d96a6c, characters 0-951\nFrom: Asha Menon <asha.menon@helixsys.com>\nTo: priyom.das@redwood.ai\nCc: contracts@helixsys.com\nDate: Thu, 03 Dec 2026 09:15:00 -0800\nSubject: DPA: training opt-out + subprocessors\n\nHi Priyom,\n\nThanks for the demo last week. Legal had a couple of follow-ups on the DPA you shared: primarily (1) an explicit opt-out for our customer data to be used for model training or improvement, (2) a current subprocessor roster and a process for notifying changes, and (3) cross-border transfer language — we need clarity on countries and SSC/standard contractual clauses.\n\nI've attached our initial redlines to the DPA (Helix_DPA_redlines_20261203.pdf). Can you confirm whether Redwood can accept a categorical prohibition on using Helix customer data for model training (we can allow aggregated/anonymous telemetry if needed) and provide a current list of subprocessors with locations? Also, we'll need an executed DPA with DocuSign.\n\nGoal: get a countersigned\n\n[59] Title: Re: DPA - roles, telemetry, embeddings & subprocessors | Location: dsid_3de738e78e8249639211b77808690c0d, characters 2778-3803\ncommitment to limit telemetry use for model training;\\n  * Offer pseudonymization and an opt-out for telemetry retention beyond operational needs for customers under enterprise agreements.\\n\\n- Subprocessors & Transfers: I'll attach our current subprocessor list. We use subprocessors for monitoring, storage, and cloud infrastructure. For EU transfers we support SCCs (we can provide a signed annex) and can discuss onshore processing for embeddings where required.\\n\\n- Deletion & Retention: We offer an API for deletion of customer content and associated artifacts (including embeddings). We will align retention language with your data retention schedule and provide runtime confirmation when deletions complete.\\n\\nI'll let Laura share suggested redline language and the DocuSign flow. Happy to hop on a quick call if you prefer — I can make time Thursday afternoon PST.\\n\\nBest,\\nSoojin Lee\\nAccount Executive, Redwood Inference\\nsoojin.lee@redwood.ai\\n+1 (415) 555-0123\", 'From: Laura Bennett <laura.bennett@redwood.ai\n\n[60] Title: Clarifying controller/processor roles, telemetry & embeddings — DPA redline and signing path | Location: dsid_9b5c0815ac7d465a96f33c7ba81ffda9, characters 0-860\n['From: Sarah Nguyen <sarah@brightleaf.ai>\\\\nTo: Vivek Kulkarni <vivek_kulkarni@redwood.inference>\\\\nCc: BrightLeaf Analytics Legal <legal@brightleaf.ai>\\\\nDate: Wed, 13 Jan 2027 09:14:00 -0800\\\\nSubject: Initial DPA redline + questions on embeddings / telemetry retention\\\\n\\\\nHi Vivek,\\\\n\\\\nThanks for sending the draft DPA. We did a quick review and flagged a few areas we need clarified before we can proceed to signature:\\\\n\\\\n1) Roles: the DPA currently lists Redwood as \"processor\" but the definitions for \"embeddings\" and exported vectors are ambiguous. BrightLeaf will be the controller of customer inputs and derived embeddings for our product — we need assurance on access, export, and deletion timelines for vectors.\\\\n\\\\n2) Telemetry & logs: your redline allows telemetry retention up to 24 months for operational metrics. We need scoped telemetry\n\n[61] Title: DPA: subprocessor evidence request + runtime telemetry opt-out (proposal) | Location: dsid_f88ac411b8794033af5264c199a6d82d, characters 6299-7431\nredline: a simple clause that says: \\\\\"Customer may elect to opt-out of telemetry/analytics export for runtime requests; Redwood will implement a per-customer opt-out configuration and will not use opted-out runtime data for model training or downstream analytics.\\\\\" Add a pointer to a Schedule/Exhibit describing the technical implementation (feature-flag timeline and known limitations).\\\\n\\\\nProposed DPA wording (short):\\\\n\\\\\"Telemetry Opt-Out. Upon Customer\\'s written request, Redwood will disable telemetry export for Customer runtime requests for the duration set forth in the applicable Order Form. During the opt-out period Redwood will not use Customer runtime payloads for analytics or model training. Redwood will provide Customer with a technical description of the opt-out implementation and any operational trade-offs.\\\\\"\\\\n\\\\nI\\'ll attach a short design doc with the scope and rollout plan. If Legal insists on immediate contractual enforcement before implementation, we\\'ll need to mark timelines and acceptance criteria (i.e., Redwood will not apply the telemetry prohibition until the feature is deployed and to\n\n[62] Title: DPA: subprocessor evidence request + runtime telemetry opt-out (proposal) | Location: dsid_f88ac411b8794033af5264c199a6d82d, characters 3474-4452\nstandard. I\\'ll put the links in the draft response.\\\\n\\\\nOn the telemetry opt-out: security view is that we can support an \\\\\"export opt-out\\\\\" at multiple levels: contractual (a clause that prohibits telemetry export for a given customer) and runtime (a per-customer flag that disables telemetry export paths). Two notes:\\\\n- The runtime flag will need to short-circuit the export pipeline; because telemetry paths are used for health/ops metrics and model quality tooling, disabling them for an account will reduce the observability signal for Redwood and may impact automated model-quality alerts; we should be explicit about that trade-off in the redline.\\\\n- We need to confirm what NovaMed classifies as \\\\\"telemetry\\\\\" vs \\\\\"runtime payload\\\\\". If they consider certain metadata (full prompts, user identifiers) to be prohibited, call that out — some of that data touches operational routing.\\\\n\\\\nAttachments I will provide to Kimberly for customer share:\\\\n- subproces\n\nReply with only a JSON array with one {\"passage\": <number>, \"label\": \"relevant\", \"partly relevant\" or \"not relevant\", \"reason\": \"<short reason>\"} object per passage, in order.",
+ "output": "```json\n[\n{\"passage\": 1, \"label\": \"partly relevant\", \"reason\": \"ClearWave's no-training and pilot exception ask; no Redwood response\"},\n{\"passage\": 2, \"label\": \"relevant\", \"reason\": \"Redwood's suggested No-Training clause text for the DPA\"},\n{\"passage\": 3, \"label\": \"relevant\", \"reason\": \"Redwood's training opt-out position with an aggregated telemetry carve-out\"},\n{\"passage\": 4, \"label\": \"partly relevant\", \"reason\": \"Acme's telemetry opt-out ask only\"},\n{\"passage\": 5, \"label\": \"relevant\", \"reason\": \"Redwood proposes an opt-out checkbox, telemetry carve-out and audit appendix\"},\n{\"passage\": 6, \"label\": \"partly relevant\", \"reason\": \"CloudScribe's opt-out ask only\"},\n{\"passage\": 7, \"label\": \"relevant\", \"reason\": \"Redwood's middle-ground clause: training opt-out plus aggregated telemetry only\"},\n{\"passage\": 8, \"label\": \"relevant\", \"reason\": \"Redwood's proposed training opt-out clause\"},\n{\"passage\": 9, \"label\": \"partly relevant\", \"reason\": \"Helix's no-training ask only\"},\n{\"passage\": 10, \"label\": \"relevant\", \"reason\": \"Redwood redline restricting Model Training and enumerating permitted telemetry\"},\n{\"passage\": 11, \"label\": \"relevant\", \"reason\": \"Redwood accepts no-training opt-out and plans a DPA annex\"},\n{\"passage\": 12, \"label\": \"partly relevant\", \"reason\": \"NovaMed's telemetry opt-out ask only\"},\n{\"passage\": 13, \"label\": \"partly relevant\", \"reason\": \"Redwood agrees to a carve-out, but the details are cut off\"},\n{\"passage\": 14, \"label\": \"partly relevant\", \"reason\": \"CloudWave's ask only\"},\n{\"passage\": 15, \"label\": \"partly relevant\", \"reason\": \"Forward summarizing Altum's asks; no resolution\"},\n{\"passage\": 16, \"label\": \"relevant\", \"reason\": \"Redwood offers an Order Form opt-out and a telemetry appendix\"},\n{\"passage\": 17, \"label\": \"relevant\", \"reason\": \"Redwood's specific no-training and telemetry proposal to Helix\"},\n{\"passage\": 18, \"label\": \"partly relevant\", \"reason\": \"Sales call mentions default no-training; not tied to a DPA redline\"},\n{\"passage\": 19, \"label\": \"relevant\", \"reason\": \"Redwood offers a strict training opt-out and defines aggregate telemetry\"},\n{\"passage\": 20, \"label\": \"partly relevant\", \"reason\": \"MedSolv's telemetry definition follow-ups only\"},\n{\"passage\": 21, \"label\": \"relevant\", \"reason\": \"Redwood's no-training commitment and hard opt-out for Helix\"},\n{\"passage\": 22, \"label\": \"partly relevant\", \"reason\": \"Telemetry exception request, but for more telemetry, not less\"},\n{\"passage\": 23, \"label\": \"relevant\", \"reason\": \"Redwood separates the feedback license from an explicit training opt-out\"},\n{\"passage\": 24, \"label\": \"relevant\", \"reason\": \"Redwood's No-Train and metadata-only telemetry options\"},\n{\"passage\": 25, \"label\": \"partly relevant\", \"reason\": \"Quoted customer ask, email headers only\"},\n{\"passage\": 26, \"label\": \"relevant\", \"reason\": \"How Redwood enforces telemetry opt-out in the DPA\"},\n{\"passage\": 27, \"label\": \"relevant\", \"reason\": \"Redwood offers a contractual no-training option in the DPA\"},\n{\"passage\": 28, \"label\": \"partly relevant\", \"reason\": \"KilnTech's ask only\"},\n{\"passage\": 29, \"label\": \"partly relevant\", \"reason\": \"Telemetry license position; the training answer is truncated\"},\n{\"passage\": 30, \"label\": \"partly relevant\", \"reason\": \"Internal review proposing a telemetry counter-redline; no outcome\"},\n{\"passage\": 31, \"label\": \"partly relevant\", \"reason\": \"Internal routing of the ask; no decision\"},\n{\"passage\": 32, \"label\": \"relevant\", \"reason\": \"Redwood commits to a default no-training clause in the DPA\"},\n{\"passage\": 33, \"label\": \"relevant\", \"reason\": \"Redwood can disable telemetry and training pipelines, with attestation\"},\n{\"passage\": 34, \"label\": \"partly relevant\", \"reason\": \"Redwood asks the customer to pick an option; no resolution\"},\n{\"passage\": 35, \"label\": \"relevant\", \"reason\": \"Redwood counterproposal: training opt-out checkbox\"},\n{\"passage\": 36, \"label\": \"relevant\", \"reason\": \"Redwood commits to keep telemetry out of training datasets\"},\n{\"passage\": 37, \"label\": \"partly relevant\", \"reason\": \"Acme accepts telemetry opt-out and asks about implementation\"},\n{\"passage\": 38, \"label\": \"partly relevant\", \"reason\": \"AmberTech's ask only\"},\n{\"passage\": 39, \"label\": \"relevant\", \"reason\": \"Redwood clause: telemetry carve-out with an order-form opt-out\"},\n{\"passage\": 40, \"label\": \"partly relevant\", \"reason\": \"GreenPoint's ask only\"},\n{\"passage\": 41, \"label\": \"partly relevant\", \"reason\": \"Aurelia's ask only\"},\n{\"passage\": 42, \"label\": \"relevant\", \"reason\": \"Redwood's decision: no-training addendum and per-customer telemetry opt-out flag\"},\n{\"passage\": 43, \"label\": \"relevant\", \"reason\": \"Security conditions: no-training clause and retention cap\"},\n{\"passage\": 44, \"label\": \"relevant\", \"reason\": \"Redwood accepts a training prohibition with a telemetry exception\"},\n{\"passage\": 45, \"label\": \"partly relevant\", \"reason\": \"MedSolv's follow-up ask only\"},\n{\"passage\": 46, \"label\": \"relevant\", \"reason\": \"Redwood offers a no-training clause, runtime flag and telemetry opt-out\"},\n{\"passage\": 47, \"label\": \"partly relevant\", \"reason\": \"Lead notes on opt-out concerns; not a DPA redline\"},\n{\"passage\": 48, \"label\": \"relevant\", \"reason\": \"Runtime enforcement of no-training and telemetry opt-out\"},\n{\"passage\": 49, \"label\": \"partly relevant\", \"reason\": \"Internal questions; no answer\"},\n{\"passage\": 50, \"label\": \"partly relevant\", \"reason\": \"ClearWave's telemetry opt-out ask only\"},\n{\"passage\": 51, \"label\": \"partly relevant\", \"reason\": \"Lead blockers about opt-out; no handling\"},\n{\"passage\": 52, \"label\": \"partly relevant\", \"reason\": \"AtlasHealth's ask only\"},\n{\"passage\": 53, \"label\": \"partly relevant\", \"reason\": \"AtlasCloud's ask only\"},\n{\"passage\": 54, \"label\": \"partly relevant\", \"reason\": \"Skyline's ask only\"},\n{\"passage\": 55, \"label\": \"relevant\", \"reason\": \"Redwood: telemetry-only license by default plus opt-in checkbox\"},\n{\"passage\": 56, \"label\": \"partly relevant\", \"reason\": \"GreenPoint's ask only\"},\n{\"passage\": 57, \"label\": \"relevant\", \"reason\": \"Redwood legal defines Model Training and excludes telemetry from it\"},\n{\"passage\": 58, \"label\": \"partly relevant\", \"reason\": \"Helix's ask only\"},\n{\"passage\": 59, \"label\": \"relevant\", \"reason\": \"Redwood commits to limit telemetry training use and offer an opt-out\"},\n{\"passage\": 60, \"label\": \"partly relevant\", \"reason\": \"BrightLeaf's telemetry ask only\"},\n{\"passage\": 61, \"label\": \"relevant\", \"reason\": \"Proposed DPA telemetry opt-out wording\"},\n{\"passage\": 62, \"label\": \"relevant\", \"reason\": \"Redwood's contractual and runtime telemetry opt-out approach and trade-offs\"}\n]\n```",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 29636,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 4317,
+  "output_tokens_details": {
+   "thinking_tokens": 1617
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 29636,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4317,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 29636,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 29636
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "events": [
+  {
+   "type": "system",
+   "subtype": "init",
+   "cwd": "/tmp/grading-z__n9gwz",
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "tools": [],
+   "mcp_servers": [],
+   "model": "claude-opus-5-5",
+   "permissionMode": "auto",
+   "slash_commands": [
+    "compact",
+    "frontend-design:frontend-design",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "terminal_slash_commands": [
+    "doctor",
+    "color",
+    "focus",
+    "reload-plugins"
+   ],
+   "apiKeySource": "none",
+   "claude_code_version": "2.1.353",
+   "output_style": "default",
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "skills": [
+    "deep-research",
+    "frontend-design:frontend-design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "plugins": [
+    {
+     "name": "frontend-design",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+     "source": "frontend-design@claude-plugins-official",
+     "version": "1.1.1"
+    },
+    {
+     "name": "rust-analyzer-lsp",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
+     "source": "rust-analyzer-lsp@claude-plugins-official",
+     "version": "1.0.0"
+    },
+    {
+     "name": "github",
+     "path": "/home/terminator/.claude/plugins/synced/5a1bb69d-c646-45b6-b057-9f0c9242dc08_c6387915-b8b5-425d-b3d0-96b6de5a0ed1/8cc1afaf-f7a8-48ad-be6f-c3d096b6329e",
+     "source": "github@synced"
+    },
+    {
+     "name": "cc-plugin-sec-default",
+     "path": "builtin",
+     "source": "cc-plugin-sec-default@builtin"
+    },
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    },
+    {
+     "name": "cc-plugin-you-should-know",
+     "path": "builtin",
+     "source": "cc-plugin-you-should-know@builtin"
+    }
+   ],
+   "capabilities": [
+    "interrupt_receipt_v1",
+    "interrupt_cancel_queued_v1",
+    "interrupt_send_now_v1",
+    "interrupt_requeue_taken_v1",
+    "msg_lifecycle_v1",
+    "request_marker_lists_v1",
+    "ask_user_question_unanswered_v1",
+    "lifecycle_wakeup_source_v1",
+    "sdk_mcp_tools_list_changed",
+    "sdk_mcp_manifests",
+    "mcp_read_resource_v1",
+    "mcp_tool_ui_meta_v1",
+    "ui_surface_v1",
+    "mcp_call_result_not_for_model_v1",
+    "mcp_call_soft_error_result_v1",
+    "mcp_call_check_permissions_v1",
+    "voice_call_talk_line_v1",
+    "voice_call_talk_line_v1:next",
+    "withdrawn_files_note_v2",
+    "withdrawn_tools_v1",
+    "file_attachments_keep_existing_v1",
+    "ui_pane_widget_v1",
+    "reload_plugins_refuse_if_busy_v1",
+    "get_usage_detached_v1",
+    "ask_remote_control_permission_v1",
+    "mcp_set_servers_starts_in_v1",
+    "rewind_replaces_restart_v1",
+    "rewind_replaces_restart_v2",
+    "rewind_refuse_if_open_elsewhere_v1",
+    "draft_activity_no_model_request_v1",
+    "lifecycle_idle_v1",
+    "comment_images_v1",
+    "rewind_if_unanswered_v1"
+   ],
+   "analytics_disabled": false,
+   "product_feedback_disabled": false,
+   "served_by_anthropic": true,
+   "uuid": "cbe4817f-3468-4ede-8fd7-7e28baf7c909",
+   "sandbox_enabled": false,
+   "memory_paths": {
+    "auto": "/home/terminator/.claude/projects/-tmp-grading-z--n9gwz/memory/"
+   },
+   "original_cwd": "/tmp/grading-z__n9gwz",
+   "additional_directories": [],
+   "messaging_socket_path": "/run/user/1000/cc-socks/1044412.sock",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "per_turn_effort_active": true,
+   "ultrathink_available": false,
+   "ultrathink_typed_raises": false,
+   "view_mode": "default",
+   "written_at": "2026-12-19T22:03:08.000Z"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 50,
+   "estimated_tokens_delta": 50,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "f5d2bd57-becc-4ac2-8968-a5131b3bb0db"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 150,
+   "estimated_tokens_delta": 100,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "9dc0cb7c-4450-498e-a2b1-015638b558bc"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 300,
+   "estimated_tokens_delta": 150,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "9da0fee5-3ac2-404b-a9c8-d4fdd0dfcce1"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 450,
+   "estimated_tokens_delta": 150,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "9919f595-3691-4a93-bd9f-e874de705cd5"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 600,
+   "estimated_tokens_delta": 150,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "0bc214de-0a62-4c7b-90cf-45783cc641b4"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 750,
+   "estimated_tokens_delta": 150,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "e69a4ebd-4ce1-4410-b5de-81f57162d143"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 850,
+   "estimated_tokens_delta": 100,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "1cee4204-c74a-451b-85eb-013ac2c49675"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1000,
+   "estimated_tokens_delta": 150,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "478f4ed0-e204-4edc-8b0c-41ca82711c19"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1150,
+   "estimated_tokens_delta": 150,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "14a7170f-3941-4230-9cf7-9fb8a71427ce"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1300,
+   "estimated_tokens_delta": 150,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "fb1559c4-93e0-4c5e-b9f1-067429fe841e"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1450,
+   "estimated_tokens_delta": 150,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "3f74b11b-54c7-408b-ac07-f920a07862c0"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBqgXERXR6hDB6G98Zpt",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 29636,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 29636
+     },
+     "output_tokens": 6,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "bf40c4e6-6101-42e0-8ba7-a56597b31ea4",
+   "timestamp": "2026-12-19T22:03:23.707Z",
+   "request_id": "req_011CiBqgX6VWKbu1zwFyZQWp",
+   "thinking_duration_ms": 13597,
+   "thinking_display": "updates"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBqgXERXR6hDB6G98Zpt",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "```json\n[\n{\"passage\": 1, \"label\": \"partly relevant\", \"reason\": \"ClearWave's no-training and pilot exception ask; no Redwood response\"},\n{\"passage\": 2, \"label\": \"relevant\", \"reason\": \"Redwood's suggested No-Training clause text for the DPA\"},\n{\"passage\": 3, \"label\": \"relevant\", \"reason\": \"Redwood's training opt-out position with an aggregated telemetry carve-out\"},\n{\"passage\": 4, \"label\": \"partly relevant\", \"reason\": \"Acme's telemetry opt-out ask only\"},\n{\"passage\": 5, \"label\": \"relevant\", \"reason\": \"Redwood proposes an opt-out checkbox, telemetry carve-out and audit appendix\"},\n{\"passage\": 6, \"label\": \"partly relevant\", \"reason\": \"CloudScribe's opt-out ask only\"},\n{\"passage\": 7, \"label\": \"relevant\", \"reason\": \"Redwood's middle-ground clause: training opt-out plus aggregated telemetry only\"},\n{\"passage\": 8, \"label\": \"relevant\", \"reason\": \"Redwood's proposed training opt-out clause\"},\n{\"passage\": 9, \"label\": \"partly relevant\", \"reason\": \"Helix's no-training ask only\"},\n{\"passage\": 10, \"label\": \"relevant\", \"reason\": \"Redwood redline restricting Model Training and enumerating permitted telemetry\"},\n{\"passage\": 11, \"label\": \"relevant\", \"reason\": \"Redwood accepts no-training opt-out and plans a DPA annex\"},\n{\"passage\": 12, \"label\": \"partly relevant\", \"reason\": \"NovaMed's telemetry opt-out ask only\"},\n{\"passage\": 13, \"label\": \"partly relevant\", \"reason\": \"Redwood agrees to a carve-out, but the details are cut off\"},\n{\"passage\": 14, \"label\": \"partly relevant\", \"reason\": \"CloudWave's ask only\"},\n{\"passage\": 15, \"label\": \"partly relevant\", \"reason\": \"Forward summarizing Altum's asks; no resolution\"},\n{\"passage\": 16, \"label\": \"relevant\", \"reason\": \"Redwood offers an Order Form opt-out and a telemetry appendix\"},\n{\"passage\": 17, \"label\": \"relevant\", \"reason\": \"Redwood's specific no-training and telemetry proposal to Helix\"},\n{\"passage\": 18, \"label\": \"partly relevant\", \"reason\": \"Sales call mentions default no-training; not tied to a DPA redline\"},\n{\"passage\": 19, \"label\": \"relevant\", \"reason\": \"Redwood offers a strict training opt-out and defines aggregate telemetry\"},\n{\"passage\": 20, \"label\": \"partly relevant\", \"reason\": \"MedSolv's telemetry definition follow-ups only\"},\n{\"passage\": 21, \"label\": \"relevant\", \"reason\": \"Redwood's no-training commitment and hard opt-out for Helix\"},\n{\"passage\": 22, \"label\": \"partly relevant\", \"reason\": \"Telemetry exception request, but for more telemetry, not less\"},\n{\"passage\": 23, \"label\": \"relevant\", \"reason\": \"Redwood separates the feedback license from an explicit training opt-out\"},\n{\"passage\": 24, \"label\": \"relevant\", \"reason\": \"Redwood's No-Train and metadata-only telemetry options\"},\n{\"passage\": 25, \"label\": \"partly relevant\", \"reason\": \"Quoted customer ask, email headers only\"},\n{\"passage\": 26, \"label\": \"relevant\", \"reason\": \"How Redwood enforces telemetry opt-out in the DPA\"},\n{\"passage\": 27, \"label\": \"relevant\", \"reason\": \"Redwood offers a contractual no-training option in the DPA\"},\n{\"passage\": 28, \"label\": \"partly relevant\", \"reason\": \"KilnTech's ask only\"},\n{\"passage\": 29, \"label\": \"partly relevant\", \"reason\": \"Telemetry license position; the training answer is truncated\"},\n{\"passage\": 30, \"label\": \"partly relevant\", \"reason\": \"Internal review proposing a telemetry counter-redline; no outcome\"},\n{\"passage\": 31, \"label\": \"partly relevant\", \"reason\": \"Internal routing of the ask; no decision\"},\n{\"passage\": 32, \"label\": \"relevant\", \"reason\": \"Redwood commits to a default no-training clause in the DPA\"},\n{\"passage\": 33, \"label\": \"relevant\", \"reason\": \"Redwood can disable telemetry and training pipelines, with attestation\"},\n{\"passage\": 34, \"label\": \"partly relevant\", \"reason\": \"Redwood asks the customer to pick an option; no resolution\"},\n{\"passage\": 35, \"label\": \"relevant\", \"reason\": \"Redwood counterproposal: training opt-out checkbox\"},\n{\"passage\": 36, \"label\": \"relevant\", \"reason\": \"Redwood commits to keep telemetry out of training datasets\"},\n{\"passage\": 37, \"label\": \"partly relevant\", \"reason\": \"Acme accepts telemetry opt-out and asks about implementation\"},\n{\"passage\": 38, \"label\": \"partly relevant\", \"reason\": \"AmberTech's ask only\"},\n{\"passage\": 39, \"label\": \"relevant\", \"reason\": \"Redwood clause: telemetry carve-out with an order-form opt-out\"},\n{\"passage\": 40, \"label\": \"partly relevant\", \"reason\": \"GreenPoint's ask only\"},\n{\"passage\": 41, \"label\": \"partly relevant\", \"reason\": \"Aurelia's ask only\"},\n{\"passage\": 42, \"label\": \"relevant\", \"reason\": \"Redwood's decision: no-training addendum and per-customer telemetry opt-out flag\"},\n{\"passage\": 43, \"label\": \"relevant\", \"reason\": \"Security conditions: no-training clause and retention cap\"},\n{\"passage\": 44, \"label\": \"relevant\", \"reason\": \"Redwood accepts a training prohibition with a telemetry exception\"},\n{\"passage\": 45, \"label\": \"partly relevant\", \"reason\": \"MedSolv's follow-up ask only\"},\n{\"passage\": 46, \"label\": \"relevant\", \"reason\": \"Redwood offers a no-training clause, runtime flag and telemetry opt-out\"},\n{\"passage\": 47, \"label\": \"partly relevant\", \"reason\": \"Lead notes on opt-out concerns; not a DPA redline\"},\n{\"passage\": 48, \"label\": \"relevant\", \"reason\": \"Runtime enforcement of no-training and telemetry opt-out\"},\n{\"passage\": 49, \"label\": \"partly relevant\", \"reason\": \"Internal questions; no answer\"},\n{\"passage\": 50, \"label\": \"partly relevant\", \"reason\": \"ClearWave's telemetry opt-out ask only\"},\n{\"passage\": 51, \"label\": \"partly relevant\", \"reason\": \"Lead blockers about opt-out; no handling\"},\n{\"passage\": 52, \"label\": \"partly relevant\", \"reason\": \"AtlasHealth's ask only\"},\n{\"passage\": 53, \"label\": \"partly relevant\", \"reason\": \"AtlasCloud's ask only\"},\n{\"passage\": 54, \"label\": \"partly relevant\", \"reason\": \"Skyline's ask only\"},\n{\"passage\": 55, \"label\": \"relevant\", \"reason\": \"Redwood: telemetry-only license by default plus opt-in checkbox\"},\n{\"passage\": 56, \"label\": \"partly relevant\", \"reason\": \"GreenPoint's ask only\"},\n{\"passage\": 57, \"label\": \"relevant\", \"reason\": \"Redwood legal defines Model Training and excludes telemetry from it\"},\n{\"passage\": 58, \"label\": \"partly relevant\", \"reason\": \"Helix's ask only\"},\n{\"passage\": 59, \"label\": \"relevant\", \"reason\": \"Redwood commits to limit telemetry training use and offer an opt-out\"},\n{\"passage\": 60, \"label\": \"partly relevant\", \"reason\": \"BrightLeaf's telemetry ask only\"},\n{\"passage\": 61, \"label\": \"relevant\", \"reason\": \"Proposed DPA telemetry opt-out wording\"},\n{\"passage\": 62, \"label\": \"relevant\", \"reason\": \"Redwood's contractual and runtime telemetry opt-out approach and trade-offs\"}\n]\n```"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 29636,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 29636
+     },
+     "output_tokens": 6,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "uuid": "c1fd10d9-4938-400e-a06b-7c1612e87b19",
+   "timestamp": "2026-12-19T22:03:42.461Z",
+   "request_id": "req_011CiBqgX6VWKbu1zwFyZQWp"
+  },
+  {
+   "type": "rate_limit_event",
+   "rate_limit_info": {
+    "status": "allowed",
+    "resetsAt": 1797729600,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+     "five_hour": {
+      "utilization": 0.17,
+      "resetsAt": 1797729600,
+      "status": "allowed"
+     },
+     "seven_day": {
+      "utilization": 0.31,
+      "resetsAt": 1798146000,
+      "status": "allowed"
+     }
+    },
+    "usageScopes": {
+     "others": {}
+    }
+   },
+   "uuid": "ccfa831b-76d2-4e00-926c-1dbebbc3a67d",
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "written_at": "2026-12-19T22:03:42.472Z"
+  },
+  {
+   "duration_api_ms": 34258,
+   "stop_reason": "end_turn",
+   "session_id": "7f7d5f8e-06d9-429c-aa20-558fcee84c2f",
+   "total_cost_usd": 0.3235658,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 29636,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 4317,
+    "output_tokens_details": {
+     "thinking_tokens": 1617
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 29636,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 4317,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 29636,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 29636
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 4317,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 29636,
+     "webSearchRequests": 0,
+     "costUSD": 0.3235658,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1617,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 29636,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "```json\n[\n{\"passage\": 1, \"label\": \"partly relevant\", \"reason\": \"ClearWave's no-training and pilot exception ask; no Redwood response\"},\n{\"passage\": 2, \"label\": \"relevant\", \"reason\": \"Redwood's suggested No-Training clause text for the DPA\"},\n{\"passage\": 3, \"label\": \"relevant\", \"reason\": \"Redwood's training opt-out position with an aggregated telemetry carve-out\"},\n{\"passage\": 4, \"label\": \"partly relevant\", \"reason\": \"Acme's telemetry opt-out ask only\"},\n{\"passage\": 5, \"label\": \"relevant\", \"reason\": \"Redwood proposes an opt-out checkbox, telemetry carve-out and audit appendix\"},\n{\"passage\": 6, \"label\": \"partly relevant\", \"reason\": \"CloudScribe's opt-out ask only\"},\n{\"passage\": 7, \"label\": \"relevant\", \"reason\": \"Redwood's middle-ground clause: training opt-out plus aggregated telemetry only\"},\n{\"passage\": 8, \"label\": \"relevant\", \"reason\": \"Redwood's proposed training opt-out clause\"},\n{\"passage\": 9, \"label\": \"partly relevant\", \"reason\": \"Helix's no-training ask only\"},\n{\"passage\": 10, \"label\": \"relevant\", \"reason\": \"Redwood redline restricting Model Training and enumerating permitted telemetry\"},\n{\"passage\": 11, \"label\": \"relevant\", \"reason\": \"Redwood accepts no-training opt-out and plans a DPA annex\"},\n{\"passage\": 12, \"label\": \"partly relevant\", \"reason\": \"NovaMed's telemetry opt-out ask only\"},\n{\"passage\": 13, \"label\": \"partly relevant\", \"reason\": \"Redwood agrees to a carve-out, but the details are cut off\"},\n{\"passage\": 14, \"label\": \"partly relevant\", \"reason\": \"CloudWave's ask only\"},\n{\"passage\": 15, \"label\": \"partly relevant\", \"reason\": \"Forward summarizing Altum's asks; no resolution\"},\n{\"passage\": 16, \"label\": \"relevant\", \"reason\": \"Redwood offers an Order Form opt-out and a telemetry appendix\"},\n{\"passage\": 17, \"label\": \"relevant\", \"reason\": \"Redwood's specific no-training and telemetry proposal to Helix\"},\n{\"passage\": 18, \"label\": \"partly relevant\", \"reason\": \"Sales call mentions default no-training; not tied to a DPA redline\"},\n{\"passage\": 19, \"label\": \"relevant\", \"reason\": \"Redwood offers a strict training opt-out and defines aggregate telemetry\"},\n{\"passage\": 20, \"label\": \"partly relevant\", \"reason\": \"MedSolv's telemetry definition follow-ups only\"},\n{\"passage\": 21, \"label\": \"relevant\", \"reason\": \"Redwood's no-training commitment and hard opt-out for Helix\"},\n{\"passage\": 22, \"label\": \"partly relevant\", \"reason\": \"Telemetry exception request, but for more telemetry, not less\"},\n{\"passage\": 23, \"label\": \"relevant\", \"reason\": \"Redwood separates the feedback license from an explicit training opt-out\"},\n{\"passage\": 24, \"label\": \"relevant\", \"reason\": \"Redwood's No-Train and metadata-only telemetry options\"},\n{\"passage\": 25, \"label\": \"partly relevant\", \"reason\": \"Quoted customer ask, email headers only\"},\n{\"passage\": 26, \"label\": \"relevant\", \"reason\": \"How Redwood enforces telemetry opt-out in the DPA\"},\n{\"passage\": 27, \"label\": \"relevant\", \"reason\": \"Redwood offers a contractual no-training option in the DPA\"},\n{\"passage\": 28, \"label\": \"partly relevant\", \"reason\": \"KilnTech's ask only\"},\n{\"passage\": 29, \"label\": \"partly relevant\", \"reason\": \"Telemetry license position; the training answer is truncated\"},\n{\"passage\": 30, \"label\": \"partly relevant\", \"reason\": \"Internal review proposing a telemetry counter-redline; no outcome\"},\n{\"passage\": 31, \"label\": \"partly relevant\", \"reason\": \"Internal routing of the ask; no decision\"},\n{\"passage\": 32, \"label\": \"relevant\", \"reason\": \"Redwood commits to a default no-training clause in the DPA\"},\n{\"passage\": 33, \"label\": \"relevant\", \"reason\": \"Redwood can disable telemetry and training pipelines, with attestation\"},\n{\"passage\": 34, \"label\": \"partly relevant\", \"reason\": \"Redwood asks the customer to pick an option; no resolution\"},\n{\"passage\": 35, \"label\": \"relevant\", \"reason\": \"Redwood counterproposal: training opt-out checkbox\"},\n{\"passage\": 36, \"label\": \"relevant\", \"reason\": \"Redwood commits to keep telemetry out of training datasets\"},\n{\"passage\": 37, \"label\": \"partly relevant\", \"reason\": \"Acme accepts telemetry opt-out and asks about implementation\"},\n{\"passage\": 38, \"label\": \"partly relevant\", \"reason\": \"AmberTech's ask only\"},\n{\"passage\": 39, \"label\": \"relevant\", \"reason\": \"Redwood clause: telemetry carve-out with an order-form opt-out\"},\n{\"passage\": 40, \"label\": \"partly relevant\", \"reason\": \"GreenPoint's ask only\"},\n{\"passage\": 41, \"label\": \"partly relevant\", \"reason\": \"Aurelia's ask only\"},\n{\"passage\": 42, \"label\": \"relevant\", \"reason\": \"Redwood's decision: no-training addendum and per-customer telemetry opt-out flag\"},\n{\"passage\": 43, \"label\": \"relevant\", \"reason\": \"Security conditions: no-training clause and retention cap\"},\n{\"passage\": 44, \"label\": \"relevant\", \"reason\": \"Redwood accepts a training prohibition with a telemetry exception\"},\n{\"passage\": 45, \"label\": \"partly relevant\", \"reason\": \"MedSolv's follow-up ask only\"},\n{\"passage\": 46, \"label\": \"relevant\", \"reason\": \"Redwood offers a no-training clause, runtime flag and telemetry opt-out\"},\n{\"passage\": 47, \"label\": \"partly relevant\", \"reason\": \"Lead notes on opt-out concerns; not a DPA redline\"},\n{\"passage\": 48, \"label\": \"relevant\", \"reason\": \"Runtime enforcement of no-training and telemetry opt-out\"},\n{\"passage\": 49, \"label\": \"partly relevant\", \"reason\": \"Internal questions; no answer\"},\n{\"passage\": 50, \"label\": \"partly relevant\", \"reason\": \"ClearWave's telemetry opt-out ask only\"},\n{\"passage\": 51, \"label\": \"partly relevant\", \"reason\": \"Lead blockers about opt-out; no handling\"},\n{\"passage\": 52, \"label\": \"partly relevant\", \"reason\": \"AtlasHealth's ask only\"},\n{\"passage\": 53, \"label\": \"partly relevant\", \"reason\": \"AtlasCloud's ask only\"},\n{\"passage\": 54, \"label\": \"partly relevant\", \"reason\": \"Skyline's ask only\"},\n{\"passage\": 55, \"label\": \"relevant\", \"reason\": \"Redwood: telemetry-only license by default plus opt-in checkbox\"},\n{\"passage\": 56, \"label\": \"partly relevant\", \"reason\": \"GreenPoint's ask only\"},\n{\"passage\": 57, \"label\": \"relevant\", \"reason\": \"Redwood legal defines Model Training and excludes telemetry from it\"},\n{\"passage\": 58, \"label\": \"partly relevant\", \"reason\": \"Helix's ask only\"},\n{\"passage\": 59, \"label\": \"relevant\", \"reason\": \"Redwood commits to limit telemetry training use and offer an opt-out\"},\n{\"passage\": 60, \"label\": \"partly relevant\", \"reason\": \"BrightLeaf's telemetry ask only\"},\n{\"passage\": 61, \"label\": \"relevant\", \"reason\": \"Proposed DPA telemetry opt-out wording\"},\n{\"passage\": 62, \"label\": \"relevant\", \"reason\": \"Redwood's contractual and runtime telemetry opt-out approach and trade-offs\"}\n]\n```",
+   "ttft_ms": 15774,
+   "type": "result",
+   "duration_ms": 34543,
+   "uuid": "3378bebc-0efe-483f-bc6e-8bdab1f23af8",
+   "ttft_stream_ms": 2177,
+   "time_to_request_ms": 284,
+   "first_content_frame_ms": 2177,
+   "queued_turn_count": 0,
+   "result_index": 0,
+   "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 4317,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 29636,
+     "webSearchRequests": 0,
+     "costUSD": 0.3235658,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1617,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 29636,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "credential_expires_at": "2027-01-17T04:31:40.754Z",
+   "written_at": "2026-12-19T22:03:42.476Z"
+  }
+ ]
+}

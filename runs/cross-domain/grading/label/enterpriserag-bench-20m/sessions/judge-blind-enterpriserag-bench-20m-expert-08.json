@@ -1,0 +1,639 @@
+{
+ "name": "judge-blind-enterpriserag-bench-20m-expert-08",
+ "started": "2026-12-19T21:44:18.896024+00:00",
+ "model": "claude-opus-5-5",
+ "claude_code_version": "2.1.353",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "tools": [],
+ "mcp_servers": [],
+ "prompt": "Below is a question and passages from a document collection. Label each passage \"relevant\" if it states something the answer needs, \"partly relevant\" if it is on the topic but does not give what the answer needs, or \"not relevant\". Judge each passage on its own text.\n\nQuestion: What is our process and approval path for granting extra pilot credits, sandbox top-ups, or trial extensions while procurement is pending?\n\n[1] Title: Promo code top-up request — DataFold newsletter surge | Location: dsid_56820808d9694d8983df64c507ebd669, characters 2550-3505\n_lin@redwood.com>\\\\nDate: Tue, 6 Oct 2026 13:05:00 -0700\\\\nSubject: Re: Promo codes burned faster than expected — request for top-up and trial extensions\\\\n\\\\nThanks for the ping. Short answer: we have a limited October promo pool (reserved for co-marketing), but we can authorize a provisional top-up of 300 promo credits immediately from the co-marketing reserve and create 250 30-day trial extension codes for the affected users, pending finance sign-off on additional credits.\\\\n\\\\nOperational notes:\\\\n- Naomi, I can prepare a CSV with 300 single-use codes and hand it to you for fulfillment.\\\\n- Rachel, ask DataFold to send the HubSpot export for the 250 error hits so we can bulk-apply extensions (we do this via the admin console).\\\\n- If DataFold needs the full 500 now, Marcus: is there flexibility to charge the extra 200 to the partner co-op or apply it against the next invoice?\\\\n\\\\nI will mark this as high priority and aim to have the 300\n\n[2] Title: Request: weekend soak top-up for POC throughput validation | Location: dsid_618f574730bc42b78e954bbb70c290f5, characters 1529-2477\nA couple quick clarifying questions before I loop in Finance/Promotions for sign-off:\\n\\n1) Is the POC under an active trial account or an existing paid sandbox? (I can see from the MAP it’s a trial but want to confirm)\\n2) Will you need model variants pinned for the full window (we can set automatic fallback to the 7b variant if capacity is constrained)\\n3) Can you confirm the token budget vs. concurrency target (150k tokens, but what average per-request token count are you assuming?)\\n\\nIf the answers match the MAP, I can request an expedited weekend top-up authorization. For transparency — typical promotional top-ups for weekend soaks are issued as a one-off token voucher plus a 72h trial extension when we need to preserve telemetry/trace access.\\n\\nIf you’re OK, I’ll route this to Marissa for commercial approval (cc’d).\\n\\n—\\nKimberly Park\\nSenior Sales Engineer, Redwood Inference\\nkimberly_park@redwood.ai\\n(415) 555-0124\\n\\nOn Tu\n\n[3] Title: Pilot extension and conditional packaging proposal | Location: dsid_709d9eace25b4040ad5c78955a57627c, characters 0-950\n[\"From: Elena Park <elena.park@lumenhealth.io>\\nTo: Sofia Ivanova <sofia_ivanova@redwood.com>\\nDate: Tue, 15 Jun 2026 09:12:00 -0700\\nSubject: Request: pilot extension and packaging options\\n\\nHi Sofia,\\n\\nQuick note from Lumen's AI team — we're mid-eval and the clinical review board has delayed sign-off by about two weeks. That means our engineering window moved and we'd like to request an extension to the pilot.\\n\\nTwo constraints from procurement:\\n- We need a short amendment (no pricing surprises) that our procurement team can sign quickly.\\n- Any extension needs to avoid a material increase in cost for us; if there's a surcharge, we need an offset (credits or waived fees).\\n\\nCan you share what flexible options Redwood offers? Specifically: short extensions, SKU swaps (lower concurrency/longer runtime), or credits tied to usage milestones. We want something that keeps the pilot momentum without re-running procurement.\\n\\nThanks — I\n\n[4] Title: Preserve evaluation access through procurement delay | Location: dsid_6668d787a6f54719b2848adf6a2bf484, characters 4311-5113\n\\n\\nMarcus\\nVP, Sales Operations\\n--\\nAttachment: provisional-credit-approval.pdf\", \"From: Priya Natarajan <priya_natarajan@redwood.ai>\\nTo: Sara Gomez <sara@lumenhealth.ai>, LumenHealth Procurement <procurement@lumenhealth.ai>, Tom Lee <tlee@lumenhealth.ai>\\nCc: Ben Carter <ben_carter@redwood.ai>, Karthik Iyer <karthik_iyer@redwood.ai>, Marcus Lin <marcus_lin@redwood.ai>\\nDate: Fri, 13 Aug 2027 10:03:00 -0700\\nSubject: RE: Preserve evaluation access through procurement delay\\n\\nHi Sara / team —\\n\\nGood news: we've approved a provisional credit to preserve your evaluation while procurement completes the PO. Details below:\\n\\n- What we're granting: 72 hours of token credits (equivalent to $1,200) applied to your sandbox environment.\\n- Conditions: credits are provisional and tied to deal LHN-\n\n[5] Title: Request for short-term eval runway while PO clears | Location: dsid_4557b732cf404db88758b47b1a87a72e, characters 0-979\n[\"From: Julia Nguyen <julia.nguyen@sprucehealth.com>\\nTo: Hannah Schmitt <hannah_schmitt@redwood.com>\\nCc: procurement@sprucehealth.com\\nDate: Wed, 16 Jun 2027 08:12:00 -0700\\nSubject: Request for short-term eval runway while PO clears\\n\\nHi Hannah,\\n\\nQuick note from procurement at Spruce Health — we're excited about the pilot but our PO process has hit a snag with vendor setup. Legal and finance are asking for one additional signature, and the PO is likely to land in 7–10 business days. We have a leadership demo scheduled for 06/25 where the engineering and product teams will evaluate live results; losing access would hurt momentum.\\n\\nWould Redwood be willing to provide either: (A) a 14-calendar-day trial extension, or (B) a small interim token top-up so the demo can run as planned while we finalize the PO? We can share a screenshot of the procurement ticket and a confirmation email from our finance lead if that helps.\\n\\nAttaching a short procurement screenshot\n\n[6] Title: Short-term credits request while PO is processing | Location: dsid_c64c86ba06fd4a5aac2b92d8a2edeb7a, characters 935-1827\nAI\\n\\nAttachments: none\", \"From: Ben Carter <ben.carter@redwood.com>\\nTo: Samantha Green <samantha@clearsight.ai>\\nCc: Marissa Cole <marissa.cole@redwood.com>\\nDate: Mon, 15 Mar 2027 11:04:00 -0700\\nSubject: Re: Short-term credits request while PO is processing\\n\\nHi Samantha — thanks for the heads up and glad the pilot is going well.\\n\\nWe can help avoid the evaluation gap. I can provision a 'warm-start' credit for 14 days (up to $2,000 in usage) while procurement completes. I'll need approval from sales ops to confirm the voucher amount and an S-rep sign-off; copied Marissa who handles these approvals.\\n\\nIf that works, can you confirm:\\n- Billing contact and PO number when available\\n- Expected clearance date (you mentioned 3/24)\\n- Any usage caps we should enforce for the voucher\\n\\nOnce Marissa gives the OK I'll send a PDF voucher and a HubSpot note linking the credit to RDW\n\n[7] Title: Request: one-time sandbox top-up & promo carveout | Location: dsid_ab1db5f03ed84cfabf55f29d8ba4ff17, characters 0-871\n[\"From: Sophie Turner <sophie.turner@liftlabs.ai>\\\\nTo: Irene Choi <irene_choi@redwood.com>\\\\nCc: Tom Hughes <tom.hughes@liftlabs.ai>\\\\nDate: Wed, 2 Dec 2026 09:15:00 -0800\\\\nSubject: Re: sandbox credits for pilot - quick ask\\\\n\\\\nHi Irene,\\\\n\\\\nThanks again for the demo last week — the team loved the latency profile on Dedicated. Before we lock timelines for the pilot, we have a short ask: our incubator cohort just got late-stage approval and we need a one-time top-up to the sandbox credits so three teams can run larger evals next month.\\\\n\\\\nCurrent ask: an additional 75k free token credits (one-off) to cover peak evaluation weeks across three repos. This is promotional — won't be recurring — but it materially affects whether we can onboard these startups now or push to Q2.\\\\n\\\\nAttached a usage snapshot and the sponsor order form for context. Happy to jump\n\n[8] Title: Request: Combined trial extension + credit & discount for Clearmont pilot — exec clearance | Location: dsid_a1967586c9634f38be58d4b7d3267721, characters 1874-2694\ncredits (Neha). Laura, would CS be able to support an extended pilot operationally?\\n\\nProposed guardrails:\\n- Credits applied only during the pilot period and expire at the end of the 60-day extension.\\n- Discount contingent on signed 12-month contract execution within 90 days.\\n- SOW to be signed and countersigned by both parties; no data residency changes.\\n\\nAttachments: Clearmont_SOW_draft.pdf, procurement_timeline.xlsx\\n\\nThanks — happy to discuss at 11:30 if we need to triage.\\n\\n—Sergio\", \"On Tue, 26 May 2026 at 10:12 AM Sergio Alvarez <sergio@redwood.com> wrote:\\n> Team — forwarding Marta's request. Quick summary...\", \"From: Aditya Rao <aditya@redwood.com>\\nTo: Sergio Alvarez <sergio@redwood.com>\\nCc: Neha Kapoor <neha@redwood.com>, Priyom Das <priyom@redwood.com>, Laura Bennett <laura@redwood.com>\\n\n\n[9] Title: Request: Short runway support while ClearWave PO completes | Location: dsid_0e4ba3b79832433e8465ca3709880fa5, characters 0-1009\n['From: Marcus Lin <marcus.lin@redwood.com>\\nTo: Elena Morales <elena.morales@clearwave.ai>\\nCc: procurement@clearwave.ai\\nDate: 2026-08-23 09:12 -07:00\\nSubject: Request: Short runway support while ClearWave PO completes\\n\\nHi Elena —\\n\\nQuick follow from our demo last week. The team is making good progress integrating the runtime, and your product folks hit a couple of production tests that look promising. I heard from your procurement thread that the PO has made it to finance but is sitting on one last vendor approval item.\\n\\nGiven the momentum, would ClearWave be open to a short runway top-up from our side so you don’t lose the evaluation momentum while the PO clears? Typical options we do here are a small sandbox token grant (7 days) or a temporary extension of the trial environment. No changes to commercial terms — this is just to keep the proof-of-concept live while paperwork finishes.\\n\\nIf that sounds good, I can get a 7-day sandbox top-up approved within the day. If procurement needs\n\n[10] Title: Request: additional credits + short extension for Private VPC pilot | Location: dsid_393b44bbd4954813b4bf4021f67cddcf, characters 1146-2204\n.ai>\nTo: Sarah Lin <sarah.lin@atlashealth.com>\nCc: Rishi Malhotra <rishi.malhotra@redwood.ai>, Marissa Cole <marissa.cole@redwood.ai>\nDate: Fri, 02 Apr 2027 10:30:22 -0700\nSubject: Re: Pilot extension & extra credits for VPC tests\n\nHi Sarah — thanks for the note and the checklist.\n\nShort answer: we should be able to support a short extension while the pentest and evidence collection complete, but I need to confirm the exact credit top-up with internal ops/finance. Looping in Rishi and Marissa to confirm what we can provide for a security-driven extension.\n\nRishi — quick context: Atlas (large health customer) needs two more weeks and an estimated ~$6k of trial credits for additional load/pentest cycles on the Private VPC. They attached a SOC checklist and will follow up with a pentest window. Are there any security gating items we need to review before approving the top-up?\n\nMarissa — can you advise on approval path for a temporary credit authorization and whether we should request a PO or paperwork in parallel? Sarah, if you can share the pen\n\n[11] Title: Request: Lumenix pilot top-up + POC term exception | Location: dsid_73165d5d133b4625b9109ae2026ee966, characters 4249-5244\n: 45-day POC extension from the current pilot end date.\\\\n3) Conditions (must be met before credits are applied):\\\\n   - Lumenix signs the pilot addendum (DocuSign link attached) acknowledging non-production usage.\\\\n   - Procurement provides a written LOI/PO within 30 days after the extended pilot end date.\\\\n   - Lumenix delivers the agreed pilot success metrics doc and the two pending test runs (latency 99th pct and reranking batch) during the extension window.\\\\n4) Finance & Deal Desk: record exception code EX-2028-052 and mark as non-recurring concession for RDW-4521.\\\\n5) Sales ops: update HubSpot deal 1234567 and set the next touch with Sophie the week after the extension begins.\\\\n\\\\nI attached the signed approval for records. If any of the gating items are not met, the credits will be revoked and/or converted to a one-time promotional credit that does not convert into an ongoing discount.\\\\n\\\\nApprove and proceed, Vivek — apply 25k immediately on receipt of the signed add\n\n[12] Title: Request: Trial runway extension and bootstrap credits — QuantForge POC | Location: dsid_f16b25204d9b4ce79a18aee4d3d64fbc, characters 3473-4314\nks,\\nRohan\\n', 'From: Monica Patel <monica_patel@redwood.ai>\\nTo: Rohan Mehta <rohan.mehta@redwood.ai>\\nCc: Aditya Rao <aditya_rao@redwood.ai>, Stephanie Nguyen <stephanie_nguyen@redwood.ai>\\nDate: Tue, 1 Jun 2027 15:40:00 -0700\\nSubject: Re: Approval request — QuantForge POC: 30d extension + up to $3.5k credits\\n\\nRohan —\\n\\nI’m good to approve this with the contingency language you proposed. Approve the 30-day extension and the immediate $2,500 sandbox credit. Hold the additional $1,000 until we get confirmation of the demo (screenshot/scheduled recording or equivalent).\\n\\nStephanie — please note for billing and promo tracking; map credits to deal QF-2027-342 and set a reminder for 35 days out to check status.\\n\\nAlso please attach a short success checklist for the POC (3 validation points) to the amendment so QuantForge knows\n\n[13] Title: Partial PO path proposal for Rivertide Labs trial | Location: dsid_26d56e204bdb407e9fe7fa5f1906e994, characters 4313-5283\nestimate and gives a small buffer).\\\\n- Timebox: 90 days from onboarding date.\\\\n- Required artifacts before invoices are accepted: completed vendor onboarding form, tax document (W-9 or equivalent), proof of insurance.\\\\n- If spend > $10k we will require procurement signoff (Laura) to approve the exception in our system; exceptions > $25k need leadership sign-off.\\\\n- Payment terms: Net 60 for the trial invoices to allow finance to process while procurement completes PO setup.\\\\n\\\\nI attached a short guidance doc I use for conditional approvals. Once the intake packet is complete Laura, can procurement confirm and mark the vendor as temporarily approved in Coupa?\\\\n\\\\nThanks,\\\\nMarissa Cole | Sales Operations, Redwood Inference\\\\n[Attachment: conditional_approval_guidance.pdf]', 'From: Laura Bennett <laura.bennett@redwood.ai>\\\\nTo: Ben Carter <ben.carter@redwood.ai>, Marissa Cole <marissa.cole@redwood.ai>\\\\nCc: Alice Chen <alice@rivertide.ai>, procurement\n\n[14] Title: Carelane pilot: request to extend pilot window while vendor onboarding completes | Location: dsid_a31530f6db49428a8eb49ce39cc5d654, characters 1766-2661\n\\n\\nKey ask from customer: keep the pilot accessible for product team now (demo next Wed) to avoid losing momentum.\\n\\nProposed internal options:\\n- Option A: 7-day extension of the pilot window on their account (no extra credits)\\n- Option B: Provide a one-time interim credit (we usually do X tokens or $ amount for cases like this) and require PO once onboarding is complete\\n\\nSamira — if you can confirm which you prefer (extension vs credit) and that the PO will be completed once onboarding is cleared, I’ll route for quick approval.\\n\\nRishi\\nAccount Executive, Redwood Inference\\nrishi.malhotra@redwood.com\\n', 'From: Kimberly Park <kimberly.park@redwood.com>\\nTo: Rishi Malhotra <rishi.malhotra@redwood.com>, Marissa Cole <marissa.cole@redwood.com>\\nDate: Fri, 2 Oct 2026 09:12:00 -0700\\nSubject: Re: Pilot hold — procurement onboarding delaying PO clearance\\n\\nThanks for the context.\n\n[15] Title: Pilot access extension request — procurement hold | Location: dsid_d7e719a4da52473fad84e6f09dd02dd4, characters 1893-2721\nOn Wed, Jul 28, 2026 at 10:03 AM Tessa Morgan <tessa@redwood.com> wrote:\n> Tom — thanks for the heads up and for sharing the PO note.\n> \n> We can do a short, one-week soft-landing to keep the workspace live while procurement completes validation. Proposal: 7 days of extended pilot access + a 1,000-token credit pool to cover integration smoke tests. This is a one-time make-good tied to RNW-4782; if procurement clears earlier we can reconcile usage.\n> \n> Before I issue this, two quick asks:\n> - David: can finance approve the 1,000-token operational credit on the RNW-4782 deal?\n> - Camila: we’ll need CS to record the extension in HubSpot and note the start/end dates. HubSpot link here: https://app.hubspot.com/contacts/12345/deal/4782\n> \n> If you confirm, I’ll route approval and get it live today.\n> \n> Best,\n> Tessa\n\n---\n\n[16] Title: Request: temporary authority lift & onboarding forms for Evergrowth | Location: dsid_f655dcf92d8449a987217eea4867f9bd, characters 1716-2619\nis a standard exceptions process for short pilots. Procurement (cc'd: Priya) usually evaluates:\\\\n- risk tier (vendor jurisdiction, prior relationship)\\\\n- invoice routing & PO timing\\\\n- evidence (W9, bank verification, signed SOW/MSA when applicable)\\\\n\\\\nNext steps I can own this side:\\\\n1) Priya — can you confirm whether we can approve a temporary no-PO authority for the Evergrowth pilot while they secure a PO?\\\\n2) Linda — could you confirm the billing contact and provide an expected PO issuance date (best estimate)?\\\\n3) Linda — please complete the short vendor intake here: https://redwood.sharepoint.com/sites/vendor-intake (one-page).\\\\n\\\\nIf procurement prefers, we can limit the exception to a $10k cap and 30 days. Happy to set an internal canary if usage looks high and automatically pause the trial.\\\\n\\\\nThanks,\\\\nRafael\\\\\\\\Account Executive\\\\\\\\Redwood Inference\\\\n---\\\\nOn Sat, Jun\n\n[17] Title: Mediseed: brief trial window while PO is routed | Location: dsid_a2fc9552f3194013a7308034c39f9c3e, characters 2466-3309\n\\n\\\\nSam — thanks for the context. Approved to issue a temporary voucher.\\\\n\\\\nDecision: 14-calendar-day sandbox voucher (100k token allowance, non-transferable) to preserve test runs while procurement completes. We’ll attach it to the account you confirm below.\\\\n\\\\nNext steps for you: reply with the project name (or customer account ID) and a PO number (or \\\\\"PO incoming\\\\\") so we can tag the voucher in our records. Ops (cc Marcus) — please provision the voucher once Mina confirms and add a note to the HubSpot deal that this was a temporary allocation pending PO MD-S-2026-1142.\\\\n\\\\nBen Carter\\\\nSales Manager, Enterprise\\\\nRedwood Inference\\\\n\\\\n---\\\\n[internal approval: Ben Carter]', 'From: Elena Markovic <elena@mediseed.com>\\\\nTo: Ben Carter <ben.carter@redwood.com>, Mina Haddad <mina.haddad@redwood.com>\\\\nCc: Sam Richards <sam\n\n[18] Title: Short-term credits request while PO is processing | Location: dsid_c64c86ba06fd4a5aac2b92d8a2edeb7a, characters 1827-2724\n-2027-0489.\\n\\nBest,\\nBen Carter\\nAccount Executive | Redwood Inference\\nDirect: (555) 412-0198\\n\\nOn Mon, Mar 15, 2027 at 9:12 AM Samantha Green <samantha@clearsight.ai> wrote:\\n> Hi Ben,\\n>\\n> We're excited to continue the pilot with Redwood — thanks for the account set-up last week. Our finance team is running a temporary freeze on new vendor spend while the PO is being routed through procurement and legal; looks like it won't clear until late next week (PO expected by 3/24).\\n>\\n> Would Redwood be willing to issue a short-term credit/voucher or extend our trial window for ~10–14 days so our evaluation doesn't stall? We're close to a technical decision but need to keep the sandbox alive to finish latency and scale tests.\\n>\\n> Happy to share the PO tracker or have procurement confirm timelines — copied them here.\\n>\\n> Thanks,\\n> Samantha\", \"From: Marissa Cole <marissa.cole@redwood\n\n[19] Title: Re: Request for extra trial credits — AtlasAI pilot accounts | Location: dsid_77f7739b6d1f41ec9153092b1ec4cc1c, characters 3295-4199\ncom>\\nDate: 2026-10-15T12:08:00-07:00\\nSubject: Re: Pilot run — can we get more trial credits? — automated review flag\\n\\nNeha, thanks for the heads up and the export. Dylan — can you confirm whether we have an open opportunity for AtlasAI or if this is still strictly self-serve? I want to avoid approving anything that looks like credit-cycling.\\n\\nIf AtlasAI is evaluating for a purchase, we can offer a controlled extension (reserved trial environment) under a short PO or token purchase. If they're still purely pilot/self-serve, we should decline further manual top-ups and suggest paid sandbox or a consult + paid trial.\\n\\nI'll hold on the $300 add until we align.\\n\\n-Stephanie\\n\\n> On Oct 15, 2026, at 11:40 AM, Neha Kapoor <neha_kapoor@redwood.com> wrote:\\n> > Automated credit-policy monitor flagged AtlasAI...\", \"From: Dylan Brooks <dylan_brooks@redwood.com>\\nTo: Stephanie Nguyen <stephanie\n\n[20] Title: Request to hold eval countdown during procurement audit | Location: dsid_dc08d09019664339b914b2afdb92b57f, characters 0-999\n['From: Samantha Lee <samantha.lee@synergihealth.com>\\nTo: rohan_mehta@redwood.ai\\nCc: Evan Brooks <evan.b@synergihealth.com>\\nDate: Tue, 10 Aug 2027 09:14:00 -0700\\nSubject: Pilot pause request — procurement audit delaying PO\\n\\nHi Rohan,\\n\\nWe ran into an unexpected procurement audit this morning that will push our PO approval timeline out by at least one week (possibly 10 business days). Our security and procurement teams need to review the contract and vendor forms — they requested additional evidence and signatures. I attached the draft PO for context.\\n\\nWe really want to keep the sandbox and the integration running while purchasing gets sorted. Two asks: can you (1) pause the trial countdown/timer on our account or (2) provision a short top-up of credits so our engineering team can continue smoke testing integrations? Either would help immensely.\\n\\nIf helpful: our team is primarily focused on the embeddings workflow and a small generation test set (attached usage).\\n\\nThanks,\\\n\n[21] Title: Sandbox stasis request while PO clears - Novus Health | Location: dsid_db36542104584a98bf4ce304d2a27d98, characters 1767-2705\nly. Deal is DEAL-2027-0543; ask is modest.\\n\\nProposal I think we can support without precedent headaches: grant a 10-day sandbox hold (freeze timer) and a one-time 35k token credit to preserve momentum. We'll require PO within the 10 days or we retract. If finance wants this as a formal approval, I can send the PO draft and a brief approval note to the customer.\\n\\nCan you confirm? If approved I'll reply to Alyssa with the exact terms, attach approval, and link the HubSpot deal.\\n\\n— Diego\\nSenior Account Executive\\nRedwood Inference\\ndiego_fernandez@redwood.com\\n\\nOn Wed, Jul 28, 2027 at 09:12 AM Alyssa Chen <alyssa@novushealth.com> wrote:\\n> Diego —\\n> \\n> Quick one: procurement has put our PO on hold pending an extra vendor questionnaire (ugh). Finance says the formal PO will be routing next week at the earliest; Jared copied here. We're in the middle of a live integration test and the team will lose momentum if the sand\n\n[22] Title: Request: Sandbox credits & short trial extension — SDK blocker | Location: dsid_a2d70e6bac9c418c960f01d3340fde01, characters 3684-4511\nenior Solutions Engineer, Redwood Inference\\ndev_patel@redwood.ai\\n\\nOn Tue, Jun 2, 2026 at 12:03 PM Kimberly Park <kimberly@redwood.ai> wrote:\\n> Julian — thanks for the clear note and for the attachments.\\n>\\n> We can escalate this for a short-term sandbox top-up and extension while you triage with the vendor, but I need a couple quick things to move through approvals: ...\\n\", \"From: Rachel Kim <rachel_kim@redwood.ai>\\nTo: Kimberly Park <kimberly@redwood.ai>, Dev Patel <dev_patel@redwood.ai>\\nDate: Fri, 5 Jun 2026 09:42:00 -0700\\nSubject: Approved: FinEdge sandbox extension + credits (HS-45321)\\n\\nKimberly — reviewed the thread and Dev's triage notes. Approving temporary support to keep the pilot moving:\\n- Grant 14,000 sandbox tokens credited to the FinEdge trial account (DEAL-7893).\\n- Extend trial expiry to 202\n\n[23] Title: Request: Lumenix pilot top-up + POC term exception | Location: dsid_73165d5d133b4625b9109ae2026ee966, characters 2549-3496\ncom>\\\\nTo: Vivek Kulkarni <vivek.kulkarni@redwood.com>\\\\nCc: laura_bennett@redwood.com, marcus_lin@redwood.com\\\\nDate: Mon, 7 May 2028 08:20:00 -0700\\\\nSubject: Re: Lumenix pilot - request for additional credits and short extension\\\\n\\\\nVivek / Laura —\\\\n\\\\nI reviewed the notes and the attached snapshot. Lumenix is a strategic, repeatable vertical use case for us (edge inference + costly token patterns). We should be willing to bend here to keep momentum into procurement. My ask: approve a one-time concession of 40k total pilot credits and a 45-day extension. Conditions: require a procurement LOI/PO within 30 days of pilot close or credits are considered used and not refundable, and include a clause that any production usage must move to paid capacity.\\\\n\\\\nOperationally: Deal Desk to log the exception against RDW-4521 and attach the evaluation report; Finance to note as a non-recurring concession. I think Marketing can get a success\n\n[24] Title: Request: Trial runway extension and bootstrap credits — QuantForge POC | Location: dsid_f16b25204d9b4ce79a18aee4d3d64fbc, characters 4315-5076\nthe acceptance criteria. Rohan, add that and send it out.\\n\\n-Monica\\nVP, Mid-Market Sales | Redwood Inference\\n', 'From: Rohan Mehta <rohan.mehta@redwood.ai>\\nTo: Megan Liu <megan@quantforge.com>, Sanjay Patel <sanjay.patel@quantforge.com>\\nCc: Monica Patel <monica_patel@redwood.ai>, Aditya Rao <aditya_rao@redwood.ai>, Stephanie Nguyen <stephanie_nguyen@redwood.ai>\\nDate: Thu, 3 Jun 2027 16:45:00 -0700\\nSubject: RE: POC timeline slipping — request for short trial/top-up\\n\\nMegan —\\n\\nThanks for your patience. Quick summary and next steps: \\n\\n1) Approved: 30-day trial extension effective today (ends 2027-07-03).\\n2) Approved: $2,500 sandbox credit top-up applied to your sandbox (account will show promo \"QF_POC_TOPUP_2500\").\\n3) Contingent: Additional\n\n[25] Title: all-hands | Location: dsid_63ef1e37a25c4280a179e92212c04b5d, characters 0-1081\nAnya: Quick follow-up from today's all-hands re pricing/credits/quota questions. Customers keep asking about accidental credit exhaustion and how limits are applied. I'll list the concrete asks so we can assign owners: 1) Can promo credits be reissued? 2) Are default rate limits org or key scoped? 3) Can trials be configured to throttle instead of fully consuming credits? 4) What's the support flow for emergency extensions?\n\nLeah: Short answers: 1) One-off reissues possible but not automatic. 2) Defaults are org-scoped; per-key caps are available. 3) Yes — we should offer a \"managed trial\" toggle that throttles. 4) Support can escalate to Finance for emergency one-time extensions. We'll publish a clear one-pager.\n\nMartin: Finance input: any credit reissue must be logged and approved; automated mass reissues would be a billing risk. We can provide a template approval flow and keep an audit trail. For committed credits under contracts, unused amounts are handled per SOW.\n\nTom: Infra note: we already emit rate limit headers (`X-RateLimit-Limit`, `X-RateLimit-Remaining\n\n[26] Title: Request: Trial runway extension + usage credit | Location: dsid_766ef54dde194d149651c8fdbb61cc9a, characters 1738-2693\n3-week extension and roughly $10–12k of credits. This is outside our standard PLG thresholds (we cap automatic credits at ~$3k / 2 weeks). I recommend we treat this as a discretionary, one-time executive approval because:\\\\n\\\\n- Strategic fit: Armitage is a mid-market logistics platform; they could roll Redwood into several product lines if pilot succeeds.\\\\n- Near-term ROI: Procurement has signaled PO intent once the SOW is signed (attached).\\\\n- Risk: Approving a large credit sets a precedent; we should document as one-off and attach conditions.\\\\n\\\\nRecommended options (pick one):\\\\n1) Approve 2-week extension + $8k credit (conditional on signed SOW/PO within 10 business days).\\\\n2) Approve full ask: 3-week extension + $12k credit, but require procurement timeline and exec sponsorship from Armitage (higher risk).\\\\n3) Offer a smaller credit + engineering sandbox access and extended demo support (no credits > $5k).\\\\n\\\\nI vote for option 1\n\n[27] Title: Request: one-off pilot safety-net credits + 30d extension for Oakridge | Location: dsid_6ed732fe16fb4e389f15686c16234f45, characters 943-1797\nsafety-net grant of 75k token-equivalent credits and extend the sandbox by 30 days? We will send the PO and procurement contact details this afternoon (attached is a stub PO showing expected timelines). We understand these are non-standard asks and are happy to accept a short-term usage cap and reporting requirement if that helps.\\\\n\\\\nAppreciate any flexibility you can provide — we’d like to keep momentum and get to a paid deployment by September.\\\\n\\\\nBest,\\\\nSusan Park\\\\nHead of ML Ops, Oakridge Labs\\\\n\\\\nAttachment: oakridge-po-stub.pdf (application/pdf, 28KB)', 'From: Tessa Morgan <tessa_morgan@redwood.com>\\\\nTo: Marissa Cole <marissa_cole@redwood.com>, Aditya Rao <aditya_rao@redwood.com>\\\\nDate: Mon, 15 Jun 2026 15:20:00 -0700\\\\nSubject: Fwd: Pilot credits and procurement timeline — escalation for exec decision\\\\n\\\\nMarissa / Aditya,\\\\n\n\n[28] Title: Request for short-term eval runway while PO clears | Location: dsid_4557b732cf404db88758b47b1a87a72e, characters 1741-2654\nbut our PO process has hit a snag with vendor setup.\\n\\nI reached out internally and can escalate a short-term bridge while your PO clears. To move quickly, would Spruce prefer:\\n- Option A: 14-calendar-day extension of the existing trial window (no action required on your side), or\\n- Option B: 10k token interim top-up to preserve the live demo for your 06/25 meeting?\\n\\nIf you can confirm which you prefer and share the expected PO submission date (even approximate), I'll loop in Sales Ops for approval. I'm copying Neha (CS) so she can coordinate any onboarding support during the extra window.\\n\\nI'll include a short terms stub in case legal needs it — see attached trial-terms.pdf (standard temporary access terms).\\n\\nCheers,\\nHannah Schmitt\\nAccount Executive, Redwood Inference\\nhannah_schmitt@redwood.com\\n\\n---\\nattachment: trial-terms.pdf (pdf stub)\", \"From: Hannah Schmitt <hannah_schmitt@redwood\n\n[29] Title: Request: Lumenix pilot top-up + POC term exception | Location: dsid_73165d5d133b4625b9109ae2026ee966, characters 1626-2549\n- Current standard PLG pilot limit is 25k tokens and a 30-day window; this ask (40k + 45 days) is outside of policy.\\\\n- Commercial signals: procurement engagement, a clear path to an initial PO (forecasted $60k ARR first year), and partner engineering time already invested.\\\\n\\\\nProposed interim offer (pending internal approval): 25k immediate top-up + a 30-day extension while we get fast-track signoff for an additional one-time 15k credit (total 40k) on executive approval. We will require a short addendum (email confirmation or signed DocuSign) that the pilot remains non-production and that Lumenix will provide the pilot success metrics doc by the end of the extended window.\\\\n\\\\nI've copied Laura and Aditya for approval/variant guidance.\\\\n\\\\nVivek\\\\nAccount Executive, Redwood Inference\\\\nv: 650-555-0142\\\\n\\\\n--- Original attachment: lumenix_evaluation_report.pdf ---\", 'From: Aditya Rao <aditya_rao@redwood.\n\n[30] Title: Request for additional compliance credits for private VPC pilot | Location: dsid_1232fb9f9bbf4e80b430d24b0b84a538, characters 0-981\n['From: Emma Lane <emma@cairnhealth.com>\\nTo: Tessa Morgan <tessa_morgan@redwood.ai>\\nCc: procurement@cairnhealth.com\\nDate: Mon, 12 Oct 2026 09:15:00 -0700\\nSubject: Request: extra credits for private VPC pilot (security review)\\n\\nHi Tessa,\\n\\nThanks again for the help during the demo last week. Our security team is running a deeper validation of the Private/VPC POC and asked us to exercise a fuller data flow (audit logs + payload hashing) which pushed our evaluation over the credits we were originally given.\\n\\nWe need a short extension / top-up of credits to complete the compliance run — roughly 7 to 10 days — so we can produce the artifacts they asked for (network diagram, ingestion logs, and end-to-end traces). Without a few extra GPU hours the trial will stall and the security review will time out.\\n\\nAttached is the compliance checklist they sent. Can Redwood provide an additional, limited credit extension tied to SOC2 evidence access? Also let me know if you\n\n[31] Title: Request: Lunara pilot credit + temporary rate waiver (exec approval) | Location: dsid_8e6c753b08444568838ef964c65c8bda, characters 0-853\n['From: Jordan Blake <jordan.blake@redwood.com>\\\\nTo: Elliot Graves <elliot@lunaralabs.com>\\\\nCc: Marissa Cole <marissa.cole@redwood.com>, Aditya Rao <aditya.rao@redwood.com>\\\\nDate: Mon, 9 Nov 2026 09:12:00 -0800\\\\nSubject: Lunara pilot — proposal for credits + temporary rate waiver\\\\n\\\\nHi Elliot / Tris —\\\\n\\\\nGreat meeting last week. Per our conversation, Lunara is seeing promising results but usage is spiking during the second week of the pilot (modeling + batch eval). You asked whether we could combine a top-up of free credits with a short-term per-token rate reduction to keep the POC moving while the procurement loop closes.\\\\n\\\\nSuggested package I can take to execs:\\\\n- $40k additional trial credits (one-time top-up)\\\\n- 6-week temporary rate waiver: 25% off per-token list rate for the pilot window\\\\n- Commitment checkpoint: decision\n\n[32] Title: Request: Trial runway extension + usage credit | Location: dsid_766ef54dde194d149651c8fdbb61cc9a, characters 0-951\n['From: Kate Morris <kate.morris@armitage.com>\\\\nTo: diego_fernandez@redwoodinference.com\\\\nDate: Fri, 28 Aug 2026 09:12:00 -0700\\\\nSubject: Request: Trial runway extension + usage credits\\\\n\\\\nDiego,\\\\n\\\\nThanks again for the quick onboarding last week — the team at Armitage has been running heavy integration tests and we’ve hit a couple of procurement delays that will push back our production decision. Two asks: could we extend the trial runway by three weeks, and can Redwood provide additional usage credits to cover the unexpected spike in token consumption?\\\\n\\\\nWhy: Procurement needs extra time to complete the PO and internal security review, but the engineers want to keep testing in the meantime. If we don’t keep the trial active we’ll lose momentum and the pilot won’t show the end-to-end integration.\\\\n\\\\nWhat we need from you:\\\\n- Trial extension: +3 weeks (through Sept 17)\\\\n- Usage credit: estimate ~$10–12k to cover testing and\n\n[33] Title: Request: additional credits + short extension for Private VPC pilot | Location: dsid_393b44bbd4954813b4bf4021f67cddcf, characters 1100-2031\n---\nFrom: Kimberly Park <kimberly.park@redwood.ai>\nTo: Sarah Lin <sarah.lin@atlashealth.com>\nCc: Rishi Malhotra <rishi.malhotra@redwood.ai>, Marissa Cole <marissa.cole@redwood.ai>\nDate: Fri, 02 Apr 2027 10:30:22 -0700\nSubject: Re: Pilot extension & extra credits for VPC tests\n\nHi Sarah — thanks for the note and the checklist.\n\nShort answer: we should be able to support a short extension while the pentest and evidence collection complete, but I need to confirm the exact credit top-up with internal ops/finance. Looping in Rishi and Marissa to confirm what we can provide for a security-driven extension.\n\nRishi — quick context: Atlas (large health customer) needs two more weeks and an estimated ~$6k of trial credits for additional load/pentest cycles on the Private VPC. They attached a SOC checklist and will follow up with a pentest window. Are there any security gating items we need to review before approving the top-up?\n\n[34] Title: Request: Trial extension & sandbox top-up due to staging freeze | Location: dsid_10d6566dc0694685ac2b9d4507abd592, characters 0-958\n[\"From: Rajiv Patel <rajiv@ledgerly.com>\\nTo: Mina Haddad <mina_haddad@redwood.com>\\nCc: Ben Carter <ben_carter@redwood.com>\\nDate: Wed, 10 Jun 2026 14:12:00 -0700\\nSubject: Request: Trial extension & sandbox top-up due to staging freeze\\n\\nHi Mina,\\n\\nQuick note from our engineering lead — we hit a blocking regression in our staging environment after the recent connector upgrade. The team is paused while they work through a hotfix; we expect the work to take ~10 business days. That effectively stalls our pilot and demo timeline.\\n\\nWe still believe Redwood is the right fit and would like to continue the pilot, but we need two things to keep momentum: a short extension of the trial window and additional sandbox credits so our QA cycles can continue once the fix is deployed.\\n\\nSpecific ask: 2-week extension and 50k tokens of sandbox credit (we've been burning tokens on repeated end-to-end tests). I attached the staging error log and our current\n\n[35] Title: Aurora Biotech: Request for combined trial top-up + discount approval | Location: dsid_3097e9d49e4147ff9369c61e1391854e, characters 0-1005\n['From: Elena Alvarez <elena@aurorabiotech.com>\\nTo: kimberly_park <kimberly@redwood.com>\\nCc: procurement@aurorabiotech.com\\nDate: Fri, 13 Nov 2026 09:12:00 -0800\\nSubject: Re: Trial — quick follow-up on top-up and discount\\n\\nHi Kimberly,\\n\\nThanks for the demo yesterday — the team liked the throughput and the low-latency examples. Procurement asked whether you could combine a short-term trial extension with additional credits and a modest discount if we commit to an early proof-of-concept. Specifically: 45 days total trial (two-week top-up from your standard 30 days), $30k in platform credits applied during the trial, and a 10% list discount on year-one committed usage if we sign a 12-month reserved capacity agreement within 60 days.\\n\\nThis would materially accelerate our internal evaluation and make budget approvals simpler. Can you confirm whether Redwood can approve this bundle, and if not, what an executive exception process would look like?\\n\\nBest,\\nElena Alvarez\\nHead of Platform\n\n[36] Title: Re: Silverpine discovery — approval trajectory & commercial next steps | Location: dsid_33ceea1dba24451fa6e3f14b50cb656e, characters 1860-2745\n\\\\n+1 (415) 555-0189\\\\n\\\\n---\\\\n', \"From: Lena Ortiz <lena.ortiz@silverpine.com>\\\\nTo: Stephanie Nguyen <stephanie_nguyen@redwood.com>\\\\nCc: procurement@silverpine.com, Rajesh Patel <r.patel@silverpine.com>\\\\nDate: Mon, 31 Aug 2026 09:02:00 -07:00\\\\nSubject: Re: Silverpine discovery — recap & confirmation of approval path\\\\n\\\\nHi Stephanie — great to chat. Confirming details below so you have what you need to map the approval trajectory: \\\\n\\\\n1) Commercial path: our procurement preference for new vendor platforms is generally a PO through our AP system. Marketplace purchases are possible but require approvals from our cloud procurement lead and add extra reconciling work. For a pilot, procurement will accept either but will prioritize PO.\\\\n\\\\n2) Budget owner / economic buyer: Rajesh Patel, Head of Finance (r.patel@silverpine.com). He owns the AI/automation line items. He\n\n[37] Title: Short-term credits request while PO is processing | Location: dsid_c64c86ba06fd4a5aac2b92d8a2edeb7a, characters 0-934\n[\"From: Samantha Green <samantha@clearsight.ai>\\nTo: Ben Carter <ben.carter@redwood.com>\\nCc: Procurement <procurement@clearsight.ai>\\nDate: Mon, 15 Mar 2027 09:12:00 -0700\\nSubject: Short-term credits request while PO is processing\\n\\nHi Ben,\\n\\nWe're excited to continue the pilot with Redwood — thanks for the account set-up last week. Our finance team is running a temporary freeze on new vendor spend while the PO is being routed through procurement and legal; looks like it won't clear until late next week (PO expected by 3/24).\\n\\nWould Redwood be willing to issue a short-term credit/voucher or extend our trial window for ~10–14 days so our evaluation doesn't stall? We're close to a technical decision but need to keep the sandbox alive to finish latency and scale tests.\\n\\nHappy to share the PO tracker or have procurement confirm timelines — copied them here.\\n\\nThanks,\\nSamantha Green\\nHead of ML Platforms\\nClearsight\n\n[38] Title: Request to pause demo timer during purchasing approval | Location: dsid_2f75517b3b224233b8693f7c9e685dcc, characters 2485-3403\nyou pause the demo timer?\\\\n\\\\nLaura / Camila — forwarding Samir's note from Veridian Health (DEAL-VER-1427). They hit a procurement review that will likely take another week.\\\\n\\\\nRequest: can we either (1) freeze the demo timer for 7 days (quick, low-risk), or (2) authorize a temporary 7,500-token credit against the deal while the PO clears? They attached the procurement email (purchase-approval-stub.pdf) showing the review status.\\\\n\\\\nContext: Veridian is mid-PoC, engineering is actively testing EHR integration; losing the sandbox would materially slow the deal. If we grant credits, I'd like to tie it to a simple one-page acknowledgement (we can send trial-extension-agreement.pdf) and record in the deal notes.\\\\n\\\\nCan you confirm approval and the preferred mechanism? I can enable Option A immediately if you want to avoid extra steps.\\\\n\\\\n—Connor\", \"From: Laura Bennett <laura_bennett@redwood.com>\\\\nT\n\n[39] Title: Pilot keepalive: temporary credit request while PO clears | Location: dsid_8e60278334d94562a646fa37c280394c, characters 4537-4889\nwith the sandbox and would really like to avoid the evaluation window expiring while this is being reviewed. Would Redwood be able to issue a short interim credit (48–72 hours) or a voucher to keep our pilot running until the PO clears? We can share the PO number (HF-2026-1197) and a contact in procurement if you need it.\\n> \\n> Thanks,\\n> Jordan\\n']\n\n[40] Title: Request: one-off pilot safety-net credits + 30d extension for Oakridge | Location: dsid_6ed732fe16fb4e389f15686c16234f45, characters 3437-4397\nexec decision\\\\n\\\\nTessa / Marissa —\\\\n\\\\nBrief context from deal desk: Oakridge fits our strategic target for bioinformatics (strong case study potential, likely to convert to Dedicated in 6–9 months). We do sometimes grant limited top-ups for procurement friction, but this request (75k tokens + 30 days) sits above the standard manual top-ups our AE team can approve.\\\\n\\\\nIf we’re comfortable with a conditional grant, here’s what I recommend before asking Jonas to approve formally:\\\\n- Require PO receipt (can be a stub) and procurement contact on file.\\\\n- Cap the one-off free usage to the 75k token estimate with an emergency kill-switch if usage deviates >25%.\\\\n- Add a short-term SLA: weekly usage summary to the AE and a single check-in at the end of the extension.\\\\n- Convert to a purchase order by the end of the extension or credits stop.\\\\n\\\\nAssuming we accept those terms, I’ll ask Jonas for a one-time exec override. Tessa — please confirm\n\n[41] Title: Pilot keepalive: temporary credit request while PO clears | Location: dsid_8e60278334d94562a646fa37c280394c, characters 0-925\n['From: Jordan Meyers <jmeyers@healthflow.com>\\nTo: olga_petrov@redwood.ai\\nCc: procurement@healthflow.com\\nDate: 2026-11-29T09:14:00-05:00\\nSubject: Pilot keepalive request while PO in legal review\\n\\nHi Olga,\\n\\nQuick note from my side — our legal team received the PO this morning but they flagged a couple of standard clauses and pushed it into an extra review. Procurement says the earliest sign-off looks like next week, but that timeline is not firm.\\n\\nWe still have a small team actively building with the sandbox and would really like to avoid the evaluation window expiring while this is being reviewed. Would Redwood be able to issue a short interim credit (48–72 hours) or a voucher to keep our pilot running until the PO clears? We can share the PO number (HF-2026-1197) and a contact in procurement if you need it.\\n\\nAppreciate any flexibility — want to keep momentum on the integration work.\\n\\nThanks,\\nJord\n\n[42] Title: Pilot boost request — approval needed for additional eval credits and extension | Location: dsid_f726c3d1b8de445cacc39b22b450553e, characters 0-956\n[\"From: Ben Turner <ben.turner@catalyst.ai>\\nTo: Grace O'Connor <grace_oconnor@redwood.ai>\\nDate: Fri, 09 Jul 2026 10:15:00 -0700\\nSubject: Pilot request: additional runtime for Catalyst POC\\n\\nGrace —\\n\\nThanks again for the quick demo yesterday. The trial is providing strong signals for our internal ML team, but we’re hitting our token limit earlier than expected because we added longer context windows and a second prompt path for evaluation.\\n\\nQuick ask: would Redwood consider a one-time grant of additional evaluation credits and a short extension (1–2 weeks) so we can run a final set of high-cost scenarios? Specifically: an additional 150k tokens and a 7–14 day extension to the pilot window. This is critical for our technical signoff and will feed directly into a buying decision for Q4.\\n\\nAttached: trial_usage_report.csv (sample usage and scope).\\n\\nIf there’s a preferred process I should follow (forms/POC amendment), let me know. Happy\n\n[43] Title: Carelane pilot: request to extend pilot window while vendor onboarding completes | Location: dsid_a31530f6db49428a8eb49ce39cc5d654, characters 947-1766\na Khan\\nSenior Product Manager – Carelane Health\\nsamira.khan@carelane.com\\nAttachment: carelane_po_pending.pdf (pdf, 42KB)\\nAttachment: carelane-sow-v1.pdf (pdf, 120KB)\\n', 'From: Rishi Malhotra <rishi.malhotra@redwood.com>\\nTo: Samira Khan <samira.khan@carelane.com>\\nCc: Kimberly Park <kimberly.park@redwood.com>, Marissa Cole <marissa.cole@redwood.com>\\nDate: Thu, 1 Oct 2026 17:05:00 -0700\\nSubject: Re: Pilot hold — procurement onboarding delaying PO clearance\\n\\nHi Samira — thanks for the heads up and for attaching the docs.\\n\\nKimberly / Marissa — looping you in. Carelane’s PO is in-flight but supplier onboarding has held it; Samira is requesting either a short pilot extension or temporary credits to keep their test environment live while procurement completes the onboarding (expect ~7–10 business days).\n\n[44] Title: Pilot access extension request — procurement hold | Location: dsid_d7e719a4da52473fad84e6f09dd02dd4, characters 864-1739\nFrom: Tessa Morgan <tessa@redwood.com>\nTo: Tom Ellis <t.ellis@novamed.com>\nCc: David Kim <david.kim@redwood.com>, Camila Reyes <camila@redwood.com>\nDate: Wed, 28 Jul 2026 10:03:12 -0700\nSubject: Re: Pilot access question\n\nTom — thanks for the heads up and for sharing the PO note.\n\nWe can do a short, one-week soft-landing to keep the workspace live while procurement completes validation. Proposal: 7 days of extended pilot access + a 1,000-token credit pool to cover integration smoke tests. This is a one-time make-good tied to RNW-4782; if procurement clears earlier we can reconcile usage.\n\nBefore I issue this, two quick asks:\n- David: can finance approve the 1,000-token operational credit on the RNW-4782 deal?\n- Camila: we’ll need CS to record the extension in HubSpot and note the start/end dates. HubSpot link here: https://app.hubspot.com/contacts/12345/deal/4782\n\n[45] Title: Promo code top-up request — DataFold newsletter surge | Location: dsid_56820808d9694d8983df64c507ebd669, characters 911-1711\n\\n\\\\nThis is time-sensitive — we'd like to avoid follow-ups to users and potential churn. Happy to take a short call.\\\\n\\\\nThanks,\\\\nEmma Li\\\\nGrowth Marketing\\\\nDataFold\\\\n+1 415-555-0199\\\\n\\\\nAttachment: campaign-snapshot.pdf (stub)\", 'From: Rachel Kim <rachel@redwood.com>\\\\nTo: Emma Li <emma@datafold.com>\\\\nCc: marissa_cole@redwood.com, naomi_feldman@redwood.com\\\\nDate: Tue, 6 Oct 2026 11:20:00 -0700\\\\nSubject: Re: Promo codes burned faster than expected — request for top-up and trial extensions\\\\n\\\\nHi Emma — thanks for flagging this and apologies about the expired codes hitting your users. Looping in Marissa (Sales Ops) and Naomi (Partner Fulfillment) to confirm what we can do immediately.\\\\n\\\\nMarissa / Naomi — rough numbers above: DataFold is asking for +500 promo credits and 250 30\n\n[46] Title: Request: Sandbox credits & short trial extension — SDK blocker | Location: dsid_a2d70e6bac9c418c960f01d3340fde01, characters 948-1847\n\\nWe attached a one-page mutual action plan that shows the remaining integration steps and a proposed schedule if we get the extension. Can you advise next steps and what information you need for approvals?\\n\\nAppreciate the help — we really like the latency profile and want to get the connector validated for our pilot.\\n\\n— Julian\\nJulian Harper\\nHead of Integrations, FinEdge\\njulian@finedge.ai\\n', \"From: Kimberly Park <kimberly@redwood.ai>\\nTo: Julian Harper <julian@finedge.ai>\\nCc: Dev Patel <dev_patel@redwood.ai>, Ethan Park <ethan_park@redwood.ai>\\nDate: Tue, 2 Jun 2026 12:03:00 -0700\\nSubject: Re: Request: Sandbox credits & short trial extension — SDK blocker\\n\\nJulian — thanks for the clear note and for the attachments.\\n\\nWe can escalate this for a short-term sandbox top-up and extension while you triage with the vendor, but I need a couple quick things to move through approvals\n\n[47] Title: Reliability review and commercial path: premium SLO / pilot options | Location: dsid_68c07d3dbe8c4735b45a52b8dbef3ef5, characters 6279-7187\n) Procurement needs a written cost delta and the draft amendment language (simple terms: pilot period, uplift %, how credits apply) so they can start internal approvals. Claudia is copied.\\n2) Our CTO requested an expedited credit for the three incidents — even a partial credit will help unblock internal sign-off for a pilot.\\n\\nWe can confirm the endpoints and send the most recent traces by EOD today. If you can get the draft amendment by EOD Tue it would be ideal.\\n\\n- Amit\\n', 'From: Jasmine Liu <jasmine_liu@redwood.com>\\nTo: neha_kapoor@redwood.com, marissa_cole@redwood.com, rishi_malhotra@redwood.com, priyom_das@redwood.com\\nDate: 2026-09-03T16:40:00-07:00\\nSubject: INTERNAL: Finvera escalation — ask for pricing exception and expedited contract draft\\n\\nTeam — summary and next steps after the call with Finvera leadership this morning:\\n- Finvera is prepared to run the 14-day dedicated pilot\n\n[48] Title: Request: Trial runway extension and bootstrap credits — QuantForge POC | Location: dsid_f16b25204d9b4ce79a18aee4d3d64fbc, characters 2533-3473\ncredits\\n\\nTeam —\\n\\nQuantForge (QF-2027-342) ran into an SSO integration issue that pushes their demo ~2–3 weeks. They’re asking for a 30-day trial extension and an initial $3k sandbox top-up. I proposed $2.5k now + contingent $1k after they validate the fix and hit the demo milestone.\\n\\nWhy I recommend approval:\\n- Deal health: strong engagement from platform and infra; demo scheduled previously showed clear product/ROI alignment.\\n- Likely conversion timeline: if they can demo within the new window we keep momentum for a late Q3 commit.\\n- Low cost relative to expected ARR for a mid-market account.\\n\\nRequesting:\\n- Approve 30-day trial extension\\n- Approve immediate $2,500 sandbox credit top-up, with an additional $1,000 contingent upon demo completion within the revised timeline\\n\\nNotes: Megan attached logs and an updated POC plan (see attachments). If approved I’ll send an amendment + update HubSpot deal stage.\\n\\nThan\n\n[49] Title: Re: Request for extra trial credits — AtlasAI pilot accounts | Location: dsid_77f7739b6d1f41ec9153092b1ec4cc1c, characters 2452-3295\nid: A-7893) for repeated trial-topup requests over the last 30 days. Summary pulled from logs:\\n- 2026-09-12: initial free trial ($200)\\n- 2026-09-29: manual top-up ($150)\\n- 2026-10-03: support-assisted credit ($300)\\n- 2026-10-15: new request (this thread)\\n\\nPattern: multiple top-ups across multiple accounts linked by the same org domain and overlapping IP ranges. Given the cadence, recommend pausing automated credits until we verify users and intended commercial engagement.\\n\\nI can run a deeper account activity export and provide IP/session artifacts if you want to escalate.\\n\\n-Neha\\nTrust & Safety — Redwood Inference\\nneha_kapoor@redwood.com\\n\\n--\\nAttachment: trial_activity.csv (csv, 45KB)', \"From: Stephanie Nguyen <stephanie_nguyen@redwood.com>\\nTo: Neha Kapoor <neha_kapoor@redwood.com>, Dylan Brooks <dylan_brooks@redwood.\n\n[50] Title: Carelane pilot: request to extend pilot window while vendor onboarding completes | Location: dsid_a31530f6db49428a8eb49ce39cc5d654, characters 3579-4528\nPilot hold — procurement onboarding delaying PO clearance\\n\\nSamira — quick follow. Kimberly confirmed two feasible paths (see below). Which would you prefer?\\n\\n- 7-day trial window extension (no credit)\\n- One-time $500 interim credit (applies to usage) — need your email confirmation that PO is being processed and expected clear date\\n\\nIf you confirm the credit route, I’ll issue it right away and attach an internal approval record. Otherwise I’ll extend the pilot for 7 days and note the PO is expected.\\n\\nAlso attaching the HubSpot link for our records: https://app.hubspot.com/deals/1937\\n\\n—Rishi\\n\\nOn Thu, Oct 1, 2026 at 4:23 PM Samira Khan <samira.khan@carelane.com> wrote:\\n> Hi Rishi,\\n> \\n> Quick update from our procurement team — the supplier onboarding team found a required vendor questionnaire discrepancy and put a hard stop on PO issuance until the vendor docs are re-submitted. That means our signed PO (we expected it today\n\n[51] Title: Pilot access extension request — procurement hold | Location: dsid_d7e719a4da52473fad84e6f09dd02dd4, characters 0-862\nFrom: Tom Ellis <t.ellis@novamed.com>\nTo: Tessa Morgan <tessa@redwood.com>, David Kim <david.kim@redwood.com>\nCc: Camila Reyes <camila@redwood.com>\nDate: Wed, 28 Jul 2026 09:12:00 -0700\nSubject: Re: Pilot access question\n\nHi Tessa —\n\nQuick status update from our side: procurement has flagged the PO for additional vendor validation and the sign-off is likely delayed by 6–8 business days. We’re worried the pilot token budget will hit zero before procurement finishes.\n\nIs there any way Redwood can keep the environment live for another week (or provide a small top-up) so our engineers can finish integration tests? If not, we’ll need to pause the clock which will set us back on the rollout timeline.\n\nI attached a one-page PO status note from our procurement team for context (NovaMed_PO_status.pdf).\n\nThanks,\nTom\nTom Ellis\nHead of Integrations, NovaMed\n\n---\n\n[52] Title: Promo code top-up request — DataFold newsletter surge | Location: dsid_56820808d9694d8983df64c507ebd669, characters 0-911\n[\"From: Emma Li <emma@datafold.com>\\\\nTo: Rachel Kim <rachel@redwood.com>\\\\nCc: marketing@datafold.com\\\\nDate: Tue, 6 Oct 2026 09:05:00 -0700\\\\nSubject: Promo codes burned faster than expected — request for top-up and trial extensions\\\\n\\\\nHi Rachel,\\\\n\\\\nQuick note from the campaign team at DataFold — our October newsletter went out this morning and the promo codes you provided for the signup incentive were consumed far faster than the estimate (we've already hit ~95% redemption within 3 hours). We have ~250 signups that hit an expired-code banner and another ~450 people in the pipeline that were promised codes in the email.\\\\n\\\\nCan Redwood provision an additional 500 promo trial credits (or equivalent promo codes) and also grant 30-day trial extensions for the 250 users who received an expired-code error? Campaign id: DF-news-1026. HubSpot: https://app.hubspot.com/contacts/1234567/contact/98765\\\n\n[53] Title: Pilot boost request — approval needed for additional eval credits and extension | Location: dsid_f726c3d1b8de445cacc39b22b450553e, characters 4377-5194\nyou have the acknowledgement, send the formal approval to Ben and include the amended SOW and DocuSign link.\\n\\nVivek\\nCEO (acting)\\nRedwood Inference\\n\", \"From: Grace O'Connor <grace_oconnor@redwood.ai>\\nTo: Ben Turner <ben.turner@catalyst.ai>\\nCc: Aditya Rao <aditya_rao@redwood.ai>, Priyom Das <priyom_das@redwood.ai>, Vivek Kulkarni <vivek_kulkarni@redwood.ai>\\nDate: Sat, 11 Jul 2026 16:02:00 -0700\\nSubject: RE: Pilot request: additional runtime for Catalyst POC\\n\\nBen — thanks for the patience. We can approve a one-time grant of 150k additional eval tokens and a 7-day extension to your pilot window. Conditions are the same as discussed: we’ll need a short SOW amendment that you sign acknowledging this is a one-time credit and that any additional usage will be billed at standard PLG rates.\\n\\nNext steps:\n\n[54] Title: finance | Location: dsid_824526265b4848e2bc175172607392b7, characters 1627-2411\nbilling-bot: Manual credit threshold rules: credits >$25,000 require CFO approval and must be logged with GL 6110. System will block posting until approved.\n\nelaine_cfo: Thanks for the context. We should avoid habitually crediting full amounts for operational errors. Approve partial credit of $24,375 (75%). Condition: must include signed LOI for 24mo Dedicated and a 15% upfront deposit. Record GL 6110. Legal to draft memo with non-precedent clause.\n\nmaria_finance: Approved path noted. I'll prepare credit memo for $24,375 and queue AR adjustment pending LOI + deposit. Tag FIN-8123 on all artifacts.\n\noscar_revops: I'll add the sandbox addendum template to the SOW library and flag current pilot process to eng.\n\nrita_sales: I'll get LOI + 15% deposit today. Thanks all. :rocket:\n\n[55] Title: Mediseed: brief trial window while PO is routed | Location: dsid_a2fc9552f3194013a7308034c39f9c3e, characters 0-851\n['From: Sam Richards <sam.richards@mediseed.com>\\\\nTo: Mina Haddad <mina.haddad@redwood.com>\\\\nCc: procurement@mediseed.com\\\\nDate: Sun, 11 Jan 2026 09:15:00 -0800\\\\nSubject: Request: short extension while PO routes\\\\n\\\\nHi Mina,\\\\n\\\\nQuick note from procurement: our vendor onboarding is slower than expected this week and the PO for the pilot is still routing internally. We don’t want to lose momentum on the sandbox — can you hold the environment active for a few extra days or issue a short voucher while procurement signs off?\\\\n\\\\nI attached the draft PO we already prepared (mediseed_po_draft.pdf) so you can see the timeline. We should have legal sign-off by early next week but I don’t want the team to hit the token limit before that.\\\\n\\\\nCan you advise what you can do for 3–7 business days?\\\\n\\\\nThanks,\\\\nSam Richards\\\\nDirector of Data\n\n[56] Title: Request: Short runway support while ClearWave PO completes | Location: dsid_0e4ba3b79832433e8465ca3709880fa5, characters 2781-3634\ngrant and add a line item to the HubSpot deal noting this is a non-recurring evaluation top-up so finance has the context when the PO lands. I’ve penciled this approval into the deal record.\\n\\nKimberly\\nRevenue Operations Manager\\nRedwood Inference\\n\", \"From: Marcus Lin <marcus.lin@redwood.com>\\nTo: Elena Morales <elena.morales@clearwave.ai>\\nCc: Kimberly Park <kimberly.park@redwood.com>, procurement@clearwave.ai, Grace O'Connor <grace.oconnor@redwood.com>\\nDate: 2026-08-26 14:03 -07:00\\nSubject: Re: Request: Short runway support while ClearWave PO completes\\n\\nGreat — thanks Kim. Elena — we’ll apply a 7-day sandbox top-up starting 2026-08-27 00:00 PDT through 2026-09-03 00:00 PDT. The grant is limited to evaluation usage and will not auto-convert to a committed contract. I’ve added a note to the HubSpot deal and attached the PO draft again\n\n[57] Title: Request: one-off pilot safety-net credits + 30d extension for Oakridge | Location: dsid_6ed732fe16fb4e389f15686c16234f45, characters 0-942\n['From: Susan Park <susan.park@oakridgelabs.com>\\\\nTo: Tessa Morgan <tessa_morgan@redwood.com>\\\\nCc: Carlos Ruiz <carlos.ruiz@oakridgelabs.com>\\\\nDate: Mon, 15 Jun 2026 13:05:00 -0700\\\\nSubject: Pilot credits and procurement timeline\\\\n\\\\nHi Tessa,\\\\n\\\\nThanks again for the demo last week — team is excited about Redwood’s latency profile and the quantization guidance you shared. Quick situation update from our side: procurement is taking longer than expected because Oakridge is on a new vendor onboarding track for Q3.\\\\n\\\\nWe exhausted the standard PLG sandbox allotment (we pushed a heavier integration test than anticipated) and are now blocked from completing the final integration run. Without one small top-up of credits and an extra 30 days on the pilot window, we won’t be able to finalize the security sign-off before the next board review (which delays a purchase decision and a large POC).\\\\n\\\\nCould Redwood provide a one-off\n\n[58] Title: Sandbox stasis request while PO clears - Novus Health | Location: dsid_db36542104584a98bf4ce304d2a27d98, characters 0-905\n[\"From: Alyssa Chen <alyssa@novushealth.com>\\nTo: diego_fernandez@redwood.com\\nCc: Jared Barnes <jbarnes@novushealth.com>\\nDate: Wed, 28 Jul 2027 09:12:00 -0400\\nSubject: Sandbox stasis request while PO clears - Novus Health\\n\\nDiego —\\n\\nQuick one: procurement has put our PO on hold pending an extra vendor questionnaire (ugh). Finance says the formal PO will be routing next week at the earliest; Jared copied here. We're in the middle of a live integration test and the team will lose momentum if the sandbox times out.\\n\\nCan Redwood keep our sandbox in a frozen/stasis state (read: no auto-expiry) or grant a small complementary token cushion for 7–10 days while procurement finishes? We can provide the PO draft now (attached) and will route the signed PO as soon as approvals are done.\\n\\nAppreciate any help — this pilot is time-sensitive for our Q4 roadmap and getting it back up after it lapses\n\n[59] Title: Portside Logistics — hosted API search relevance walkthrough | Location: dsid_ebc91755c56049acb80d419d018ed9cd, characters 9628-10613\nvia standard size-agnostic vectors. For Pinecone sometimes metadata shapes cause small extra latency; we have connector notes. For Milvus you're fine, just ensure float32 support.\n\n[25:10] Maya: Okay let's recap — Maya to send pricing and example unit economics; Owen to send SOC2 + security whitepaper + network diagram; Redwood will run benchmark with Priya and produce initial ndcg/p95 report by 2026-01-20; schedule POC scoping call next week.\n\n[26:00] Mark: Sounds good, is there a trial credit or sandbox?\n[26:05] Maya: Yes we provide trial credits for hosted so you can run the 10k ingestion without charge while we scope. We'll allocate credits when you approve the POC scoping doc.\n\n[27:10] Priya: Can you also share the Console screenshots of the rerank per-route breakdown? That helps our product folks.\n[27:16] Samir: Absolutely will include in the follow-up deck — per-route latency, token breakdown and canary control images.\n\n[28:30] Jenna: Any noted regs for EU export?\n\n[60] Title: all-hands | Location: dsid_63ef1e37a25c4280a179e92212c04b5d, characters 0-983\nAnya: Quick follow-up from today's all-hands re pricing/credits/quota questions. Customers keep asking about accidental credit exhaustion and how limits are applied. I'll list the concrete asks so we can assign owners: 1) Can promo credits be reissued? 2) Are default rate limits org or key scoped? 3) Can trials be configured to throttle instead of fully consuming credits? 4) What's the support flow for emergency extensions?\n\nLeah: Short answers: 1) One-off reissues possible but not automatic. 2) Defaults are org-scoped; per-key caps are available. 3) Yes — we should offer a \"managed trial\" toggle that throttles. 4) Support can escalate to Finance for emergency one-time extensions. We'll publish a clear one-pager.\n\nMartin: Finance input: any credit reissue must be logged and approved; automated mass reissues would be a billing risk. We can provide a template approval flow and keep an audit trail. For committed credits under contracts, unused amounts are handled per SOW.\n\n[61] Title: RFP: sandbox boost request and trial extension for NimbleAI evaluation | Location: dsid_ffbdfe18c38d4eada1df7622093deae6, characters 893-1796\nP project and this specific evaluation cohort.\\n\\nIf that sounds reasonable, I can route a formal proposal and the procurement details to your contracts team. I attached a one-page proposal with usage assumptions and an example SOW.\\n\\nNext steps: please confirm the target test dates so we can schedule the Dedicated pilot slot and provision the credits.\\n\\nCheers,\\nRachel\\nRachel Kim | Senior Sales Manager, Redwood Inference\\nrachel.kim@redwood.com | +1 415 555 0182\\nRedwood Inference — developer-first inference for production\\n\\nAttachments: sandbox-credits-proposal-v2.pdf\\n\", \"From: Peter Cohen <peter.cohen@nimbleai.com>\\nTo: Rachel Kim <rachel.kim@redwood.com>\\nDate: Mon, 12 Oct 2026 10:08:00 -0700\\nSubject: Re: NimbleAI RFP — sandbox boost & short Dedicated pilot proposal\\n\\nRachel —\\n\\nAppreciate the fast follow. This is helpful. A few quick clarifications before I loop the procurement\n\n[62] Title: Request: Lumenix pilot top-up + POC term exception | Location: dsid_73165d5d133b4625b9109ae2026ee966, characters 0-897\n[\"From: Sophie Tran <sophie.tran@lumenix.com>\\\\nTo: Vivek Kulkarni <vivek.kulkarni@redwood.com>\\\\nCc: Eli Navarro <eli.navarro@lumenix.com>\\\\nDate: Tue, 1 May 2028 09:12:00 -0700\\\\nSubject: Lumenix pilot - request for additional credits and short extension\\\\n\\\\nHi Vivek —\\\\n\\\\nThanks again for the support this month. We ran a larger set of user scenarios than originally scoped and burned through our pilot credits faster than expected. The evaluation team needs a little more runway to exercise the integration and validate the latency/cost numbers for our procurement review.\\\\n\\\\nAsking for: 1) additional 40,000 tokens of free pilot credit, and 2) a 45-day extension to the current POC window (originally set to 30 days). If we can get those, procurement will move to a commercial review and we can lock a scoped purchase order quickly.\\\\n\\\\nI've attached a short evaluation snapshot showing\n\n[63] Title: Greenshore pilot: short top-up vs 3-week time extension — decision notes | Location: dsid_e8a11ef9f8af4d00b1037f224033246c, characters 0-902\n['From: Amit Singh <amit@greenshore.ai>\\\\nTo: dev_patel@redwood.com\\\\nCc: procurement@greenshore.ai\\\\nDate: Wed, 10 Jun 2026 09:12:00 -0700\\\\nSubject: Pilot extension request — short top-up or 3-week add?\\\\n\\\\nHi Dev,\\\\n\\\\nThanks again for the demo last week — the team is seeing promising signal on entity extraction and the reduced token costs from your Optimize recommendations. We’re approaching the end of our 30-day pilot and wanted to discuss two possible paths forward while procurement finishes the PO paperwork:\\\\n\\\\n1) Short top-up: purchase an extra 150k tokens (estimate attached usage) as a one-off voucher so we can complete the final integration tests (2–3 days).\\\\n2) Time extension: grant a 3-week timebox extension to the existing pilot (no immediate invoice), so our product team can validate throughput under heavier traffic.\\\\n\\\\nHigh-level constraints: we need a path that doesn’\n\n[64] Title: Request: short-term credit top-up for procurement delay at Alabaster Labs | Location: dsid_9a07f4cb627c4fc38beb2f2e545aa15c, characters 0-963\n['From: Maya Wallace <maya.wallace@alabaster.ai>\\\\nTo: Irene Choi <irene.choi@redwood.ai>\\\\nDate: 2026-10-01T09:12:00-07:00\\\\nSubject: Re: Redwood trial next steps\\\\n\\\\nHi Irene — thanks for the walkthrough today. We’re excited about the performance numbers. I wanted to be transparent: our legal & procurement teams need an additional week to finalize the PO and standard terms after our SOC review. That pushes our planned integration window by ~10 business days.\\\\n\\\\nWould Redwood be open to a modest short-term top-up of trial credits so our engineers can finish the integration (end-to-end tests and a couple of scale runs) while procurement completes their review? If possible, we’d like ~$3k worth of credits and a 14-day extension on the trial window. Procurement is supportive but can’t sign until the legal checklist items are cleared.\\\\n\\\\nI can loop procurement on any paperwork you need. Appreciate any flexibility — this PoC is strategic for us.\\\\n\n\n[65] Title: Request: short extension + onboarding credits for Westbridge POC | Location: dsid_7451841d2ebc410596f58cd4b35ffaa9, characters 0-931\n[\"From: Liam O'Connor <liam.oconnor@westbridge.ai>\\nTo: hannah.schmitt@redwood.ai\\nCc: sara.patel@westbridge.ai, procurement@westbridge.ai\\nDate: Tue, 17 Aug 2027 09:12:00 -0700\\nSubject: Request: short extension + onboarding credits for Westbridge POC\\n\\nHi Hannah,\\n\\nHope you're well — quick ask from our side. Our procurement team has hit an internal review delay (legal signs off next week), which means the POC window you provisioned will lapse before we can fully spin up. The pilot is going well from our engineers' side (attached usage snapshot), but without an extra 2–4 weeks we won't hit the KPIs needed to justify the follow-on commitment.\\n\\nWould Redwood consider: 1) a 30-day trial stretch and 2) a one-time onboarding credit to cover burst usage so we can finish the integration and measurement? We were hoping for something in the range of $25k in credits to keep the test meaningful. In exchange we can commit to\n\n[66] Title: Trial economics & credit guardrails — Acme Health pilot | Location: dsid_4627495b81784e2ba01602c1af23fefe, characters 2343-3296\n:00\\\\nSubject: Re: ACME pilot — post-call recap & next steps\\\\n\\\\nThanks Camila — that recap is super helpful. A couple of clarifying questions before procurement and our internal stakeholders sign off:\\\\n\\\\n1) Can you spell out the assumed unit economics that produced the $800–$1,200 / 1M tokens range? Specifically: model variant, quantization level, and whether embeddings and generation are priced the same in the pilot.\\\\n2) What do you mean by \\\\\"free credits\\\\\" — is that $ value or token-equivalent? We need that number for our budget owners.\\\\n3) If we hit >60% of credits fast, what is the typical timeline to extend credits or move to a paid trial? We may want a buffer while procurement processes a PO.\\\\n\\\\nProcurement note: procurement@acmehealth.com — we often require a PO before enabling vendor access. If Redwood needs to enable the tenant earlier, we may need a short-term exception.\\\\n\\\\nCan you send the cost calc and a recommended\n\n[67] Title: Preserve evaluation access through procurement delay | Location: dsid_6668d787a6f54719b2848adf6a2bf484, characters 879-1822\nGomez\\nDirector of Data Products, LumenHealth\\n--\\nAttachment: MVP-demo-usage.csv (summary of current run metrics)\", 'From: Priya Natarajan <priya_natarajan@redwood.ai>\\nTo: Sara Gomez <sara@lumenhealth.ai>\\nDate: Tue, 10 Aug 2027 11:13:00 -0700\\nSubject: Re: Preserve evaluation access through procurement delay\\n\\nHi Sara — thanks for the heads-up and for the usage CSV, that was helpful.\\n\\nWe can absolutely help avoid a hard stop. Two options I can offer now:\\n\\n- Short-term provisional credits: 72 hours of token credits to finish the burst testing (no billing until PO arrives).\\n- Environment keepalive: extend the sandbox for 7 days with throttled quota so your engineers can run targeted tests while procurement completes.\\n\\nIf you want the provisional credits I can route a quick approval internally — I just need a brief confirmation from procurement that the PO is in flight and an expected sign date. If legal has DPA questions\n\n[68] Title: Re: Request for extra trial credits — AtlasAI pilot accounts | Location: dsid_77f7739b6d1f41ec9153092b1ec4cc1c, characters 5016-5949\n.com>\\nCc: Dylan Brooks <dylan_brooks@redwood.com>\\nDate: 2026-10-16T15:30:00-07:00\\nSubject: Re: Pilot run — can we get more trial credits?\\n\\nHi Ryan — quick update from our side after a routine review. We saw a few manual top-ups tied to AtlasAI domain and want to follow our standard process before adding further free credits. We can do one of the following:\\n\\n1) Apply the one-time $300 credit now if you confirm the three pilot users (r.singh@atlasai.com, m.kim@atlasai.com and your account) and a brief note on intended evaluation scope (one paragraph is fine).\\n\\n2) Set up a short, paid evaluation (30-day PO for $750) which gets priority support and a sandbox with higher quotas immediately. The PO amount is fully applied if you convert to committed capacity.\\n\\nIf neither option works, we won't be able to approve additional free top-ups — this is to keep trials fair across customers. Happy to hop on a 15-min call to\n\n[69] Title: Trial economics & credit guardrails — Acme Health pilot | Location: dsid_4627495b81784e2ba01602c1af23fefe, characters 4810-5767\n30,000 free credits\\\\\" — our internal shorthand for a dollar-equivalent credit that maps to token consumption under the pilot pricing plan. For transparency: 30,000 credits ≈ $3,000 in pilot spend (token equivalent ~3.5–4M tokens depending on the quantization tier chosen). Exact token conversion will be shown in the console.\\\\n\\\\nExtension and guardrail options:\\\\n- If the pilot consumes >60% within the first 10 days, we propose a manual pause + a quick sync to decide on either: (a) add an incremental 25k credits as a one-time extension, or (b) fast-track procurement for PO and enable a paid trial.\\\\n- Timeline: Rishi can approve up to 25k incremental credits immediately; anything beyond that goes to revenue leadership. Typically we can apply the incremental credits same-day after internal approval.\\\\n\\\\nAttachments: redwood-pricing-cheatsheet.pdf (detailed per-quantization table), acme-mutual-action-plan.xlsx (timeline & owners).\\\\n\\\\nAsk: If\n\n[70] Title: Request for short-term eval runway while PO clears | Location: dsid_4557b732cf404db88758b47b1a87a72e, characters 2654-3516\n.com>\\nTo: Ben Carter <ben_carter@redwood.com>, Neha Kapoor <neha_kapoor@redwood.com>\\nDate: Wed, 16 Jun 2027 10:15:00 -0700\\nSubject: Fwd: Request for short-term eval runway while PO clears — approval request (Spruce Health, RDW-2026-042)\\n\\nBen / Neha — forwarding the request from Spruce Health. Key points:\\n- Customer has critical leadership demo 06/25; procurement PO will lag ~7–10 business days.\\n- Ask: either a 14-day extension or 10k token top-up to preserve demo momentum.\\n- Deal: RDW-2026-042 (small enterprise pilot).\\n\\nRecommendation: approve a 7–10 day runway (10k token top-up) while PO is pending, with the requirement that we mark this as a one-time bridge in HubSpot and attach the procurement screenshot. If procurement still hasn't delivered PO after 14 days, we pause access and re-evaluate.\\n\\nRationale: leadership demo keeps the sales\n\nReply with only a JSON array with one {\"passage\": <number>, \"label\": \"relevant\", \"partly relevant\" or \"not relevant\", \"reason\": \"<short reason>\"} object per passage, in order.",
+ "output": "[{\"passage\":1,\"label\":\"partly relevant\",\"reason\":\"Provisional promo top-up pending finance sign-off, but for a promo campaign, not a procurement delay\"},{\"passage\":2,\"label\":\"relevant\",\"reason\":\"Describes routing to Finance/Promotions and Marissa for commercial approval and the typical voucher plus 72h extension\"},{\"passage\":3,\"label\":\"partly relevant\",\"reason\":\"Customer request for a pilot extension under procurement constraints; no internal process\"},{\"passage\":4,\"label\":\"relevant\",\"reason\":\"Provisional credit approved during procurement delay, with conditions tied to the deal and sales ops approval\"},{\"passage\":5,\"label\":\"partly relevant\",\"reason\":\"Customer request for an extension or top-up while the PO clears; no approval path\"},{\"passage\":6,\"label\":\"relevant\",\"reason\":\"Warm-start credit needs sales ops (Marissa) and S-rep sign-off, then a voucher and HubSpot note\"},{\"passage\":7,\"label\":\"partly relevant\",\"reason\":\"Sandbox top-up request, not tied to procurement and no process given\"},{\"passage\":8,\"label\":\"partly relevant\",\"reason\":\"Guardrails for a pilot extension with credits, bundled with a discount under exec clearance\"},{\"passage\":9,\"label\":\"partly relevant\",\"reason\":\"Offers typical 7-day top-up options but gives little on approval path\"},{\"passage\":10,\"label\":\"partly relevant\",\"reason\":\"Asks Marissa about the approval path without stating it\"},{\"passage\":11,\"label\":\"relevant\",\"reason\":\"Conditions, Deal Desk exception code, Finance concession logging and HubSpot update for a pilot top-up\"},{\"passage\":12,\"label\":\"relevant\",\"reason\":\"VP approval with contingency and billing/promo tracking for an extension plus credits\"},{\"passage\":13,\"label\":\"relevant\",\"reason\":\"Conditional approval thresholds (>$10k procurement, >$25k leadership) while the PO is pending\"},{\"passage\":14,\"label\":\"partly relevant\",\"reason\":\"Proposes extension vs interim credit options and routing, without defining the path\"},{\"passage\":15,\"label\":\"relevant\",\"reason\":\"Finance approves the credit on the deal and CS records the extension in HubSpot\"},{\"passage\":16,\"label\":\"relevant\",\"reason\":\"Procurement exception process criteria and caps for no-PO pilots\"},{\"passage\":17,\"label\":\"relevant\",\"reason\":\"Sales manager approves the voucher, ops provisions it, and HubSpot is tagged pending PO\"},{\"passage\":18,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":19,\"label\":\"partly relevant\",\"reason\":\"Policy on declining manual top-ups for self-serve and using a PO-based extension instead\"},{\"passage\":20,\"label\":\"partly relevant\",\"reason\":\"Customer request for a pause or top-up during procurement\"},{\"passage\":21,\"label\":\"relevant\",\"reason\":\"Proposed hold plus credit with PO-within-10-days condition and finance approval\"},{\"passage\":22,\"label\":\"partly relevant\",\"reason\":\"Approval of sandbox credits and extension, but for an SDK blocker, not procurement\"},{\"passage\":23,\"label\":\"relevant\",\"reason\":\"Exec concession conditions, Deal Desk logging and Finance non-recurring note\"},{\"passage\":24,\"label\":\"partly relevant\",\"reason\":\"Communicates approved outcome rather than the process\"},{\"passage\":25,\"label\":\"relevant\",\"reason\":\"Support escalates to Finance for one-time extensions; reissues must be logged and approved\"},{\"passage\":26,\"label\":\"relevant\",\"reason\":\"PLG cap of ~$3k / 2 weeks for automatic credits; larger asks need exec approval with conditions\"},{\"passage\":27,\"label\":\"partly relevant\",\"reason\":\"Escalation for an exec decision, details not shown\"},{\"passage\":28,\"label\":\"relevant\",\"reason\":\"AE loops in Sales Ops for approval of a bridge while the PO is pending\"},{\"passage\":29,\"label\":\"relevant\",\"reason\":\"Standard PLG pilot limit (25k / 30 days) and exec approval for exceptions\"},{\"passage\":30,\"label\":\"partly relevant\",\"reason\":\"Customer request for a compliance credit extension\"},{\"passage\":31,\"label\":\"partly relevant\",\"reason\":\"Exec package proposal combining credits and a rate waiver\"},{\"passage\":32,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":33,\"label\":\"partly relevant\",\"reason\":\"Asks about the approval path without stating it\"},{\"passage\":34,\"label\":\"partly relevant\",\"reason\":\"Request due to a staging freeze, not procurement\"},{\"passage\":35,\"label\":\"partly relevant\",\"reason\":\"Asks about an exec exception process\"},{\"passage\":36,\"label\":\"not relevant\",\"reason\":\"Customer procurement path, not credits or extensions\"},{\"passage\":37,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":38,\"label\":\"partly relevant\",\"reason\":\"Requests approval of a timer freeze or credit; no answer\"},{\"passage\":39,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":40,\"label\":\"relevant\",\"reason\":\"Above AE manual limits needs exec override with conditions\"},{\"passage\":41,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":42,\"label\":\"partly relevant\",\"reason\":\"Customer request asking what the process is\"},{\"passage\":43,\"label\":\"partly relevant\",\"reason\":\"AE loops in approvers\"},{\"passage\":44,\"label\":\"relevant\",\"reason\":\"Finance approval and CS HubSpot recording for an extension plus credit\"},{\"passage\":45,\"label\":\"partly relevant\",\"reason\":\"Loops Sales Ops for a promo top-up\"},{\"passage\":46,\"label\":\"partly relevant\",\"reason\":\"Mentions escalation for approvals without detail\"},{\"passage\":47,\"label\":\"partly relevant\",\"reason\":\"Pricing exception escalation, tangential\"},{\"passage\":48,\"label\":\"relevant\",\"reason\":\"Internal approval request with rationale and contingent credits\"},{\"passage\":49,\"label\":\"partly relevant\",\"reason\":\"Trust & safety flag on repeated top-ups\"},{\"passage\":50,\"label\":\"relevant\",\"reason\":\"Credit requires PO confirmation email and an internal approval record\"},{\"passage\":51,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":52,\"label\":\"partly relevant\",\"reason\":\"Promo request, not procurement\"},{\"passage\":53,\"label\":\"relevant\",\"reason\":\"CEO approval with SOW amendment acknowledging a one-time credit\"},{\"passage\":54,\"label\":\"relevant\",\"reason\":\"Credits >$25k need CFO approval and GL logging\"},{\"passage\":55,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":56,\"label\":\"relevant\",\"reason\":\"RevOps approves and logs a non-recurring top-up in HubSpot for finance\"},{\"passage\":57,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":58,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":59,\"label\":\"partly relevant\",\"reason\":\"Trial credits allocated on POC scoping approval\"},{\"passage\":60,\"label\":\"relevant\",\"reason\":\"Finance escalation and logged approval for extensions and credits\"},{\"passage\":61,\"label\":\"partly relevant\",\"reason\":\"Sandbox credit proposal, no approval path\"},{\"passage\":62,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":63,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":64,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":65,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":66,\"label\":\"partly relevant\",\"reason\":\"Asks about extension timeline and short-term exception\"},{\"passage\":67,\"label\":\"relevant\",\"reason\":\"Provisional credits need procurement confirmation of PO in flight and internal approval\"},{\"passage\":68,\"label\":\"partly relevant\",\"reason\":\"Standard process before extra free credits, outside a procurement context\"},{\"passage\":69,\"label\":\"relevant\",\"reason\":\"Rishi can approve up to 25k credits; beyond that goes to revenue leadership\"},{\"passage\":70,\"label\":\"relevant\",\"reason\":\"Recommended bridge approval with HubSpot logging and pause after 14 days without PO\"}]",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 32829,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 4543,
+  "output_tokens_details": {
+   "thinking_tokens": 1672
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 32829,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4543,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 32829,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 32829
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "events": [
+  {
+   "type": "system",
+   "subtype": "init",
+   "cwd": "/tmp/grading-2r3jb60b",
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "tools": [],
+   "mcp_servers": [],
+   "model": "claude-opus-5-5",
+   "permissionMode": "auto",
+   "slash_commands": [
+    "compact",
+    "frontend-design:frontend-design",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "terminal_slash_commands": [
+    "doctor",
+    "color",
+    "focus",
+    "reload-plugins"
+   ],
+   "apiKeySource": "none",
+   "claude_code_version": "2.1.353",
+   "output_style": "default",
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "skills": [
+    "deep-research",
+    "frontend-design:frontend-design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use",
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docs",
+    "anthropic-skills:docx",
+    "anthropic-skills:google-workspace",
+    "anthropic-skills:import-memory",
+    "anthropic-skills:morning",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:skill-creator",
+    "anthropic-skills:xlsx"
+   ],
+   "plugins": [
+    {
+     "name": "frontend-design",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+     "source": "frontend-design@claude-plugins-official",
+     "version": "1.1.1"
+    },
+    {
+     "name": "rust-analyzer-lsp",
+     "path": "/home/terminator/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
+     "source": "rust-analyzer-lsp@claude-plugins-official",
+     "version": "1.0.0"
+    },
+    {
+     "name": "cc-plugin-sec-default",
+     "path": "builtin",
+     "source": "cc-plugin-sec-default@builtin"
+    },
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    },
+    {
+     "name": "cc-plugin-you-should-know",
+     "path": "builtin",
+     "source": "cc-plugin-you-should-know@builtin"
+    }
+   ],
+   "capabilities": [
+    "interrupt_receipt_v1",
+    "interrupt_cancel_queued_v1",
+    "interrupt_send_now_v1",
+    "interrupt_requeue_taken_v1",
+    "msg_lifecycle_v1",
+    "request_marker_lists_v1",
+    "ask_user_question_unanswered_v1",
+    "lifecycle_wakeup_source_v1",
+    "sdk_mcp_tools_list_changed",
+    "sdk_mcp_manifests",
+    "mcp_read_resource_v1",
+    "mcp_tool_ui_meta_v1",
+    "ui_surface_v1",
+    "mcp_call_result_not_for_model_v1",
+    "mcp_call_soft_error_result_v1",
+    "mcp_call_check_permissions_v1",
+    "voice_call_talk_line_v1",
+    "voice_call_talk_line_v1:next",
+    "withdrawn_files_note_v2",
+    "withdrawn_tools_v1",
+    "file_attachments_keep_existing_v1",
+    "ui_pane_widget_v1",
+    "reload_plugins_refuse_if_busy_v1",
+    "get_usage_detached_v1",
+    "ask_remote_control_permission_v1",
+    "mcp_set_servers_starts_in_v1",
+    "rewind_replaces_restart_v1",
+    "rewind_replaces_restart_v2",
+    "rewind_refuse_if_open_elsewhere_v1",
+    "draft_activity_no_model_request_v1",
+    "lifecycle_idle_v1",
+    "comment_images_v1",
+    "rewind_if_unanswered_v1"
+   ],
+   "analytics_disabled": false,
+   "product_feedback_disabled": false,
+   "served_by_anthropic": true,
+   "uuid": "3fcb7fcc-55b2-4443-b19f-fbd5b27047bf",
+   "sandbox_enabled": false,
+   "memory_paths": {
+    "auto": "/home/terminator/.claude/projects/-tmp-grading-2r3jb60b/memory/"
+   },
+   "original_cwd": "/tmp/grading-2r3jb60b",
+   "additional_directories": [],
+   "messaging_socket_path": "/run/user/1000/cc-socks/1035115.sock",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "per_turn_effort_active": true,
+   "ultrathink_available": false,
+   "ultrathink_typed_raises": false,
+   "view_mode": "default",
+   "written_at": "2026-12-19T21:44:19.137Z"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 50,
+   "estimated_tokens_delta": 50,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "55ddbed4-83e0-464c-a0a3-c7e9a8c31a65"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 200,
+   "estimated_tokens_delta": 150,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "2cbae4c6-a828-4b33-8871-e25c70a00953"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 350,
+   "estimated_tokens_delta": 150,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "de389251-55b2-42c5-9a0a-1d2f582008cf"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 450,
+   "estimated_tokens_delta": 100,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "4c8b83d1-b76f-4b3a-aaf9-51f4d670e213"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 600,
+   "estimated_tokens_delta": 150,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "9e9dc354-ee3a-4cb5-ae51-eecee591216d"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 750,
+   "estimated_tokens_delta": 150,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "72684947-e7cf-45b9-b878-73351652770b"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 900,
+   "estimated_tokens_delta": 150,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "aa9faaae-f928-49e8-ad7c-5c0eb63d45cc"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1000,
+   "estimated_tokens_delta": 100,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "c88033da-0464-42ff-b2d2-ee94e91f0230"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1150,
+   "estimated_tokens_delta": 150,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "8c35fbbe-7f8d-419f-9931-2b6f2e2bbdef"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1350,
+   "estimated_tokens_delta": 200,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "ed1e260e-45e9-44a3-9893-0fd1fe43ad38"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1450,
+   "estimated_tokens_delta": 100,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "05c8c112-f29c-4ebb-ac4c-bbf8f02136a9"
+  },
+  {
+   "type": "system",
+   "subtype": "thinking_tokens",
+   "estimated_tokens": 1600,
+   "estimated_tokens_delta": 150,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "96a2e903-38e6-4201-842e-f85937b52176"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBpFJnkgpbzArixem7BE",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 32829,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 32829
+     },
+     "output_tokens": 8,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "0d16184f-56f2-4028-a755-134c43b21ad6",
+   "timestamp": "2026-12-19T21:44:34.231Z",
+   "request_id": "req_011CiBpFJepX6VfAN8nHYUVG",
+   "thinking_duration_ms": 14131,
+   "thinking_display": "updates"
+  },
+  {
+   "type": "assistant",
+   "message": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011CiBpFJnkgpbzArixem7BE",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "[{\"passage\":1,\"label\":\"partly relevant\",\"reason\":\"Provisional promo top-up pending finance sign-off, but for a promo campaign, not a procurement delay\"},{\"passage\":2,\"label\":\"relevant\",\"reason\":\"Describes routing to Finance/Promotions and Marissa for commercial approval and the typical voucher plus 72h extension\"},{\"passage\":3,\"label\":\"partly relevant\",\"reason\":\"Customer request for a pilot extension under procurement constraints; no internal process\"},{\"passage\":4,\"label\":\"relevant\",\"reason\":\"Provisional credit approved during procurement delay, with conditions tied to the deal and sales ops approval\"},{\"passage\":5,\"label\":\"partly relevant\",\"reason\":\"Customer request for an extension or top-up while the PO clears; no approval path\"},{\"passage\":6,\"label\":\"relevant\",\"reason\":\"Warm-start credit needs sales ops (Marissa) and S-rep sign-off, then a voucher and HubSpot note\"},{\"passage\":7,\"label\":\"partly relevant\",\"reason\":\"Sandbox top-up request, not tied to procurement and no process given\"},{\"passage\":8,\"label\":\"partly relevant\",\"reason\":\"Guardrails for a pilot extension with credits, bundled with a discount under exec clearance\"},{\"passage\":9,\"label\":\"partly relevant\",\"reason\":\"Offers typical 7-day top-up options but gives little on approval path\"},{\"passage\":10,\"label\":\"partly relevant\",\"reason\":\"Asks Marissa about the approval path without stating it\"},{\"passage\":11,\"label\":\"relevant\",\"reason\":\"Conditions, Deal Desk exception code, Finance concession logging and HubSpot update for a pilot top-up\"},{\"passage\":12,\"label\":\"relevant\",\"reason\":\"VP approval with contingency and billing/promo tracking for an extension plus credits\"},{\"passage\":13,\"label\":\"relevant\",\"reason\":\"Conditional approval thresholds (>$10k procurement, >$25k leadership) while the PO is pending\"},{\"passage\":14,\"label\":\"partly relevant\",\"reason\":\"Proposes extension vs interim credit options and routing, without defining the path\"},{\"passage\":15,\"label\":\"relevant\",\"reason\":\"Finance approves the credit on the deal and CS records the extension in HubSpot\"},{\"passage\":16,\"label\":\"relevant\",\"reason\":\"Procurement exception process criteria and caps for no-PO pilots\"},{\"passage\":17,\"label\":\"relevant\",\"reason\":\"Sales manager approves the voucher, ops provisions it, and HubSpot is tagged pending PO\"},{\"passage\":18,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":19,\"label\":\"partly relevant\",\"reason\":\"Policy on declining manual top-ups for self-serve and using a PO-based extension instead\"},{\"passage\":20,\"label\":\"partly relevant\",\"reason\":\"Customer request for a pause or top-up during procurement\"},{\"passage\":21,\"label\":\"relevant\",\"reason\":\"Proposed hold plus credit with PO-within-10-days condition and finance approval\"},{\"passage\":22,\"label\":\"partly relevant\",\"reason\":\"Approval of sandbox credits and extension, but for an SDK blocker, not procurement\"},{\"passage\":23,\"label\":\"relevant\",\"reason\":\"Exec concession conditions, Deal Desk logging and Finance non-recurring note\"},{\"passage\":24,\"label\":\"partly relevant\",\"reason\":\"Communicates approved outcome rather than the process\"},{\"passage\":25,\"label\":\"relevant\",\"reason\":\"Support escalates to Finance for one-time extensions; reissues must be logged and approved\"},{\"passage\":26,\"label\":\"relevant\",\"reason\":\"PLG cap of ~$3k / 2 weeks for automatic credits; larger asks need exec approval with conditions\"},{\"passage\":27,\"label\":\"partly relevant\",\"reason\":\"Escalation for an exec decision, details not shown\"},{\"passage\":28,\"label\":\"relevant\",\"reason\":\"AE loops in Sales Ops for approval of a bridge while the PO is pending\"},{\"passage\":29,\"label\":\"relevant\",\"reason\":\"Standard PLG pilot limit (25k / 30 days) and exec approval for exceptions\"},{\"passage\":30,\"label\":\"partly relevant\",\"reason\":\"Customer request for a compliance credit extension\"},{\"passage\":31,\"label\":\"partly relevant\",\"reason\":\"Exec package proposal combining credits and a rate waiver\"},{\"passage\":32,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":33,\"label\":\"partly relevant\",\"reason\":\"Asks about the approval path without stating it\"},{\"passage\":34,\"label\":\"partly relevant\",\"reason\":\"Request due to a staging freeze, not procurement\"},{\"passage\":35,\"label\":\"partly relevant\",\"reason\":\"Asks about an exec exception process\"},{\"passage\":36,\"label\":\"not relevant\",\"reason\":\"Customer procurement path, not credits or extensions\"},{\"passage\":37,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":38,\"label\":\"partly relevant\",\"reason\":\"Requests approval of a timer freeze or credit; no answer\"},{\"passage\":39,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":40,\"label\":\"relevant\",\"reason\":\"Above AE manual limits needs exec override with conditions\"},{\"passage\":41,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":42,\"label\":\"partly relevant\",\"reason\":\"Customer request asking what the process is\"},{\"passage\":43,\"label\":\"partly relevant\",\"reason\":\"AE loops in approvers\"},{\"passage\":44,\"label\":\"relevant\",\"reason\":\"Finance approval and CS HubSpot recording for an extension plus credit\"},{\"passage\":45,\"label\":\"partly relevant\",\"reason\":\"Loops Sales Ops for a promo top-up\"},{\"passage\":46,\"label\":\"partly relevant\",\"reason\":\"Mentions escalation for approvals without detail\"},{\"passage\":47,\"label\":\"partly relevant\",\"reason\":\"Pricing exception escalation, tangential\"},{\"passage\":48,\"label\":\"relevant\",\"reason\":\"Internal approval request with rationale and contingent credits\"},{\"passage\":49,\"label\":\"partly relevant\",\"reason\":\"Trust & safety flag on repeated top-ups\"},{\"passage\":50,\"label\":\"relevant\",\"reason\":\"Credit requires PO confirmation email and an internal approval record\"},{\"passage\":51,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":52,\"label\":\"partly relevant\",\"reason\":\"Promo request, not procurement\"},{\"passage\":53,\"label\":\"relevant\",\"reason\":\"CEO approval with SOW amendment acknowledging a one-time credit\"},{\"passage\":54,\"label\":\"relevant\",\"reason\":\"Credits >$25k need CFO approval and GL logging\"},{\"passage\":55,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":56,\"label\":\"relevant\",\"reason\":\"RevOps approves and logs a non-recurring top-up in HubSpot for finance\"},{\"passage\":57,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":58,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":59,\"label\":\"partly relevant\",\"reason\":\"Trial credits allocated on POC scoping approval\"},{\"passage\":60,\"label\":\"relevant\",\"reason\":\"Finance escalation and logged approval for extensions and credits\"},{\"passage\":61,\"label\":\"partly relevant\",\"reason\":\"Sandbox credit proposal, no approval path\"},{\"passage\":62,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":63,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":64,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":65,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":66,\"label\":\"partly relevant\",\"reason\":\"Asks about extension timeline and short-term exception\"},{\"passage\":67,\"label\":\"relevant\",\"reason\":\"Provisional credits need procurement confirmation of PO in flight and internal approval\"},{\"passage\":68,\"label\":\"partly relevant\",\"reason\":\"Standard process before extra free credits, outside a procurement context\"},{\"passage\":69,\"label\":\"relevant\",\"reason\":\"Rishi can approve up to 25k credits; beyond that goes to revenue leadership\"},{\"passage\":70,\"label\":\"relevant\",\"reason\":\"Recommended bridge approval with HubSpot logging and pause after 14 days without PO\"}]"
+     }
+    ],
+    "container": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 32829,
+     "cache_read_input_tokens": 649,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 32829
+     },
+     "output_tokens": 8,
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "input_transformations": [],
+    "diagnostics": null,
+    "context_management": null
+   },
+   "parent_tool_use_id": null,
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "uuid": "ab3fa5f7-8f65-4b5e-a714-8c8141ed8895",
+   "timestamp": "2026-12-19T21:44:55.185Z",
+   "request_id": "req_011CiBpFJepX6VfAN8nHYUVG"
+  },
+  {
+   "type": "rate_limit_event",
+   "rate_limit_info": {
+    "status": "allowed_warning",
+    "resetsAt": 1797718800,
+    "rateLimitType": "five_hour",
+    "utilization": 0.97,
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "surpassedThreshold": 0.9,
+    "unifiedWindows": {
+     "five_hour": {
+      "utilization": 0.97,
+      "resetsAt": 1797718800,
+      "status": "allowed_warning",
+      "surpassedThreshold": 0.9
+     },
+     "seven_day": {
+      "utilization": 0.12,
+      "resetsAt": 1798308000,
+      "status": "allowed"
+     }
+    },
+    "usageScopes": {
+     "others": {}
+    },
+    "overageEnabled": true
+   },
+   "uuid": "5c0ae24c-cb7f-4f3d-9fac-11cc2f317312",
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "written_at": "2026-12-19T21:44:55.198Z"
+  },
+  {
+   "duration_api_ms": 35875,
+   "stop_reason": "end_turn",
+   "session_id": "6787a843-39bf-4be9-aee1-ebf22bde7501",
+   "total_cost_usd": 0.3536298,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 32829,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 4543,
+    "output_tokens_details": {
+     "thinking_tokens": 1672
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 32829,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 4543,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 32829,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 32829
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 4543,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 32829,
+     "webSearchRequests": 0,
+     "costUSD": 0.3536298,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1672,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 32829,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "[{\"passage\":1,\"label\":\"partly relevant\",\"reason\":\"Provisional promo top-up pending finance sign-off, but for a promo campaign, not a procurement delay\"},{\"passage\":2,\"label\":\"relevant\",\"reason\":\"Describes routing to Finance/Promotions and Marissa for commercial approval and the typical voucher plus 72h extension\"},{\"passage\":3,\"label\":\"partly relevant\",\"reason\":\"Customer request for a pilot extension under procurement constraints; no internal process\"},{\"passage\":4,\"label\":\"relevant\",\"reason\":\"Provisional credit approved during procurement delay, with conditions tied to the deal and sales ops approval\"},{\"passage\":5,\"label\":\"partly relevant\",\"reason\":\"Customer request for an extension or top-up while the PO clears; no approval path\"},{\"passage\":6,\"label\":\"relevant\",\"reason\":\"Warm-start credit needs sales ops (Marissa) and S-rep sign-off, then a voucher and HubSpot note\"},{\"passage\":7,\"label\":\"partly relevant\",\"reason\":\"Sandbox top-up request, not tied to procurement and no process given\"},{\"passage\":8,\"label\":\"partly relevant\",\"reason\":\"Guardrails for a pilot extension with credits, bundled with a discount under exec clearance\"},{\"passage\":9,\"label\":\"partly relevant\",\"reason\":\"Offers typical 7-day top-up options but gives little on approval path\"},{\"passage\":10,\"label\":\"partly relevant\",\"reason\":\"Asks Marissa about the approval path without stating it\"},{\"passage\":11,\"label\":\"relevant\",\"reason\":\"Conditions, Deal Desk exception code, Finance concession logging and HubSpot update for a pilot top-up\"},{\"passage\":12,\"label\":\"relevant\",\"reason\":\"VP approval with contingency and billing/promo tracking for an extension plus credits\"},{\"passage\":13,\"label\":\"relevant\",\"reason\":\"Conditional approval thresholds (>$10k procurement, >$25k leadership) while the PO is pending\"},{\"passage\":14,\"label\":\"partly relevant\",\"reason\":\"Proposes extension vs interim credit options and routing, without defining the path\"},{\"passage\":15,\"label\":\"relevant\",\"reason\":\"Finance approves the credit on the deal and CS records the extension in HubSpot\"},{\"passage\":16,\"label\":\"relevant\",\"reason\":\"Procurement exception process criteria and caps for no-PO pilots\"},{\"passage\":17,\"label\":\"relevant\",\"reason\":\"Sales manager approves the voucher, ops provisions it, and HubSpot is tagged pending PO\"},{\"passage\":18,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":19,\"label\":\"partly relevant\",\"reason\":\"Policy on declining manual top-ups for self-serve and using a PO-based extension instead\"},{\"passage\":20,\"label\":\"partly relevant\",\"reason\":\"Customer request for a pause or top-up during procurement\"},{\"passage\":21,\"label\":\"relevant\",\"reason\":\"Proposed hold plus credit with PO-within-10-days condition and finance approval\"},{\"passage\":22,\"label\":\"partly relevant\",\"reason\":\"Approval of sandbox credits and extension, but for an SDK blocker, not procurement\"},{\"passage\":23,\"label\":\"relevant\",\"reason\":\"Exec concession conditions, Deal Desk logging and Finance non-recurring note\"},{\"passage\":24,\"label\":\"partly relevant\",\"reason\":\"Communicates approved outcome rather than the process\"},{\"passage\":25,\"label\":\"relevant\",\"reason\":\"Support escalates to Finance for one-time extensions; reissues must be logged and approved\"},{\"passage\":26,\"label\":\"relevant\",\"reason\":\"PLG cap of ~$3k / 2 weeks for automatic credits; larger asks need exec approval with conditions\"},{\"passage\":27,\"label\":\"partly relevant\",\"reason\":\"Escalation for an exec decision, details not shown\"},{\"passage\":28,\"label\":\"relevant\",\"reason\":\"AE loops in Sales Ops for approval of a bridge while the PO is pending\"},{\"passage\":29,\"label\":\"relevant\",\"reason\":\"Standard PLG pilot limit (25k / 30 days) and exec approval for exceptions\"},{\"passage\":30,\"label\":\"partly relevant\",\"reason\":\"Customer request for a compliance credit extension\"},{\"passage\":31,\"label\":\"partly relevant\",\"reason\":\"Exec package proposal combining credits and a rate waiver\"},{\"passage\":32,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":33,\"label\":\"partly relevant\",\"reason\":\"Asks about the approval path without stating it\"},{\"passage\":34,\"label\":\"partly relevant\",\"reason\":\"Request due to a staging freeze, not procurement\"},{\"passage\":35,\"label\":\"partly relevant\",\"reason\":\"Asks about an exec exception process\"},{\"passage\":36,\"label\":\"not relevant\",\"reason\":\"Customer procurement path, not credits or extensions\"},{\"passage\":37,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":38,\"label\":\"partly relevant\",\"reason\":\"Requests approval of a timer freeze or credit; no answer\"},{\"passage\":39,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":40,\"label\":\"relevant\",\"reason\":\"Above AE manual limits needs exec override with conditions\"},{\"passage\":41,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":42,\"label\":\"partly relevant\",\"reason\":\"Customer request asking what the process is\"},{\"passage\":43,\"label\":\"partly relevant\",\"reason\":\"AE loops in approvers\"},{\"passage\":44,\"label\":\"relevant\",\"reason\":\"Finance approval and CS HubSpot recording for an extension plus credit\"},{\"passage\":45,\"label\":\"partly relevant\",\"reason\":\"Loops Sales Ops for a promo top-up\"},{\"passage\":46,\"label\":\"partly relevant\",\"reason\":\"Mentions escalation for approvals without detail\"},{\"passage\":47,\"label\":\"partly relevant\",\"reason\":\"Pricing exception escalation, tangential\"},{\"passage\":48,\"label\":\"relevant\",\"reason\":\"Internal approval request with rationale and contingent credits\"},{\"passage\":49,\"label\":\"partly relevant\",\"reason\":\"Trust & safety flag on repeated top-ups\"},{\"passage\":50,\"label\":\"relevant\",\"reason\":\"Credit requires PO confirmation email and an internal approval record\"},{\"passage\":51,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":52,\"label\":\"partly relevant\",\"reason\":\"Promo request, not procurement\"},{\"passage\":53,\"label\":\"relevant\",\"reason\":\"CEO approval with SOW amendment acknowledging a one-time credit\"},{\"passage\":54,\"label\":\"relevant\",\"reason\":\"Credits >$25k need CFO approval and GL logging\"},{\"passage\":55,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":56,\"label\":\"relevant\",\"reason\":\"RevOps approves and logs a non-recurring top-up in HubSpot for finance\"},{\"passage\":57,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":58,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":59,\"label\":\"partly relevant\",\"reason\":\"Trial credits allocated on POC scoping approval\"},{\"passage\":60,\"label\":\"relevant\",\"reason\":\"Finance escalation and logged approval for extensions and credits\"},{\"passage\":61,\"label\":\"partly relevant\",\"reason\":\"Sandbox credit proposal, no approval path\"},{\"passage\":62,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":63,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":64,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":65,\"label\":\"partly relevant\",\"reason\":\"Customer request only\"},{\"passage\":66,\"label\":\"partly relevant\",\"reason\":\"Asks about extension timeline and short-term exception\"},{\"passage\":67,\"label\":\"relevant\",\"reason\":\"Provisional credits need procurement confirmation of PO in flight and internal approval\"},{\"passage\":68,\"label\":\"partly relevant\",\"reason\":\"Standard process before extra free credits, outside a procurement context\"},{\"passage\":69,\"label\":\"relevant\",\"reason\":\"Rishi can approve up to 25k credits; beyond that goes to revenue leadership\"},{\"passage\":70,\"label\":\"relevant\",\"reason\":\"Recommended bridge approval with HubSpot logging and pause after 14 days without PO\"}]",
+   "ttft_ms": 15134,
+   "type": "result",
+   "duration_ms": 36104,
+   "uuid": "2c210b1e-bffa-4336-8bfc-d0a013ad40df",
+   "ttft_stream_ms": 1002,
+   "time_to_request_ms": 230,
+   "first_content_frame_ms": 1002,
+   "queued_turn_count": 0,
+   "result_index": 0,
+   "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 4543,
+     "cacheReadInputTokens": 649,
+     "cacheCreationInputTokens": 32829,
+     "webSearchRequests": 0,
+     "costUSD": 0.3536298,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1672,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 32829,
+     "canonicalModel": "claude-opus-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "credential_expires_at": "2027-01-13T20:14:47.221Z",
+   "written_at": "2026-12-19T21:44:55.202Z"
+  }
+ ]
+}
