@@ -1,5 +1,4 @@
-"""Sheets for people (spec 005 FR-6, FR-7, G1): the paraphrase review, blind-question forms,
-labelling sheets and the alias precision sample. People appear only by role code (NFR-5)."""
+"""Sheets (spec 005 FR-6, G1): the paraphrase review and the alias precision sample."""
 
 import csv
 from collections.abc import Iterable, Mapping, Sequence
@@ -7,10 +6,8 @@ from pathlib import Path
 
 from config.confirmation import ALIAS_SAMPLE, PARAPHRASE_SAMPLE, SEED
 from core.retrieval.aliases import AliasGraph
-from core.retrieval.corpus import Document, Unit, stable_order
+from core.retrieval.corpus import Document, stable_order
 from core.retrieval.domain_scoring import DomainQuestion
-
-POOL_BM25 = 20
 
 
 def write_sheet(path: Path, header: Sequence[str], rows: Iterable[Sequence[object]]) -> None:
@@ -50,68 +47,6 @@ def accepted(path: Path) -> set[str]:
             for row in csv.DictReader(sheet)
             if row["decision (accept or reject)"].strip().lower() == "accept"
         }
-
-
-def blind_form(path: Path, domain: str, writer: str, rows: int = 30) -> None:
-    write_sheet(
-        path,
-        ("domain", "writer", "task", "question"),
-        ((domain, writer, "", "") for _ in range(rows)),
-    )
-
-
-def labelling_sheet(
-    path: Path,
-    question: DomainQuestion,
-    writer: str,
-    labeller: str,
-    pools: Mapping[str, Sequence[Unit]],
-    bm25: Sequence[Unit],
-    documents: Mapping[str, Document],
-) -> None:
-    """The pool (each system's in-budget units and BM25's top 20), deduplicated and shuffled,
-    with no system names; the labeller adds what their own searches find (FR-7)."""
-    if writer == labeller:
-        raise ValueError(f"{question.id}: a labeller may not label their own question")
-    seen: dict[tuple[str, int, int], Unit] = {}
-    for unit in [*(u for units in pools.values() for u in units), *bm25[:POOL_BM25]]:
-        seen.setdefault((unit.source_id, unit.start, unit.end), unit)
-    # Shuffled by a seeded hash, so the order says nothing about which system found a unit.
-    units = sorted(
-        seen.values(),
-        key=lambda u: stable_order(SEED, f"{question.id}:{u.source_id}:{u.start}:{u.end}"),
-    )
-    rows = [
-        (
-            question.id,
-            writer,
-            labeller,
-            row,
-            unit.source_id,
-            unit.start,
-            unit.end,
-            documents[unit.source_id].text[unit.start : unit.end],
-            "",
-            "",
-        )
-        for row, unit in enumerate(units, 1)
-    ]
-    write_sheet(
-        path,
-        (
-            "question_id",
-            "writer",
-            "labeller",
-            "row",
-            "document",
-            "start",
-            "end",
-            "text",
-            "evidence (yes or no)",
-            "note",
-        ),
-        rows,
-    )
 
 
 def alias_sheet(

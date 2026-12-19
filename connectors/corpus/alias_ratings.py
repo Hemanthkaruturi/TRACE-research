@@ -1,18 +1,21 @@
-"""G1 alias ratings (RFC-0006 §7): L1 and L2 each rate a copy of a domain's alias sheet on
-their own, then settle their disagreements together on one settlement sheet."""
+"""G1 alias ratings (RFC-0006 §7, amended 2026-12-19): Opus rates each domain's sheet in a
+fresh session given only the sheet and the rating guide. H1 rates 15 of its aliases without
+seeing Opus's answers; Opus's ratings stand at 14 of 15 agreement, otherwise H1 rates the
+whole sheet and H1's ratings stand."""
 
 import csv
+from collections.abc import Callable
 from pathlib import Path
 
-from config.confirmation import LABELLERS
+from config.confirmation import SEED, SPOT_AGREEMENT, SPOT_CHECKER, SPOT_CHECKS
 from connectors.corpus.sheets import write_sheet
+from connectors.llm.claude_code import Session, json_answer
 from core.retrieval.alias_gate import DomainPrecision, alias_precision
+from core.retrieval.corpus import stable_order
 
 ANSWER = "correct (yes or no)"
-SETTLED = "settled (yes or no)"
 NOTE = "note"
-_KEY = ("alias", "name", "kind", "scope", "document", "context")
-# At the top of every rater copy and settlement sheet (Hemanth, 2026-12-19).
+_SHOWN = ("alias", "name", "kind", "document", "context")
 GUIDE = (
     'Mark "yes" only if both names refer to exactly the same thing in that document\'s context.',
     'Mark "no" for:',
@@ -23,17 +26,12 @@ GUIDE = (
     'Definitions ("the Company") are judged only within their own document.',
     'Persons: "yes" only if the short form clearly means that person in the document.',
     'If unsure, mark "no" and add a note.',
-    "Rate on your own copy. Don't discuss until both are done.",
 )
-
-
-def _guided(path: Path) -> None:
-    """Put the rating guide above the sheet's header, as # lines."""
-    path.write_text("".join(f"# {line}\n" for line in GUIDE) + path.read_text())
+Grader = Callable[[str, str], Session]
 
 
 def read_sheet(path: Path) -> list[dict[str, str]]:
-    """A sheet's rows, below the guide lines."""
+    """A sheet's rows, below any # guide lines."""
     lines = path.read_text().splitlines(keepends=True)
     while lines and lines[0].startswith("#"):
         lines.pop(0)
@@ -47,54 +45,92 @@ def _answer(value: str, path: Path, line: int) -> bool:
     return answer == "yes"
 
 
-def rater_copy(sheet: Path, rater: str) -> Path:
-    return sheet.with_name(f"{sheet.stem}--{rater}.csv")
+def opus_sheet(sheet: Path) -> Path:
+    return sheet.with_name(f"{sheet.stem}--opus.csv")
 
 
-def settlement(sheet: Path) -> Path:
-    return sheet.with_name(f"{sheet.stem}--settled.csv")
+def check_sheet(sheet: Path, full: bool = False) -> Path:
+    return sheet.with_name(f"{sheet.stem}--{SPOT_CHECKER}{'-full' if full else ''}.csv")
 
 
-def give_to_raters(sheet: Path) -> list[Path]:
-    """One untouched copy of the sheet per labeller; an existing copy is never overwritten."""
-    copies = []
-    for rater in LABELLERS:
-        copy = rater_copy(sheet, rater)
-        if not copy.exists():
-            rows = read_sheet(sheet)
-            write_sheet(copy, (*rows[0], NOTE), [[*row.values(), ""] for row in rows])
-            _guided(copy)
-        copies.append(copy)
-    return copies
+def rating_prompt(rows: list[dict[str, str]]) -> str:
+    """The sheet and the guide, nothing else."""
+    lines = [
+        "You are rating aliases that a program extracted from documents. Each row gives an "
+        "alias, the full name the program says it stands for, the alias kind, the document, "
+        "and the text around it.",
+        "",
+        "Rating guide:",
+        *GUIDE,
+        "",
+        "Reply with only a JSON array with one object per row, in row order: "
+        '{"row": <number>, "answer": "yes" or "no", "note": "<short reason, may be empty>"}.',
+        "",
+    ]
+    for number, row in enumerate(rows, 1):
+        lines.append(f"Row {number}")
+        lines += [f"  {key}: {row[key]}" for key in _SHOWN]
+    return "\n".join(lines) + "\n"
 
 
-def settlement_sheet(sheet: Path) -> Path:
-    """Both raters' answers side by side; agreed rows come settled, disagreements blank."""
-    rated = {rater: read_sheet(rater_copy(sheet, rater)) for rater in LABELLERS}
-    first, second = (rated[rater] for rater in LABELLERS)
-    if [[r[k] for k in _KEY] for r in first] != [[r[k] for k in _KEY] for r in second]:
-        raise ValueError(f"{sheet.name}: the raters' copies hold different aliases")
-    rows = []
-    for line, (one, two) in enumerate(zip(first, second, strict=True), 2):
-        answers = [_answer(row[ANSWER], sheet, line) for row in (one, two)]
-        agreed = ("yes" if answers[0] else "no") if answers[0] == answers[1] else ""
-        rows.append(
-            [*(one[k] for k in _KEY), one[ANSWER], one[NOTE], two[ANSWER], two[NOTE], agreed]
-        )
-    path = settlement(sheet)
+def rate_with_opus(sheet: Path, grader: Grader) -> Path:
+    """Opus's answers, one per row, written beside the sheet; never re-run once written."""
+    path = opus_sheet(sheet)
     if path.exists():
-        raise ValueError(f"{path.name} exists; settle it instead of rebuilding it")
-    first_rater, second_rater = LABELLERS
-    header = (*_KEY, first_rater, f"{first_rater} note", second_rater, f"{second_rater} note")
-    write_sheet(path, (*header, SETTLED, NOTE), [[*row, ""] for row in rows])
+        return path
+    rows = read_sheet(sheet)
+    session = grader(rating_prompt(rows), f"g1-{sheet.stem}")
+    answers = json_answer(session.text)
+    if not isinstance(answers, list) or [a.get("row") for a in answers] != list(
+        range(1, len(rows) + 1)
+    ):
+        raise ValueError(f"{sheet.name}: Opus did not answer every row once, in order")
+    header = (*rows[0], NOTE)
+    values = [
+        [*{**row, ANSWER: str(a["answer"])}.values(), str(a.get("note", ""))]
+        for row, a in zip(rows, answers, strict=True)
+    ]
+    write_sheet(path, header, values)
+    return path
+
+
+def _guided(path: Path) -> None:
+    path.write_text("".join(f"# {line}\n" for line in GUIDE) + path.read_text())
+
+
+def give_to_checker(sheet: Path, full: bool = False) -> Path:
+    """H1's blank copy: 15 seeded rows, or every row when Opus fell short; never Opus's
+    answers, and never overwritten."""
+    path = check_sheet(sheet, full)
+    if path.exists():
+        return path
+    rows = read_sheet(sheet)
+    if not full:
+        order = sorted(range(len(rows)), key=lambda i: stable_order(SEED, f"h1:{sheet.stem}:{i}"))
+        rows = [rows[i] for i in sorted(order[:SPOT_CHECKS])]
+    write_sheet(path, (*rows[0], NOTE), [[*row.values(), ""] for row in rows])
     _guided(path)
     return path
 
 
-def settled_precision(sheet: Path) -> DomainPrecision:
-    """Precision from the settlement sheet; refused while any row is unsettled."""
-    path = settlement(sheet)
+def _answers(path: Path) -> dict[tuple[str, str, str], bool]:
+    return {
+        (row["alias"], row["document"], row["context"]): _answer(row[ANSWER], path, line)
+        for line, row in enumerate(read_sheet(path), 2)
+    }
+
+
+def agreement(sheet: Path) -> tuple[int, int]:
+    """How many of H1's checked aliases Opus answered the same way."""
+    opus, checked = _answers(opus_sheet(sheet)), _answers(check_sheet(sheet))
+    return sum(opus[key] == answer for key, answer in checked.items()), len(checked)
+
+
+def settled_precision(sheet: Path) -> tuple[DomainPrecision, str]:
+    """Precision from Opus's ratings when they stand, else from H1's full rating; and whose."""
+    agreed, checked = agreement(sheet)
+    rater = "Opus" if agreed >= SPOT_AGREEMENT else SPOT_CHECKER
+    path = opus_sheet(sheet) if rater == "Opus" else check_sheet(sheet, full=True)
     rows = read_sheet(path)
-    return alias_precision(
-        [(row["kind"], _answer(row[SETTLED], path, line)) for line, row in enumerate(rows, 2)]
-    )
+    ratings = [(row["kind"], _answer(row[ANSWER], path, line)) for line, row in enumerate(rows, 2)]
+    return alias_precision(ratings), f"{rater} (agreement {agreed} of {checked})"

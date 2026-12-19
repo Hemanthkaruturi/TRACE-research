@@ -41,6 +41,10 @@ AMENDMENTS = (
     "stage: alias ratings with H1's 15-alias agreement check, persona blind questions without "
     "document text frozen before labelling, pooled evidence judged with 20 H1 spot checks per "
     "domain; prompts and raw outputs saved (RFC-0006 Changes). No retrieval result scored.",
+    "Grading details, 2026-12-19/20: isolation by command flags with each session's tool list "
+    "saved; pools add Qwen's top 20 and are built unseen; one candidate format; one session per "
+    "question and per sheet; Opus paraphrase review; per-domain blind counts; three-level labels; "
+    "a second shuffled G1 pass; H1 checks after the run, results provisional until they pass.",
 )
 # Every domain and wording with a question sample at G0. Wikinews has blind questions only;
 # blind questions, dataset paraphrases and the SEC set join at their own gates.
@@ -68,10 +72,34 @@ CORPUS_TOKEN_LIMITS = {"BeIR/nq": 20_000_000}
 PARAPHRASE_SAMPLE = 40
 # Datasets whose questions are not written from the documents' wording get no paraphrases.
 NO_PARAPHRASES = ("BeIR/nq", "BeIR/arguana")
-# People by role code only (NFR-5); Hemanth keeps the mapping to names.
-WRITERS = ("W1", "W2", "W3")
-LABELLERS = ("L1", "L2")
-SEC_AUTHOR = "F1"
+# Graders for this stage (RFC-0006 row 25, amended 2026-12-19): Claude Opus 5.5 in fresh
+# headless Claude Code sessions; Hemanth's spot checks are recorded as H1 (NFR-5).
+GRADER_MODEL = "claude-opus-5-5"
+SPOT_CHECKER = "H1"
+# G1 and paraphrase review: H1 rates this many of Opus's items per domain, and Opus's ratings
+# stand at this much agreement; otherwise H1 rates the domain.
+SPOT_CHECKS = 15
+SPOT_AGREEMENT = 14
+# Evidence judging: H1 checks this many judged candidates per domain.
+JUDGE_SPOT_CHECKS = 20
+# Blind questions: personas, each in its own session, and questions per persona per domain.
+PERSONAS = ("newcomer", "expert", "manager")
+# Blind questions per domain, split across the personas (overnight brief, 2026-12-20).
+BLIND_QUESTIONS = {
+    "English Wikinews": 40,
+    "SEC EDGAR 10-K filings": 30,
+    "LegalBench-RAG": 30,
+    "onyx-dot-app/EnterpriseRAG-Bench": 30,
+    "BeIR/scifact": 20,
+}
+# Labels: only "relevant" counts as evidence.
+LABELS = ("relevant", "partly relevant", "not relevant")
+JUDGE_AGREEMENT = 18
+ALIAS_FIX_SEED = 20261220
+# Titles (or company names) shown to the question writers, a seeded sample per domain.
+TITLE_SAMPLE = 200
+# The pool's extra depth beyond the six systems' 8K results: BM25's and Qwen's top 20.
+POOL_DEPTH = 20
 # The company domains' inputs: the RFC-0002 reference run's tiers and cohorts, and the
 # EnterpriseRAG-Bench paraphrases reviewed for spec 003 (FR-6).
 ERB_BASELINE_RUN = "runs/scale-reference-c3-b8b6da9"

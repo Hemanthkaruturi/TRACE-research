@@ -2,9 +2,10 @@
 
 import bz2
 import csv
+import hashlib
 import json
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from hashlib import sha256
 from pathlib import Path
 from typing import Any, cast
@@ -13,19 +14,21 @@ import httpx
 import numpy as np
 import pytest
 
+from config.confirmation import PERSONAS
 from config.domains import REGISTER
-from connectors.corpus import alias_ratings, domain_sources, edgar
+from connectors.corpus import alias_ratings, domain_sources, edgar, grading
 from connectors.corpus.company_domains import accepted_rewrites
 from connectors.corpus.domain_sources import kept_passages, sampled
 from connectors.corpus.sheets import (
     accepted,
-    labelling_sheet,
     paraphrase_sample,
     review_sheet,
     write_sheet,
 )
 from connectors.corpus.web_text import html_blocks
 from connectors.corpus.wikinews import read_dump
+from connectors.llm import claude_code
+from connectors.llm.claude_code import Session
 from connectors.results import freeze
 from connectors.results.confirmation_report import (
     SECTIONS,
@@ -411,19 +414,54 @@ def test_e5_a_changed_setting_or_code_file_is_refused_unless_a_crash_fix() -> No
     assert refusals(fixed, settings(), {"q.jsonl": "abc"}, code) == []
 
 
-def test_e6_labelling_sheet_is_deduplicated_shuffled_and_anonymous(tmp_path: Path) -> None:
-    docs = {name: Document(name, "", "t", "x" * 200) for name in "abcd"}
-    unit = {name: Unit(0, name, 0, 10, docs[name].version, "x", "x", 5) for name in "abcd"}
-    question = DomainQuestion("q1", "query", (Gold("a"),))
-    pools = {"S1": [unit["a"], unit["b"]], "S8t": [unit["b"], unit["c"]]}
-    sheet = tmp_path / "label.csv"
-    labelling_sheet(sheet, question, "W1", "L2", pools, [unit["d"], unit["a"]], docs)
-    text = sheet.read_text()
-    rows = list(csv.DictReader(text.splitlines()))
-    assert sorted(row["document"] for row in rows) == ["a", "b", "c", "d"]
-    assert "S1" not in text and "S8t" not in text
-    with pytest.raises(ValueError, match="own question"):
-        labelling_sheet(sheet, question, "W1", "W1", pools, [], docs)
+def test_e6_the_pool_is_deduplicated_shuffled_anonymous_and_judged_in_one_session() -> None:
+    docs = {name: Document(name, f"Title {name}", "t", "x" * 200) for name in "abcde"}
+    unit = {name: Unit(0, name, 0, 10, docs[name].version, "x", "x", 5) for name in "abcde"}
+    question = DomainQuestion("q1", "what is k3?", (Gold("a"),))
+    systems = [[unit["a"], unit["b"]], [unit["b"], unit["c"]]]
+    found = grading.pool(question, systems, [unit["d"], unit["a"]], [unit["e"]], docs)
+    assert sorted(c.document for c in found) == ["a", "b", "c", "d", "e"]
+    reordered = grading.pool(
+        question, list(reversed(systems)), [unit["a"], unit["d"]], [unit["e"]], docs
+    )
+    assert found == reordered  # the order says nothing about which system found a unit
+    sessions: list[str] = []
+
+    def grader(prompt: str, name: str) -> Session:
+        sessions.append(prompt)
+        lines = [line for line in prompt.splitlines() if line.startswith("[")]
+        assert all(
+            re.fullmatch(r"\[\d\] Title: Title [a-e] \| Location: [a-e], characters 0-10", ln)
+            for ln in lines
+        )
+        reply = [{"passage": n, "evidence": "yes" if n == 1 else "no"} for n in range(1, 6)]
+        return Session(name, json.dumps(reply), Path("unused"))
+
+    judged = grading.judge(question, found, grader)
+    assert len(sessions) == 1 and "S1" not in sessions[0] and sum(judged.values()) == 1
+
+
+def test_e6_persona_sessions_see_only_the_description_and_titles(tmp_path: Path) -> None:
+    docs = {f"d{i}": Document(f"d{i}", f"Filing {i}", "t", f"SECRET BODY {i}") for i in range(300)}
+    titles = grading.title_sample(docs)
+    assert len(titles) == 200 and titles == grading.title_sample(dict(reversed(docs.items())))
+    prompts: list[str] = []
+
+    def grader(prompt: str, name: str) -> Session:
+        prompts.append(prompt)
+        reply = [{"task": "t", "question": f"{name} {n}"} for n in range(10)]
+        return Session(name, json.dumps(reply), tmp_path / f"{name}.json")
+
+    out = grading.write_questions(
+        "finance", "Annual reports.", titles, grader, tmp_path / "q.jsonl"
+    )
+    assert len(prompts) == 3 and not any("SECRET" in p for p in prompts)
+    lines = out.read_text().splitlines()
+    assert len(lines) == 30 and {json.loads(line)["persona"] for line in lines} == set(PERSONAS)
+    digest = hashlib.sha256(out.read_bytes()).hexdigest()
+    assert out.with_suffix(".sha256").read_text().strip() == digest
+    grading.write_questions("finance", "Changed.", titles, grader, out)
+    assert len(prompts) == 3  # frozen: never rewritten
 
 
 def test_e10_only_accepted_paraphrases_count(tmp_path: Path) -> None:
@@ -439,6 +477,34 @@ def test_e10_only_accepted_paraphrases_count(tmp_path: Path) -> None:
         csv.writer(out).writerows(rows)
     kept = accepted(sheet)
     assert len(kept) == 37 and sample[0].id not in kept
+
+
+def test_e10_opus_paraphrase_reviews_stand_at_14_of_15(tmp_path: Path) -> None:
+    questions = [DomainQuestion(f"q{i}", f"question {i}", (Gold("d"),)) for i in range(40)]
+    sheet = tmp_path / "review.csv"
+    review_sheet(sheet, [(q, f"reworded {q.id}") for q in questions])
+
+    def grader(prompt: str, name: str) -> Session:
+        reply = [{"row": n, "decision": "reject" if n <= 3 else "accept"} for n in range(1, 41)]
+        return Session(name, json.dumps(reply), Path("unused"))
+
+    opus = grading.review_with_opus(sheet, grader, "review-scifact")
+    check = grading.review_check_sheet(sheet)
+    rows = list(csv.DictReader(check.read_text().splitlines()))
+    assert len(rows) == 15 and all(r["decision (accept or reject)"] == "" for r in rows)
+    decided = {
+        r["question_id"]: r["decision (accept or reject)"]
+        for r in csv.DictReader(opus.read_text().splitlines())
+    }
+    flip = rows[0]["question_id"]
+    for r in rows:
+        same = decided[r["question_id"]]
+        r["decision (accept or reject)"] = (
+            {"accept": "reject", "reject": "accept"}[same] if r["question_id"] == flip else same
+        )
+    write_sheet(check, list(rows[0]), [list(r.values()) for r in rows])
+    standing, who = grading.reviewed(sheet)
+    assert who == "Opus (agreement 14 of 15)" and len(accepted(standing)) == 37
 
 
 def _fake_run(domain: str, seed: int) -> dict[str, object]:
@@ -716,43 +782,108 @@ def test_e29_a_surname_needs_the_whole_capitalised_name() -> None:
     }
 
 
-def _rated_copy(sheet: Path, rater: str, answers: list[str]) -> None:
-    rows = alias_ratings.read_sheet(alias_ratings.rater_copy(sheet, rater))
-    for row, answer in zip(rows, answers, strict=True):
-        row[alias_ratings.ANSWER] = answer
-    with alias_ratings.rater_copy(sheet, rater).open("w", newline="") as out:
-        writer = csv.DictWriter(out, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def test_e30_g1_settles_two_raters_and_passes_at_45_of_50(tmp_path: Path) -> None:
+def _sheet(tmp_path: Path) -> Path:
     sheet = tmp_path / "legal.csv"
     kinds = ["definition"] * 30 + ["person"] * 10 + ["short form"] * 10
     header = ["alias", "name", "kind", "scope", "document", "context", alias_ratings.ANSWER]
-    write_sheet(
-        sheet, header, [[f"A{i}", f"N{i}", k, "local", "d", "c", ""] for i, k in enumerate(kinds)]
+    rows = [[f"A{i}", f"N{i}", k, "local", "d", f"c{i}", ""] for i, k in enumerate(kinds)]
+    write_sheet(sheet, header, rows)
+    return sheet
+
+
+def _opus(answers: list[str]) -> alias_ratings.Grader:
+    def grader(prompt: str, name: str) -> Session:
+        assert "Rating guide:" in prompt and "Row 50" in prompt and "scope" not in prompt
+        reply = [{"row": i + 1, "answer": a, "note": ""} for i, a in enumerate(answers)]
+        return Session(name, json.dumps(reply), Path("unused"))
+
+    return grader
+
+
+def _rate(path: Path, answer: Callable[[dict[str, str]], str]) -> None:
+    rows = alias_ratings.read_sheet(path)
+    for row in rows:
+        row[alias_ratings.ANSWER] = answer(row)
+    write_sheet(path, list(rows[0]), [list(row.values()) for row in rows])
+
+
+def test_e30_opus_ratings_stand_at_14_of_15_and_pass_at_45_of_50(tmp_path: Path) -> None:
+    sheet = _sheet(tmp_path)
+    alias_ratings.rate_with_opus(sheet, _opus(["no"] * 5 + ["yes"] * 45))
+    check = alias_ratings.give_to_checker(sheet)
+    checked = alias_ratings.read_sheet(check)
+    assert len(checked) == 15 and all(r[alias_ratings.ANSWER] == "" for r in checked)
+    assert check.read_text().startswith(f"# {alias_ratings.GUIDE[0]}")
+    with pytest.raises(ValueError, match="answer yes or no"):
+        alias_ratings.agreement(sheet)  # H1 has not rated yet
+    opus = {
+        r["alias"]: r[alias_ratings.ANSWER]
+        for r in alias_ratings.read_sheet(alias_ratings.opus_sheet(sheet))
+    }
+    first = checked[0]["alias"]
+    _rate(
+        check,
+        lambda r: (
+            ("no" if opus[r["alias"]] == "yes" else "yes")
+            if r["alias"] == first
+            else opus[r["alias"]]
+        ),
     )
-    copies = alias_ratings.give_to_raters(sheet)
-    assert all(c.read_text().startswith(f"# {alias_ratings.GUIDE[0]}") for c in copies)
-    _rated_copy(sheet, "L1", ["yes"] * 50)
-    with pytest.raises(ValueError, match="answer yes or no"):
-        alias_ratings.settlement_sheet(sheet)  # L2 has not rated yet
-    _rated_copy(sheet, "L2", ["no"] * 5 + ["yes"] * 45)
-    settled = alias_ratings.settlement_sheet(sheet)
-    with pytest.raises(ValueError, match="answer yes or no"):
-        alias_ratings.settled_precision(sheet)  # five disagreements still open
-    rows = alias_ratings.read_sheet(settled)
-    for row in rows[:5]:
-        row[alias_ratings.SETTLED] = "no"
-    write_sheet(settled, list(rows[0]), [list(row.values()) for row in rows])
-    found = alias_ratings.settled_precision(sheet)
+    found, rater = alias_ratings.settled_precision(sheet)
+    assert rater == "Opus (agreement 14 of 15)"
     assert (found.overall.correct, found.overall.rated, found.overall.passes) == (45, 50, True)
     assert found.by_kind["definition"] == Precision(25, 30)
-    assert found.by_kind["person"] == Precision(10, 10)
     assert (
         not Precision(44, 50).passes and Precision(11, 12).passes and not Precision(10, 12).passes
     )
+
+
+def test_e30_h1_rates_the_whole_sheet_when_opus_agrees_on_fewer_than_14(tmp_path: Path) -> None:
+    sheet = _sheet(tmp_path)
+    alias_ratings.rate_with_opus(sheet, _opus(["yes"] * 50))
+    _rate(
+        alias_ratings.give_to_checker(sheet), lambda r: "no" if int(r["alias"][1:]) % 3 else "yes"
+    )
+    assert alias_ratings.agreement(sheet)[0] < 14
+    full = alias_ratings.give_to_checker(sheet, full=True)
+    _rate(full, lambda r: "yes" if int(r["alias"][1:]) < 46 else "no")
+    found, rater = alias_ratings.settled_precision(sheet)
+    assert rater.startswith("H1") and (found.overall.correct, found.overall.rated) == (46, 50)
+
+
+def test_e32_a_grading_session_is_refused_unless_its_own_record_shows_no_tools(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(claude_code.shutil, "which", lambda _: "/usr/bin/claude")
+    calls: list[tuple[list[str], str]] = []
+
+    def runner(tools: list[str]) -> claude_code.Runner:
+        def run(command: list[str], prompt: str, folder: Path) -> str:
+            calls.append((command, prompt))
+            init = {
+                "type": "system",
+                "subtype": "init",
+                "tools": tools,
+                "mcp_servers": [],
+                "model": "claude-opus-5-5",
+                "cwd": str(folder),
+                "additional_directories": [],
+            }
+            result = {"type": "result", "is_error": False, "result": "[]", "usage": {}}
+            return json.dumps(init) + "\n" + json.dumps(result) + "\n"
+
+        return run
+
+    session = claude_code.grade("rate these", "g1-x", tmp_path, runner([]))
+    command = calls[0][0]
+    assert command[command.index("--tools") + 1] == "" and "--strict-mcp-config" in command
+    assert json.loads(command[command.index("--mcp-config") + 1]) == {"mcpServers": {}}
+    assert "rate these" not in " ".join(command) and calls[0][1] == "rate these"
+    saved = json.loads(session.record.read_text())
+    assert saved["tools"] == [] and saved["mcp_servers"] == [] and saved["prompt"] == "rate these"
+    with pytest.raises(RuntimeError, match="not isolated: tools"):
+        claude_code.grade("rate these", "g1-y", tmp_path, runner(["Read"]))
+    assert not (tmp_path / "g1-y.json").exists()
 
 
 def test_e30_an_alias_graph_failing_g1_cannot_be_the_default() -> None:

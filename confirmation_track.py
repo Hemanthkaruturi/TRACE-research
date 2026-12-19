@@ -21,16 +21,19 @@ from config.confirmation import (
     SEC_SAMPLE,
     SEC_YEAR,
     SEED,
+    SPOT_AGREEMENT,
+    SPOT_CHECKER,
 )
 from config.domains import LEGALBENCH_SOURCES, DomainSource
 from config.scale_sources import QWEN_EMBED
 from config.secrets import env_value
 from config.sources import ENCODER
 from connectors.corpus.alias_ratings import (
-    give_to_raters,
+    agreement,
+    check_sheet,
+    give_to_checker,
+    rate_with_opus,
     settled_precision,
-    settlement,
-    settlement_sheet,
 )
 from connectors.corpus.annotation_runner import CACHE
 from connectors.corpus.company_domains import ASTER, ERB, aster, enterprise
@@ -40,6 +43,7 @@ from connectors.corpus.edgar import Edgar, draw_filings, sec_filings
 from connectors.corpus.releases import fetch
 from connectors.corpus.wikinews import NAME as WIKINEWS
 from connectors.corpus.wikinews import wikinews
+from connectors.llm.claude_code import grade
 from connectors.results.confirmation_report import alias_precision_rows, confirmation_report
 from connectors.results.environment import run_environment
 from connectors.results.freeze import (
@@ -130,52 +134,50 @@ def _alias_sheets() -> dict[str, Path]:
     return {names[path.stem]: path for path in sorted(folder.glob("*.csv")) if path.stem in names}
 
 
+def _g1_state(sheet: Path) -> tuple[DomainPrecision, str] | str:
+    """A sheet's settled precision and whose ratings stand, or what it is waiting for."""
+    try:
+        agreed, checked = agreement(sheet)
+    except ValueError:
+        return f"{SPOT_CHECKER} has not rated {check_sheet(sheet).name}"
+    if agreed < SPOT_AGREEMENT:
+        give_to_checker(sheet, full=True)
+    try:
+        return settled_precision(sheet)
+    except ValueError:
+        return (
+            f"Opus agreed on {agreed} of {checked}; {SPOT_CHECKER} rates "
+            f"{check_sheet(sheet, full=True).name}"
+        )
+
+
 def rate_aliases(output: Path) -> int:
-    """G1 (RFC-0006 §7): give each sheet to L1 and L2, then build the settlement sheet once
-    both have rated, then write the precision table once every sheet is settled."""
+    """G1 (RFC-0006 §7): Opus rates each sheet in a fresh session; H1 checks 15 of its aliases
+    and rates the whole sheet when Opus agrees on fewer than 14; then the precision table."""
     sheets = _alias_sheets()
     if not sheets:
         raise ValueError(f"No alias sheets in {ALIAS_SHEETS}")
-    waiting = []
+    records = Path(ALIAS_SHEETS) / "sessions"
+    precision, lines = {}, []
     for name, sheet in sheets.items():
-        if not settlement(sheet).exists():
-            copies = give_to_raters(sheet)
-            try:
-                settlement_sheet(sheet)
-            except ValueError as unrated:
-                waiting.append(f"{name}: {unrated}")
-                LOG.info("%s: waiting for %s", name, ", ".join(c.name for c in copies))
-    precision = {}
-    for name, sheet in sheets.items():
-        if not settlement(sheet).exists():
-            continue  # still with the raters: already listed as waiting
-        try:
-            precision[name] = settled_precision(sheet)
-        except ValueError as unsettled:
-            waiting.append(f"{name}: {unsettled}")
+        rate_with_opus(sheet, lambda prompt, label: grade(prompt, label, records))
+        give_to_checker(sheet)
+        state = _g1_state(sheet)
+        if isinstance(state, str):
+            lines.append(f"- {name}: waiting: {state}")
+        else:
+            precision[name] = state[0]
+            lines.append(f"- {name}: ratings from {state[1]}")
     output.mkdir(parents=True, exist_ok=True)
-    (output / "g1-aliases.md").write_text(
-        "\n".join(
-            [
-                "# G1 alias precision",
-                "",
-                *alias_precision_rows(precision),
-                "",
-                *(f"- Waiting: {item}" for item in waiting),
-            ]
-        )
-        + "\n"
-    )
+    body = ["# G1 alias precision", "", *alias_precision_rows(precision), "", *lines]
+    (output / "g1-aliases.md").write_text("\n".join(body) + "\n")
     return 0
 
 
 def _settled() -> dict[str, DomainPrecision]:
     """Settled precision for the report; a domain still being rated is left out."""
-    return {
-        name: settled_precision(sheet)
-        for name, sheet in _alias_sheets().items()
-        if settlement(sheet).exists()
-    }
+    states = {name: _g1_state(sheet) for name, sheet in _alias_sheets().items()}
+    return {name: state[0] for name, state in states.items() if not isinstance(state, str)}
 
 
 def write_report(options: ConfirmationOptions) -> int:
