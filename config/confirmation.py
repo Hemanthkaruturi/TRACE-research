@@ -113,6 +113,8 @@ BLIND_DESCRIPTIONS = {
     "BeIR/scifact": "Abstracts of biomedical and scientific research papers.",
 }
 GRADING = "runs/cross-domain/grading"
+# Datasets whose paraphrases Opus reviews (FR-6); the company domains reuse reviewed ones.
+OPUS_PARAPHRASES = ("BeIR/scifact", "LegalBench-RAG")
 # Labels: only "relevant" counts as evidence.
 LABELS = ("relevant", "partly relevant", "not relevant")
 JUDGE_AGREEMENT = 18

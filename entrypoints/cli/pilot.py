@@ -81,6 +81,7 @@ def main(
             "sec-draw",
             "blind-questions",
             "label",
+            "paraphrase-review",
         ),
         default="laptop",
     )
@@ -129,7 +130,17 @@ def main(
     )
     args = parser.parse_args()
     if (args.benchmark == "confirmation") != (
-        args.phase in {"domain", "report", "freeze", "g1", "sec-draw", "blind-questions", "label"}
+        args.phase
+        in {
+            "domain",
+            "report",
+            "freeze",
+            "g1",
+            "sec-draw",
+            "blind-questions",
+            "label",
+            "paraphrase-review",
+        }
     ):
         parser.error("the confirmation phases belong to --benchmark confirmation only")
     if args.phase == "domain" and (args.domain is None or confirmation is None):

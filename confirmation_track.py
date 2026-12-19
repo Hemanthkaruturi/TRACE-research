@@ -20,6 +20,7 @@ from config.confirmation import (
     BLIND_QUESTIONS,
     FROZEN_SAMPLES,
     GRADING,
+    OPUS_PARAPHRASES,
     PENDING_AT_FREEZE,
     SEC_FILINGS,
     SEC_SAMPLE,
@@ -52,13 +53,18 @@ from connectors.corpus.grading import (
     blind_questions,
     judge,
     labelled_questions,
+    review_check_sheet,
+    review_with_opus,
+    reviewed,
     title_sample,
     write_questions,
 )
 from connectors.corpus.releases import fetch
+from connectors.corpus.sheets import accepted
 from connectors.corpus.wikinews import NAME as WIKINEWS
 from connectors.corpus.wikinews import wikinews
 from connectors.llm.claude_code import Session, grade
+from connectors.llm.domain_paraphrases import generate
 from connectors.results.confirmation_report import alias_precision_rows, confirmation_report
 from connectors.results.environment import run_environment
 from connectors.results.freeze import (
@@ -142,8 +148,13 @@ def _base_domain(name: str, wording: str) -> tuple[Domain, list[DomainSource]]:
         return enterprise(ERB_TIERS[name], CACHE, wording), [cleared(ERB)]
     if name == ASTER:
         return aster(Path(), wording), [cleared(ASTER)]
+    if wording == "paraphrase" and name in OPUS_PARAPHRASES:
+        domain, entries = _base_domain(name, "original")
+        rewrites = _reviewed_rewrites(name)
+        found = [replace(q, text=rewrites[q.id]) for q in domain.questions if q.id in rewrites]
+        return replace(domain, questions=found), entries
     if wording != "original":
-        raise ValueError(f"{name} has no reviewed paraphrases yet; they come with T015")
+        raise ValueError(f"{name} has no reviewed paraphrases")
     if name.startswith("BeIR/"):
         return beir(name, CACHE, _tokens), [cleared(name)]
     if name == "LegalBench-RAG":
@@ -286,11 +297,40 @@ def freeze(git_commit: str | None) -> int:
         )
         if (_grading(step, name) / file).is_file()
     ]
+    blind += [
+        (name, "paraphrase")
+        for name in OPUS_PARAPHRASES
+        if (_grading("paraphrase-review", name) / "review--opus.csv").is_file()
+    ]
     for name, wording in (*FROZEN_SAMPLES, *blind):
         domain, _ = _domain(name, wording)
         samples[(name, wording)] = question_lines(domain.questions)
         LOG.info("%s (%s): %d questions frozen", name, wording, len(domain.questions))
     write_freeze(git_commit, samples, PENDING_AT_FREEZE)
+    return 0
+
+
+def _reviewed_rewrites(name: str) -> dict[str, str]:
+    """Accepted rewrites: Opus's review, provisional until H1's 15-row check (FR-6)."""
+    sheet = _grading("paraphrase-review", name) / "review.csv"
+    try:
+        standing, _ = reviewed(sheet)
+    except ValueError:
+        standing = sheet.with_name("review--opus.csv")
+    kept = accepted(standing)
+    rows = read_sheet(sheet)
+    return {row["question_id"]: row["paraphrase"] for row in rows if row["question_id"] in kept}
+
+
+def review_paraphrases(name: str | None) -> int:
+    """Generate (open-weight pipeline) and review (one Opus session) a domain's paraphrases."""
+    if name not in OPUS_PARAPHRASES:
+        raise ValueError(f"Opus reviews paraphrases only for {', '.join(OPUS_PARAPHRASES)}")
+    domain, _ = _base_domain(name, "original")
+    folder = _grading("paraphrase-review", name)
+    sheet = generate(domain, folder, SEED)
+    review_with_opus(sheet, partial(_graded, records=folder / "sessions"), f"review-{slug(name)}")
+    review_check_sheet(sheet)
     return 0
 
 
@@ -369,6 +409,8 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         return write_blind_questions(options.domain)
     if options.phase == "label":
         return label_pools(options.domain)
+    if options.phase == "paraphrase-review":
+        return review_paraphrases(options.domain)
     if not git_commit:
         raise ValueError("A local Git commit is required for scored benchmark runs")
     if options.domain is None:
