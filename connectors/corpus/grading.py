@@ -23,7 +23,7 @@ from config.confirmation import (
 from connectors.corpus.sheets import write_sheet
 from connectors.llm.claude_code import Session, json_answer
 from core.retrieval.corpus import Document, Unit, stable_order
-from core.retrieval.domain_scoring import DomainQuestion
+from core.retrieval.domain_scoring import DomainQuestion, Gold
 
 Grader = Callable[[str, str], Session]
 _PERSONA_BRIEFS = {
@@ -294,3 +294,27 @@ def reviewed(sheet: Path) -> tuple[Path, str]:
             f"{sheet.stem}--opus.csv"
         ), f"Opus (agreement {agreed} of {len(check)})"
     return review_check_sheet(sheet, full=True), f"H1 (Opus agreed on {agreed} of {len(check)})"
+
+
+def blind_questions(path: Path) -> list[DomainQuestion]:
+    """The frozen persona questions, without evidence: the input to the pool phase."""
+    lines = [json.loads(line) for line in path.read_text().splitlines()]
+    return [DomainQuestion(line["id"], line["text"], ()) for line in lines]
+
+
+def labelled_questions(path: Path) -> tuple[list[DomainQuestion], list[str]]:
+    """Questions with their relevant candidates as evidence, and the IDs of those with none
+    in their pool (unanswerable in pool: excluded from scoring, counted)."""
+    answerable, unanswerable = [], []
+    for line in path.read_text().splitlines():
+        found = json.loads(line)
+        gold = tuple(
+            Gold(c["document"], c["start"], c["end"])
+            for c in found["candidates"]
+            if c["label"] == "relevant"
+        )
+        if gold:
+            answerable.append(DomainQuestion(found["id"], found["text"], gold))
+        else:
+            unanswerable.append(found["id"])
+    return answerable, unanswerable

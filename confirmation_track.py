@@ -1,10 +1,11 @@
 """Wiring for the cross-domain confirmation (spec 005): load one domain, run the five frozen
 systems, and write the run record."""
 
+import hashlib
 import json
 import logging
 import platform
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from functools import cache, partial
 from pathlib import Path
 from time import perf_counter
@@ -15,7 +16,10 @@ from tokenizers import Tokenizer
 
 from config.confirmation import (
     ALIAS_SHEETS,
+    BLIND_DESCRIPTIONS,
+    BLIND_QUESTIONS,
     FROZEN_SAMPLES,
+    GRADING,
     PENDING_AT_FREEZE,
     SEC_FILINGS,
     SEC_SAMPLE,
@@ -43,6 +47,14 @@ from connectors.corpus.company_domains import ASTER, ERB, aster, enterprise
 from connectors.corpus.domain_sources import Domain, beir, cleared, legalbench_archive
 from connectors.corpus.edgar import NAME as SEC
 from connectors.corpus.edgar import Edgar, draw_filings, sec_filings
+from connectors.corpus.grading import (
+    Candidate,
+    blind_questions,
+    judge,
+    labelled_questions,
+    title_sample,
+    write_questions,
+)
 from connectors.corpus.releases import fetch
 from connectors.corpus.wikinews import NAME as WIKINEWS
 from connectors.corpus.wikinews import wikinews
@@ -58,10 +70,12 @@ from connectors.results.freeze import (
     slug,
     write_freeze,
 )
-from connectors.search.domain_runner import run_domain
+from connectors.search.domain_runner import pool_domain, run_domain
 from connectors.search.product_runner import THREADS
 from connectors.search.scale_models import ScaleEncoder
 from core.retrieval.alias_gate import DomainPrecision, alias_precision
+from core.retrieval.corpus import Offsets
+from core.retrieval.domain_scoring import DomainQuestion
 from entrypoints.cli.pilot import ConfirmationOptions
 
 LOG = logging.getLogger(__name__)
@@ -102,7 +116,26 @@ def sec_draw() -> int:
     return 0
 
 
+def _grading(step: str, name: str) -> Path:
+    return Path(GRADING) / step / slug(name)
+
+
 def _domain(name: str, wording: str) -> tuple[Domain, list[DomainSource]]:
+    """Blind wordings are the base domain with the persona questions: without evidence for
+    the pool phase, and with the labelled evidence once labels exist (FR-7)."""
+    if wording == "blind-pool":
+        domain, entries = _base_domain(name, "original")
+        found = blind_questions(_grading("blind-questions", name) / "questions.jsonl")
+        return replace(domain, questions=found, excluded={}), entries
+    if wording == "blind":
+        domain, entries = _base_domain(name, "original")
+        found, unanswerable = labelled_questions(_grading("label", name) / "labels.jsonl")
+        excluded = dict.fromkeys(unanswerable, "unanswerable in pool")
+        return replace(domain, questions=found, excluded=excluded), entries
+    return _base_domain(name, wording)
+
+
+def _base_domain(name: str, wording: str) -> tuple[Domain, list[DomainSource]]:
     """The domain and its register entries; each loader refuses before download unless the
     entry is cleared (FR-13). Only the company domains have reviewed paraphrases yet."""
     if name in ERB_TIERS:
@@ -128,6 +161,45 @@ def _with_index_costs(run: dict[str, Any]) -> dict[str, Any]:
         return run
     indexing = json.loads((Path(run["vectors_from"]).parent / "results.json").read_text())
     return run | {"index_costs": indexing.get("index_costs"), "index_device": indexing["device"]}
+
+
+def _write_pools(
+    options: ConfirmationOptions,
+    domain: Domain,
+    encoder: ScaleEncoder,
+    offsets: Offsets,
+    git_commit: str,
+    begin: float,
+) -> int:
+    """The pool phase: index (embedding what is not reused) and write only the shuffled
+    pools and their hash; no ranking or score is kept (FR-7)."""
+    with threadpool_limits(limits=THREADS):
+        pools, costs = pool_domain(
+            domain, encoder, offsets, options.output / "domain", options.vectors_from
+        )
+    body = "".join(json.dumps(p, ensure_ascii=False) + "\n" for p in pools)
+    # Each candidate carries one "document" key.
+    candidates = body.count('"document":')
+    folder = _grading("pool", domain.name)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "pools.jsonl").write_text(body)
+    (folder / "pools.sha256").write_text(hashlib.sha256(body.encode()).hexdigest() + "\n")
+    record = {
+        "phase": "confirmation pool",
+        "domain": domain.name,
+        "git_commit": git_commit,
+        "device": options.device,
+        "weights": f"{QWEN_EMBED.name}@{QWEN_EMBED.revision}/{WEIGHTS}",
+        "vectors_from": str(options.vectors_from) if options.vectors_from else None,
+        "documents": len(domain.documents),
+        "questions": len(domain.questions),
+        "candidates": candidates,
+        "index_costs": costs,
+        "parse_failures": dict(domain.parse_failures),
+        "wall_seconds": perf_counter() - begin,
+    }
+    (options.output / "results.json").write_text(json.dumps(record, indent=1))
+    return 0
 
 
 def _alias_sheets() -> dict[str, Path]:
@@ -205,12 +277,83 @@ def freeze(git_commit: str | None) -> int:
     if changed_since(git_commit):
         raise ValueError("Commit the code before freezing: " + ", ".join(changed_since(git_commit)))
     samples = {}
-    for name, wording in FROZEN_SAMPLES:
+    blind = [
+        (name, wording)
+        for name in BLIND_QUESTIONS
+        for wording, step, file in (
+            ("blind-pool", "blind-questions", "questions.jsonl"),
+            ("blind", "label", "labels.jsonl"),
+        )
+        if (_grading(step, name) / file).is_file()
+    ]
+    for name, wording in (*FROZEN_SAMPLES, *blind):
         domain, _ = _domain(name, wording)
         samples[(name, wording)] = question_lines(domain.questions)
         LOG.info("%s (%s): %d questions frozen", name, wording, len(domain.questions))
     write_freeze(git_commit, samples, PENDING_AT_FREEZE)
     return 0
+
+
+def write_blind_questions(name: str | None) -> int:
+    """Three persona sessions given only the description and a title sample (FR-7)."""
+    if name not in BLIND_QUESTIONS:
+        raise ValueError(f"No blind questions are planned for {name}")
+    domain, _ = _base_domain(name, "original")
+    folder = _grading("blind-questions", name)
+    titles = title_sample({doc.id: doc for doc in domain.documents})
+    write_questions(
+        slug(name),
+        BLIND_DESCRIPTIONS[name],
+        titles,
+        BLIND_QUESTIONS[name],
+        partial(_graded, records=folder / "sessions"),
+        folder / "questions.jsonl",
+    )
+    return 0
+
+
+def label_pools(name: str | None) -> int:
+    """One Opus session per question over its pool; resumable, one JSON line per question."""
+    if name is None:
+        raise ValueError("The label phase needs --domain")
+    pools = _grading("pool", name) / "pools.jsonl"
+    check_pool_hash(pools)
+    folder = _grading("label", name)
+    folder.mkdir(parents=True, exist_ok=True)
+    done_path = folder / "labels-partial.jsonl"
+    done = (
+        {json.loads(line)["id"] for line in done_path.read_text().splitlines()}
+        if done_path.exists()
+        else set()
+    )
+    for line in pools.read_text().splitlines():
+        item = json.loads(line)
+        if item["id"] in done:
+            continue
+        found = [Candidate(**c) for c in item["candidates"]]
+        question = DomainQuestion(item["id"], item["text"], ())
+        labels = judge(question, found, partial(_graded, records=folder / "sessions"))
+        candidates = [asdict(c) | labels[c.key] for c in found]
+        with done_path.open("a") as out:
+            out.write(
+                json.dumps(
+                    {"id": item["id"], "text": item["text"], "candidates": candidates},
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+    order = [json.loads(line)["id"] for line in pools.read_text().splitlines()]
+    by_id = {json.loads(line)["id"]: line for line in done_path.read_text().splitlines()}
+    final = "".join(by_id[qid] + "\n" for qid in order)
+    (folder / "labels.jsonl").write_text(final)
+    (folder / "labels.sha256").write_text(hashlib.sha256(final.encode()).hexdigest() + "\n")
+    return 0
+
+
+def check_pool_hash(pools: Path) -> None:
+    recorded = pools.with_suffix(".sha256").read_text().strip()
+    if hashlib.sha256(pools.read_bytes()).hexdigest() != recorded:
+        raise ValueError(f"{pools} does not match its recorded hash")
 
 
 def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> int:
@@ -222,6 +365,10 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         return sec_draw()
     if options.phase == "g1":
         return rate_aliases(options.output)
+    if options.phase == "blind-questions":
+        return write_blind_questions(options.domain)
+    if options.phase == "label":
+        return label_pools(options.domain)
     if not git_commit:
         raise ValueError("A local Git commit is required for scored benchmark runs")
     if options.domain is None:
@@ -256,6 +403,8 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
     if not domain.questions:
         # Wikinews has blind questions only; they arrive with T015.
         raise ValueError(f"{options.domain} has no questions yet")
+    if options.wording == "blind-pool":
+        return _write_pools(options, domain, encoder, offsets, git_commit, begin)
     with threadpool_limits(limits=THREADS):
         result = run_domain(
             domain, encoder, offsets, options.output / "domain", options.vectors_from

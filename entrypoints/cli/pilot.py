@@ -79,6 +79,8 @@ def main(
             "freeze",
             "g1",
             "sec-draw",
+            "blind-questions",
+            "label",
         ),
         default="laptop",
     )
@@ -117,16 +119,17 @@ def main(
     parser.add_argument("--runs", type=Path, nargs="*", default=[], help="Domain runs to report")
     parser.add_argument(
         "--wording",
-        choices=("original", "paraphrase"),
+        choices=("original", "paraphrase", "blind-pool", "blind"),
         default="original",
-        help="Question wording for --phase domain; paraphrases are the reviewed ones",
+        help="Question wording for --phase domain; paraphrases are the reviewed ones; "
+        "blind-pool builds the blind questions' pools and keeps no ranking",
     )
     parser.add_argument(
         "--vectors", type=Path, help="RFC-0003 fixes run whose 10M bge-micro vectors to reuse"
     )
     args = parser.parse_args()
     if (args.benchmark == "confirmation") != (
-        args.phase in {"domain", "report", "freeze", "g1", "sec-draw"}
+        args.phase in {"domain", "report", "freeze", "g1", "sec-draw", "blind-questions", "label"}
     ):
         parser.error("the confirmation phases belong to --benchmark confirmation only")
     if args.phase == "domain" and (args.domain is None or confirmation is None):

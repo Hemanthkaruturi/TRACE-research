@@ -89,9 +89,23 @@ BLIND_QUESTIONS = {
     "English Wikinews": 40,
     "SEC EDGAR 10-K filings": 30,
     "LegalBench-RAG": 30,
-    "onyx-dot-app/EnterpriseRAG-Bench": 30,
+    "EnterpriseRAG-Bench 20M": 30,
     "BeIR/scifact": 20,
 }
+# What the question writers are told about each collection, besides its titles; written
+# without reading any document (overnight run, 2026-12-20).
+BLIND_DESCRIPTIONS = {
+    "English Wikinews": "News articles from English Wikinews, a volunteer-written news site, "
+    "covering world events, politics, science, sport and culture over many years.",
+    "SEC EDGAR 10-K filings": "Annual reports (Form 10-K) that US public companies filed with "
+    "the Securities and Exchange Commission in 2025: business, risks, results and finances.",
+    "LegalBench-RAG": "Legal documents: commercial contracts, non-disclosure agreements and "
+    "merger agreements between companies.",
+    "EnterpriseRAG-Bench 20M": "The internal documents of one software company: chat messages, "
+    "emails, tickets, wiki pages, meeting notes and code discussions.",
+    "BeIR/scifact": "Abstracts of biomedical and scientific research papers.",
+}
+GRADING = "runs/cross-domain/grading"
 # Labels: only "relevant" counts as evidence.
 LABELS = ("relevant", "partly relevant", "not relevant")
 JUDGE_AGREEMENT = 18

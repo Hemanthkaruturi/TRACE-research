@@ -10,15 +10,16 @@ import json
 import logging
 from collections import Counter
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
 
 import numpy as np
 
-from config.confirmation import BUDGETS, WINDOW_TOKENS
+from config.confirmation import BUDGETS, PRIMARY_BUDGET, WINDOW_TOKENS
 from connectors.corpus.domain_sources import Domain
+from connectors.corpus.grading import pool
 from connectors.search.fixes_reference import TierSuite
 from connectors.search.product_track import same_text_vectors
 from connectors.search.scale_models import ScaleEncoder
@@ -146,8 +147,10 @@ def build_systems(
     graph: AliasGraph,
     vectors_from: Path | None = None,
     costs: dict[str, float] | None = None,
+    meaning_only: bool = False,
 ) -> list[Built]:
-    """vectors_from is a finished run folder (the GPU host's) whose vectors are reused."""
+    """vectors_from is a finished run folder (the GPU host's) whose vectors are reused.
+    meaning_only adds Qwen's dense ranking alone, for the blind-question pools (FR-7)."""
     costs = {} if costs is None else costs
     source = vectors_from or folder
     plain = table_units(domain.documents, domain.blocks, offsets, frame=no_frame)
@@ -168,6 +171,7 @@ def build_systems(
         Built("S8", lambda query: s8.hybrid(s8_dense)(graph.expand(query)), s8.units),
         Built("S8t", lambda query: s8t.hybrid(s8t_dense)(graph.expand(query)), s8t.units),
         Built("C1", c1.lexical.rank, c1.units),
+        *([Built("Qwen", s7_dense, s7.units)] if meaning_only else []),
     ]
 
 
@@ -268,3 +272,33 @@ def run_domain(
         "queries_cut": encoder.cut([q.text for q in domain.questions]),
         "cells": cells,
     }
+
+
+def pool_domain(
+    domain: Domain,
+    encoder: ScaleEncoder,
+    offsets: Offsets,
+    folder: Path,
+    vectors_from: Path | None = None,
+) -> tuple[list[dict[str, object]], dict[str, float]]:
+    """Each blind question's pool, built unseen: the six systems' 8K units, BM25's (S1's) top
+    20 and Qwen's top 20, deduplicated and shuffled. Rankings are never written."""
+    folder.mkdir(parents=True, exist_ok=True)
+    costs: dict[str, float] = {}
+    graph = alias_graph(domain.documents)
+    built = build_systems(
+        domain, encoder, offsets, folder, graph, vectors_from, costs, meaning_only=True
+    )
+    systems = {system.name: system for system in built}
+    sources = {doc.id: doc for doc in domain.documents}
+    pools: list[dict[str, object]] = []
+    for question in domain.questions:
+        ranked = {name: _ranked(system, question)[1] for name, system in systems.items()}
+        six = [
+            within_budget(units, PRIMARY_BUDGET) for name, units in ranked.items() if name != "Qwen"
+        ]
+        found = pool(question, six, ranked["S1"], ranked["Qwen"], sources)
+        pools.append(
+            {"id": question.id, "text": question.text, "candidates": [asdict(c) for c in found]}
+        )
+    return pools, costs
