@@ -50,6 +50,8 @@ AMENDMENTS = (
     "heads a larger phrase and is dropped; a name suffix is never a surname, and a surname the "
     "same document writes in lowercase is a common word; a codename stated for a family names "
     "the family. Fresh sheets drawn with seed 20261220 for every domain.",
+    "SEC set pinned, 2026-12-19: 40 original 2025 10-Ks drawn with the seed across the SIC "
+    "divisions from 6,558 companies (config/sec_filings.json, sha256 eecb1d1b62cda51f…).",
 )
 # Every domain and wording with a question sample at G0. Wikinews has blind questions only;
 # blind questions, dataset paraphrases and the SEC set join at their own gates.

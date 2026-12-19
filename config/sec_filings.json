@@ -1,0 +1,484 @@
+{
+ "year": 2025,
+ "seed": 20261218,
+ "drawn_on": "2026-12-19",
+ "population": {
+  "companies": 6558,
+  "by_division": {
+   "A": 31,
+   "B": 240,
+   "C": 67,
+   "D": 2030,
+   "E": 431,
+   "F": 110,
+   "G": 236,
+   "H": 2253,
+   "I": 991,
+   "J": 1
+  },
+  "excluded": {
+   "no SIC division": 168,
+   "no primary document found": 13
+  }
+ },
+ "indexes": [
+  {
+   "url": "https://www.sec.gov/Archives/edgar/full-index/2025/QTR1/form.idx",
+   "sha256": "f7b55e99ff793c2a2e9b2c72e706ddad880b88c4e6ac84379f923e400b1040c0"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/full-index/2025/QTR2/form.idx",
+   "sha256": "f1d00fbc0caf5e0ba696c7f15a0ad4d8e92bc606ff76450ee70df02fdc64f1c7"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/full-index/2025/QTR3/form.idx",
+   "sha256": "df6aa45661cef9eb307e816a383ed0b917c0cfacd8840a97d71326aa0b110c77"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/full-index/2025/QTR4/form.idx",
+   "sha256": "9bfa212362a16ef4eae35d7f9577268883fb8a5c7beeb640583aa131aab9bf9b"
+  }
+ ],
+ "filings": [
+  {
+   "cik": 12927,
+   "company": "BOEING CO",
+   "filed": "2025-02-03",
+   "accession": "0000012927-25-000015",
+   "sic": "3721",
+   "division": "D",
+   "url": "https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm",
+   "sha256": "bcd0bfe111b9f44fe11d57f7eeb12b3037d335385029ea84e3b9bc5b58a25886",
+   "bytes": 3336607
+  },
+  {
+   "cik": 55387,
+   "company": "KENTUCKY UTILITIES CO",
+   "filed": "2025-02-13",
+   "accession": "0000922224-25-000009",
+   "sic": "4911",
+   "division": "E",
+   "url": "https://www.sec.gov/Archives/edgar/data/55387/000092222425000009/ppl-20241231.htm",
+   "sha256": "5b60ce0bddece6c11763d84dcf55e801ca422e4a023500adc2ad9f37fc11e64d",
+   "bytes": 8639234
+  },
+  {
+   "cik": 102037,
+   "company": "UNIVERSAL CORP /VA/",
+   "filed": "2025-05-30",
+   "accession": "0000102037-25-000028",
+   "sic": "5150",
+   "division": "F",
+   "url": "https://www.sec.gov/Archives/edgar/data/102037/000010203725000028/uvv-20250331.htm",
+   "sha256": "73bb54c06016fa64666575e63a6b84b712cae5630c5268b7d6d4af1bce9e865f",
+   "bytes": 2669417
+  },
+  {
+   "cik": 277135,
+   "company": "W.W. GRAINGER, INC.",
+   "filed": "2025-02-20",
+   "accession": "0000277135-25-000010",
+   "sic": "5000",
+   "division": "F",
+   "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713525000010/gww-20241231.htm",
+   "sha256": "93e82972b3aedea633eea5b433837ace205e775070d310785235e3dfb0071c7c",
+   "bytes": 1804963
+  },
+  {
+   "cik": 833079,
+   "company": "Meritage Homes CORP",
+   "filed": "2025-02-20",
+   "accession": "0000833079-25-000021",
+   "sic": "1531",
+   "division": "C",
+   "url": "https://www.sec.gov/Archives/edgar/data/833079/000083307925000021/mth-20241231.htm",
+   "sha256": "6234a075d57dc80198884f2262a76581a8e85ec3aaa3fc5981ce3cd1d31f62df",
+   "bytes": 1973984
+  },
+  {
+   "cik": 871763,
+   "company": "ManpowerGroup Inc.",
+   "filed": "2025-02-19",
+   "accession": "0000950170-25-023186",
+   "sic": "7363",
+   "division": "I",
+   "url": "https://www.sec.gov/Archives/edgar/data/871763/000095017025023186/man-20241231.htm",
+   "sha256": "f332dc848a9bf7d1ac7d44fd694cc80ed9c973bb86de0b96f209c779bfeb77c4",
+   "bytes": 7275910
+  },
+  {
+   "cik": 874238,
+   "company": "STERLING INFRASTRUCTURE, INC.",
+   "filed": "2025-02-26",
+   "accession": "0000874238-25-000025",
+   "sic": "1600",
+   "division": "C",
+   "url": "https://www.sec.gov/Archives/edgar/data/874238/000087423825000025/strl-20241231.htm",
+   "sha256": "f67e315c8d9ead873209fa902e01103b901eae0d24eb35ac5e582ba86691ab33",
+   "bytes": 1917344
+  },
+  {
+   "cik": 875355,
+   "company": "LENDWAY, INC.",
+   "filed": "2025-03-27",
+   "accession": "0001558370-25-003816",
+   "sic": "0100",
+   "division": "A",
+   "url": "https://www.sec.gov/Archives/edgar/data/875355/000155837025003816/ldwy-20241231x10k.htm",
+   "sha256": "caada2e4ae9584c84d4c98eb9d7a0ca804dca8ac136ab6b3294e2e7d0c0b77c9",
+   "bytes": 1942971
+  },
+  {
+   "cik": 878927,
+   "company": "OLD DOMINION FREIGHT LINE, INC.",
+   "filed": "2025-02-25",
+   "accession": "0000950170-25-026661",
+   "sic": "4213",
+   "division": "E",
+   "url": "https://www.sec.gov/Archives/edgar/data/878927/000095017025026661/odfl-20241231.htm",
+   "sha256": "af553c81b0f8db1cb6bf79c08870b1e95aef50f988527faf7aa42dcb9cff343e",
+   "bytes": 2350997
+  },
+  {
+   "cik": 942126,
+   "company": "TAITRON COMPONENTS INC",
+   "filed": "2025-03-31",
+   "accession": "0001185185-25-000256",
+   "sic": "5065",
+   "division": "F",
+   "url": "https://www.sec.gov/Archives/edgar/data/942126/000118518525000256/tait10k123124.htm",
+   "sha256": "966b568c8aff5df6d84e34703ddcd747c984d4373a4d193c04b250f3c52b48da",
+   "bytes": 612637
+  },
+  {
+   "cik": 1002590,
+   "company": "STAR GROUP, L.P.",
+   "filed": "2025-12-09",
+   "accession": "0001193125-25-311490",
+   "sic": "5990",
+   "division": "G",
+   "url": "https://www.sec.gov/Archives/edgar/data/1002590/000119312525311490/sgu-20250930.htm",
+   "sha256": "ba32428514f3ddbea75a92e3f5e5699d549c7af1b9ba5992b0acae2d9fb03c89",
+   "bytes": 5925558
+  },
+  {
+   "cik": 1015739,
+   "company": "AWARE INC /MA/",
+   "filed": "2025-03-13",
+   "accession": "0000950170-25-038714",
+   "sic": "7372",
+   "division": "I",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015739/000095017025038714/awre-20241231.htm",
+   "sha256": "eeecddebf914f5316dc0e843d53eccc3be7c9a2da09f2b498d7506a7ec4965da",
+   "bytes": 2211650
+  },
+  {
+   "cik": 1042642,
+   "company": "DISH DBS CORP",
+   "filed": "2025-03-19",
+   "accession": "0001558370-25-003292",
+   "sic": "4899",
+   "division": "E",
+   "url": "https://www.sec.gov/Archives/edgar/data/1042642/000155837025003292/ddbs-20241231x10k.htm",
+   "sha256": "1a9d30237dbc6d5bea76b910eeafe056365085173024d2bf5668dad74afe7aad",
+   "bytes": 4195626
+  },
+  {
+   "cik": 1059689,
+   "company": "BrightRock Gold Corp",
+   "filed": "2025-03-14",
+   "accession": "0001683168-25-001606",
+   "sic": "9995",
+   "division": "J",
+   "url": "https://www.sec.gov/Archives/edgar/data/1059689/000168316825001606/brightrock_10k-12312005.htm",
+   "sha256": "f57bd6564c6a9dea85298c8959d954b32b3a442dfaafadd4d840e5e11ac94a10",
+   "bytes": 287068
+  },
+  {
+   "cik": 1163739,
+   "company": "NABORS INDUSTRIES LTD",
+   "filed": "2025-02-13",
+   "accession": "0001558370-25-000926",
+   "sic": "1381",
+   "division": "B",
+   "url": "https://www.sec.gov/Archives/edgar/data/1163739/000155837025000926/nbr-20241231x10k.htm",
+   "sha256": "7af217afede5511d8e779e2084745eaecf903524714d839fdc6aa8c8d4c082ac",
+   "bytes": 3938017
+  },
+  {
+   "cik": 1172358,
+   "company": "DORCHESTER MINERALS, L.P.",
+   "filed": "2025-02-20",
+   "accession": "0001437749-25-004616",
+   "sic": "1311",
+   "division": "B",
+   "url": "https://www.sec.gov/Archives/edgar/data/1172358/000143774925004616/dmlp20241231_10k.htm",
+   "sha256": "27eabe335b7d228f54f317ef20d82eb7d696b4f01079387bb60f17b6ef068e25",
+   "bytes": 1122717
+  },
+  {
+   "cik": 1289237,
+   "company": "U. S. Premium Beef, LLC",
+   "filed": "2025-03-13",
+   "accession": "0001683168-25-001583",
+   "sic": "0200",
+   "division": "A",
+   "url": "https://www.sec.gov/Archives/edgar/data/1289237/000168316825001583/uspb_i10k-122824.htm",
+   "sha256": "3880b2ca40663d4ad37eb5ac8f155b1ea97bf5c66d10e9b4b8d5d008327393f7",
+   "bytes": 1233303
+  },
+  {
+   "cik": 1342423,
+   "company": "Limoneira CO",
+   "filed": "2025-12-23",
+   "accession": "0001342423-25-000039",
+   "sic": "0100",
+   "division": "A",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342423/000134242325000039/lmnr-20251031.htm",
+   "sha256": "a423c8019a989681ebb5bea7c0877d75f1a27e3b35d3befafaf0797e41eea4a1",
+   "bytes": 2775592
+  },
+  {
+   "cik": 1364397,
+   "company": "RIDGEWOOD ENERGY T FUND LLC",
+   "filed": "2025-02-26",
+   "accession": "0001214659-25-003518",
+   "sic": "1382",
+   "division": "B",
+   "url": "https://www.sec.gov/Archives/edgar/data/1364397/000121465925003518/t13025110k.htm",
+   "sha256": "a9b649e5b1fb4643f51e9bbfad4a475f556cbd0f78923161c32337f5b525d48f",
+   "bytes": 629617
+  },
+  {
+   "cik": 1372020,
+   "company": "Great Lakes Dredge & Dock CORP",
+   "filed": "2025-02-21",
+   "accession": "0000950170-25-024407",
+   "sic": "1600",
+   "division": "C",
+   "url": "https://www.sec.gov/Archives/edgar/data/1372020/000095017025024407/gldd-20241231.htm",
+   "sha256": "4bb20aa7034364d949b8969819b939cd2d8131d0bd20261abb4b00c5dc1061ff",
+   "bytes": 3403478
+  },
+  {
+   "cik": 1416697,
+   "company": "Blue Line Protection Group, Inc.",
+   "filed": "2025-03-31",
+   "accession": "0001641172-25-001434",
+   "sic": "5900",
+   "division": "G",
+   "url": "https://www.sec.gov/Archives/edgar/data/1416697/000164117225001434/form10-k.htm",
+   "sha256": "6d3b43e86a824bc46d51e4d0094dfce37fd99fdbb111a5c12b665bca48811984",
+   "bytes": 1111720
+  },
+  {
+   "cik": 1435064,
+   "company": "CEMTREX INC",
+   "filed": "2025-12-29",
+   "accession": "0001493152-25-029383",
+   "sic": "1700",
+   "division": "C",
+   "url": "https://www.sec.gov/Archives/edgar/data/1435064/000149315225029383/form10-k.htm",
+   "sha256": "fdce3d026d26fb9055edfef3f7f298ee1ba56b73ee8a18dc423c007b91060645",
+   "bytes": 2757683
+  },
+  {
+   "cik": 1439725,
+   "company": "BIODESIX INC",
+   "filed": "2025-03-03",
+   "accession": "0000950170-25-030835",
+   "sic": "8071",
+   "division": "I",
+   "url": "https://www.sec.gov/Archives/edgar/data/1439725/000095017025030835/bdsx-20241231.htm",
+   "sha256": "60a272b0ab4376fa9a53b369fda8bde79bbf246a01bb759a3ebe995940471762",
+   "bytes": 3296951
+  },
+  {
+   "cik": 1466593,
+   "company": "Otter Tail Corp",
+   "filed": "2025-02-19",
+   "accession": "0001466593-25-000034",
+   "sic": "4911",
+   "division": "E",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466593/000146659325000034/ottr-20241231.htm",
+   "sha256": "6ff4e59afa2a5c4fc94a7003b376f66c0eedf6077bc0b03a2437257c7df78f76",
+   "bytes": 3238255
+  },
+  {
+   "cik": 1528129,
+   "company": "Vital Energy, Inc.",
+   "filed": "2025-02-24",
+   "accession": "0001528129-25-000045",
+   "sic": "1311",
+   "division": "B",
+   "url": "https://www.sec.gov/Archives/edgar/data/1528129/000152812925000045/vtle-20241231.htm",
+   "sha256": "691d44b8cf371cdb50fd790d5548002b9249a064ae3d1611736a51751a1506fa",
+   "bytes": 3226220
+  },
+  {
+   "cik": 1530979,
+   "company": "Honest Company, Inc.",
+   "filed": "2025-02-26",
+   "accession": "0001530979-25-000016",
+   "sic": "5961",
+   "division": "G",
+   "url": "https://www.sec.gov/Archives/edgar/data/1530979/000153097925000016/hnst-20241231.htm",
+   "sha256": "bbc34e7ef070169227497ec23f386b7facae23cb6f0d7a1ab8ff451afd137a9d",
+   "bytes": 1838141
+  },
+  {
+   "cik": 1611052,
+   "company": "PROCORE TECHNOLOGIES, INC.",
+   "filed": "2025-02-26",
+   "accession": "0001628280-25-008121",
+   "sic": "7372",
+   "division": "I",
+   "url": "https://www.sec.gov/Archives/edgar/data/1611052/000162828025008121/pcor-20241231.htm",
+   "sha256": "7210befe4fa9d2cd44131f162fa3ba121da46928bc242d0ff37271f0fe974d95",
+   "bytes": 2105674
+  },
+  {
+   "cik": 1643154,
+   "company": "iANTHUS CAPITAL HOLDINGS, INC.",
+   "filed": "2025-03-24",
+   "accession": "0000950170-25-043874",
+   "sic": "0100",
+   "division": "A",
+   "url": "https://www.sec.gov/Archives/edgar/data/1643154/000095017025043874/ithuf-20241231.htm",
+   "sha256": "eb6afe19d464ea910ddaa002b89780492ce0f2a50ca72e43bd97e70531d3cab0",
+   "bytes": 4808528
+  },
+  {
+   "cik": 1698530,
+   "company": "EXICURE, INC.",
+   "filed": "2025-03-18",
+   "accession": "0001698530-25-000019",
+   "sic": "2834",
+   "division": "D",
+   "url": "https://www.sec.gov/Archives/edgar/data/1698530/000169853025000019/xcur-20241231.htm",
+   "sha256": "40cc169f36b74de42a1ff416702d7b059532c1ba038b766ccd8939597a01e4f9",
+   "bytes": 1324363
+  },
+  {
+   "cik": 1752594,
+   "company": "CSAIL 2018-C14 Commercial Mortgage Trust",
+   "filed": "2025-03-11",
+   "accession": "0001888524-25-004295",
+   "sic": "6189",
+   "division": "H",
+   "url": "https://www.sec.gov/Archives/edgar/data/1752594/000188852425004295/csc18c14_10k-2024.htm",
+   "sha256": "475ff933491cfb277cba87ed8a99f22177c9255829404b2c92ff13fc1e781e47",
+   "bytes": 173509
+  },
+  {
+   "cik": 1754226,
+   "company": "Orange County Bancorp, Inc. /DE/",
+   "filed": "2025-03-17",
+   "accession": "0001558370-25-003120",
+   "sic": "6022",
+   "division": "H",
+   "url": "https://www.sec.gov/Archives/edgar/data/1754226/000155837025003120/tmb-20241231x10k.htm",
+   "sha256": "5ba89b9caa00810ff35ecc2c71e4f92d0f658e6fd3e0f6df02c55b88b6a212c0",
+   "bytes": 5721842
+  },
+  {
+   "cik": 1814215,
+   "company": "Nuburu, Inc.",
+   "filed": "2025-04-15",
+   "accession": "0000950170-25-054321",
+   "sic": "3690",
+   "division": "D",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231.htm",
+   "sha256": "b82bdbeea89b911189e791b09a7a057c2bd899b7b6567a147a2d637e76f4e563",
+   "bytes": 4049951
+  },
+  {
+   "cik": 1825088,
+   "company": "Dream Finders Homes, Inc.",
+   "filed": "2025-02-25",
+   "accession": "0001825088-25-000014",
+   "sic": "1531",
+   "division": "C",
+   "url": "https://www.sec.gov/Archives/edgar/data/1825088/000182508825000014/dfh-20241231.htm",
+   "sha256": "6a291e7bd34453af55864ba8d7bf953aad12dbce9f7dd4953347460134a3a414",
+   "bytes": 1951270
+  },
+  {
+   "cik": 1840780,
+   "company": "Local Bounti Corporation/DE",
+   "filed": "2025-03-31",
+   "accession": "0001840780-25-000009",
+   "sic": "0100",
+   "division": "A",
+   "url": "https://www.sec.gov/Archives/edgar/data/1840780/000184078025000009/locl-20241231.htm",
+   "sha256": "65295400d3602af9621a8991894f6cb6e15e9cc2312708b9e63840ca35d88ede",
+   "bytes": 1511869
+  },
+  {
+   "cik": 1850059,
+   "company": "Flag Ship Acquisition Corp",
+   "filed": "2025-03-04",
+   "accession": "0001829126-25-001450",
+   "sic": "6770",
+   "division": "H",
+   "url": "https://www.sec.gov/Archives/edgar/data/1850059/000182912625001450/flagshipacq_10k.htm",
+   "sha256": "6d93f516bf1a41bfee7046308a7f0b40de53c6383c586fa3136e9e2df0aaabee",
+   "bytes": 1275276
+  },
+  {
+   "cik": 1865120,
+   "company": "Broad Capital Acquisition Corp",
+   "filed": "2025-04-15",
+   "accession": "0001641172-25-004873",
+   "sic": "6770",
+   "division": "H",
+   "url": "https://www.sec.gov/Archives/edgar/data/1865120/000164117225004873/form10-k.htm",
+   "sha256": "8787af58e014036957be111aab0a7fb85f7dec5c19cfa9e9936feaecbea15901",
+   "bytes": 1083219
+  },
+  {
+   "cik": 1894562,
+   "company": "Prime Medicine, Inc.",
+   "filed": "2025-02-28",
+   "accession": "0001628280-25-008884",
+   "sic": "2836",
+   "division": "D",
+   "url": "https://www.sec.gov/Archives/edgar/data/1894562/000162828025008884/prme-20241231.htm",
+   "sha256": "eea77c4f31a3c80bf3598bfb685752e7e224d81fc99f7859236fecc2ccc5f11c",
+   "bytes": 2020357
+  },
+  {
+   "cik": 1897762,
+   "company": "Ingram Micro Holding Corp",
+   "filed": "2025-03-05",
+   "accession": "0001628280-25-010298",
+   "sic": "5045",
+   "division": "F",
+   "url": "https://www.sec.gov/Archives/edgar/data/1897762/000162828025010298/ingm-20241228.htm",
+   "sha256": "50c807b81fd783c136fb422fca6aa18c844fb570b781cfdb8b8ab4901bda06d5",
+   "bytes": 3020162
+  },
+  {
+   "cik": 1907730,
+   "company": "Yotta Acquisition Corp",
+   "filed": "2025-03-31",
+   "accession": "0001829126-25-002220",
+   "sic": "5500",
+   "division": "G",
+   "url": "https://www.sec.gov/Archives/edgar/data/1907730/000182912625002220/yottaacq_10k.htm",
+   "sha256": "160a840553ed42a4912eb2fb7a9182595bc1975936eb6a5a484b83f4e19e5054",
+   "bytes": 959060
+  },
+  {
+   "cik": 1997652,
+   "company": "Tamboran Resources Corp",
+   "filed": "2025-09-25",
+   "accession": "0001628280-25-042774",
+   "sic": "1311",
+   "division": "B",
+   "url": "https://www.sec.gov/Archives/edgar/data/1997652/000162828025042774/trc-20250630.htm",
+   "sha256": "5dbd9a5d2aab7906a4b2576bf4191568c12fb9f7911e7b240b258a0e3288b378",
+   "bytes": 2229613
+  }
+ ]
+}

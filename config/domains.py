@@ -162,7 +162,9 @@ REGISTER = (
         "public information, may be copied without the SEC's permission",
         "usable",
         "https://www.sec.gov/privacy",
-        reason="questions written in-house; downloads need Hemanth's User-Agent",
+        # The pin: config/sec_filings.json (40 filings drawn 2026-12-19) and its sha256.
+        revision=("sha256 eecb1d1b62cda51ffe9a0812fc8406d0c378ddb2bc0c52c70884b722d427caec"),
+        reason="questions written by Opus after the draw; downloads need the EDGAR User-Agent",
     ),
     DomainSource(
         "yixuantt/MultiHopRAG",
