@@ -1034,3 +1034,9 @@ def test_overnight_report_names_the_default_and_marks_itself_provisional(tmp_pat
     failing = passing | {"D1": DomainPrecision(Precision(30, 50), {})}
     overnight_report(runs, failing, 1.0, notes, tmp_path)
     assert "The alias graph fails G1 in: D1." in (tmp_path / "REPORT.md").read_text()
+
+
+def test_e29_a_name_with_no_capital_initial_is_not_an_acronym_and_does_not_crash() -> None:
+    text = 'the fund invests in units of the 401(k) plan ("Plan Units") and (the "401k").'
+    graph = alias_graph([Document("d", "", "t", text)])
+    assert all(a.alias != "401k" or a.kind != "short form" for a in graph.aliases)

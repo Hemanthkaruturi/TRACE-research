@@ -194,6 +194,8 @@ class AliasGraph:
 
 def _initials_fit(short: str, name: str) -> bool:
     initials = "".join(word[0] for word in name.split() if word[0].isupper())
+    if not initials or not short:
+        return False  # a name or short form with no capital initial cannot be an acronym
     letters = iter(initials)
     return short[0] == initials[0] and all(letter in letters for letter in short)
 
