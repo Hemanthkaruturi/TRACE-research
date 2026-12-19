@@ -1,7 +1,7 @@
 ---
 id: 005-cross-domain-confirmation
 spec: spec.md
-spec_version: 49234772600b811ae02bd70487edc4f66cce23c85c263646f0f1b3ea897bc5dc
+spec_version: 3a2b278f828009e7bf0eef3057cddda647acaf2187b5033a9bfee3599c73cc7b
 plan: plan.md
 created: 2026-12-18
 ---
