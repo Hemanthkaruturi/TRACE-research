@@ -5,6 +5,7 @@ import hashlib
 import json
 import logging
 import platform
+import shutil
 from dataclasses import asdict, replace
 from functools import cache, partial
 from pathlib import Path
@@ -52,6 +53,7 @@ from connectors.corpus.grading import (
     Candidate,
     blind_questions,
     judge,
+    judge_check_sheet,
     labelled_questions,
     review_check_sheet,
     review_with_opus,
@@ -334,6 +336,38 @@ def review_paraphrases(name: str | None) -> int:
     return 0
 
 
+def h1_packet(output: Path) -> int:
+    """H1's spot-check sheets, with no Opus answer shown: 15 aliases and 15 paraphrase
+    verdicts per domain, and 20 labels per labelled domain (overnight brief §9)."""
+    folder = output / "H1"
+    folder.mkdir(parents=True, exist_ok=True)
+    copied = []
+    for name, sheet in _alias_sheets().items():
+        check = give_to_checker(sheet)
+        copied.append(shutil.copy(check, folder / f"aliases-{slug(name)}.csv"))
+    for name in OPUS_PARAPHRASES:
+        sheet = _grading("paraphrase-review", name) / "review.csv"
+        if sheet.with_name("review--opus.csv").exists():
+            check = review_check_sheet(sheet)
+            copied.append(shutil.copy(check, folder / f"paraphrases-{slug(name)}.csv"))
+    for name in BLIND_QUESTIONS:
+        labels = _grading("label", name) / "labels.jsonl"
+        if not labels.exists():
+            continue
+        items = [json.loads(line) for line in labels.read_text().splitlines()]
+        found = {i["id"]: [Candidate(**_fields(c)) for c in i["candidates"]] for i in items}
+        path = folder / f"labels-{slug(name)}.csv"
+        if not path.exists():
+            judge_check_sheet(path, {i["id"]: i["text"] for i in items}, found)
+        copied.append(path)
+    LOG.info("H1 packet: %d sheets in %s", len(copied), folder)
+    return 0
+
+
+def _fields(candidate: dict[str, Any]) -> dict[str, Any]:
+    return {key: candidate[key] for key in ("document", "title", "start", "end", "text")}
+
+
 def write_blind_questions(name: str | None) -> int:
     """Three persona sessions given only the description and a title sample (FR-7)."""
     if name not in BLIND_QUESTIONS:
@@ -411,6 +445,8 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         return label_pools(options.domain)
     if options.phase == "paraphrase-review":
         return review_paraphrases(options.domain)
+    if options.phase == "h1-packet":
+        return h1_packet(options.output)
     if not git_commit:
         raise ValueError("A local Git commit is required for scored benchmark runs")
     if options.domain is None:

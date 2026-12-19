@@ -82,6 +82,7 @@ def main(
             "blind-questions",
             "label",
             "paraphrase-review",
+            "h1-packet",
         ),
         default="laptop",
     )
