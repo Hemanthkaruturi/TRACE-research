@@ -138,5 +138,13 @@
   "G1, 2026-12-19: the alias check is settled by L1 and L2 (45 of 50 per domain, precision by kind); one more generic fix round is allowed, and a domain still failing fails rule 2 (RFC-0006 Changes). No retrieval result scored.",
   "G1, 2026-12-19: rater copies and settlement sheets carry Hemanth's rating guide and a note column; sheet layout only, no change to any result."
  ],
- "crash_fixes": []
+ "crash_fixes": [
+  {
+   "commit": "8b231a022ce1da145053404ea5feee8610fad2a4",
+   "files": [
+    "confirmation_track.py"
+   ],
+   "reason": "--phase g1 read settlement sheets that did not exist yet and stopped; it now lists those domains as waiting. G1 bookkeeping only; no domain run used the code."
+  }
+ ]
 }
