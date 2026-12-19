@@ -16,6 +16,7 @@ from config.domains import LEGALBENCH_SOURCES, DomainSource
 from config.scale_sources import QWEN_EMBED
 from config.sources import ENCODER
 from connectors.corpus.annotation_runner import CACHE
+from connectors.corpus.company_domains import ASTER, ERB, aster, enterprise
 from connectors.corpus.domain_sources import Domain, beir, cleared, legalbench_archive
 from connectors.corpus.releases import fetch
 from connectors.corpus.wikinews import NAME as WIKINEWS
@@ -30,13 +31,20 @@ from entrypoints.cli.pilot import ConfirmationOptions
 
 # The frozen default indexes with full precision (RFC-0006 §3 row 19); the GPU batches more.
 GPU_BATCH = 64
+ERB_TIERS = {"EnterpriseRAG-Bench 10M": "10M", "EnterpriseRAG-Bench 20M": "20M"}
 # Full precision for documents and queries (RFC-0006 §3 row 19; int8 was slower on the c3).
 WEIGHTS = "onnx/model.onnx"
 
 
-def _domain(name: str) -> tuple[Domain, list[DomainSource]]:
+def _domain(name: str, wording: str) -> tuple[Domain, list[DomainSource]]:
     """The domain and its register entries; each loader refuses before download unless the
-    entry is cleared (FR-13)."""
+    entry is cleared (FR-13). Only the company domains have reviewed paraphrases yet."""
+    if name in ERB_TIERS:
+        return enterprise(ERB_TIERS[name], CACHE, wording), [cleared(ERB)]
+    if name == ASTER:
+        return aster(Path(), wording), [cleared(ASTER)]
+    if wording != "original":
+        raise ValueError(f"{name} has no reviewed paraphrases yet; they come with T015")
     if name.startswith("BeIR/"):
         return beir(name, CACHE), [cleared(name)]
     if name == "LegalBench-RAG":
@@ -96,7 +104,7 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         device=options.device,
     )
     begin = perf_counter()
-    domain, entries = _domain(options.domain)
+    domain, entries = _domain(options.domain, options.wording)
     if not domain.questions:
         # Wikinews has blind questions only; they arrive with T015.
         raise ValueError(f"{options.domain} has no questions yet")
@@ -108,6 +116,7 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         "phase": "confirmation domain",
         # Before G0 there is no freeze; such runs are dry runs, not results (spec 005 FR-12).
         "frozen": frozen,
+        "wording": options.wording,
         "git_commit": git_commit,
         "hardware": platform.platform(),
         "device": options.device,

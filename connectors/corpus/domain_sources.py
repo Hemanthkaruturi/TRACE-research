@@ -16,6 +16,7 @@ from connectors.corpus.releases import download, rows
 from connectors.corpus.web_text import PlainText, plain_text
 from core.retrieval.corpus import Block, Document, stable_order
 from core.retrieval.domain_scoring import DomainQuestion, Gold
+from core.retrieval.product_brief import PackageQuestion
 
 
 def cleared(name: str) -> DomainSource:
@@ -67,6 +68,10 @@ class Domain:
     parse_failures: Counter[str] = field(default_factory=Counter)
     # Documents left out before indexing, with the reason (licence, not published).
     documents_excluded: dict[str, str] = field(default_factory=dict)
+    # Documents belong to permission groups (their source), so the access check applies.
+    permissions: bool = False
+    # Product-brief questions, scored by the spec 004 package scorer instead of spans.
+    package_questions: dict[str, PackageQuestion] = field(default_factory=dict)
 
 
 def sampled(questions: list[DomainQuestion], limit: int = QUESTION_SAMPLE) -> list[DomainQuestion]:
@@ -75,9 +80,13 @@ def sampled(questions: list[DomainQuestion], limit: int = QUESTION_SAMPLE) -> li
     return sorted(ordered[:limit], key=lambda question: question.id)
 
 
-def plain_document(doc_id: str, title: str, raw: str, domain: Domain) -> PlainText:
+def plain_document(
+    doc_id: str, title: str, raw: str, domain: Domain, source: str = ""
+) -> PlainText:
+    """A text document split at blank lines; source is its origin (a connector, a file type),
+    which the access check groups by, and defaults to the domain."""
     parsed = plain_text(raw)
-    domain.documents.append(Document(doc_id, title, domain.name, parsed.text))
+    domain.documents.append(Document(doc_id, title, source or domain.name, parsed.text))
     domain.blocks[doc_id] = parsed.blocks
     return parsed
 

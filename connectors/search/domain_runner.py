@@ -27,7 +27,8 @@ from core.retrieval.aliases import AliasGraph, alias_graph
 from core.retrieval.context import no_frame, title_frame
 from core.retrieval.corpus import Offsets, Unit, indexed, table_units, unitize
 from core.retrieval.domain_scoring import DomainQuestion, scored
-from core.retrieval.product_brief import within_budget
+from core.retrieval.product_brief import Returned, score_question, within_budget
+from core.retrieval.scale import audit_hits, persona_groups
 from core.retrieval.scoring import Hit
 
 LOG = logging.getLogger(__name__)
@@ -144,12 +145,28 @@ def build_systems(
     ]
 
 
-def _ranked(system: Built, question: DomainQuestion) -> tuple[list[Unit], float]:
+def _ranked(system: Built, question: DomainQuestion) -> tuple[list[Hit], list[Unit], float]:
     begin = perf_counter()
     hits = system.rank(question.text)
     elapsed = (perf_counter() - begin) * 1000
     units = [system.units[hit.index] for hit in hits]
-    return [unit for unit in units if unit.source_id != question.own_document], elapsed
+    kept = [unit for unit in units if unit.source_id != question.own_document]
+    return hits, kept, elapsed
+
+
+def _question_scores(
+    domain: Domain, question: DomainQuestion, units: Sequence[Unit], budget: int
+) -> dict[str, float]:
+    """Span or document recall and crowding; a product-brief question is scored by the spec 004
+    package scorer instead, which adds current recall, all values and contamination."""
+    found = scored(question, units, budget)
+    package = domain.package_questions.get(question.id)
+    if package is None:
+        return found
+    returned = [Returned(u.source_id, u.evidence, 0.0, float(u.tokens)) for u in units]
+    metrics = dict(score_question(package, returned, budget).metrics)
+    found["recall"] = metrics.pop("evidence_recall")
+    return found | metrics
 
 
 def run_domain(
@@ -165,18 +182,26 @@ def run_domain(
     costs: dict[str, float] = {}
     systems = build_systems(domain, encoder, offsets, folder, graph, vectors_from, costs)
     sources = {doc.id: doc for doc in domain.documents}
+    # Each of the largest sources stands for a persona allowed to see only it (RFC-0002).
+    groups = persona_groups(sources)
     cells: list[dict[str, object]] = []
     for system in systems:
         LOG.info("%s: running %s on %d questions", domain.name, system.name, len(domain.questions))
         per_budget: dict[int, dict[str, dict[str, float]]] = {budget: {} for budget in BUDGETS}
         times: dict[str, float] = {}
         checked = invalid = 0
+        access: Counter[str] = Counter()
+        audited: set[int] = set()
         with (folder / f"{system.name.lower()}.jsonl").open("w") as returned:
             for question in domain.questions:
-                units, elapsed = _ranked(system, question)
+                hits, units, elapsed = _ranked(system, question)
                 times[question.id] = elapsed
                 for budget in BUDGETS:
-                    per_budget[budget][question.id] = scored(question, units, budget)
+                    per_budget[budget][question.id] = _question_scores(
+                        domain, question, units, budget
+                    )
+                if domain.permissions:
+                    audit_hits(hits, system.units, sources, groups, audited, access)
                 for unit in within_budget(units, max(BUDGETS)):
                     checked += 1
                     invalid += not unit.resolves(sources[unit.source_id])
@@ -194,6 +219,7 @@ def run_domain(
                     "units": len(system.units),
                     "citations_checked": checked,
                     "citations_invalid": invalid,
+                    "access": dict(access) if domain.permissions else None,
                 }
             )
     return {

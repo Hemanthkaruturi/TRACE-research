@@ -6,7 +6,7 @@ import json
 import re
 from collections.abc import Sequence
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
 import httpx
 import numpy as np
@@ -14,6 +14,7 @@ import pytest
 
 from config.domains import REGISTER
 from connectors.corpus import domain_sources
+from connectors.corpus.company_domains import accepted_rewrites
 from connectors.corpus.domain_sources import sampled
 from connectors.corpus.sheets import accepted, labelling_sheet, paraphrase_sample, review_sheet
 from connectors.corpus.web_text import html_blocks
@@ -28,6 +29,7 @@ from core.retrieval.confirmation import Comparison, compare, decide, domain_aver
 from core.retrieval.context import no_frame, title_frame
 from core.retrieval.corpus import Block, Document, Unit, table_units, unitize
 from core.retrieval.domain_scoring import DomainQuestion, Gold, scored
+from core.retrieval.product_brief import Evidence, PackageQuestion
 from tests.test_fixes import _Encoder
 
 
@@ -51,7 +53,11 @@ def test_e12_uncleared_sources_are_refused_before_any_request(
 def test_e12_register_lists_every_verdict() -> None:
     verdicts = {source.verdict for source in REGISTER}
     assert verdicts == {"usable", "dropped", "excluded", "pending"}
-    assert all(source.evidence.startswith("https://") for source in REGISTER)
+    # A public dataset cites the page stating its licence; in-house data cites its own README.
+    assert all(
+        source.evidence.startswith("https://") or Path(source.evidence).is_file()
+        for source in REGISTER
+    )
 
 
 def _offsets(text: str) -> list[tuple[int, int]]:
@@ -561,3 +567,45 @@ def test_e23_legalbench_spans_map_across_unicode_forms(tmp_path: Path) -> None:
     text = next(doc.text for doc in domain.documents if doc.id == gold.document)
     assert text[gold.start : gold.end] == "The Licensee shall pay royalties quarterly."
     assert domain.excluded == {}
+
+
+def test_e24_package_questions_use_the_package_scorer_and_the_access_check(
+    tmp_path: Path,
+) -> None:
+    domain = domain_sources.Domain("Aster fixture", [], {}, [], permissions=True)
+    domain_sources.plain_document(
+        "specs.md", "specs", "The Pro Max display is 6.9 inches.", domain, "md"
+    )
+    domain_sources.plain_document(
+        "old.md", "old", "Old draft: the Pro Max display is 6.7.", domain, "md"
+    )
+    domain_sources.plain_document("notes.txt", "notes", "Battery notes only.", domain, "txt")
+    package = PackageQuestion(
+        "Q01",
+        "spec",
+        "Pro Max display size",
+        "Pro Max screen size",
+        True,
+        (Evidence(frozenset({"specs.md"}), "6.9 inches", "6.9", "current", None),),
+        frozenset({"old.md"}),
+    )
+    domain.questions.append(DomainQuestion("Q01", package.question, (Gold("specs.md"),)))
+    domain.package_questions["Q01"] = package
+    result = run_domain(domain, cast(ScaleEncoder, _DomainEncoder()), _offsets, tmp_path / "run")
+    cells = cast(list[dict[str, Any]], result["cells"])
+    s1 = next(c for c in cells if c["system"] == "S1" and c["budget"] == 8000)
+    scores = s1["per_question"]["Q01"]
+    assert scores["recall"] == 1.0 and scores["current_recall"] == 1.0
+    assert scores["contamination"] == 1.0  # old.md also mentions the Pro Max display
+    assert s1["access"]["unauthorized_units"] == 0 and s1["access"]["query_personas"] > 0
+
+
+def test_e25_only_accepted_rewrites_are_paraphrases(tmp_path: Path) -> None:
+    decisions = tmp_path / "decisions.jsonl"
+    decisions.write_text(
+        "\n".join(
+            json.dumps({"id": qid, "rewrite": f"reworded {qid}", "decision": decision})
+            for qid, decision in (("q1", "accept"), ("q2", "reject"), ("q3", "accept"))
+        )
+    )
+    assert accepted_rewrites(decisions) == {"q1": "reworded q1", "q3": "reworded q3"}

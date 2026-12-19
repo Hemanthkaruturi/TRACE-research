@@ -15,6 +15,10 @@ NO_PARAPHRASES = ("BeIR/nq", "BeIR/arguana")
 WRITERS = ("W1", "W2", "W3")
 LABELLERS = ("L1", "L2")
 SEC_AUTHOR = "F1"
+# The company domains' inputs: the RFC-0002 reference run's tiers and cohorts, and the
+# EnterpriseRAG-Bench paraphrases reviewed for spec 003 (FR-6).
+ERB_BASELINE_RUN = "runs/scale-reference-c3-b8b6da9"
+ERB_REVIEWED_PARAPHRASES = "runs/paraphrase-4f2f633/review-sample-fresh-decisions.jsonl"
 RESAMPLES = 10_000
 ALPHA = 0.05
 WARNING_POINTS = -2.0

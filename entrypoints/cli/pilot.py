@@ -47,6 +47,7 @@ class ConfirmationOptions:
     vectors_from: Path | None
     runs: tuple[Path, ...] = ()
     usd_per_hour: float | None = None
+    wording: str = "original"
 
 
 def main(
@@ -112,6 +113,12 @@ def main(
     parser.add_argument("--vectors-from", type=Path, help="Domain run whose Qwen vectors to reuse")
     parser.add_argument("--runs", type=Path, nargs="*", default=[], help="Domain runs to report")
     parser.add_argument(
+        "--wording",
+        choices=("original", "paraphrase"),
+        default="original",
+        help="Question wording for --phase domain; paraphrases are the reviewed ones",
+    )
+    parser.add_argument(
         "--vectors", type=Path, help="RFC-0003 fixes run whose 10M bge-micro vectors to reuse"
     )
     args = parser.parse_args()
@@ -147,6 +154,7 @@ def main(
                     args.vectors_from,
                     tuple(args.runs),
                     args.usd_per_hour,
+                    args.wording,
                 )
             )
         if args.benchmark == "product":

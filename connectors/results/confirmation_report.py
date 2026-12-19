@@ -252,9 +252,18 @@ def _integrity(runs: Sequence[Run]) -> list[str]:
         for cell in (c for c in run["cells"] if c["budget"] == PRIMARY_BUDGET):
             lines.append(
                 f"| {run['domain']} | {cell['system']} | {cell.get('citations_checked', '—')} "
-                f"| {cell.get('citations_invalid', '—')} | not applicable: public data |"
+                f"| {cell.get('citations_invalid', '—')} | {_access(cell.get('access'))} |"
             )
     return lines
+
+
+def _access(audit: Mapping[str, int] | None) -> str:
+    if not audit:
+        return "not applicable: no permissions"
+    return (
+        f"{audit['unauthorized_units']} unauthorised of {audit['returned_units']:,} units "
+        f"over {audit['query_personas']:,} persona queries"
+    )
 
 
 def _gates(runs: Sequence[Run]) -> list[str]:

@@ -39,6 +39,15 @@ _BEIR_PAPER = "https://arxiv.org/abs/2104.08663 (appendix E)"
 
 REGISTER = (
     DomainSource(
+        "Aster 7 v2.1",
+        "company",
+        "in-house: a fictional company, written for this benchmark",
+        "usable",
+        "aster7_v2.1/README.md",
+        "115b4b6eb6d9595af0b09efd8161a670a14e8975a7268866835ddd471e69786a",
+        reason="the corpus sha256 recorded in config/sources.py",
+    ),
+    DomainSource(
         "onyx-dot-app/EnterpriseRAG-Bench",
         "company",
         "MIT",
