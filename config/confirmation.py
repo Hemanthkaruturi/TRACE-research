@@ -25,6 +25,8 @@ AMENDMENTS = (
     "G1, 2026-12-19: the alias check is settled by L1 and L2 (45 of 50 per domain, precision "
     "by kind); one more generic fix round is allowed, and a domain still failing fails rule 2 "
     "(RFC-0006 Changes). No retrieval result scored.",
+    "G1, 2026-12-19: rater copies and settlement sheets carry Hemanth's rating guide and a note "
+    "column; sheet layout only, no change to any result.",
 )
 # Every domain and wording with a question sample at G0. Wikinews has blind questions only;
 # blind questions, dataset paraphrases and the SEC set join at their own gates.

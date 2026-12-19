@@ -716,7 +716,7 @@ def test_e29_a_surname_needs_the_whole_capitalised_name() -> None:
 
 
 def _rated_copy(sheet: Path, rater: str, answers: list[str]) -> None:
-    rows = list(csv.DictReader(alias_ratings.rater_copy(sheet, rater).open(newline="")))
+    rows = alias_ratings.read_sheet(alias_ratings.rater_copy(sheet, rater))
     for row, answer in zip(rows, answers, strict=True):
         row[alias_ratings.ANSWER] = answer
     with alias_ratings.rater_copy(sheet, rater).open("w", newline="") as out:
@@ -732,7 +732,8 @@ def test_e30_g1_settles_two_raters_and_passes_at_45_of_50(tmp_path: Path) -> Non
     write_sheet(
         sheet, header, [[f"A{i}", f"N{i}", k, "local", "d", "c", ""] for i, k in enumerate(kinds)]
     )
-    alias_ratings.give_to_raters(sheet)
+    copies = alias_ratings.give_to_raters(sheet)
+    assert all(c.read_text().startswith(f"# {alias_ratings.GUIDE[0]}") for c in copies)
     _rated_copy(sheet, "L1", ["yes"] * 50)
     with pytest.raises(ValueError, match="answer yes or no"):
         alias_ratings.settlement_sheet(sheet)  # L2 has not rated yet
@@ -740,7 +741,7 @@ def test_e30_g1_settles_two_raters_and_passes_at_45_of_50(tmp_path: Path) -> Non
     settled = alias_ratings.settlement_sheet(sheet)
     with pytest.raises(ValueError, match="answer yes or no"):
         alias_ratings.settled_precision(sheet)  # five disagreements still open
-    rows = list(csv.DictReader(settled.open(newline="")))
+    rows = alias_ratings.read_sheet(settled)
     for row in rows[:5]:
         row[alias_ratings.SETTLED] = "no"
     write_sheet(settled, list(rows[0]), [list(row.values()) for row in rows])
