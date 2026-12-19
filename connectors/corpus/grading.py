@@ -12,9 +12,9 @@ from pathlib import Path
 
 from config.confirmation import (
     JUDGE_SPOT_CHECKS,
+    LABELS,
     PERSONAS,
     POOL_DEPTH,
-    QUESTIONS_PER_PERSONA,
     SEED,
     SPOT_AGREEMENT,
     SPOT_CHECKS,
@@ -56,7 +56,12 @@ def title_sample(documents: Mapping[str, Document]) -> list[str]:
     return sorted(_seeded(titles, "titles")[:TITLE_SAMPLE])
 
 
-def persona_prompt(persona: str, description: str, titles: Sequence[str]) -> str:
+def persona_split(total: int) -> list[int]:
+    """A domain's question count split across the personas, the first taking any extra."""
+    return [total // len(PERSONAS) + (i < total % len(PERSONAS)) for i in range(len(PERSONAS))]
+
+
+def persona_prompt(persona: str, description: str, titles: Sequence[str], count: int) -> str:
     return "\n".join(
         [
             f"You are {_PERSONA_BRIEFS[persona]}. You have a collection of documents you have "
@@ -67,28 +72,33 @@ def persona_prompt(persona: str, description: str, titles: Sequence[str]) -> str
             "Titles:",
             *(f"- {title}" for title in titles),
             "",
-            f"Write {QUESTIONS_PER_PERSONA} questions you would really search this collection "
+            f"Write {count} questions you would really search this collection "
             "for in your work, each with the task that leads to it. Write them in your own "
-            "words; do not guess at what the documents say.",
+            "words, as you would ask them on an ordinary day; do not guess at what the "
+            "documents say.",
             'Reply with only a JSON array of {"task": "...", "question": "..."} objects.',
         ]
     )
 
 
 def write_questions(
-    domain: str, description: str, titles: Sequence[str], grader: Grader, out: Path
+    domain: str,
+    description: str,
+    titles: Sequence[str],
+    total: int,
+    grader: Grader,
+    out: Path,
 ) -> Path:
     """Three persona sessions, then the questions frozen with their hash; never rewritten."""
     if out.exists():
         return out
     lines = []
-    for persona in PERSONAS:
-        session = grader(
-            persona_prompt(persona, description, titles), f"questions-{domain}-{persona}"
-        )
+    for persona, count in zip(PERSONAS, persona_split(total), strict=True):
+        prompt = persona_prompt(persona, description, titles, count)
+        session = grader(prompt, f"questions-{domain}-{persona}")
         answers = json_answer(session.text)
-        if not isinstance(answers, list) or len(answers) != QUESTIONS_PER_PERSONA:
-            raise ValueError(f"{domain} {persona}: expected {QUESTIONS_PER_PERSONA} questions")
+        if not isinstance(answers, list) or len(answers) != count:
+            raise ValueError(f"{domain} {persona}: expected {count} questions")
         for number, answer in enumerate(answers, 1):
             question, task = str(answer["question"]).strip(), str(answer["task"]).strip()
             if not question:
@@ -128,9 +138,10 @@ def pool(
 
 def judge_prompt(question: str, candidates: Sequence[Candidate]) -> str:
     lines = [
-        "Below is a question and passages from a document collection. For each passage, say "
-        "whether it is evidence for answering the question: it states something the answer "
-        "needs. Judge each passage on its own text.",
+        "Below is a question and passages from a document collection. Label each passage "
+        '"relevant" if it states something the answer needs, "partly relevant" if it is on '
+        'the topic but does not give what the answer needs, or "not relevant". Judge each '
+        "passage on its own text.",
         "",
         f"Question: {question}",
         "",
@@ -143,8 +154,9 @@ def judge_prompt(question: str, candidates: Sequence[Candidate]) -> str:
             "",
         ]
     lines.append(
-        'Reply with only a JSON array with one {"passage": <number>, "evidence": "yes" or "no"} '
-        "object per passage, in order."
+        'Reply with only a JSON array with one {"passage": <number>, "label": "relevant", '
+        '"partly relevant" or "not relevant", "reason": "<short reason>"} object per passage, '
+        "in order."
     )
     return "\n".join(lines)
 
@@ -158,18 +170,21 @@ def _yes_no(value: object, where: str) -> bool:
 
 def judge(
     question: DomainQuestion, candidates: Sequence[Candidate], grader: Grader
-) -> dict[str, bool]:
-    """One session judges all of a question's candidates."""
+) -> dict[str, dict[str, str]]:
+    """One session labels all of a question's candidates: label and reason per candidate."""
     session = grader(judge_prompt(question.text, candidates), f"judge-{question.id}")
     answers = json_answer(session.text)
     if not isinstance(answers, list) or [a.get("passage") for a in answers] != list(
         range(1, len(candidates) + 1)
     ):
         raise ValueError(f"{question.id}: Opus did not judge every passage once, in order")
-    return {
-        c.key: _yes_no(a["evidence"], f"{question.id} passage {n}")
-        for n, (c, a) in enumerate(zip(candidates, answers, strict=True), 1)
-    }
+    labelled = {}
+    for n, (c, a) in enumerate(zip(candidates, answers, strict=True), 1):
+        label = str(a.get("label", "")).strip().lower()
+        if label not in LABELS:
+            raise ValueError(f"{question.id} passage {n}: label {label!r}")
+        labelled[c.key] = {"label": label, "reason": str(a.get("reason", ""))}
+    return labelled
 
 
 def judge_check_sheet(
@@ -196,12 +211,14 @@ def judge_check_sheet(
     write_sheet(path, header, rows)
 
 
-def checked_judgements(path: Path) -> dict[tuple[str, str], bool]:
-    rows = _rows(path)
-    return {
-        (row["question_id"], row["candidate"]): _yes_no(row["evidence (yes or no)"], path.name)
-        for row in rows
-    }
+def checked_labels(path: Path) -> dict[tuple[str, str], str]:
+    found = {}
+    for row in _rows(path):
+        label = row["label (relevant, partly relevant or not relevant)"].strip().lower()
+        if label not in LABELS:
+            raise ValueError(f"{path.name}: label {label!r}")
+        found[(row["question_id"], row["candidate"])] = label
+    return found
 
 
 def _rows(path: Path) -> list[dict[str, str]]:

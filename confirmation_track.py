@@ -5,7 +5,7 @@ import json
 import logging
 import platform
 from dataclasses import asdict
-from functools import cache
+from functools import cache, partial
 from pathlib import Path
 from time import perf_counter
 from typing import Any
@@ -29,10 +29,13 @@ from config.scale_sources import QWEN_EMBED
 from config.secrets import env_value
 from config.sources import ENCODER
 from connectors.corpus.alias_ratings import (
+    ANSWER,
     agreement,
-    check_sheet,
     give_to_checker,
+    opus_sheet,
+    pass_agreement,
     rate_with_opus,
+    read_sheet,
     settled_precision,
 )
 from connectors.corpus.annotation_runner import CACHE
@@ -43,7 +46,7 @@ from connectors.corpus.edgar import Edgar, draw_filings, sec_filings
 from connectors.corpus.releases import fetch
 from connectors.corpus.wikinews import NAME as WIKINEWS
 from connectors.corpus.wikinews import wikinews
-from connectors.llm.claude_code import grade
+from connectors.llm.claude_code import Session, grade
 from connectors.results.confirmation_report import alias_precision_rows, confirmation_report
 from connectors.results.environment import run_environment
 from connectors.results.freeze import (
@@ -58,7 +61,7 @@ from connectors.results.freeze import (
 from connectors.search.domain_runner import run_domain
 from connectors.search.product_runner import THREADS
 from connectors.search.scale_models import ScaleEncoder
-from core.retrieval.alias_gate import DomainPrecision
+from core.retrieval.alias_gate import DomainPrecision, alias_precision
 from entrypoints.cli.pilot import ConfirmationOptions
 
 LOG = logging.getLogger(__name__)
@@ -134,50 +137,54 @@ def _alias_sheets() -> dict[str, Path]:
     return {names[path.stem]: path for path in sorted(folder.glob("*.csv")) if path.stem in names}
 
 
-def _g1_state(sheet: Path) -> tuple[DomainPrecision, str] | str:
-    """A sheet's settled precision and whose ratings stand, or what it is waiting for."""
+def _graded(prompt: str, label: str, records: Path) -> Session:
+    return grade(prompt, label, records)
+
+
+def _g1_state(sheet: Path) -> tuple[DomainPrecision, str]:
+    """A sheet's precision and whose ratings it rests on: Opus's, provisionally, until H1 has
+    rated the check; then Opus's at 14 of 15 agreement, otherwise H1's full rating."""
     try:
         agreed, checked = agreement(sheet)
     except ValueError:
-        return f"{SPOT_CHECKER} has not rated {check_sheet(sheet).name}"
+        rows = read_sheet(opus_sheet(sheet))
+        ratings = [(row["kind"], row[ANSWER] == "yes") for row in rows]
+        return alias_precision(ratings), f"Opus, provisional until {SPOT_CHECKER} checks"
     if agreed < SPOT_AGREEMENT:
         give_to_checker(sheet, full=True)
-    try:
-        return settled_precision(sheet)
-    except ValueError:
-        return (
-            f"Opus agreed on {agreed} of {checked}; {SPOT_CHECKER} rates "
-            f"{check_sheet(sheet, full=True).name}"
-        )
+    return settled_precision(sheet)
 
 
 def rate_aliases(output: Path) -> int:
-    """G1 (RFC-0006 §7): Opus rates each sheet in a fresh session; H1 checks 15 of its aliases
-    and rates the whole sheet when Opus agrees on fewer than 14; then the precision table."""
+    """G1 (RFC-0006 §7): two Opus passes per sheet in fresh sessions (the second shuffled);
+    H1's 15-alias check copies; then the precision table with the passes' agreement."""
     sheets = _alias_sheets()
     if not sheets:
         raise ValueError(f"No alias sheets in {ALIAS_SHEETS}")
-    records = Path(ALIAS_SHEETS) / "sessions"
     precision, lines = {}, []
     for name, sheet in sheets.items():
-        rate_with_opus(sheet, lambda prompt, label: grade(prompt, label, records))
+        records = output / "grading" / "alias-rate" / slug(name)
+        rate_with_opus(sheet, partial(_graded, records=records))
         give_to_checker(sheet)
-        state = _g1_state(sheet)
-        if isinstance(state, str):
-            lines.append(f"- {name}: waiting: {state}")
-        else:
-            precision[name] = state[0]
-            lines.append(f"- {name}: ratings from {state[1]}")
+        found, whose = _g1_state(sheet)
+        precision[name] = found
+        same, rated = pass_agreement(sheet)
+        lines.append(
+            f"- {name}: ratings from {whose}; the two Opus passes agree on {same} of {rated}"
+        )
     output.mkdir(parents=True, exist_ok=True)
     body = ["# G1 alias precision", "", *alias_precision_rows(precision), "", *lines]
-    (output / "g1-aliases.md").write_text("\n".join(body) + "\n")
+    (output / "G1.md").write_text("\n".join(body) + "\n")
     return 0
 
 
 def _settled() -> dict[str, DomainPrecision]:
-    """Settled precision for the report; a domain still being rated is left out."""
-    states = {name: _g1_state(sheet) for name, sheet in _alias_sheets().items()}
-    return {name: state[0] for name, state in states.items() if not isinstance(state, str)}
+    """Precision for the report from every sheet Opus has rated."""
+    return {
+        name: _g1_state(sheet)[0]
+        for name, sheet in _alias_sheets().items()
+        if opus_sheet(sheet).exists()
+    }
 
 
 def write_report(options: ConfirmationOptions) -> int:

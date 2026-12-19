@@ -434,11 +434,15 @@ def test_e6_the_pool_is_deduplicated_shuffled_anonymous_and_judged_in_one_sessio
             re.fullmatch(r"\[\d\] Title: Title [a-e] \| Location: [a-e], characters 0-10", ln)
             for ln in lines
         )
-        reply = [{"passage": n, "evidence": "yes" if n == 1 else "no"} for n in range(1, 6)]
+        reply = [
+            {"passage": n, "label": "relevant" if n == 1 else "not relevant", "reason": "r"}
+            for n in range(1, 6)
+        ]
         return Session(name, json.dumps(reply), Path("unused"))
 
     judged = grading.judge(question, found, grader)
-    assert len(sessions) == 1 and "S1" not in sessions[0] and sum(judged.values()) == 1
+    assert len(sessions) == 1 and "S1" not in sessions[0]
+    assert [v["label"] for v in judged.values()].count("relevant") == 1
 
 
 def test_e6_persona_sessions_see_only_the_description_and_titles(tmp_path: Path) -> None:
@@ -449,18 +453,20 @@ def test_e6_persona_sessions_see_only_the_description_and_titles(tmp_path: Path)
 
     def grader(prompt: str, name: str) -> Session:
         prompts.append(prompt)
-        reply = [{"task": "t", "question": f"{name} {n}"} for n in range(10)]
+        count = int(re.search(r"Write (\d+) questions", prompt).group(1))  # type: ignore[union-attr]  # the prompt always states it
+        reply = [{"task": "t", "question": f"{name} {n}"} for n in range(count)]
         return Session(name, json.dumps(reply), tmp_path / f"{name}.json")
 
     out = grading.write_questions(
-        "finance", "Annual reports.", titles, grader, tmp_path / "q.jsonl"
+        "finance", "Annual reports.", titles, 40, grader, tmp_path / "q.jsonl"
     )
     assert len(prompts) == 3 and not any("SECRET" in p for p in prompts)
     lines = out.read_text().splitlines()
-    assert len(lines) == 30 and {json.loads(line)["persona"] for line in lines} == set(PERSONAS)
+    assert grading.persona_split(40) == [14, 13, 13]
+    assert len(lines) == 40 and {json.loads(line)["persona"] for line in lines} == set(PERSONAS)
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     assert out.with_suffix(".sha256").read_text().strip() == digest
-    grading.write_questions("finance", "Changed.", titles, grader, out)
+    grading.write_questions("finance", "Changed.", titles, 40, grader, out)
     assert len(prompts) == 3  # frozen: never rewritten
 
 
@@ -794,7 +800,14 @@ def _sheet(tmp_path: Path) -> Path:
 def _opus(answers: list[str]) -> alias_ratings.Grader:
     def grader(prompt: str, name: str) -> Session:
         assert "Rating guide:" in prompt and "Row 50" in prompt and "scope" not in prompt
-        reply = [{"row": i + 1, "answer": a, "note": ""} for i, a in enumerate(answers)]
+        rows = re.findall(r"^  alias: (A\d+)$", prompt, re.M)
+        if name.endswith("pass1"):
+            reply = [{"row": i + 1, "answer": a, "note": ""} for i, a in enumerate(answers)]
+        else:  # the shuffled pass answers by alias, so its order must not matter
+            reply = [
+                {"row": i + 1, "answer": answers[int(al[1:])], "note": ""}
+                for i, al in enumerate(rows)
+            ]
         return Session(name, json.dumps(reply), Path("unused"))
 
     return grader

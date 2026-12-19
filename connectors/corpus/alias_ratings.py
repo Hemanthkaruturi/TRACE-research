@@ -16,16 +16,18 @@ from core.retrieval.corpus import stable_order
 ANSWER = "correct (yes or no)"
 NOTE = "note"
 _SHOWN = ("alias", "name", "kind", "document", "context")
+# The rating guide, word for word as Hemanth gave it for the Opus raters (2026-12-20).
 GUIDE = (
     'Mark "yes" only if both names refer to exactly the same thing in that document\'s context.',
+    "",
     'Mark "no" for:',
-    '- a cut-off name ("Issuer" -> "A");',
-    "- a part or a related thing rather than the same thing "
-    '("K3 displays" is not "Aster Pro Max");',
+    '- a truncated name ("Issuer" \u2192 "A");',
+    '- a part or related thing rather than the same thing ("K3 displays" is not "Aster Pro Max");',
     '- a generic word ("Agreement", "Company").',
-    'Definitions ("the Company") are judged only within their own document.',
-    'Persons: "yes" only if the short form clearly means that person in the document.',
-    'If unsure, mark "no" and add a note.',
+    "",
+    'Defined terms (the "Company") are judged only within their own document. A person\'s short '
+    'form is "yes" only if it clearly means that person in that document. If unsure, mark "no" '
+    "and give a reason.",
 )
 Grader = Callable[[str, str], Session]
 
@@ -73,25 +75,47 @@ def rating_prompt(rows: list[dict[str, str]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def rate_with_opus(sheet: Path, grader: Grader) -> Path:
-    """Opus's answers, one per row, written beside the sheet; never re-run once written."""
-    path = opus_sheet(sheet)
-    if path.exists():
-        return path
-    rows = read_sheet(sheet)
-    session = grader(rating_prompt(rows), f"g1-{sheet.stem}")
+def _opus_pass(rows: list[dict[str, str]], grader: Grader, name: str) -> list[dict[str, str]]:
+    session = grader(rating_prompt(rows), name)
     answers = json_answer(session.text)
     if not isinstance(answers, list) or [a.get("row") for a in answers] != list(
         range(1, len(rows) + 1)
     ):
-        raise ValueError(f"{sheet.name}: Opus did not answer every row once, in order")
-    header = (*rows[0], NOTE)
-    values = [
-        [*{**row, ANSWER: str(a["answer"])}.values(), str(a.get("note", ""))]
-        for row, a in zip(rows, answers, strict=True)
-    ]
-    write_sheet(path, header, values)
+        raise ValueError(f"{name}: Opus did not answer every row once, in order")
+    for number, answer in enumerate(answers, 1):
+        if str(answer.get("answer", "")).strip().lower() not in {"yes", "no"}:
+            raise ValueError(f"{name} row {number}: answer {answer.get('answer')!r}")
+    return answers
+
+
+def rate_with_opus(sheet: Path, grader: Grader) -> Path:
+    """Two independent Opus passes, the second over the rows in a seeded shuffled order; an
+    alias is "yes" only if both passes say yes. Written beside the sheet with both passes'
+    answers; never re-run once written."""
+    path = opus_sheet(sheet)
+    if path.exists():
+        return path
+    rows = read_sheet(sheet)
+    first = _opus_pass(rows, grader, f"g1-{sheet.stem}-pass1")
+    order = sorted(range(len(rows)), key=lambda i: stable_order(SEED, f"g1-pass2:{sheet.stem}:{i}"))
+    shuffled = _opus_pass([rows[i] for i in order], grader, f"g1-{sheet.stem}-pass2")
+    second = {i: shuffled[place] for place, i in enumerate(order)}
+    values = []
+    for i, row in enumerate(rows):
+        one, two = (str(a["answer"]).strip().lower() for a in (first[i], second[i]))
+        settled = "yes" if one == two == "yes" else "no"
+        notes = " | ".join(
+            n for n in (str(first[i].get("note", "")), str(second[i].get("note", ""))) if n
+        )
+        values.append([*{**row, ANSWER: settled}.values(), one, two, notes])
+    write_sheet(path, (*rows[0], "pass 1", "pass 2", NOTE), values)
     return path
+
+
+def pass_agreement(sheet: Path) -> tuple[int, int]:
+    """How often the two Opus passes gave the same answer: the interim reliability figure."""
+    rows = read_sheet(opus_sheet(sheet))
+    return sum(row["pass 1"] == row["pass 2"] for row in rows), len(rows)
 
 
 def _guided(path: Path) -> None:
