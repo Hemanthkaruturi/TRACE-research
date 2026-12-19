@@ -117,6 +117,8 @@ def rate_aliases(output: Path) -> int:
                 LOG.info("%s: waiting for %s", name, ", ".join(c.name for c in copies))
     precision = {}
     for name, sheet in sheets.items():
+        if not settlement(sheet).exists():
+            continue  # still with the raters: already listed as waiting
         try:
             precision[name] = settled_precision(sheet)
         except ValueError as unsettled:
