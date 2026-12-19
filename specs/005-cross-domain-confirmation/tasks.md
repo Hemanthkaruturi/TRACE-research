@@ -62,10 +62,11 @@ created: 2026-12-18
   - **Covers:** FR-1, FR-4, FR-8, FR-11
 
 ## Gates and runs
-- [ ] **T017** — Before the freeze: retime S7t and S8t on the c3 with full-precision and int8 query encoders; report p50 and p95 by query length
+- [x] **T017** — Before the freeze: retime S7t and S8t on the c3 with full-precision and int8 query encoders; report p50 and p95 by query length
   - **Files:** none (run folder)
   - **Done when:** both encoders' latency-by-length tables are in a report from the c3 host
   - **Covers:** FR-8, NFR-1
+  - **Done (2026-12-19):** c3-highcpu-22, 16 threads, commit 4793099; runs/c3-{scifact,arguana}-{full,int8}, reports runs/c3-report-full and runs/c3-report-int8. Full precision: p95 155–180 ms on queries up to 64 tokens, 393–400 ms over 64. int8 was slower (p95 300–1,003 ms up to 64 tokens) with the same recall. 177 of ArguAna's 500 queries are longer than the encoder's 272-token cap.
 - [ ] **T012** — G0: register revisions, draw samples, write `config/frozen.json`, commit
   - **Files:** config/domains.py, config/frozen.json
   - **Done when:** `--phase register` reports every dataset with revision and verdict; the freeze commit is recorded
