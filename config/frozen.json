@@ -1,5 +1,5 @@
 {
- "commit": "4326c21e9ba3725d971e86bd15f6dd017ab5f7de",
+ "commit": "300b8e83ba3d1a5958e1fffed0db1066c3e4329e",
  "settings": {
   "SYSTEMS": [
    "S1",
@@ -17,6 +17,10 @@
   "PRIMARY_BUDGET": 8000,
   "WINDOW_TOKENS": 256,
   "SEED": 20261218,
+  "ALIAS_SHEET_SEED": 20261219,
+  "AMENDMENTS": [
+   "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects descriptions, generic names, terms the document defines and partial person names (RFC-0006 Changes). LegalBench-RAG failed the alias check on the seed-1 sheets; no retrieval result was scored before the fix."
+  ],
   "FROZEN_SAMPLES": [
    [
     "Aster 7 v2.1",
@@ -123,6 +127,9 @@
   "SEC EDGAR 10-K filings: the EDGAR User-Agent (NFR-4) and F1's questions",
   "blind questions for every domain (T015)",
   "reviewed paraphrases for SciFact and LegalBench-RAG (T015)"
+ ],
+ "amendments": [
+  "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects descriptions, generic names, terms the document defines and partial person names (RFC-0006 Changes). LegalBench-RAG failed the alias check on the seed-1 sheets; no retrieval result was scored before the fix."
  ],
  "crash_fixes": []
 }
