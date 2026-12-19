@@ -218,7 +218,7 @@ def _write_pools(
 def _alias_sheets() -> dict[str, Path]:
     """Each domain's alias sheet of the current rating round, by domain name."""
     folder = Path(ALIAS_SHEETS)
-    names = {slug(name): name for name, _ in FROZEN_SAMPLES}
+    names = {slug(name): name for name in (*(n for n, _ in FROZEN_SAMPLES), *BLIND_QUESTIONS)}
     return {names[path.stem]: path for path in sorted(folder.glob("*.csv")) if path.stem in names}
 
 

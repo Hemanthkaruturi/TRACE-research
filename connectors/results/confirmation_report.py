@@ -155,7 +155,8 @@ def alias_precision_rows(precision: Mapping[str, DomainPrecision]) -> list[str]:
     if not precision:
         return ["Sampled precision: not rated yet (G1)."]
     lines = [
-        "Sampled precision, settled by L1 and L2 (G1 passes at 45 of 50):",
+        "Sampled precision, rated by Opus in two passes, provisional until H1's check "
+        "(G1 passes at 45 of 50):",
         "",
         "| Domain | Precision | G1 | By kind |",
         "| --- | --- | --- | --- |",
