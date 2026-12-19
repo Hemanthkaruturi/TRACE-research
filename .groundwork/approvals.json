@@ -80,23 +80,23 @@
     "changes": 9
   },
   "DECISIONS/RFC-0006-cross-domain-confirmation.md": {
-    "hash": "0438966ef3f56813f20e1debed9f0994ea7d13890516f5c060e7b18962f13f03",
+    "hash": "3e06799849fe5fc5bf15d84aeaafc437a2705f161c97241a8b355bb7b4fbbc8a",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-18T18:46:58+0000"
+        "at": "2026-12-19T04:26:21+0000"
       }
     ],
-    "changes": 0
+    "changes": 2
   },
   "specs/005-cross-domain-confirmation/spec.md": {
-    "hash": "87daa2674c5b3dae6bf66a4f201f67415530e5532cca533cb1befccc2587a41f",
+    "hash": "8ce4f471fc6afe0a83b670e435ef2b833fa041a20b3372d0afe50f7fb68b95d9",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-18T19:00:06+0000"
+        "at": "2026-12-19T04:26:28+0000"
       }
     ],
-    "changes": 0
+    "changes": 1
   }
 }
