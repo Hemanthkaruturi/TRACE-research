@@ -7,16 +7,16 @@ Read this before searching the code: it says where each kind of code lives.
 
 **Layout:** standard (cli profile, root .)
 New code goes in its role folder; `groundwork.py layout` shows the rules.
-**Languages:** Python (91 files)
+**Languages:** Python (93 files)
 
 ## Folders
 
 | Folder | Role | Code files | Holds |
 | --- | --- | --- | --- |
 | `.` | no role, wiring | 5 | Pilot assembly, corpus selection, and run sequencing |
-| `config` | config | 8 | Pinned release identifiers and pilot settings |
+| `config` | config | 9 | Pinned release identifiers and pilot settings |
 | `connectors` | connectors | 1 | Adapters for data sources and local files |
-| `connectors/corpus` | connectors | 13 | Public release downloads, license checks, and corpus readers |
+| `connectors/corpus` | connectors | 14 | Public release downloads, license checks, and corpus readers |
 | `connectors/llm` | connectors | 5 | Loopback llama-server client and the offline teacher panel runner |
 | `connectors/results` | connectors | 7 | Report formatting and local artifact writing |
 | `connectors/search` | connectors | 18 | Tantivy, ONNX CPU and GPU inference, hierarchy, promotion, stage comparisons, the reference CPU runner and the cross-domain runner |
@@ -32,11 +32,11 @@ New code goes in its role folder; `groundwork.py layout` shows the rules.
 
 | Kind | Library | Called from |
 | --- | --- | --- |
-| http | httpx | `connectors/corpus/annotation_runner.py`, `connectors/corpus/releases.py`, `connectors/corpus/scale_inputs.py`, `connectors/llm/local.py`, `connectors/llm/openrouter.py` (+3 more) |
+| http | httpx | `connectors/corpus/annotation_runner.py`, `connectors/corpus/edgar.py`, `connectors/corpus/releases.py`, `connectors/corpus/scale_inputs.py`, `connectors/llm/local.py` (+4 more) |
 
 ## Settings (where environment variables are read)
 
-- `config/teachers.py`
+- `config/secrets.py`
 - `connectors/results/environment.py`
 
 Secrets: read from environment variables; locally from `.env` (git-ignored); names listed in `.env.example`.

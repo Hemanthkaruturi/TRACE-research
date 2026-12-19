@@ -16,6 +16,15 @@ ALIAS_SHEET_SEED = 20261219
 ALIAS_SAMPLE = 50
 ALIAS_PASS_CORRECT = 45
 ALIAS_SHEETS = "runs/g1-alias-sheets-2"
+# The SEC set (Hemanth, 2026-12-19): every company's latest original 10-K filed in the year,
+# about 40 drawn with SEED, spread evenly across SIC divisions; pinned in SEC_FILINGS.
+SEC_YEAR = 2025
+SEC_SAMPLE = 40
+SEC_FILINGS = "config/sec_filings.json"
+# EDGAR's fair-access limit is 10 requests a second (NFR-4).
+EDGAR_REQUESTS_PER_SECOND = 8
+EDGAR_BACKOFF_SECONDS = 600
+EDGAR_STOP_AFTER = 3
 # Changes to the frozen run spec after G0 that are not crash fixes, each with its gate.
 AMENDMENTS = (
     "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects "

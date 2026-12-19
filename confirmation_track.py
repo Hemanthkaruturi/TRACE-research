@@ -13,9 +13,18 @@ from typing import Any
 from threadpoolctl import threadpool_limits
 from tokenizers import Tokenizer
 
-from config.confirmation import ALIAS_SHEETS, FROZEN_SAMPLES, PENDING_AT_FREEZE, SEED
+from config.confirmation import (
+    ALIAS_SHEETS,
+    FROZEN_SAMPLES,
+    PENDING_AT_FREEZE,
+    SEC_FILINGS,
+    SEC_SAMPLE,
+    SEC_YEAR,
+    SEED,
+)
 from config.domains import LEGALBENCH_SOURCES, DomainSource
 from config.scale_sources import QWEN_EMBED
+from config.secrets import env_value
 from config.sources import ENCODER
 from connectors.corpus.alias_ratings import (
     give_to_raters,
@@ -26,6 +35,8 @@ from connectors.corpus.alias_ratings import (
 from connectors.corpus.annotation_runner import CACHE
 from connectors.corpus.company_domains import ASTER, ERB, aster, enterprise
 from connectors.corpus.domain_sources import Domain, beir, cleared, legalbench_archive
+from connectors.corpus.edgar import NAME as SEC
+from connectors.corpus.edgar import Edgar, draw_filings, sec_filings
 from connectors.corpus.releases import fetch
 from connectors.corpus.wikinews import NAME as WIKINEWS
 from connectors.corpus.wikinews import wikinews
@@ -67,6 +78,23 @@ def _tokens(text: str) -> int:
     return len(_minilm().encode(text, add_special_tokens=False).ids)
 
 
+def _edgar() -> Edgar:
+    return Edgar(env_value("EDGAR_USER_AGENT"), CACHE)
+
+
+def sec_draw() -> int:
+    """Draw and pin the SEC set (RFC-0006 Changes, 2026-12-19); commit the pin as a freeze
+    amendment before any result, and before F1 writes questions."""
+    cleared(SEC, pinned=False)
+    pin = Path(SEC_FILINGS)
+    if pin.exists():
+        raise ValueError(f"{pin} exists: the SEC set is drawn once")
+    record = draw_filings(_edgar(), SEC_YEAR, SEC_SAMPLE)
+    pin.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+    LOG.info("SEC: filings drawn from %s", record["population"])
+    return 0
+
+
 def _domain(name: str, wording: str) -> tuple[Domain, list[DomainSource]]:
     """The domain and its register entries; each loader refuses before download unless the
     entry is cleared (FR-13). Only the company domains have reviewed paraphrases yet."""
@@ -80,6 +108,8 @@ def _domain(name: str, wording: str) -> tuple[Domain, list[DomainSource]]:
         return beir(name, CACHE, _tokens), [cleared(name)]
     if name == "LegalBench-RAG":
         return legalbench_archive(CACHE), [cleared(source) for source in LEGALBENCH_SOURCES]
+    if name == SEC:
+        return sec_filings(_edgar(), Path(SEC_FILINGS)), [cleared(SEC)]
     if name == WIKINEWS:
         return wikinews(CACHE), [cleared(name)]
     raise ValueError(f"No loader for {name} yet")
@@ -179,6 +209,8 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
         return write_report(options)
     if options.phase == "freeze":
         return freeze(git_commit)
+    if options.phase == "sec-draw":
+        return sec_draw()
     if options.phase == "g1":
         return rate_aliases(options.output)
     if not git_commit:

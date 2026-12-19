@@ -20,14 +20,15 @@ from core.retrieval.domain_scoring import DomainQuestion, Gold
 from core.retrieval.product_brief import PackageQuestion
 
 
-def cleared(name: str) -> DomainSource:
-    """The register entry for name, if it may be downloaded; otherwise ValueError."""
+def cleared(name: str, pinned: bool = True) -> DomainSource:
+    """The register entry for name, if it may be downloaded; otherwise ValueError. pinned=False
+    is for the SEC draw, which downloads the index the pin is drawn from."""
     entry = next((source for source in REGISTER if source.name == name), None)
     if entry is None:
         raise ValueError(f"{name} is not in the licence register")
     if entry.verdict != "usable":
         raise ValueError(f"{name} is {entry.verdict} in the licence register: {entry.reason}")
-    if not entry.revision:
+    if pinned and not entry.revision:
         raise ValueError(f"{name} has no pinned revision in the licence register")
     return entry
 

@@ -5,6 +5,7 @@ import csv
 import json
 import re
 from collections.abc import Sequence
+from hashlib import sha256
 from pathlib import Path
 from typing import Any, cast
 
@@ -13,7 +14,7 @@ import numpy as np
 import pytest
 
 from config.domains import REGISTER
-from connectors.corpus import alias_ratings, domain_sources
+from connectors.corpus import alias_ratings, domain_sources, edgar
 from connectors.corpus.company_domains import accepted_rewrites
 from connectors.corpus.domain_sources import kept_passages, sampled
 from connectors.corpus.sheets import (
@@ -762,3 +763,84 @@ def test_e30_an_alias_graph_failing_g1_cannot_be_the_default() -> None:
     failed = decide(*args, alias_failed=["LegalBench-RAG"])
     assert failed.outcome.startswith("S7t is the default")
     assert "the alias graph failed G1 in LegalBench-RAG" in failed.reasons
+
+
+_FORM_INDEX = """Form Type   Company Name           CIK         Date Filed  File Name
+---------------------------------------------------------------------------
+10-K        ACME WIDGETS INC       1001        2025-03-01  edgar/data/1001/0001001-25-000001.txt
+10-K/A      ACME WIDGETS INC       1001        2025-04-01  edgar/data/1001/0001001-25-000002.txt
+10-K        ACME WIDGETS INC       1001        2025-12-20  edgar/data/1001/0001001-25-000009.txt
+10-KT       BRIEF YEAR CORP        1002        2025-05-01  edgar/data/1002/0001002-25-000001.txt
+10-K        NORTH BANK CORP        1003        2025-02-11  edgar/data/1003/0001003-25-000004.txt
+"""
+
+
+def test_e31_the_sec_population_is_each_companys_latest_original_10k() -> None:
+    found = edgar.latest_per_company(edgar.original_ten_ks(_FORM_INDEX))
+    assert {cik: f.accession for cik, f in found.items()} == {
+        1001: "0001001-25-000009",
+        1003: "0001003-25-000004",
+    }
+    assert found[1001].company == "ACME WIDGETS INC"
+    assert [edgar.division(s) for s in ("0100", "3571", "6022", "9721", "", "9999")] == [
+        "A",
+        "D",
+        "H",
+        "J",
+        None,
+        "J",
+    ]
+
+
+def test_e31_the_draw_spreads_evenly_and_a_small_division_gives_all_it_has() -> None:
+    assert edgar.allocate({"A": 1, "D": 50, "H": 50, "J": 0}, 9) == {"A": 1, "D": 4, "H": 4, "J": 0}
+    divisions = {cik: ("A" if cik < 2 else "D" if cik < 100 else "H") for cik in range(200)}
+    drawn = edgar.draw(divisions, 9)
+    assert drawn == edgar.draw(dict(reversed(divisions.items())), 9)
+    assert [divisions[c] for c in drawn].count("A") == 2 and len(drawn) == 9
+
+
+def test_e31_edgar_waits_after_a_refusal_and_stops_after_three(tmp_path: Path) -> None:
+    answers = iter([429, 200, 403, 403, 403])
+    seen: list[str] = []
+
+    def reply(request: httpx.Request) -> httpx.Response:
+        seen.append(request.headers["User-Agent"])
+        return httpx.Response(next(answers), content=b"<p>Item 1. Business</p>")
+
+    waits: list[float] = []
+    client = httpx.Client(transport=httpx.MockTransport(reply))
+    sec = edgar.Edgar("Example Co ops@example.com", tmp_path, client, waits.append)
+    path = sec.get("https://www.sec.gov/a.htm", "a.htm")
+    assert path.read_bytes() == b"<p>Item 1. Business</p>" and 600 in waits
+    assert sec.get("https://www.sec.gov/a.htm", "a.htm") == path  # cached: no request
+    with pytest.raises(RuntimeError, match="refused 3 requests in a row"):
+        sec.get("https://www.sec.gov/b.htm", "b.htm")
+    assert set(seen) == {"Example Co ops@example.com"} and len(seen) == 5
+
+
+def test_e31_a_filing_that_differs_from_its_pin_is_refused(tmp_path: Path) -> None:
+    sec = edgar.Edgar(
+        "Example Co ops@example.com",
+        tmp_path,
+        httpx.Client(
+            transport=httpx.MockTransport(
+                lambda request: httpx.Response(200, content=b"<p>Risk factors</p>")
+            )
+        ),
+        lambda _: None,
+    )
+    item = {
+        "company": "ACME",
+        "filed": "2025-03-01",
+        "accession": "0001-25-1",
+        "url": "https://www.sec.gov/Archives/edgar/data/1/1/acme.htm",
+    }
+    pin = tmp_path / "pin.json"
+    good = sha256(b"<p>Risk factors</p>").hexdigest()
+    pin.write_text(json.dumps({"filings": [item | {"sha256": good}]}))
+    domain = edgar.sec_filings(sec, pin)
+    assert [d.title for d in domain.documents] == ["ACME 10-K filed 2025-03-01"]
+    pin.write_text(json.dumps({"filings": [item | {"sha256": "0" * 64}]}))
+    with pytest.raises(ValueError, match="differs from its pinned sha256"):
+        edgar.sec_filings(sec, pin)
