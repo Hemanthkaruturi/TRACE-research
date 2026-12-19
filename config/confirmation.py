@@ -7,7 +7,29 @@ BUDGETS = (2_000, 8_000)
 PRIMARY_BUDGET = 8_000
 WINDOW_TOKENS = 256
 SEED = 20261218
+# Every domain and wording with a question sample at G0. Wikinews has blind questions only;
+# blind questions, dataset paraphrases and the SEC set join at their own gates.
+FROZEN_SAMPLES = (
+    ("Aster 7 v2.1", "original"),
+    ("Aster 7 v2.1", "paraphrase"),
+    ("EnterpriseRAG-Bench 10M", "original"),
+    ("EnterpriseRAG-Bench 10M", "paraphrase"),
+    ("EnterpriseRAG-Bench 20M", "original"),
+    ("EnterpriseRAG-Bench 20M", "paraphrase"),
+    ("LegalBench-RAG", "original"),
+    ("BeIR/nq", "original"),
+    ("BeIR/scifact", "original"),
+    ("BeIR/arguana", "original"),
+)
+PENDING_AT_FREEZE = (
+    "SEC EDGAR 10-K filings: the EDGAR User-Agent (NFR-4) and F1's questions",
+    "blind questions for every domain (T015)",
+    "reviewed paraphrases for SciFact and LegalBench-RAG (T015)",
+)
 QUESTION_SAMPLE = 500
+# Corpora cut to a token limit (MiniLM tokens, as the RFC-0002 tiers count them): all of the
+# sampled questions' evidence plus seeded distractors (Hemanth, 2026-12-19).
+CORPUS_TOKEN_LIMITS = {"BeIR/nq": 20_000_000}
 PARAPHRASE_SAMPLE = 40
 # Datasets whose questions are not written from the documents' wording get no paraphrases.
 NO_PARAPHRASES = ("BeIR/nq", "BeIR/arguana")

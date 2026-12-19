@@ -255,6 +255,9 @@ def run_domain(
         "excluded": dict(Counter(domain.excluded.values())),
         "parse_failures": dict(domain.parse_failures),
         "documents_excluded": dict(Counter(domain.documents_excluded.values())),
+        "subsample": (
+            domain.subsample | {"documents": len(domain.documents)} if domain.subsample else None
+        ),
         "aliases": dict(Counter(item.kind for item in graph.aliases)),
         "ambiguous_aliases": len(graph.ambiguous),
         "lineage_links": len(graph.lineage),

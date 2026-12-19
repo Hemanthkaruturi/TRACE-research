@@ -3,6 +3,7 @@ not clear (spec 005 FR-13)."""
 
 import json
 from collections import Counter
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from hashlib import sha256
 from pathlib import Path
@@ -10,7 +11,7 @@ from unicodedata import normalize
 from urllib.parse import urlsplit
 from zipfile import ZipFile
 
-from config.confirmation import QUESTION_SAMPLE, SEED
+from config.confirmation import CORPUS_TOKEN_LIMITS, QUESTION_SAMPLE, SEED
 from config.domains import LEGALBENCH_ARCHIVE, LEGALBENCH_SOURCES, REGISTER, DomainSource
 from connectors.corpus.releases import download, rows
 from connectors.corpus.web_text import PlainText, plain_text
@@ -72,6 +73,8 @@ class Domain:
     permissions: bool = False
     # Product-brief questions, scored by the spec 004 package scorer instead of spans.
     package_questions: dict[str, PackageQuestion] = field(default_factory=dict)
+    # A corpus cut to a token limit: the limit and the full corpus's passage count.
+    subsample: dict[str, int] = field(default_factory=dict)
 
 
 def sampled(questions: list[DomainQuestion], limit: int = QUESTION_SAMPLE) -> list[DomainQuestion]:
@@ -91,14 +94,32 @@ def plain_document(
     return parsed
 
 
-def beir(name: str, cache: Path) -> Domain:
+def kept_passages(
+    passages: Mapping[str, str], gold: set[str], limit: int, tokens: Callable[[str], int]
+) -> set[str]:
+    """Every gold passage, then seeded distractors until the corpus holds limit tokens (FR-5,
+    amended 2026-12-19: BEIR NQ is subsampled to the size of EnterpriseRAG-Bench 20M)."""
+    kept = set(gold)
+    total = sum(tokens(passages[key]) for key in kept)
+    for key in sorted(passages.keys() - kept, key=lambda key: stable_order(SEED, f"corpus:{key}")):
+        if total >= limit:
+            break
+        kept.add(key)
+        total += tokens(passages[key])
+    return kept
+
+
+def beir(name: str, cache: Path, tokens: Callable[[str], int] | None = None) -> Domain:
     """A BEIR dataset: passages with their title field (empty stays empty, FR-2), the test
-    queries, and qrels above zero as whole-passage evidence."""
+    queries, and qrels above zero as whole-passage evidence. A dataset with a corpus limit
+    keeps the sampled questions' evidence and seeded distractors; tokens counts a passage."""
     domain = Domain(name, [], {}, [])
     corpus = fetch_source(name, "corpus/corpus-00000-of-00001.parquet", cache)
-    for row in rows(corpus, ["_id", "title", "text"]):
-        plain_document(str(row["_id"]), str(row["title"] or ""), str(row["text"] or ""), domain)
-    known = set(domain.blocks)
+    passages = {
+        str(row["_id"]): (str(row["title"] or ""), str(row["text"] or ""))
+        for row in rows(corpus, ["_id", "title", "text"])
+    }
+    known = set(passages)
     texts = {
         str(row["_id"]): str(row["text"])
         for row in rows(fetch_source(name, "queries/queries-00000-of-00001.parquet", cache))
@@ -117,6 +138,17 @@ def beir(name: str, cache: Path) -> Domain:
         own = query if query in known else None
         domain.questions.append(DomainQuestion(query, texts[query], kept, own))
     domain.questions = sampled(domain.questions)
+    keep = known
+    if name in CORPUS_TOKEN_LIMITS:
+        if tokens is None:
+            raise ValueError(f"{name} is subsampled and needs a token counter")
+        gold_ids = {g.document for q in domain.questions for g in q.gold}
+        texts_only = {key: text for key, (_, text) in passages.items()}
+        keep = kept_passages(texts_only, gold_ids, CORPUS_TOKEN_LIMITS[name], tokens)
+        domain.subsample = {"limit_tokens": CORPUS_TOKEN_LIMITS[name], "of": len(passages)}
+    for key, (title, text) in passages.items():
+        if key in keep:
+            plain_document(key, title, text, domain)
     return domain
 
 

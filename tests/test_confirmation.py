@@ -15,10 +15,11 @@ import pytest
 from config.domains import REGISTER
 from connectors.corpus import domain_sources
 from connectors.corpus.company_domains import accepted_rewrites
-from connectors.corpus.domain_sources import sampled
+from connectors.corpus.domain_sources import kept_passages, sampled
 from connectors.corpus.sheets import accepted, labelling_sheet, paraphrase_sample, review_sheet
 from connectors.corpus.web_text import html_blocks
 from connectors.corpus.wikinews import read_dump
+from connectors.results import freeze
 from connectors.results.confirmation_report import (
     SECTIONS,
     confirmation_report,
@@ -640,3 +641,36 @@ def test_e26_title_context_drops_when_s8t_loses_to_s8_and_fallback_is_flagged() 
         "- S7t, the fallback default if the alias graph fails rule 2, is below S1 in "
         "Aster 7 v2.1 (original): -5.9 [-12.0, +0.5] (10↑ 2↓)"
     ]
+
+
+def test_e27_a_subsampled_corpus_keeps_all_evidence_and_seeded_distractors() -> None:
+    passages = {f"p{i}": "word " * 10 for i in range(100)}
+    gold = {"p3", "p50"}
+
+    def count(text: str) -> int:
+        return len(text.split())
+
+    kept = kept_passages(passages, gold, 200, count)
+    assert gold <= kept and len(kept) == 20  # 20 passages of 10 tokens reach the limit
+    assert kept == kept_passages(dict(reversed(passages.items())), gold, 200, count)
+
+
+def test_e28_frozen_samples_refuse_changed_questions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(freeze, "QUESTIONS", tmp_path / "questions")
+    monkeypatch.setattr(freeze, "FROZEN", tmp_path / "frozen.json")
+    sample = [DomainQuestion("q1", "vitamin d", (Gold("p1"),)), DomainQuestion("q2", "zinc", ())]
+    written = freeze.write_freeze(
+        "abc123", {("BeIR/scifact", "original"): freeze.question_lines(sample)}, ["SEC"]
+    )
+    record = json.loads(written.read_text())
+    assert record["commit"] == "abc123" and record["pending"] == ["SEC"]
+    assert list(record["question_files"]) == [
+        str(tmp_path / "questions" / "beir-scifact--original.jsonl")
+    ]
+    freeze.check_questions("BeIR/scifact", "original", sample)
+    with pytest.raises(ValueError, match="questions changed"):
+        freeze.check_questions("BeIR/scifact", "original", sample[:1])
+    with pytest.raises(ValueError, match="no frozen sample"):
+        freeze.check_questions("BeIR/arguana", "original", sample)

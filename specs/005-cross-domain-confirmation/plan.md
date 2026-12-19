@@ -63,7 +63,7 @@ None in a database. These run artifacts are added:
 - `runs/<name>/domains/<domain>/units.jsonl`, `aliases.jsonl` and `vectors-<hash>.npy`;
 - `results.json` with per-question scores, crowding diagnostics and environment;
 - sheets as CSV;
-- `config/frozen.json` (committed at G0): the freeze commit, the run-spec hash and question-file hashes, and recorded crash fixes, each with a commit and reason.
+- `config/frozen.json` and `config/questions/` (committed at G0, written by `--phase freeze`): the code commit, the settings, each domain's question sample with its hash, what is still pending, and recorded crash fixes, each with a commit and reason. A domain run whose loaded questions differ from its frozen sample is refused.
 
 ## 4. Interfaces and contracts
 No cross-repo contract. Internal shapes:

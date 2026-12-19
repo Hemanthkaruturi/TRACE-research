@@ -2,8 +2,10 @@
 systems, and write the run record."""
 
 import json
+import logging
 import platform
 from dataclasses import asdict
+from functools import cache
 from pathlib import Path
 from time import perf_counter
 from typing import Any
@@ -11,7 +13,7 @@ from typing import Any
 from threadpoolctl import threadpool_limits
 from tokenizers import Tokenizer
 
-from config.confirmation import SEED
+from config.confirmation import FROZEN_SAMPLES, PENDING_AT_FREEZE, SEED
 from config.domains import LEGALBENCH_SOURCES, DomainSource
 from config.scale_sources import QWEN_EMBED
 from config.sources import ENCODER
@@ -23,17 +25,38 @@ from connectors.corpus.wikinews import NAME as WIKINEWS
 from connectors.corpus.wikinews import wikinews
 from connectors.results.confirmation_report import confirmation_report
 from connectors.results.environment import run_environment
-from connectors.results.freeze import FROZEN, check_freeze
+from connectors.results.freeze import (
+    FROZEN,
+    changed_since,
+    check_freeze,
+    check_questions,
+    question_lines,
+    write_freeze,
+)
 from connectors.search.domain_runner import run_domain
 from connectors.search.product_runner import THREADS
 from connectors.search.scale_models import ScaleEncoder
 from entrypoints.cli.pilot import ConfirmationOptions
 
+LOG = logging.getLogger(__name__)
 # The frozen default indexes with full precision (RFC-0006 §3 row 19); the GPU batches more.
 GPU_BATCH = 64
 ERB_TIERS = {"EnterpriseRAG-Bench 10M": "10M", "EnterpriseRAG-Bench 20M": "20M"}
 # Full precision for documents and queries (RFC-0006 §3 row 19; int8 was slower on the c3).
 WEIGHTS = "onnx/model.onnx"
+
+
+@cache
+def _minilm() -> Tokenizer:
+    tokenizer = Tokenizer.from_file(str(fetch(ENCODER, ENCODER.assets[0], CACHE)))
+    tokenizer.no_padding()
+    tokenizer.no_truncation()
+    return tokenizer
+
+
+def _tokens(text: str) -> int:
+    """MiniLM tokens, the unit the RFC-0002 tiers and CORPUS_TOKEN_LIMITS count in."""
+    return len(_minilm().encode(text, add_special_tokens=False).ids)
 
 
 def _domain(name: str, wording: str) -> tuple[Domain, list[DomainSource]]:
@@ -46,7 +69,7 @@ def _domain(name: str, wording: str) -> tuple[Domain, list[DomainSource]]:
     if wording != "original":
         raise ValueError(f"{name} has no reviewed paraphrases yet; they come with T015")
     if name.startswith("BeIR/"):
-        return beir(name, CACHE), [cleared(name)]
+        return beir(name, CACHE, _tokens), [cleared(name)]
     if name == "LegalBench-RAG":
         return legalbench_archive(CACHE), [cleared(source) for source in LEGALBENCH_SOURCES]
     if name == WIKINEWS:
@@ -73,9 +96,26 @@ def write_report(options: ConfirmationOptions) -> int:
     return 0
 
 
+def freeze(git_commit: str | None) -> int:
+    """G0: write every question sample and the run spec; commit them by hand afterwards."""
+    if not git_commit:
+        raise ValueError("The freeze needs a local Git commit")
+    if changed_since(git_commit):
+        raise ValueError("Commit the code before freezing: " + ", ".join(changed_since(git_commit)))
+    samples = {}
+    for name, wording in FROZEN_SAMPLES:
+        domain, _ = _domain(name, wording)
+        samples[(name, wording)] = question_lines(domain.questions)
+        LOG.info("%s (%s): %d questions frozen", name, wording, len(domain.questions))
+    write_freeze(git_commit, samples, PENDING_AT_FREEZE)
+    return 0
+
+
 def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> int:
     if options.phase == "report":
         return write_report(options)
+    if options.phase == "freeze":
+        return freeze(git_commit)
     if not git_commit:
         raise ValueError("A local Git commit is required for scored benchmark runs")
     if options.domain is None:
@@ -105,6 +145,8 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
     )
     begin = perf_counter()
     domain, entries = _domain(options.domain, options.wording)
+    if frozen:
+        check_questions(options.domain, options.wording, domain.questions)
     if not domain.questions:
         # Wikinews has blind questions only; they arrive with T015.
         raise ValueError(f"{options.domain} has no questions yet")

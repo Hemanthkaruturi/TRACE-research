@@ -10,8 +10,10 @@ from pathlib import Path
 from typing import Any
 
 import config.confirmation as frozen_settings
+from core.retrieval.domain_scoring import DomainQuestion
 
 FROZEN = Path("config/frozen.json")
+QUESTIONS = Path("config/questions")
 # Code that decides a result; reports and docs may change after the freeze.
 CODE = ("core", "connectors/corpus", "connectors/search", "config", "confirmation_track.py")
 
@@ -57,13 +59,67 @@ def changed_since(commit: str) -> list[str]:
     git = shutil.which("git")
     if git is None:
         raise OSError("git is needed to check the freeze")
+    # The freeze's own records are written after the frozen commit; they are not code.
+    records = (f":(exclude){FROZEN}", f":(exclude){QUESTIONS}")
     out = subprocess.run(  # noqa: S603 -- fixed arguments; the commit comes from frozen.json
-        [git, "diff", "--name-only", commit, "--", *CODE],
+        [git, "diff", "--name-only", commit, "--", *CODE, *records],
         capture_output=True,
         text=True,
         check=True,
     ).stdout
     return [line for line in out.splitlines() if line]
+
+
+def question_lines(questions: Iterable[DomainQuestion]) -> str:
+    """A question sample as the freeze stores it: one JSON line per question, in run order."""
+    return "".join(
+        json.dumps(
+            {
+                "id": q.id,
+                "text": q.text,
+                "gold": [[g.document, g.start, g.end] for g in q.gold],
+                "own_document": q.own_document,
+            },
+            ensure_ascii=False,
+        )
+        + "\n"
+        for q in questions
+    )
+
+
+def question_file(domain: str, wording: str) -> Path:
+    slug = "".join(c if c.isalnum() else "-" for c in domain.lower()).strip("-")
+    return QUESTIONS / f"{slug}--{wording}.jsonl"
+
+
+def write_freeze(
+    commit: str, samples: Mapping[tuple[str, str], str], pending: Iterable[str]
+) -> Path:
+    """Write each domain's question sample and the run spec that pins them (G0)."""
+    QUESTIONS.mkdir(parents=True, exist_ok=True)
+    files = {}
+    for (domain, wording), lines in sorted(samples.items()):
+        path = question_file(domain, wording)
+        path.write_text(lines)
+        files[str(path)] = file_hash(path)
+    record = {
+        "commit": commit,
+        "settings": settings(),
+        "question_files": files,
+        "pending": sorted(pending),
+        "crash_fixes": [],
+    }
+    FROZEN.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+    return FROZEN
+
+
+def check_questions(domain: str, wording: str, questions: Iterable[DomainQuestion]) -> None:
+    """Refuse a run whose loaded questions differ from the frozen sample (FR-12)."""
+    path = question_file(domain, wording)
+    if not path.is_file():
+        raise ValueError(f"Run refused by the freeze: {domain} ({wording}) has no frozen sample")
+    if path.read_text() != question_lines(questions):
+        raise ValueError(f"Run refused by the freeze: {domain} ({wording}) questions changed")
 
 
 def check_freeze(path: Path = FROZEN) -> None:
