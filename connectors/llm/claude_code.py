@@ -8,6 +8,7 @@ import json
 import shutil
 import subprocess
 import tempfile
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -32,6 +33,8 @@ FLAGS = (
     "--verbose",
 )
 REPO = Path(__file__).resolve().parents[2]
+# Waits after a usage-limit refusal (overnight brief §3): 5, 10, then 20 minutes, then give up.
+LIMIT_WAITS = (300, 600, 1200)
 Runner = Callable[[list[str], str, Path], str]
 
 
@@ -44,9 +47,17 @@ class Session:
 
 def _run(command: list[str], prompt: str, folder: Path) -> str:
     done = subprocess.run(  # noqa: S603 -- fixed flags; the prompt goes on stdin, not the command
-        command, input=prompt, cwd=folder, capture_output=True, text=True, check=True, timeout=3600
+        command, input=prompt, cwd=folder, capture_output=True, text=True, check=False, timeout=3600
     )
-    return done.stdout
+    if done.returncode and not _limited(done.stdout + done.stderr):
+        raise subprocess.CalledProcessError(done.returncode, command, done.stdout, done.stderr)
+    return done.stdout + ("\n" + json.dumps({"stderr": done.stderr}) if done.returncode else "")
+
+
+def _limited(text: str) -> bool:
+    """A refusal for the plan's usage limit, which passes with time, not a failed session."""
+    lowered = text.lower()
+    return "limit" in lowered and any(w in lowered for w in ("usage", "reached", "hit your"))
 
 
 def _checked(init: dict[str, object], folder: Path) -> None:
@@ -67,19 +78,38 @@ def _checked(init: dict[str, object], folder: Path) -> None:
         raise RuntimeError("Grading session not isolated: " + "; ".join(problems))
 
 
-def grade(prompt: str, name: str, records: Path, runner: Runner = _run) -> Session:
+def grade(
+    prompt: str,
+    name: str,
+    records: Path,
+    runner: Runner = _run,
+    sleep: Callable[[float], None] = time.sleep,
+) -> Session:
     """One fresh session: prompt in, final text out; the record holds everything else."""
     claude = shutil.which("claude")
     if claude is None:
         raise RuntimeError("Claude Code (claude) is not installed")
     command = [claude, *FLAGS]
-    started = datetime.now(UTC).isoformat()
-    with tempfile.TemporaryDirectory(prefix="grading-") as empty:
-        folder = Path(empty)
-        raw = runner(command, prompt, folder)
-        events = [json.loads(line) for line in raw.splitlines() if line.strip()]
-        init = next(e for e in events if e.get("type") == "system" and e.get("subtype") == "init")
-        _checked(init, folder)
+    for wait in (*LIMIT_WAITS, None):
+        started = datetime.now(UTC).isoformat()
+        with tempfile.TemporaryDirectory(prefix="grading-") as empty:
+            folder = Path(empty)
+            raw = runner(command, prompt, folder)
+            events = [json.loads(line) for line in raw.splitlines() if line.strip()]
+            init = next(
+                (e for e in events if e.get("type") == "system" and e.get("subtype") == "init"),
+                None,
+            )
+            if init is not None:
+                _checked(init, folder)
+        found: dict[str, object] = next((e for e in events if e.get("type") == "result"), {})
+        if not (found.get("is_error") or init is None) or not _limited(raw):
+            break
+        if wait is None:
+            raise RuntimeError(f"Grading session {name}: usage limit still reached after 35 min")
+        sleep(wait)
+    if init is None:
+        raise RuntimeError(f"Grading session {name} gave no init record")
     result = next(e for e in events if e.get("type") == "result")
     if result.get("is_error"):
         raise RuntimeError(f"Grading session {name} failed: {result.get('result')}")

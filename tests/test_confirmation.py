@@ -9,6 +9,7 @@ from collections.abc import Callable, Sequence
 from hashlib import sha256
 from pathlib import Path
 from typing import Any, cast
+from unittest.mock import patch
 
 import httpx
 import numpy as np
@@ -1040,3 +1041,32 @@ def test_e29_a_name_with_no_capital_initial_is_not_an_acronym_and_does_not_crash
     text = 'the fund invests in units of the 401(k) plan ("Plan Units") and (the "401k").'
     graph = alias_graph([Document("d", "", "t", text)])
     assert all(a.alias != "401k" or a.kind != "short form" for a in graph.aliases)
+
+
+def test_e32_a_usage_limit_waits_5_10_20_minutes_then_gives_up(tmp_path: Path) -> None:
+    waits: list[float] = []
+    replies = iter(["limited", "limited", "ok"])
+
+    def run(command: list[str], prompt: str, folder: Path) -> str:
+        init = {
+            "type": "system",
+            "subtype": "init",
+            "tools": [],
+            "mcp_servers": [],
+            "model": "claude-opus-5-5",
+            "cwd": str(folder),
+            "additional_directories": [],
+        }
+        if next(replies, "limited") == "limited":
+            result = {"type": "result", "is_error": True, "result": "Usage limit reached"}
+        else:
+            result = {"type": "result", "is_error": False, "result": "[]", "usage": {}}
+        return json.dumps(init) + "\n" + json.dumps(result) + "\n"
+
+    with patch.object(claude_code.shutil, "which", lambda _: "/usr/bin/claude"):
+        session = claude_code.grade("p", "g", tmp_path, run, waits.append)
+        assert session.text == "[]" and waits == [300, 600]
+        waits.clear()
+        with pytest.raises(RuntimeError, match="usage limit still reached"):
+            claude_code.grade("p", "g2", tmp_path, run, waits.append)
+    assert waits == [300, 600, 1200]
