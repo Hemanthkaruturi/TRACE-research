@@ -37,9 +37,10 @@ from connectors.results.confirmation_report import (
 )
 from connectors.results.environment import run_environment
 from connectors.results.freeze import refusals, settings
+from connectors.results.overnight_report import overnight_report
 from connectors.search.domain_runner import run_domain
 from connectors.search.scale_models import ScaleEncoder
-from core.retrieval.alias_gate import Precision
+from core.retrieval.alias_gate import DomainPrecision, Precision
 from core.retrieval.aliases import AliasGraph, alias_graph
 from core.retrieval.confirmation import Comparison, compare, decide, domain_average, holm, latency
 from core.retrieval.context import no_frame, title_frame
@@ -1016,3 +1017,20 @@ def test_e31_a_filing_that_differs_from_its_pin_is_refused(tmp_path: Path) -> No
     pin.write_text(json.dumps({"filings": [item | {"sha256": "0" * 64}]}))
     with pytest.raises(ValueError, match="differs from its pinned sha256"):
         edgar.sec_filings(sec, pin)
+
+
+def test_overnight_report_names_the_default_and_marks_itself_provisional(tmp_path: Path) -> None:
+    runs = [_fake_run(f"D{i}", i) | {"frozen": True} for i in range(3)]
+    passing = {f"D{i}": DomainPrecision(Precision(48, 50), {}) for i in range(3)}
+    notes = {"cost": ["- cost"], "missing": ["- none"], "decisions": ["- d"]}
+    overnight_report(runs, passing, 1.0, notes, tmp_path)
+    text = (tmp_path / "REPORT.md").read_text()
+    headings = [line for line in text.splitlines() if line.startswith("## ")]
+    assert [h.split(". ", 1)[0] for h in headings] == [f"## {n}" for n in range(1, 8)]
+    assert "PROVISIONAL until the H1 checks pass" in text
+    # The fake alias graph gains nothing clear over S7t, so the frozen rule falls back to S7t.
+    assert "**no (the fallback, S7t, becomes the default)**" in text
+    assert "| D0 | original |" in text and (tmp_path / "report.md").exists()
+    failing = passing | {"D1": DomainPrecision(Precision(30, 50), {})}
+    overnight_report(runs, failing, 1.0, notes, tmp_path)
+    assert "The alias graph fails G1 in: D1." in (tmp_path / "REPORT.md").read_text()
