@@ -820,6 +820,32 @@ def _rate(path: Path, answer: Callable[[dict[str, str]], str]) -> None:
     write_sheet(path, list(rows[0]), [list(row.values()) for row in rows])
 
 
+def test_e29_fix_round_rules_from_the_failing_g1_sheets() -> None:
+    def found(text: str) -> set[tuple[str, str, str]]:
+        graph = alias_graph([Document("d", "", "t", text)])
+        return {(a.alias, a.name, a.kind) for a in graph.aliases}
+
+    law = (
+        "The Board approved the Merger under the Ohio General Corporation Law of the State of "
+        'Ohio (the "OGCL") and the Merger Agreement with Acme Holdings Inc. (the "Buyer").'
+    )
+    assert ("OGCL", "State of Ohio", "definition") not in found(law)
+    assert ("Buyer", "Acme Holdings Inc.", "definition") in found(law)
+    people = (
+        "Former President Bush Jr. said no. The deficit grew, and Foreign Minister Lavrov "
+        "met the minister. Chairman Ann Holt said yes."
+    )
+    names = {(alias, name) for alias, name, kind in found(people) if kind == "person"}
+    assert ("Jr", "Bush Jr") not in names and ("Minister", "Foreign Minister") not in names
+    assert ("Holt", "Ann Holt") in names
+    family = (
+        "Positioning: the Aster 7 family replaces the Aster 6 family (codename Heron). "
+        "Aster 7 (codename K1) and Aster 7 Pro (codename K2) ship first."
+    )
+    codes = {(alias, name) for alias, name, kind in found(family) if kind == "codename"}
+    assert ("Heron", "Aster 6 family") in codes and ("K1", "Aster 7") in codes
+
+
 def test_e30_opus_ratings_stand_at_14_of_15_and_pass_at_45_of_50(tmp_path: Path) -> None:
     sheet = _sheet(tmp_path)
     alias_ratings.rate_with_opus(sheet, _opus(["no"] * 5 + ["yes"] * 45))

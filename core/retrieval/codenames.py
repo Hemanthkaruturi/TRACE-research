@@ -9,7 +9,8 @@ from core.retrieval.corpus import Document
 _NAME = r"(?<![\w.])[A-Z][\w]*(?: (?:[A-Z][\w]*|\d+)){0,4}"
 _CODE = r"[A-Z][A-Za-z]*\d*|K\d"
 _STATED = re.compile(
-    rf"(?P<product>{_NAME})(?: family| lineup| line)? \((?:working )?codename (?P<code>{_CODE})\)"
+    rf"(?P<product>{_NAME})(?P<group> family| lineup| line)? "
+    rf"\((?:working )?codename (?P<code>{_CODE})\)"
 )
 _GROUP = re.compile(rf"(?:together|collectively)[^.]*?\bproject (?P<code>{_CODE})", re.IGNORECASE)
 _VARIANT = re.compile(r"\b(?P<code>K\d) \((?P<variant>[A-Za-z ]+)\)")
@@ -26,6 +27,9 @@ class Codename:
     code: str
     product: str
     files: tuple[str, ...]
+    # " family", " lineup" or " line" where the codename names a whole group of products
+    # (G1 fix round, 2026-12-20): the alias graph names the group, not its first member.
+    group: str = ""
 
 
 @dataclass(frozen=True)
@@ -51,8 +55,8 @@ class CodenameBook:
         return " ".join([query, *fresh])
 
 
-def _table_pairs(text: str) -> list[tuple[str, str]]:
-    pairs: list[tuple[str, str]] = []
+def _table_pairs(text: str) -> list[tuple[str, str, str]]:
+    pairs: list[tuple[str, str, str]] = []
     columns: tuple[int, int] | None = None
     width = 0
     for line in text.splitlines():
@@ -68,13 +72,15 @@ def _table_pairs(text: str) -> list[tuple[str, str]]:
             continue
         product, code = cells[columns[0]], cells[columns[1]]
         if product and re.fullmatch(_CODE, code):
-            pairs.append((code, product.split(" / ")[0].removesuffix(" family")))
+            first = product.split(" / ")[0]
+            group = " family" if first.endswith(" family") else ""
+            pairs.append((code, first.removesuffix(" family"), group))
     return pairs
 
 
-def _pairs(text: str, families: Mapping[str, str]) -> list[tuple[str, str]]:
+def _pairs(text: str, families: Mapping[str, str]) -> list[tuple[str, str, str]]:
     found = [
-        (match["code"], match["product"])
+        (match["code"], match["product"], match["group"] or "")
         for match in _STATED.finditer(text)
         if not _NOT_PRODUCT & set(match["product"].split())
     ]
@@ -82,7 +88,8 @@ def _pairs(text: str, families: Mapping[str, str]) -> list[tuple[str, str]]:
         window = text[max(0, match.start() - _GROUP_WINDOW) : match.start()]
         shared = _common_prefix([named["product"] for named in _STATED.finditer(window)])
         if shared:
-            found.append((match["code"], shared))
+            # A codename shared by several products names their family.
+            found.append((match["code"], shared, " family"))
     for match in _FAMILY.finditer(text):
         family = families.get(match["code"])
         if family is None:
@@ -90,7 +97,7 @@ def _pairs(text: str, families: Mapping[str, str]) -> list[tuple[str, str]]:
         for variant in _VARIANT.finditer(text):
             name = variant["variant"].strip()
             product = family if name.lower() == "base" else f"{family} {name}"
-            found.append((variant["code"], product))
+            found.append((variant["code"], product, ""))
     return found + _table_pairs(text)
 
 
@@ -110,13 +117,13 @@ def codenames(documents: Sequence[Document]) -> CodenameBook:
     """Two passes: direct statements first, then variants of families found in the first."""
     names: dict[str, Codename] = {}
 
-    def record(pairs: list[tuple[str, str]], file: str) -> None:
-        for code, product in pairs:
+    def record(pairs: list[tuple[str, str, str]], file: str) -> None:
+        for code, product, group in pairs:
             known = names.get(code)
             if known is None:
-                names[code] = Codename(code, product, (file,))
+                names[code] = Codename(code, product, (file,), group)
             elif known.product == product and file not in known.files:
-                names[code] = Codename(code, product, (*known.files, file))
+                names[code] = Codename(code, product, (*known.files, file), known.group or group)
 
     for doc in documents:
         record(_pairs(doc.text, {}), doc.id)

@@ -44,6 +44,8 @@ _PEOPLE = re.compile(
 )
 
 
+_NAME_SUFFIXES = frozenset({"Jr", "Sr", "II", "III", "IV"})
+_DETERMINERS = frozenset({"the", "a", "an", "any", "such", "each", "its", "their"})
 # Words a phrase ends a noun phrase with when it starts a name: what comes before a name.
 _BOUNDARY = frozenset(
     [
@@ -264,6 +266,16 @@ def _quoted_terms(text: str) -> set[str]:
     return {term.lower() for term in re.findall(r"[\"“]([A-Z][^\"”\n]{0,60})[\"”]", text)}
 
 
+def _heads_a_larger_phrase(text: str, start: int) -> bool:
+    """A name after "of" (past any article), or after a closing mark, is part of a larger
+    phrase or a fragment: the bracket defines that phrase, not the name ("the Ohio General
+    Corporation Law of the State of Ohio (the "OGCL")"). G1 fix round, 2026-12-20."""
+    before = _words_before(text, start)
+    while before and before[-1].lower() in _DETERMINERS:
+        before = before[:-1]
+    return bool(before) and (before[-1].lower() == "of" or before[-1] in {".", ")", "]"})
+
+
 def _defined_name(text: str, match: re.Match[str], short: str, terms: set[str]) -> str:
     """The name a defined term X (the "Y") stands for, or "" when X is not a name: a name the
     document itself defines in quotes ("Effective Time") is a term, not a thing (G1 amendment)."""
@@ -274,6 +286,8 @@ def _defined_name(text: str, match: re.Match[str], short: str, terms: set[str]) 
     if name.lower() in terms:
         return ""
     if not _TITLE_CASE.fullmatch(short) or not _whole_phrase(text, match.start("name")):
+        return ""
+    if _heads_a_larger_phrase(text, match.start("name")):
         return ""
     name_words = set(name.lower().split())
     if _generic(name) or name.lower() == short.lower() or name_words < set(short.lower().split()):
@@ -291,8 +305,14 @@ def _person(text: str, match: re.Match[str], group: str) -> Alias | None:
         before = _words_before(text, start)
         if before and (before[-1][:1].isupper() or before[-1].lower() in {"the", "a", "an", "of"}):
             return None
-    surname = words[-2] if words[-1] in {"Jr", "Sr"} and len(words) > 2 else words[-1]
-    if surname.lower() in _GENERIC:
+    if words[-1] in _NAME_SUFFIXES and len(words) < 3:
+        return None  # "Bush Jr": the suffix is not a surname, and no surname is left
+    surname = words[-2] if words[-1] in _NAME_SUFFIXES else words[-1]
+    if surname.lower() in _GENERIC or re.search(
+        rf"(?<![\w-]){re.escape(surname.lower())}(?![\w-])", text
+    ):
+        # A surname the same document also writes in lowercase is a common word ("Foreign
+        # Minister", "Record Federal Deficit"): G1 fix round, 2026-12-20.
         return None
     return Alias(surname, full, "person", "local", "", start, end)
 
@@ -331,7 +351,13 @@ def _codename_aliases(documents: Sequence[Document]) -> Iterator[Alias]:
     for code, item in codenames(documents).names.items():
         start = texts[item.files[0]].find(code)
         yield Alias(
-            code, _bare(item.product), "codename", "global", item.files[0], start, start + len(code)
+            code,
+            _bare(item.product) + item.group,
+            "codename",
+            "global",
+            item.files[0],
+            start,
+            start + len(code),
         )
 
 

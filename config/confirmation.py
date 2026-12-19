@@ -15,7 +15,7 @@ ALIAS_SHEET_SEED = 20261219
 # current rating round:
 ALIAS_SAMPLE = 50
 ALIAS_PASS_CORRECT = 45
-ALIAS_SHEETS = "runs/g1-alias-sheets-2"
+ALIAS_SHEETS = "runs/g1-alias-sheets-3"
 # The SEC set (Hemanth, 2026-12-19): every company's latest original 10-K filed in the year,
 # about 40 drawn with SEED, spread evenly across SIC divisions; pinned in SEC_FILINGS.
 SEC_YEAR = 2025
@@ -45,6 +45,11 @@ AMENDMENTS = (
     "saved; pools add Qwen's top 20 and are built unseen; one candidate format; one session per "
     "question and per sheet; Opus paraphrase review; per-domain blind counts; three-level labels; "
     "a second shuffled G1 pass; H1 checks after the run, results provisional until they pass.",
+    "G1 fix round, 2026-12-20 (the one allowed; designed from the failing LegalBench-RAG, "
+    "ArguAna and Aster sheets only): a definition whose name follows 'of' or a closing mark "
+    "heads a larger phrase and is dropped; a name suffix is never a surname, and a surname the "
+    "same document writes in lowercase is a common word; a codename stated for a family names "
+    "the family. Fresh sheets drawn with seed 20261220 for every domain.",
 )
 # Every domain and wording with a question sample at G0. Wikinews has blind questions only;
 # blind questions, dataset paraphrases and the SEC set join at their own gates.
