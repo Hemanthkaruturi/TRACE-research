@@ -36,6 +36,11 @@ AMENDMENTS = (
     "(RFC-0006 Changes). No retrieval result scored.",
     "G1, 2026-12-19: rater copies and settlement sheets carry Hemanth's rating guide and a note "
     "column; sheet layout only, no change to any result.",
+    "Graders, 2026-12-19: Claude Opus 5.5 through Claude Code (fresh headless sessions, no "
+    "tools, no MCP, an empty folder) replaces the human raters and question writers for this "
+    "stage: alias ratings with H1's 15-alias agreement check, persona blind questions without "
+    "document text frozen before labelling, pooled evidence judged with 20 H1 spot checks per "
+    "domain; prompts and raw outputs saved (RFC-0006 Changes). No retrieval result scored.",
 )
 # Every domain and wording with a question sample at G0. Wikinews has blind questions only;
 # blind questions, dataset paraphrases and the SEC set join at their own gates.

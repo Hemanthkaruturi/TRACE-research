@@ -86,11 +86,14 @@ created: 2026-12-18
   - **Files:** core/retrieval/alias_gate.py, connectors/corpus/alias_ratings.py, connectors/results/confirmation_report.py, core/retrieval/confirmation.py, confirmation_track.py, entrypoints/cli/pilot.py, config/confirmation.py
   - **Done when:** E30 passes; `--phase g1` gives each sheet to L1 and L2 with the rating guide on top and a note column, builds settlement sheets once both have rated, and writes `g1-aliases.md` once settled
   - **Covers:** FR-10, FR-11
-- [ ] **T021** — The SEC set: draw about 40 original 2025 10-Ks evenly across SIC divisions with the seed; pin accession numbers and sha256 as a freeze amendment; then F1 writes questions
+- [ ] **T021** — The SEC set: draw about 40 original 2025 10-Ks evenly across SIC divisions with the seed; pin accession numbers and sha256 as a freeze amendment; then Opus writes the SEC questions (T022)
   - **Files:** connectors/corpus/edgar.py, config/secrets.py, config/confirmation.py, config/domains.py, config/sec_filings.json, confirmation_track.py, entrypoints/cli/pilot.py, tests/test_confirmation.py
   - **Done when:** E31 passes; `--phase sec-draw` writes `config/sec_filings.json`; the register pins it; the freeze moves to it with the amendment recorded
   - **Covers:** FR-5, NFR-4
-  - **Waiting on:** F1 (questions, after the draw)
+- [ ] **T022** — Opus grading through Claude Code: alias ratings, persona questions, pooled-evidence judgements, each in a fresh headless session (no tools, no MCP, empty folder); every prompt, raw output, model ID and date saved; H1 agreement checks (15 aliases per domain, 20 judged candidates per domain)
+  - **Files:** connectors/llm/claude_code.py (new), connectors/corpus/alias_ratings.py, connectors/corpus/sheets.py, confirmation_track.py, config/confirmation.py, tests/test_confirmation.py
+  - **Done when:** tests show a session gets only its stated inputs and every output is saved; `--phase g1` runs Opus on each sheet and checks H1's 15 ratings; questions are frozen with hashes before any judging
+  - **Covers:** FR-7, FR-11, NFR-5
 - [ ] **T013** — G1: ingest and index every domain on one L4 spot VM; alias precision sheets reviewed. Indexing runs on the frozen code; no retrieval result is read or kept until G1 passes on the re-rated sheets (T019)
   - **Files:** none (run folder)
   - **Done when:** parser failures under 1% per format and alias precision at least 90% per domain, in the report's gate records
@@ -104,7 +107,7 @@ created: 2026-12-18
   - **Files:** none (run folder)
   - **Done when:** every domain has blind and paraphrase cells, or the report says why not
   - **Covers:** FR-6, FR-7
-  - **Waiting on:** Hemanth (writers, labellers and paraphrase reviewer)
+  - **Waiting on:** T022 (Opus questions and labels); Hemanth (paraphrase review for SciFact and LegalBench-RAG)
 - [ ] **T016** — G2: report and decision
   - **Files:** none (run folder)
   - **Done when:** the report states the outcome per RFC-0006 §4
