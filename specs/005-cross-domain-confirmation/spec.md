@@ -36,13 +36,13 @@ Hemanth reads the report to choose the product default (RFC-0006 §4). Question 
 - **FR-4**: Systems. Exactly five, the same everywhere:
   - S1: BM25 over unit text alone
   - S1t: S1 with title context
-  - S7t: hybrid of BM25 and Qwen3-Embedding-0.6B at 384 dimensions, full precision, with reciprocal rank fusion, title context
+  - S7t: hybrid of BM25 and Qwen3-Embedding-0.6B at 384 dimensions, full precision for documents and queries, with reciprocal rank fusion, title context. Qwen reads at most its 272-token cap of a query, instruction included; BM25 gets the whole query.
   - S8t: S7t with the alias graph
   - C1: BM25 over 256-token windows, no title
 - **FR-5**: Question sets. Each dataset runs its original questions; a dataset over 500 answerable questions runs a seeded sample of 500, fixed in the run spec. Unanswerable questions (such as MultiHop-RAG's null queries) are excluded from recall.
 - **FR-6**: Paraphrases. For every dataset except BEIR NQ (real search queries) and ArguAna (whole arguments as queries), paraphrases are generated once for a seeded 40-question sample with the existing pipeline and check, keeping all names, on open-weight models. A person reviews them; only accepted ones count. EnterpriseRAG-Bench and Aster 7 v2.1 reuse their reviewed paraphrases.
 - **FR-7**: Blind questions. 20–30 per domain and at least 150 in all, each with its task, writer and labeller recorded by role code. A labeller never labels their own questions. The pool is the five systems' 8K results plus BM25's top 20, shuffled with no system names, plus the labeller's own searches.
-- **FR-8**: Metrics. As RFC-0006 §3 row 8, including distinct files per question and the largest single-file share of the 8K budget, for every system, domain and wording. Latency is reported as p50 and p95 by query length in Qwen tokens (up to 32, 33–128, over 128). The decision uses p95 over queries up to 64 tokens; a p95 over 1 s on longer queries is a warning. The report counts the queries longer than the encoder's 272-token cap.
+- **FR-8**: Metrics. As RFC-0006 §3 row 8, including distinct files per question and the largest single-file share of the 8K budget, for every system, domain and wording. Latency is reported as p50 and p95 by query length in Qwen tokens (up to 32, 33–128, over 128). The decision uses p95 over queries up to 64 tokens; a p95 over 1 s on longer queries is a warning. The report gives the share of queries per domain longer than the encoder's 272-token cap.
 - **FR-9**: Statistics. Paired differences against S1 per domain and wording, 95% bootstrap intervals over 10,000 question resamples, improved and worsened counts, clear losses and warnings, Holm-adjusted wins and an equal-weight cross-domain average (RFC-0006 §4).
 - **FR-10**: Decision. The report applies RFC-0006 §4's rule mechanically and states the outcome: S8t default, S7t default with aliases optional, or a named domain needing a generic fix.
 - **FR-11**: Report. Sections in RFC-0006 §2's order, plus the gate records: parser failures per format, units and aliases per domain, and a 50-alias precision sheet per domain.
@@ -84,3 +84,4 @@ As RFC-0006 §9.
 
 ## Changes
 - 2026-12-19: Latency is judged on queries up to 64 tokens and reported by query length, following RFC-0006's amended rule (FR-8). The manual test's dry run indexes on the GPU and queries on the CPU, as constitution 1.1.0 allows. Role codes replace names in §2 (Hemanth)
+- 2026-12-19: Query encoding is full precision and int8 is dropped. The 272-token encoder cap is part of the frozen configuration; BM25 keeps the whole query; the report gives the share of queries the cap cuts per domain (FR-4, FR-8) (Hemanth)

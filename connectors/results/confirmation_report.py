@@ -173,10 +173,11 @@ def _costs(runs: Sequence[Run], usd_per_hour: float) -> list[str]:
         "",
         f"Latency by query length in Qwen tokens: p50 / p95 ms (questions). The limit applies "
         f"to queries up to {SHORT_QUERY_TOKENS} tokens; longer ones are held to "
-        f"{LONG_QUERY_TARGET_MS:.0f} ms as a warning.",
+        f"{LONG_QUERY_TARGET_MS:.0f} ms as a warning. Qwen reads at most its 272-token cap of "
+        "a query, instruction included; BM25 always gets the whole query.",
         "",
-        "| Domain | Query weights | System | Bands | p95 up to 64 | p95 over 64 | Cut by the cap |",
-        "| --- | --- | --- | --- | ---: | ---: | ---: |",
+        "| Domain | System | Bands | p95 up to 64 | p95 over 64 | Queries cut by the cap |",
+        "| --- | --- | --- | ---: | ---: | ---: |",
     ]
     for run in runs:
         for system in ("S7t", "S8t"):
@@ -185,9 +186,9 @@ def _costs(runs: Sequence[Run], usd_per_hour: float) -> list[str]:
                 f"{b.label}: {b.p50_ms:.0f} / {b.p95_ms:.0f} ({b.questions})" for b in found.bands
             )
             lines.append(
-                f"| {run['domain']} | {run.get('query_weights', 'full')} | {system} | {bands} "
+                f"| {run['domain']} | {system} | {bands} "
                 f"| {_ms(found.short_p95_ms)} | {_ms(found.long_p95_ms)} "
-                f"| {run.get('queries_cut', '—')} |"
+                f"| {_share(run['queries_cut'], run['questions'])} |"
             )
     lines.append("")
     for run in runs:
@@ -203,6 +204,10 @@ def _costs(runs: Sequence[Run], usd_per_hour: float) -> list[str]:
             f"wall time {run.get('wall_seconds', 0):.0f} s."
         )
     return lines
+
+
+def _share(part: int, whole: int) -> str:
+    return f"{part} of {whole} ({part / whole:.0%})" if whole else "—"
 
 
 def _ms(value: float | None) -> str:

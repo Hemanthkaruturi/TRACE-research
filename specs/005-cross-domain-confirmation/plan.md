@@ -45,7 +45,7 @@ Work runs in three stages that match the gates:
 
   It does no file or network access (FR-9, FR-10).
 - `core/retrieval/product_brief.py`: crowding diagnostics per question, namely distinct files and the largest single-file share of the budget (FR-8).
-- `connectors/search/domain_runner.py` (new): the five systems over one domain. It indexes with `ScaleEncoder(device="cuda")` on the GPU host and `device="cpu"` elsewhere, and saves vectors as `.npy` with their unit-text hashes, so the c3 run reuses them. It also records each question's latency and query length in Qwen tokens, and the run environment (FR-4, FR-8, NFR-1, NFR-3). Queries may be encoded with the int8 weights against full-precision document vectors, for the c3 latency retime only.
+- `connectors/search/domain_runner.py` (new): the five systems over one domain. It indexes with `ScaleEncoder(device="cuda")` on the GPU host and `device="cpu"` elsewhere, and saves vectors as `.npy` with their unit-text hashes, so the c3 run reuses them. It also records each question's latency and query length in Qwen tokens, and the run environment (FR-4, FR-8, NFR-1, NFR-3). Documents and queries are encoded at full precision; the run records the share of queries longer than the encoder's 272-token cap.
 - `connectors/corpus/sheets.py` (new):
   - a blind-question form per domain;
   - labelling sheets, shuffled, with no system names, the pool as FR-7 says;
