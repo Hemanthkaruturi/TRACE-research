@@ -7,6 +7,16 @@ BUDGETS = (2_000, 8_000)
 PRIMARY_BUDGET = 8_000
 WINDOW_TOKENS = 256
 SEED = 20261218
+# G1 re-rating after the alias amendment draws fresh sheets with a new seed, so the rated
+# aliases are not the ones the fix was designed on (Hemanth, 2026-12-19).
+ALIAS_SHEET_SEED = 20261219
+# Changes to the frozen run spec after G0 that are not crash fixes, each with its gate.
+AMENDMENTS = (
+    "G1, 2026-12-19: the alias extractor takes a defined term's whole name phrase and rejects "
+    "descriptions, generic names, terms the document defines and partial person names "
+    "(RFC-0006 Changes). LegalBench-RAG failed the alias check on the seed-1 sheets; no "
+    "retrieval result was scored before the fix.",
+)
 # Every domain and wording with a question sample at G0. Wikinews has blind questions only;
 # blind questions, dataset paraphrases and the SEC set join at their own gates.
 FROZEN_SAMPLES = (

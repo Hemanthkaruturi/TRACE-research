@@ -78,7 +78,11 @@ created: 2026-12-18
   - **Inputs (Hemanth, 2026-12-19):** role codes W1–W3, L1–L2, F1 in `config/confirmation.py`; news is Wikinews, pinned to dump 20261201; MultiHop-RAG no longer blocks G0
   - **After:** T017
   - **Waiting on:** Hemanth (the EDGAR User-Agent value)
-- [ ] **T013** — G1: ingest and index every domain on one L4 spot VM; alias precision sheets reviewed
+- [ ] **T019** — G1 amendment: generic alias span fix; rebuild every alias graph; fresh 50-alias sheets with seed 20261219; move the freeze to the amended commit
+  - **Files:** core/retrieval/aliases.py, config/confirmation.py, connectors/corpus/sheets.py, connectors/results/freeze.py, tests/test_confirmation.py, config/frozen.json
+  - **Done when:** E29 passes; `runs/g1-alias-sheets-2/` holds a sheet per domain; `config/frozen.json` names the amended commit and lists the amendment
+  - **Covers:** FR-3, FR-12
+- [ ] **T013** — G1: ingest and index every domain on one L4 spot VM; alias precision sheets reviewed. Indexing runs on the frozen code; no retrieval result is read or kept until G1 passes on the re-rated sheets (T019)
   - **Files:** none (run folder)
   - **Done when:** parser failures under 1% per format and alias precision at least 90% per domain, in the report's gate records
   - **Covers:** FR-1, FR-3, NFR-1, NFR-2

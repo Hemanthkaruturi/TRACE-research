@@ -37,6 +37,7 @@ created: 2026-12-18
 | E26 | Title rule on S8 and the fallback flag | decision rows where S8t gains on BM25 and S1t does not lose, then the same with a clear S8t loss against S8; an S7t row below S1 | title context kept, then dropped with the domain named; the S7t row is listed as the fallback below BM25 | FR-10, FR-11 | pytest |
 | E27 | Subsampled corpus | 100 ten-token passages, two of them gold, a 200-token limit, given in two orders | both gold passages kept, 20 passages in all, and the same set from either order | FR-5 | pytest |
 | E28 | Frozen question samples | a two-question sample frozen for one domain, then the same sample, a one-question sample, and a domain never frozen | the same sample passes; the changed one and the unfrozen domain are refused | FR-12 | pytest |
+| E29 | Alias spans (G1 amendment) | a contract with whole names, descriptions ("a Delaware Corporation"), generic names ("the Company", "Section 8"), a term defined in quotes, a phrase tail ("Subsidiary of Parent") and a name inside its alias; a text with partial and whole person names | only the whole names survive, document-scoped and never expanded; only the whole person names give surnames | FR-3 | pytest |
 | E20 | Manual checks | spec §8 steps 2–4 | as stated there | spec §8 | manual |
 
 ## Scenario catalogue (things real users will do that nobody wrote down)

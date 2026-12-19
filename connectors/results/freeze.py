@@ -107,6 +107,7 @@ def write_freeze(
         "settings": settings(),
         "question_files": files,
         "pending": sorted(pending),
+        "amendments": list(frozen_settings.AMENDMENTS),
         "crash_fixes": [],
     }
     FROZEN.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")

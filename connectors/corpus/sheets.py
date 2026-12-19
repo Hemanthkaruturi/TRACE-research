@@ -115,12 +115,14 @@ def labelling_sheet(
     )
 
 
-def alias_sheet(path: Path, graph: AliasGraph, documents: Mapping[str, Document]) -> None:
+def alias_sheet(
+    path: Path, graph: AliasGraph, documents: Mapping[str, Document], seed: int = SEED
+) -> None:
     """50 aliases sampled with the seed, each with the text that states it, for the G1
     precision check."""
     ordered = sorted(
         graph.aliases,
-        key=lambda item: stable_order(SEED, f"{item.document}:{item.start}:{item.alias}"),
+        key=lambda item: stable_order(seed, f"{item.document}:{item.start}:{item.alias}"),
     )
     rows = []
     for item in ordered[:ALIAS_SAMPLE]:

@@ -674,3 +674,35 @@ def test_e28_frozen_samples_refuse_changed_questions(
         freeze.check_questions("BeIR/scifact", "original", sample[:1])
     with pytest.raises(ValueError, match="no frozen sample"):
         freeze.check_questions("BeIR/arguana", "original", sample)
+
+
+def test_e29_a_definition_names_its_whole_phrase_and_never_a_term_or_description() -> None:
+    contract = (
+        'This Agreement is among Northwind Owner Trust 2021-B (the "Issuer"), the Office of the '
+        'Comptroller of the Currency (the "OCC") and Kestrel, Inc., a Delaware Corporation (the '
+        '"Guarantor"). Sub will merge into the Company (the "Merger"). The other Party (the '
+        '"Receiving Party") may act. Votes close before the Effective Time (the "Cutoff"). '
+        '"Effective Time" means noon. A Subsidiary of Parent ("Merger Sub") joins, as does a '
+        'wholly owned Subsidiary of Parent ("Merger Sub II"). It ends pursuant to Section 8 (the '
+        '"Pre-Closing Period"). Common stock of SYBT (the "SYBT Common Stock") trades.'
+    )
+    graph = alias_graph([Document("k", "", "test", contract)])
+    found = {(a.alias, a.name, a.scope) for a in graph.aliases if a.kind == "definition"}
+    assert found == {
+        ("Issuer", "Northwind Owner Trust 2021-B", "local"),
+        ("OCC", "Office of the Comptroller of the Currency", "local"),
+    }
+    assert graph.expand("What may the OCC require?") == "What may the OCC require?"
+
+
+def test_e29_a_surname_needs_the_whole_capitalised_name() -> None:
+    text = (
+        "Former National Security Advisor Jones says no. The Hindustan Times said yes. "
+        "President Park Geun-hye spoke. As Clinton said, maybe. Harvard University says no. "
+        "Prime Minister David Cameron spoke. Thomas Jefferson said so."
+    )
+    graph = alias_graph([Document("n", "", "test", text)])
+    assert {(a.alias, a.name) for a in graph.aliases if a.kind == "person"} == {
+        ("Cameron", "David Cameron"),
+        ("Jefferson", "Thomas Jefferson"),
+    }

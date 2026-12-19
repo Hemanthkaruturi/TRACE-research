@@ -15,12 +15,14 @@ from core.retrieval.codenames import Codename, CodenameBook, codenames
 from core.retrieval.corpus import Document
 
 # A capitalised word; a dot only inside it ("U.S"), so a name never runs past a sentence end.
-_WORD = r"[A-Z](?:[\w&'-]|\.(?=[A-Z]))*"
-_LINK = r"(?:of|and|for|de|&)"
+_WORD = r"[A-Z](?:[\w&'/-]|\.(?=[A-Z]))*"
+# Link words inside a name: "Office of the Comptroller of the Currency", "Centre for Excellence
+# in HIV/AIDS". A name is the whole capitalised phrase, not its last words (G1 amendment).
+_LINK = r"(?:of(?: the)?|and|for(?: the)?|in|de|&)"
 _SUFFIX = r"(?:,? (?:Inc|LLC|Ltd|Corp|Corporation|Co|plc|L\.P|N\.A|S\.A|AG|GmbH)\.?)?"
-_NAME = rf"{_WORD}(?:(?: {_LINK})* (?:{_WORD}|\d+)){{0,6}}{_SUFFIX}"
+_NAME = rf"{_WORD}(?:(?: {_LINK})* (?:{_WORD}|\d[\w-]*)){{0,8}}{_SUFFIX}"
 _BRACKET = re.compile(
-    rf"(?P<name>{_NAME}) \((?P<the>the |hereinafter (?:referred to as )?(?:the )?)?"
+    rf"(?<![\w/&'.-])(?P<name>{_NAME}) \((?P<the>the |hereinafter (?:referred to as )?(?:the )?)?"
     r"(?P<quote>[\"“'])?(?P<short>[^()\"”'\n]{1,40}?)[\"”']?\)"
 )
 _KNOWN_AS = re.compile(
@@ -40,6 +42,114 @@ _PEOPLE = re.compile(
     rf"\b(?:(?:Mr|Ms|Mrs|Dr|Prof)\.? |(?:Chair(?:man|woman)?|President|Governor|Senator|Judge|"
     rf"CEO|Secretary|Minister) )(?P<full>{_PERSON})|(?P<said>{_PERSON}) (?:said|says|told)\b"
 )
+
+
+# Words a phrase ends a noun phrase with when it starts a name: what comes before a name.
+_BOUNDARY = frozenset(
+    [
+        "of",
+        "in",
+        "to",
+        "into",
+        "with",
+        "under",
+        "by",
+        "between",
+        "among",
+        "and",
+        "or",
+        "from",
+        "for",
+        "at",
+        "on",
+        "as",
+        "than",
+        "upon",
+        "against",
+        "including",
+        "pursuant",
+        "hereby",
+    ]
+)
+# Words that name a role, a part of a document or an institution in general, never one thing:
+# a name made only of these is a description ("the Company", "Section 8", "Harvard University").
+_GENERIC = frozenset(
+    [
+        "agreement",
+        "company",
+        "corporation",
+        "party",
+        "parties",
+        "parent",
+        "purchaser",
+        "buyer",
+        "seller",
+        "merger",
+        "transaction",
+        "transactions",
+        "section",
+        "clause",
+        "article",
+        "schedule",
+        "exhibit",
+        "annex",
+        "appendix",
+        "form",
+        "date",
+        "time",
+        "period",
+        "board",
+        "directors",
+        "taxes",
+        "shares",
+        "stock",
+        "university",
+        "office",
+        "times",
+        "rights",
+        "vote",
+        "department",
+        "ministry",
+        "council",
+        "committee",
+        "court",
+        "journal",
+        "report",
+        "textbook",
+        "news",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+    ]
+)
+# Capitalised words that start a sentence, not a name.
+_FUNCTION = frozenset(
+    [
+        "a",
+        "an",
+        "the",
+        "as",
+        "when",
+        "if",
+        "but",
+        "while",
+        "after",
+        "before",
+        "in",
+        "on",
+        "at",
+        "this",
+        "that",
+    ]
+)
+_TITLE_CASE = re.compile(r"[A-Z0-9][\w&'./-]*(?: (?:[A-Z0-9][\w&'./-]*|of|and|for|the|in|&))*")
 
 
 @dataclass(frozen=True)
@@ -118,8 +228,78 @@ def _fitted(short: str, name: str) -> str:
     return ""
 
 
+def _words_before(text: str, start: int) -> list[str]:
+    """The last few words and marks before start, nearest last."""
+    return re.findall(r"[\w'’-]+|[^\w\s]", text[max(0, start - 80) : start])
+
+
+def _generic(name: str) -> bool:
+    """A name made only of generic words, numbers, codes and single letters."""
+    words = [
+        w
+        for w in re.findall(r"[\w'-]+", name)
+        if w.lower() not in {"of", "the", "and", "for", "in"}
+    ]
+    return all(w.lower() in _GENERIC or len(w) == 1 or any(c.isdigit() for c in w) for w in words)
+
+
+def _whole_phrase(text: str, start: int) -> bool:
+    """The name starts its noun phrase: after a mark, a preposition or conjunction, or "the"
+    after one. Not after "a", "this", "such", a lowercase modifier, or a list of names."""
+    before = _words_before(text, start)
+    if before and before[-1].lower() == "the":
+        before = before[:-1]
+    if not before:
+        return True
+    last = before[-1]
+    if last == "," and len(before) > 1 and before[-2][:1].isupper():
+        return False  # a list of names: "Registration, Evaluation, Authorization and ..."
+    if not last[0].isalnum():
+        return True
+    return last.lower() in _BOUNDARY
+
+
+def _quoted_terms(text: str) -> set[str]:
+    """Capitalised phrases the document writes in quotes: its defined terms."""
+    return {term.lower() for term in re.findall(r"[\"“]([A-Z][^\"”\n]{0,60})[\"”]", text)}
+
+
+def _defined_name(text: str, match: re.Match[str], short: str, terms: set[str]) -> str:
+    """The name a defined term X (the "Y") stands for, or "" when X is not a name: a name the
+    document itself defines in quotes ("Effective Time") is a term, not a thing (G1 amendment)."""
+    name = _bare(match["name"])
+    first = name.split()[0]
+    if first.lower() in _FUNCTION:
+        return ""  # a sentence-initial "A", "This" or "As" the name took in: a description
+    if name.lower() in terms:
+        return ""
+    if not _TITLE_CASE.fullmatch(short) or not _whole_phrase(text, match.start("name")):
+        return ""
+    name_words = set(name.lower().split())
+    if _generic(name) or name.lower() == short.lower() or name_words < set(short.lower().split()):
+        return ""
+    return name
+
+
+def _person(text: str, match: re.Match[str], group: str) -> Alias | None:
+    """A surname for a full name, when the name is the whole capitalised run on both sides."""
+    full, start, end = match[group], match.start(group), match.end(group)
+    words = full.split()
+    if re.match(r"-|\s[A-Z]", text[end : end + 2]) or words[0].lower() in _FUNCTION:
+        return None
+    if group == "said":
+        before = _words_before(text, start)
+        if before and (before[-1][:1].isupper() or before[-1].lower() in {"the", "a", "an", "of"}):
+            return None
+    surname = words[-2] if words[-1] in {"Jr", "Sr"} and len(words) > 2 else words[-1]
+    if surname.lower() in _GENERIC:
+        return None
+    return Alias(surname, full, "person", "local", "", start, end)
+
+
 def _found(doc: Document) -> Iterator[Alias]:
     text, id_ = doc.text, doc.id
+    terms = _quoted_terms(text)
     for match in _BRACKET.finditer(text):
         name, short = _bare(match["name"]), match["short"].strip()
         span = (match.start("short"), match.end("short"))
@@ -129,7 +309,11 @@ def _found(doc: Document) -> Iterator[Alias]:
         if fitted and not match["the"]:
             yield Alias(short, fitted, "short form", "global", id_, *span)
         elif (match["quote"] or match["the"]) and short[0].isupper():
-            yield Alias(short, name, "definition", "local", id_, *span)
+            # Defined terms are document-scoped (G1 amendment, 2026-12-19); an acronym that
+            # fits its name keeps the fitted name, as a short form would.
+            defined = fitted or _defined_name(text, match, short, terms)
+            if defined:
+                yield Alias(short, defined, "definition", "local", id_, *span)
     for match in _KNOWN_AS.finditer(text):
         span = (match.start("other"), match.end("other"))
         yield Alias(match["other"], _bare(match["name"]), "also known as", "global", id_, *span)
@@ -137,9 +321,9 @@ def _found(doc: Document) -> Iterator[Alias]:
         span = (match.start("ticker"), match.end("ticker"))
         yield Alias(match["ticker"], _bare(match["name"]), "ticker", "global", id_, *span)
     for match in _PEOPLE.finditer(text):
-        group = "full" if match["full"] else "said"
-        full = match[group]
-        yield Alias(full.split()[-1], full, "person", "local", id_, *match.span(group))
+        person = _person(text, match, "full" if match["full"] else "said")
+        if person:
+            yield Alias(person.alias, person.name, "person", "local", id_, person.start, person.end)
 
 
 def _codename_aliases(documents: Sequence[Document]) -> Iterator[Alias]:
@@ -151,8 +335,15 @@ def _codename_aliases(documents: Sequence[Document]) -> Iterator[Alias]:
         )
 
 
+def _not_a_defined_term(found: list[Alias]) -> list[Alias]:
+    """Drop definitions whose name is itself a term the same document defines: "the Effective
+    Time" in a contract is a term, not a name (G1 amendment)."""
+    terms = {(a.document, a.alias.lower()) for a in found if a.kind == "definition"}
+    return [a for a in found if a.kind != "definition" or (a.document, a.name.lower()) not in terms]
+
+
 def alias_graph(documents: Sequence[Document]) -> AliasGraph:
-    found = [alias for doc in documents for alias in _found(doc)]
+    found = _not_a_defined_term([alias for doc in documents for alias in _found(doc)])
     found += _codename_aliases(documents)
     meanings: dict[tuple[str, str], set[str]] = defaultdict(set)
     for item in found:
