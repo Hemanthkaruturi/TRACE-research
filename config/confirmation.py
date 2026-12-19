@@ -22,6 +22,9 @@ AMENDMENTS = (
     "descriptions, generic names, terms the document defines and partial person names "
     "(RFC-0006 Changes). LegalBench-RAG failed the alias check on the seed-1 sheets; no "
     "retrieval result was scored before the fix.",
+    "G1, 2026-12-19: the alias check is settled by L1 and L2 (45 of 50 per domain, precision "
+    "by kind); one more generic fix round is allowed, and a domain still failing fails rule 2 "
+    "(RFC-0006 Changes). No retrieval result scored.",
 )
 # Every domain and wording with a question sample at G0. Wikinews has blind questions only;
 # blind questions, dataset paraphrases and the SEC set join at their own gates.
