@@ -15,7 +15,8 @@ from connectors.corpus import domain_sources
 from connectors.search.domain_runner import build_systems, run_domain
 from connectors.search.scale_models import ScaleEncoder
 from core.retrieval.aliases import Alias, AliasGraph, alias_graph
-from tests.test_confirmation import _CountingEncoder, _fixture_beir, _offsets
+from core.retrieval.confirmation import decide
+from tests.test_confirmation import _CountingEncoder, _fixture_beir, _offsets, _row
 
 
 def _expanded_per_query(graph: AliasGraph, query: str) -> str:
@@ -176,3 +177,36 @@ def test_e4_s7_is_the_hybrid_over_s1s_units_without_titles_or_aliases(
     assert len(encoder.documents) == len(systems["S7t"].units) + len(s1)
     result = run_domain(domain, cast(ScaleEncoder, _CountingEncoder()), _offsets, tmp_path / "b")
     assert "S7" in {cell["system"] for cell in result["cells"]}
+
+
+def _limits(s7_p95: float) -> tuple[dict[str, tuple[float, float, float]], dict[str, float], float]:
+    average = dict.fromkeys(("S8t", "S7t", "S8", "S7"), (4.0, 2.0, 6.0))
+    return average, {"S8t": 250.0, "S7t": 240.0, "S8": 250.0, "S7": s7_p95}, 0.023
+
+
+def test_e5_titles_dropped_and_rule_2_on_s7t_make_s7_the_candidate() -> None:
+    rows = [_row(f"d{i}", 5, 2, 8, system=s) for i in range(4) for s in ("S8", "S7", "S7t")]
+    rows += [_row("d0", -7, -13, -2, system="S1t")]  # rule 3 drops titles
+    rows += [_row(f"d{i}", 1, -1, 3, system="S8t", against="S7t", p=0.2) for i in range(4)]
+    rows += [_row("d3", -4, -8, -1, system="S8t")]  # S8t loses to BM25, S8 does not
+    decision = decide(rows, *_limits(200.0))
+    assert decision.title_context == "dropped"
+    assert decision.outcome == "S7 is the default, with the alias graph as an option"
+    slow = decide(rows, *_limits(320.0))
+    assert slow.outcome == "no default change: BM25 stays"
+    assert "S7's p95 320 ms is over 300" in slow.reasons
+
+
+def test_e6_with_titles_kept_the_rule_is_rfc_0006s() -> None:
+    rows = [_row(f"d{i}", 5, 2, 8) for i in range(6)]
+    rows += [_row(f"d{i}", 2, 1, 4, system="S1t") for i in range(6)]
+    alias = [_row(f"d{i}", 1, -1, 3, against="S7t", p=0.2) for i in range(6)]
+    helped = alias[:5] + [_row("d5", 3, 1, 5, against="S7t", p=0.001)]
+    assert decide(rows + helped, *_limits(200.0)).outcome == "S8t is the default"
+    assert decide(rows + alias, *_limits(200.0)).outcome == (
+        "S7t is the default, with the alias graph as an option"
+    )
+    # An S7 that was never measured is not needed while titles stay.
+    average, p95, cost = _limits(200.0)
+    del average["S7"], p95["S7"]
+    assert decide(rows + helped, average, p95, cost).outcome == "S8t is the default"

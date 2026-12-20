@@ -152,12 +152,12 @@ def decide(
     index_usd_per_million: float,
     alias_failed: Sequence[str] = (),
 ) -> Decision:
-    """RFC-0006 §4 as written. rows hold every domain and wording; average holds the S8t and
-    S7t cross-domain averages against S1 on the original questions; p95_ms is over queries up
+    """RFC-0006 §4, with rule 3 as amended by spec 006. rows hold every domain and wording;
+    average holds the cross-domain averages against S1 on the original questions of each
+    candidate measured (S8t, S7t, S8, S7); p95_ms is over queries up
     to SHORT_QUERY_TOKENS tokens on the reference host. alias_failed names the domains whose
     alias graph failed G1 after the one fix round allowed: the graph then fails rule 2."""
     reasons: list[str] = []
-    lost = _losses(rows, "S8t", "S1")
     # Rule 3, amended 2026-12-19: titles stay only if neither BM25 nor S8 loses clearly by them.
     title_lost = _losses(rows, "S1t", "S1") + _losses(rows, "S8t", "S8")
     title = "dropped" if title_lost else "kept"
@@ -166,15 +166,22 @@ def decide(
             {f"{r.system} against {r.against} in {r.domain} ({r.wording})" for r in title_lost}
         )
         reasons.append("title context loses clearly: " + "; ".join(where))
+    # Rule 3 as amended by spec 006 (RFC-0007 §4): with titles dropped, the candidate is the
+    # title-free version of rule 2's choice, and rule 1 is applied to that system.
+    full, fallback = ("S8", "S7") if title_lost else ("S8t", "S7t")
+    lost = _losses(rows, full, "S1")
     warnings = tuple(r for r in rows if r.warning)
-    wins = tuple(holm([r for r in rows if r.system == "S8t" and r.against == "S1"]))
+    wins = tuple(holm([r for r in rows if r.system == full and r.against == "S1"]))
     if lost:
         domains = sorted({f"{r.domain} ({r.wording})" for r in lost})
-        reasons.append("S8t loses clearly to BM25 in " + ", ".join(domains))
+        reasons.append(f"{full} loses clearly to BM25 in " + ", ".join(domains))
         outcome = "generic fix and rerun needed: " + ", ".join(sorted({r.domain for r in lost}))
         return Decision(outcome, tuple(reasons), title, warnings, wins)
 
     def passes(system: str) -> bool:
+        if system not in average or system not in p95_ms:
+            reasons.append(f"{system} was not measured in these runs")
+            return False
         value, low, _ = average[system]
         cheap = index_usd_per_million <= INDEX_USD_PER_MILLION_LIMIT
         fast = p95_ms[system] <= P95_LIMIT_MS
@@ -198,9 +205,9 @@ def decide(
         reasons.append("the alias graph helps in no domain")
     if alias_failed:
         reasons.append("the alias graph failed G1 in " + ", ".join(sorted(alias_failed)))
-    if passes("S8t") and not alias_lost and alias_helps and not alias_failed:
-        return Decision("S8t is the default", tuple(reasons), title, warnings, wins)
-    if not _losses(rows, "S7t", "S1") and passes("S7t"):
-        outcome = "S7t is the default, with the alias graph as an option"
+    if passes(full) and not alias_lost and alias_helps and not alias_failed:
+        return Decision(f"{full} is the default", tuple(reasons), title, warnings, wins)
+    if not _losses(rows, fallback, "S1") and passes(fallback):
+        outcome = f"{fallback} is the default, with the alias graph as an option"
         return Decision(outcome, tuple(reasons), title, warnings, wins)
     return Decision("no default change: BM25 stays", tuple(reasons), title, warnings, wins)

@@ -108,13 +108,18 @@ def _decision(
 ) -> list[str]:
     original = [run for run in runs if _wording(run) == "original"]
     average = {}
-    for system in ("S8t", "S7t"):
+    measured = [
+        system
+        for system in ("S8t", "S7t", "S8", "S7")
+        if all(any(c["system"] == system for c in run["cells"]) for run in runs)
+    ]
+    for system in measured:
         gaps = {}
         for run in original:
             base, other = _recall(run, BASELINE), _recall(run, system)
             gaps[run["domain"]] = {q: other[q] - base[q] for q in base}
         average[system] = domain_average(gaps, SEED, RESAMPLES)
-    p95 = {s: _short_p95(runs, s) for s in ("S8t", "S7t")}
+    p95 = {s: _short_p95(runs, s) for s in measured}
     costs = [c for run in runs if (c := _usd_per_million(run, usd_per_hour)) is not None]
     failed = [domain for domain, found in precision.items() if not found.overall.passes]
     decision: Decision = decide(rows, average, p95, max(costs) if costs else float("inf"), failed)
