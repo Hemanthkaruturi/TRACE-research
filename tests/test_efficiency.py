@@ -11,6 +11,7 @@ from tokenizers.models import WordLevel
 from tokenizers.pre_tokenizers import Whitespace
 
 from connectors.corpus import domain_sources
+from connectors.results.efficiency_report import Scored, efficiency_report
 from connectors.results.equivalence import (
     Equivalence,
     context_agreement,
@@ -22,7 +23,7 @@ from connectors.search.domain_runner import build_systems, run_domain
 from connectors.search.scale_models import ScaleEncoder
 from core.retrieval.aliases import Alias, AliasGraph, alias_graph
 from core.retrieval.confirmation import decide
-from tests.test_confirmation import _CountingEncoder, _fixture_beir, _offsets, _row
+from tests.test_confirmation import _CountingEncoder, _fake_run, _fixture_beir, _offsets, _row
 
 
 def _graph(size: int) -> AliasGraph:
@@ -216,3 +217,45 @@ def test_e7_checks_mark_a_domain_for_re_scoring() -> None:
     record = Equivalence((3, 3), vector_agreement(old, new), {"S1": (98, 100)})
     assert record.failed == ["a vector at cosine 0.99900", "S1 context sets identical on 98 of 100"]
     assert Equivalence((3, 3), 0.99995, {"S1": (99, 100)}).failed == []
+
+
+def _with_s7(run: dict[str, object]) -> dict[str, object]:
+    cells = cast(list[dict[str, object]], run["cells"])
+    s7 = [c | {"system": "S7"} for c in cells if c["system"] == "S7t"]
+    return run | {"cells": [*cells, *s7], "query_tokens": {f"q{i}": 20 for i in range(30)}}
+
+
+def test_e8_report_sections_in_order_and_re_scored_domain_listed() -> None:
+    old = [_fake_run("BeIR/scifact", 1), _fake_run("BeIR/arguana", 2)]
+    for run in old:
+        run["query_tokens"] = {f"q{i}": 20 for i in range(30)}
+    scored = [
+        Scored(old[0], _with_s7(old[0]), rescore=False),
+        Scored(old[1], _with_s7(_fake_run("BeIR/arguana", 3)), rescore=True),
+    ]
+    records = {
+        "BeIR/scifact": {
+            "expansions": [30, 30],
+            "min_cosine": 0.99999,
+            "contexts": {"original:s1": [30, 30]},
+            "failed": [],
+            "rescore": False,
+        },
+        "BeIR/arguana": {
+            "expansions": [30, 30],
+            "min_cosine": 0.9990,
+            "contexts": {},
+            "failed": ["a vector at cosine 0.99900"],
+            "rescore": True,
+        },
+    }
+    report = efficiency_report(scored, records, {"BeIR/nq": (0.053, 0.021)}, {}, 0.736)
+    headings = [line for line in report.splitlines() if line.startswith("## ")]
+    assert [h.split(". ", 1)[0] for h in headings] == [f"## {n}" for n in range(1, 7)]
+    assert (
+        "| BeIR/arguana | 30 of 30 | 0.999000 | – | re-scored: a vector at cosine 0.99900 |"
+        in report
+    )
+    assert report.split("## 6. Re-scored domains")[1].strip() == "- BeIR/arguana"
+    assert "| BeIR/nq | $0.0530 | $0.0210 |" in report
+    assert "- BeIR/scifact (original): " in report
