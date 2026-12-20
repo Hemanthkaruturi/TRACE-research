@@ -1,7 +1,7 @@
 ---
 id: 007-deferred-blind-domains
 spec: spec.md
-spec_version: pending
+spec_version: 4ca7e251c7ae95a0bcc55421113542b6f1a2b2be99843977531b1c0dda20f1f6
 status: not-run
 created: 2026-12-20
 ---

@@ -1,12 +1,13 @@
 {
   "AGENTS.md": {
-    "at": "2026-12-18T05:25:36+0000",
+    "at": "2026-12-20T11:53:19+0000",
     "by": "karuturihemanth@gmail.com",
-    "epoch": 1797571536,
-    "hash": "004c5d3c8accdacb",
+    "epoch": 1797767599,
+    "hash": "b5ab011ebd91381c",
     "snapshot": {
       "signals": {
         "aster7/requirements.txt": "2dda245cc60bb6d9",
+        "aster7_v2.1/requirements.txt": "8ad9ff881b635c7a",
         "aster7_v2/requirements.txt": "8ad9ff881b635c7a",
         "pyproject.toml": "37e6ca1e59f5c052"
       }
@@ -49,10 +50,10 @@
     }
   },
   "CONSTITUTION.md": {
-    "at": "2026-12-17T09:57:28+0000",
+    "at": "2026-12-20T11:53:10+0000",
     "by": "karuturihemanth@gmail.com",
-    "epoch": 1797501448,
-    "hash": "cc588eb0e75bd2a0",
+    "epoch": 1797767590,
+    "hash": "25aae9372253eb81",
     "snapshot": {}
   },
   "PROJECT.md": {

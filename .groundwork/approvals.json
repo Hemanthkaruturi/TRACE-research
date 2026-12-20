@@ -90,14 +90,14 @@
     "changes": 10
   },
   "specs/005-cross-domain-confirmation/spec.md": {
-    "hash": "b54e9b97dd117d259cf21d09358701acf2619e4e589b04b5a21779d85ef1be1a",
+    "hash": "75c08ba14abea5d1e0a5f9dd4e6df9aab3ae33b29332146e5c833ee56bb97152",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-20T03:22:12+0000"
+        "at": "2026-12-20T11:53:37+0000"
       }
     ],
-    "changes": 12
+    "changes": 13
   },
   "DECISIONS/RFC-0007-efficiency-round.md": {
     "hash": "9fa6a909145a69efdd897c9fc8f267ed3e032b525174570e9fc8535cf1c3a052",
@@ -115,6 +115,16 @@
       {
         "who": "karuturihemanth@gmail.com",
         "at": "2026-12-20T03:20:20+0000"
+      }
+    ],
+    "changes": 1
+  },
+  "specs/007-deferred-blind-domains/spec.md": {
+    "hash": "4ca7e251c7ae95a0bcc55421113542b6f1a2b2be99843977531b1c0dda20f1f6",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-20T11:53:37+0000"
       }
     ],
     "changes": 1

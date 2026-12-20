@@ -2,7 +2,7 @@
 id: 007-deferred-blind-domains
 rfc: RFC-0006
 title: "Deferred: blind-question labelling and scoring for Wikinews, SEC, LegalBench-RAG and SciFact"
-status: draft
+status: approved
 created: 2026-12-20
 author: Claude Opus 5.5, drafted for Hemanth
 requested_by: Hemanth
@@ -13,7 +13,7 @@ extends: []
 depends_on: [005-cross-domain-confirmation]
 builds_against: []
 amends: []
-approved_by: []
+approved_by: [karuturihemanth@gmail.com]
 ---
 
 # Spec: Deferred blind-question domains
