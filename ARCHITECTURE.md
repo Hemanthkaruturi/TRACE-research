@@ -13,10 +13,14 @@ The pilot is a local Python command-line application for measuring context retri
 - `fixes` reruns 10M and 20M with the best-passage reranker, Qwen3 embeddings, flat LambdaMART, fields-only routing cards and a dense passage probe, without gists or entity resolution.
 
 [RFC-0004](DECISIONS/RFC-0004-product-brief-retrieval-track.md) adds a second track, `--benchmark product`:
-- **Packages:** generated product-brief packages (`aster7_v2/`, and `aster7/` as a regression check). They are generated data, changed only by their own generator scripts and excluded from lint, types and tests.
+- **Packages:** generated product-brief packages (`aster7_v2.1/` and `aster7_v2/`, and `aster7/` as a regression check). They are generated data, changed only by their own generator scripts and excluded from lint, types and tests.
 - **Reading:** each package is read with its own reference extractor's rules. Table rows are kept with their headers.
 - **Phases:** `standalone` runs systems S1–S6 and two controls over the package alone. `haystack` runs them over the package added to the RFC-0002 10M tier.
 - **Scoring:** the package's own matching rules, with the budget counted in real tokens and 2-fold cross-fitting.
+
+[RFC-0006](DECISIONS/RFC-0006-cross-domain-confirmation.md) adds `--benchmark confirmation`, which runs the same seven systems (S1, S1t, S7, S7t, S8, S8t, C1) over several public domains with no per-domain tuning. Documents are indexed on a GPU and queried on the CPU reference host (constitution 1.1.0). Every scored run must match the committed freeze in `config/frozen.json`. Model grading runs in isolated Claude Code sessions, and its records are kept with the runs. [RFC-0007](DECISIONS/RFC-0007-efficiency-round.md) adds the `equivalence-*` phases, which check that an efficiency change leaves alias expansions, vectors and 8K context sets unchanged.
+
+`docs/` holds the research plans and the evaluation method behind these decisions, as PDFs for reading.
 
 ```text
 Public releases -> local corpus -> retrieval variants -> scored run -> report

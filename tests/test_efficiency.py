@@ -249,7 +249,9 @@ def test_e8_report_sections_in_order_and_re_scored_domain_listed() -> None:
             "rescore": True,
         },
     }
-    report = efficiency_report(scored, records, {"BeIR/nq": (0.053, 0.021)}, {}, 0.736)
+    report = efficiency_report(
+        scored, records, {"BeIR/nq": (0.053, 0.021)}, {}, 0.736, "Standing line."
+    )
     headings = [line for line in report.splitlines() if line.startswith("## ")]
     assert [h.split(". ", 1)[0] for h in headings] == [f"## {n}" for n in range(1, 7)]
     assert (
@@ -257,5 +259,6 @@ def test_e8_report_sections_in_order_and_re_scored_domain_listed() -> None:
         in report
     )
     assert report.split("## 6. Re-scored domains")[1].strip() == "- BeIR/arguana"
+    assert report.splitlines()[2] == "Standing line."
     assert "| BeIR/nq | $0.0530 | $0.0210 |" in report
     assert "- BeIR/scifact (original): " in report

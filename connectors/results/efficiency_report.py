@@ -62,15 +62,17 @@ def efficiency_report(
     costs: Mapping[str, tuple[float, float]],
     precision: Mapping[str, DomainPrecision],
     usd_per_hour: float,
+    standing: str,
 ) -> str:
     """equivalence is each domain's check record; costs maps a domain to its indexing cost per
-    1M tokens (RFC-0006, this round). The merged runs carry the index costs the rule uses."""
+    1M tokens (RFC-0006, this round). The merged runs carry the index costs the rule uses;
+    standing is the line saying how far the results are checked."""
     runs = [merged(item) for item in scored]
     decision = _decision(runs, comparisons(runs), usd_per_hour, precision)
     lines = [
         "# Efficiency round (spec 006)",
         "",
-        "**PROVISIONAL until the H1 checks pass**, as the RFC-0006 results it builds on.",
+        standing,
         "",
         "## 1. Answer under the amended rule",
         "",

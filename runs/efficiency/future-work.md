@@ -1,4 +1,4 @@
-## 7. Future work
+## 8. Future work
 
 - **Title context for the hybrid, pre-registered.** Titles were dropped because BM25 loses with them (S1t − S1, Aster paraphrase). The hybrid's own title test, S7t against S7, has only been seen on question sets already scored. Pre-register it on fresh pilot questions, with its threshold fixed before any result.
 - **The alias graph as an unvalidated option for codename-heavy collections.** It loses clearly in NQ and failed G1 in ArguAna, LegalBench-RAG and SEC. It stays available as an option, but it has not passed validation anywhere, and it should not be offered as validated until a pre-registered test on a codename-heavy collection passes.

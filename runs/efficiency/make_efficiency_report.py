@@ -57,8 +57,19 @@ for f in sorted(Path("runs/c3-scores/runs").glob("score-*/results.json")):
         costs[old["domain"]] = (usd(t013), usd(index))
     rescore = equivalence[old["domain"]]["rescore"]
     scored.append(Scored(old | {"index_costs": index}, new | {"index_costs": index}, rescore))
-report = efficiency_report(scored, equivalence, costs, _settled(), USD_PER_HOUR)
-FUTURE_WORK = Path("runs/efficiency/future-work.md").read_text()
-Path("runs/efficiency/REPORT.md").write_text(report + "\n" + FUTURE_WORK)
+# Spec 005 FR-7a: rows whose C1 spot check failed are left out of every final claim.
+UNVERIFIED = {
+    ("BeIR/scifact", "paraphrase"),
+    ("LegalBench-RAG", "paraphrase"),
+    ("EnterpriseRAG-Bench 20M", "blind"),
+}
+STANDING = (
+    "**AI-graded with a same-family cross-check; not human-verified.** Rows whose spot check "
+    "failed are left out of every claim below and listed in section 7 (spec 005 FR-7a)."
+)
+kept = [s for s in scored if (s.new["domain"], s.new["wording"]) not in UNVERIFIED]
+report = efficiency_report(kept, equivalence, costs, _settled(), USD_PER_HOUR, STANDING)
+extra = [Path(f"runs/efficiency/{name}.md").read_text() for name in ("unverified", "future-work")]
+Path("runs/efficiency/REPORT.md").write_text("\n".join([report, *extra]))
 logging.basicConfig(level=logging.INFO)
-logging.getLogger(__name__).info("%d runs", len(scored))
+logging.getLogger(__name__).info("%d runs, %d kept", len(scored), len(kept))
