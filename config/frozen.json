@@ -1,9 +1,10 @@
 {
- "commit": "bff330051c517a599f82a51eee0748a405867fcd",
+ "commit": "61f7ca808c9caa6b34938e39dcc86cc952ee9c98",
  "settings": {
   "SYSTEMS": [
    "S1",
    "S1t",
+   "S7",
    "S7t",
    "S8",
    "S8t",
@@ -152,7 +153,10 @@
     null
    ]
   ],
-  "INDEX_USD_PER_MILLION_LIMIT": 0.05
+  "INDEX_USD_PER_MILLION_LIMIT": 0.05,
+  "VECTOR_COSINE": 0.9999,
+  "VECTOR_SAMPLE": 10000,
+  "CONTEXT_AGREEMENT": 0.99
  },
  "question_files": {
   "config/questions/aster-7-v2-1--original.jsonl": "63a47e14d08cce14c7940c4cb5e0fbc117cf70e9b88729ccb1d5b2e3583c2b59",
