@@ -11,4 +11,4 @@ ADR (`ADR-NNNN-slug.md`). Numbers never change or get reused.
 | RFC-0004 | [Product-brief retrieval track on the Aster 7 package](RFC-0004-product-brief-retrieval-track.md) | Approved | Second track: conflicts, staleness, codenames and contamination on generated product files |
 | RFC-0005 | [Alias graph built at ingestion](RFC-0005-alias-graph.md) | Superseded by RFC-0006 | Codenames, model names, SKUs and shorthand mapped to products, measured on both tracks |
 | RFC-0006 | [Cross-domain confirmation of the default retriever](RFC-0006-cross-domain-confirmation.md) | Approved | S8 with title context against BM25 in six domains, frozen, with a decision rule fixed before any run |
-| RFC-0007 | [Efficiency round for the cross-domain default](RFC-0007-efficiency-round.md) | Draft | Alias names built once and length-bucketed batching, proven equivalent, then cost and latency re-measured; rule 3 gap closed with S7 |
+| RFC-0007 | [Efficiency round for the cross-domain default](RFC-0007-efficiency-round.md) | Approved | Alias names built once and length-bucketed batching, proven equivalent, then cost and latency re-measured; rule 3 gap closed with S7 |
