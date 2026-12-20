@@ -90,14 +90,14 @@
     "changes": 10
   },
   "specs/005-cross-domain-confirmation/spec.md": {
-    "hash": "75c08ba14abea5d1e0a5f9dd4e6df9aab3ae33b29332146e5c833ee56bb97152",
+    "hash": "3f4cc3a19319140fea764865288247d1f3b6226046344534283c3a90a12dd987",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-20T11:53:37+0000"
+        "at": "2026-12-20T12:28:41+0000"
       }
     ],
-    "changes": 13
+    "changes": 14
   },
   "DECISIONS/RFC-0007-efficiency-round.md": {
     "hash": "9fa6a909145a69efdd897c9fc8f267ed3e032b525174570e9fc8535cf1c3a052",

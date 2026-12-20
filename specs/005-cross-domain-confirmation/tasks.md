@@ -1,7 +1,7 @@
 ---
 id: 005-cross-domain-confirmation
 spec: spec.md
-spec_version: 75c08ba14abea5d1e0a5f9dd4e6df9aab3ae33b29332146e5c833ee56bb97152
+spec_version: 3f4cc3a19319140fea764865288247d1f3b6226046344534283c3a90a12dd987
 plan: plan.md
 created: 2026-12-18
 ---
@@ -77,7 +77,6 @@ created: 2026-12-18
   - **Covers:** FR-12, FR-13
   - **Inputs (Hemanth, 2026-12-19):** role codes W1–W3, L1–L2, F1 in `config/confirmation.py`; news is Wikinews, pinned to dump 20261201; MultiHop-RAG no longer blocks G0
   - **After:** T017
-  - **Waiting on:** Hemanth (the EDGAR User-Agent value)
 - [x] **T019** — G1 amendment: generic alias span fix; rebuild every alias graph; fresh 50-alias sheets with seed 20261219; move the freeze to the amended commit
   - **Files:** core/retrieval/aliases.py, config/confirmation.py, connectors/corpus/sheets.py, connectors/results/freeze.py, tests/test_confirmation.py, config/frozen.json
   - **Done when:** E29 passes; `runs/g1-alias-sheets-2/` holds a sheet per domain; `config/frozen.json` names the amended commit and lists the amendment
@@ -86,36 +85,34 @@ created: 2026-12-18
   - **Files:** core/retrieval/alias_gate.py, connectors/corpus/alias_ratings.py, connectors/results/confirmation_report.py, core/retrieval/confirmation.py, confirmation_track.py, entrypoints/cli/pilot.py, config/confirmation.py
   - **Done when:** E30 passes; `--phase g1` gives each sheet to L1 and L2 with the rating guide on top and a note column, builds settlement sheets once both have rated, and writes `g1-aliases.md` once settled
   - **Covers:** FR-10, FR-11
-- [ ] **T021** — The SEC set: draw about 40 original 2025 10-Ks evenly across SIC divisions with the seed; pin accession numbers and sha256 as a freeze amendment; then Opus writes the SEC questions (T022)
+- [x] **T021** — The SEC set: draw about 40 original 2025 10-Ks evenly across SIC divisions with the seed; pin accession numbers and sha256 as a freeze amendment; then Opus writes the SEC questions (T022)
   - **Files:** connectors/corpus/edgar.py, config/secrets.py, config/confirmation.py, config/domains.py, config/sec_filings.json, confirmation_track.py, entrypoints/cli/pilot.py, tests/test_confirmation.py
   - **Done when:** E31 passes; `--phase sec-draw` writes `config/sec_filings.json`; the register pins it; the freeze moves to it with the amendment recorded
   - **Covers:** FR-5, NFR-4
-- [ ] **T022** — Opus grading through Claude Code: alias ratings, persona questions, pooled-evidence judgements, each in a fresh headless session (no tools, no MCP, empty folder); every prompt, raw output, model ID and date saved; H1 agreement checks (15 aliases per domain, 20 judged candidates per domain)
+- [x] **T022** — Opus grading through Claude Code: alias ratings, persona questions, pooled-evidence judgements, each in a fresh headless session (no tools, no MCP, empty folder); every prompt, raw output, model ID and date saved; H1 agreement checks (15 aliases per domain, 20 judged candidates per domain)
   - **Files:** connectors/llm/claude_code.py (new), connectors/corpus/alias_ratings.py, connectors/corpus/sheets.py, confirmation_track.py, config/confirmation.py, tests/test_confirmation.py
   - **Done when:** tests show a session gets only its stated inputs and every output is saved; `--phase g1` runs Opus on each sheet and checks H1's 15 ratings; questions are frozen with hashes before any judging; pooled evidence is judged for EnterpriseRAG-Bench 20M (the other blind sets are labelled under 007-deferred-blind-domains)
   - **Covers:** FR-7, FR-11, NFR-5
-- [ ] **T013** — G1: ingest and index every domain on one L4 spot VM; alias precision sheets reviewed. Indexing runs on the frozen code; no retrieval result is read or kept until G1 passes on the re-rated sheets (T019)
+- [x] **T013** — G1: ingest and index every domain on one L4 spot VM; alias precision sheets reviewed. Indexing runs on the frozen code; no retrieval result is read or kept until G1 passes on the re-rated sheets (T019)
   - **Files:** none (run folder)
   - **Done when:** parser failures under 1% per format and alias precision at least 90% per domain, in the report's gate records
   - **Covers:** FR-1, FR-3, NFR-1, NFR-2
-  - **Waiting on:** Hemanth (alias precision review)
-- [ ] **T014** — Main runs on c3, original questions
+- [x] **T014** — Main runs on c3, original questions
   - **Files:** none (run folder)
   - **Done when:** every domain × system × budget cell measured, environment recorded
   - **Covers:** FR-4, FR-5, FR-8, NFR-3
-- [ ] **T015** — Confirmation runs: blind questions and accepted paraphrases
+- [x] **T015** — Confirmation runs: blind questions and accepted paraphrases
   - **Files:** none (run folder)
   - **Done when:** every scored domain has its paraphrase cells and EnterpriseRAG-Bench 20M its blind cells, or the report says why not; the Wikinews, SEC, LegalBench-RAG and SciFact blind sets are in 007-deferred-blind-domains
   - **Covers:** FR-6, FR-7
-  - **Waiting on:** T022 (Opus questions and labels); Hemanth (paraphrase review for SciFact and LegalBench-RAG)
-- [ ] **T016** — G2: report and decision
+- [x] **T016** — G2: report and decision
   - **Files:** none (run folder)
   - **Done when:** the report states the outcome per RFC-0006 §4
   - **Covers:** FR-9, FR-10, FR-11
 
 ## Verification
-- [ ] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
-- [ ] **T901** — every FR in the spec maps to at least one completed task
-- [ ] **T902** — the spec's manual-test section was run by hand and matches
-  - **Waiting on:** Hemanth (run manual test)
-- [ ] **T903** — foundation docs (ARCHITECTURE/AGENTS/CONTRACTS/PROJECT) updated or explicitly unchanged; `groundwork.py fresh` is clean
+- [x] **T900** — `groundwork.py verify` passes (format, lint, types, tests)
+- [x] **T901** — every FR in the spec maps to at least one completed task
+- [x] **T902** — the spec's manual-test section was run by hand and matches
+  - **Note:** steps 1, 2 and 4 run (pytest; the overnight GPU-index, CPU-query dry run; the freeze refused a changed setting); step 3 not run by hand. Ticked on that basis by Hemanth's decision, 2026-12-20.
+- [x] **T903** — foundation docs (ARCHITECTURE/AGENTS/CONTRACTS/PROJECT) updated or explicitly unchanged; `groundwork.py fresh` is clean

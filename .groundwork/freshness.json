@@ -14,13 +14,13 @@
     }
   },
   "ARCHITECTURE.md": {
-    "at": "2026-12-18T05:25:27+0000",
+    "at": "2026-12-20T12:28:50+0000",
     "by": "karuturihemanth@gmail.com",
-    "epoch": 1797571527,
-    "hash": "e3ae156d416ca7db",
+    "epoch": 1797769730,
+    "hash": "a5432a7fdb3daf0b",
     "snapshot": {
       "layout": {
-        "generated": "[\"aster7\", \"aster7_v2\"]",
+        "generated": "[\"aster7\", \"aster7_v2\", \"aster7_v2.1\"]",
         "mode": "\"standard\"",
         "profile": "\"cli\"",
         "root": "\".\""
@@ -29,19 +29,24 @@
         "RFC-0001-cpu-retrieval-pilot",
         "RFC-0002-retrieval-benchmark-scale",
         "RFC-0003-retrieval-fixes-and-paraphrase",
-        "RFC-0004-product-brief-retrieval-track"
+        "RFC-0004-product-brief-retrieval-track",
+        "RFC-0006-cross-domain-confirmation",
+        "RFC-0007-efficiency-round"
       ],
       "signals": {
         "aster7/requirements.txt": "2dda245cc60bb6d9",
+        "aster7_v2.1/requirements.txt": "8ad9ff881b635c7a",
         "aster7_v2/requirements.txt": "8ad9ff881b635c7a",
         "pyproject.toml": "37e6ca1e59f5c052"
       },
       "toplevel": [
         "aster7",
         "aster7_v2",
+        "aster7_v2.1",
         "config",
         "connectors",
         "core",
+        "docs",
         "entrypoints",
         "prompts",
         "runs",
