@@ -51,6 +51,7 @@ from core.retrieval.corpus import (
 )
 from core.retrieval.scoring import Hit, reciprocal_rank
 from core.retrieval.stages import access_check, annotation_proxies, stage_status
+from efficiency_track import run_efficiency
 from entrypoints.cli.pilot import main
 from main import run_scale
 
@@ -388,6 +389,10 @@ if __name__ == "__main__":
             run,
             lambda options: run_scale(options, _git_head()),
             lambda options: run_product(options, _git_head()),
-            lambda options: run_confirmation(options, _git_head()),
+            lambda options: (
+                run_efficiency(options)
+                if options.phase.startswith("equivalence")
+                else run_confirmation(options, _git_head())
+            ),
         )
     )

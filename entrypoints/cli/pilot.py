@@ -83,6 +83,9 @@ def main(
             "label",
             "paraphrase-review",
             "h1-packet",
+            "equivalence-expansions",
+            "equivalence-vectors",
+            "equivalence-contexts",
         ),
         default="laptop",
     )
@@ -142,6 +145,9 @@ def main(
             "label",
             "paraphrase-review",
             "h1-packet",
+            "equivalence-expansions",
+            "equivalence-vectors",
+            "equivalence-contexts",
         }
     ):
         parser.error("the confirmation phases belong to --benchmark confirmation only")

@@ -430,6 +430,30 @@ def check_pool_hash(pools: Path) -> None:
         raise ValueError(f"{pools} does not match its recorded hash")
 
 
+def encoder_and_offsets(device: str) -> tuple[ScaleEncoder, Offsets]:
+    """The Qwen document encoder and the unit splitter's token offsets, as every run uses."""
+    raw = Tokenizer.from_file(str(fetch(ENCODER, ENCODER.assets[0], CACHE)))
+    raw.no_padding()
+    raw.no_truncation()
+
+    def offsets(text: str) -> list[tuple[int, int]]:
+        spans: list[tuple[int, int]] = raw.encode(text, add_special_tokens=False).offsets
+        return spans
+
+    weights = fetch(QWEN_EMBED, WEIGHTS, CACHE)
+    fetch(QWEN_EMBED, "onnx/model.onnx_data", CACHE)  # read by ONNX Runtime from weights' folder
+    batch = GPU_BATCH if device == "cuda" else 16
+    encoder = ScaleEncoder(
+        weights,
+        fetch(QWEN_EMBED, "tokenizer.json", CACHE),
+        THREADS,
+        "last",
+        batch=batch,
+        device=device,
+    )
+    return encoder, offsets
+
+
 def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> int:
     if options.phase == "report":
         return write_report(options)
@@ -455,25 +479,7 @@ def run_confirmation(options: ConfirmationOptions, git_commit: str | None) -> in
     if frozen:
         check_freeze()
     options.output.mkdir(parents=True, exist_ok=False)
-    raw = Tokenizer.from_file(str(fetch(ENCODER, ENCODER.assets[0], CACHE)))
-    raw.no_padding()
-    raw.no_truncation()
-
-    def offsets(text: str) -> list[tuple[int, int]]:
-        spans: list[tuple[int, int]] = raw.encode(text, add_special_tokens=False).offsets
-        return spans
-
-    weights = fetch(QWEN_EMBED, WEIGHTS, CACHE)
-    fetch(QWEN_EMBED, "onnx/model.onnx_data", CACHE)  # read by ONNX Runtime from weights' folder
-    batch = GPU_BATCH if options.device == "cuda" else 16
-    encoder = ScaleEncoder(
-        weights,
-        fetch(QWEN_EMBED, "tokenizer.json", CACHE),
-        THREADS,
-        "last",
-        batch=batch,
-        device=options.device,
-    )
+    encoder, offsets = encoder_and_offsets(options.device)
     begin = perf_counter()
     domain, entries = _domain(options.domain, options.wording)
     if frozen:

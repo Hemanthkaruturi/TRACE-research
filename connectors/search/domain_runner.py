@@ -44,7 +44,7 @@ class Built:
     units: list[Unit]
 
 
-def _key(unit: Unit) -> UnitKey:
+def unit_key(unit: Unit) -> UnitKey:
     return (unit.source_id, unit.version, unit.start, unit.end)
 
 
@@ -55,7 +55,7 @@ def _text_hash(unit: Unit) -> str:
 def save_vectors(folder: Path, units: Sequence[Unit], matrix: np.ndarray) -> None:
     """Vectors with each unit's span and index-text hash, for another host to reuse."""
     np.save(folder / "vectors.npy", np.asarray(matrix, dtype=np.float32))
-    keys = [[*_key(unit), _text_hash(unit)] for unit in units]
+    keys = [[*unit_key(unit), _text_hash(unit)] for unit in units]
     (folder / "vectors-keys.json").write_text(json.dumps(keys))
 
 
@@ -64,7 +64,7 @@ def saved_vectors(folder: Path, units: Sequence[Unit]) -> ReusedVectors:
     if not (folder / "vectors.npy").is_file():
         return ReusedVectors()
     matrix = np.load(folder / "vectors.npy")
-    wanted = {(*_key(unit), _text_hash(unit)) for unit in units}
+    wanted = {(*unit_key(unit), _text_hash(unit)) for unit in units}
     found = {}
     for row, item in enumerate(json.loads((folder / "vectors-keys.json").read_text())):
         source, version, start, end, digest = item

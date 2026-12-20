@@ -138,3 +138,8 @@ LONG_QUERY_TARGET_MS = 1_000.0
 # Query-length bands the report shows latency in, in Qwen tokens; None means no upper end.
 LENGTH_BANDS: tuple[tuple[int, int | None], ...] = ((1, 32), (33, 128), (129, None))
 INDEX_USD_PER_MILLION_LIMIT = 0.05
+
+# Spec 006 FR-3: the equivalence checks that let RFC-0006's accuracy results carry over.
+VECTOR_COSINE = 0.9999
+VECTOR_SAMPLE = 10_000
+CONTEXT_AGREEMENT = 0.99

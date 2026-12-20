@@ -1,6 +1,5 @@
 """Spec 006: the efficiency round. Each change must leave every output as it was."""
 
-import re
 from pathlib import Path
 from time import perf_counter
 from typing import cast
@@ -12,33 +11,18 @@ from tokenizers.models import WordLevel
 from tokenizers.pre_tokenizers import Whitespace
 
 from connectors.corpus import domain_sources
+from connectors.results.equivalence import (
+    Equivalence,
+    context_agreement,
+    equivalent_expansions,
+    expanded_as_rfc_0006,
+    vector_agreement,
+)
 from connectors.search.domain_runner import build_systems, run_domain
 from connectors.search.scale_models import ScaleEncoder
 from core.retrieval.aliases import Alias, AliasGraph, alias_graph
 from core.retrieval.confirmation import decide
 from tests.test_confirmation import _CountingEncoder, _fixture_beir, _offsets, _row
-
-
-def _expanded_per_query(graph: AliasGraph, query: str) -> str:
-    """The expansion as RFC-0006 ran it: the name list and its patterns rebuilt per query."""
-    names = {
-        item.alias: (item.alias, item.name)
-        for item in graph.aliases
-        if item.scope == "global" and item.alias.lower() not in graph.ambiguous
-    }
-    lowered = query.lower()
-    added: list[str] = []
-    named = query
-    for code, product in sorted(names.values(), key=lambda item: -len(item[1])):
-        pattern = rf"(?<![\w]){re.escape(product)}(?![\w])"
-        if re.search(pattern, named, re.IGNORECASE):
-            added.append(code)
-            named = re.sub(pattern, " ", named, flags=re.IGNORECASE)
-    for code, product in names.values():
-        if re.search(rf"(?<![\w]){re.escape(code.lower())}(?![\w])", lowered):
-            added.append(product)
-    fresh = [term for term in dict.fromkeys(added) if term.lower() not in lowered]
-    return " ".join([query, *fresh])
 
 
 def _graph(size: int) -> AliasGraph:
@@ -68,7 +52,7 @@ def test_e1_expansion_built_once_equals_the_per_query_build() -> None:
         "",
     ] + [f"tell me about N{i}X" for i in range(0, 300, 25)]
     for query in queries:
-        assert graph.expand(query) == _expanded_per_query(graph, query)
+        assert graph.expand(query) == expanded_as_rfc_0006(graph, query)
     assert graph._book is graph._book  # built once per graph
 
 
@@ -81,7 +65,7 @@ def test_e1_a_large_name_list_expands_a_query_faster_once_built() -> None:
     built_once = perf_counter() - begin
     begin = perf_counter()
     for i in range(20):
-        _expanded_per_query(graph, f"tell me about N{i}X")
+        expanded_as_rfc_0006(graph, f"tell me about N{i}X")
     per_query = perf_counter() - begin
     assert built_once < per_query / 2
 
@@ -210,3 +194,25 @@ def test_e6_with_titles_kept_the_rule_is_rfc_0006s() -> None:
     average, p95, cost = _limits(200.0)
     del average["S7"], p95["S7"]
     assert decide(rows + helped, average, p95, cost).outcome == "S8t is the default"
+
+
+def test_e7_checks_mark_a_domain_for_re_scoring() -> None:
+    graph = _graph(50)
+    assert equivalent_expansions(graph, ["ACME rockets", "N3X", "plain"]) == (3, 3)
+    old = np.eye(4, dtype=np.float32)
+    new = old.copy()
+    new[2] = [0.0, 0.0, 0.9990, float(np.sqrt(1 - 0.9990**2))]
+    assert abs(vector_agreement(old, new) - 0.9990) < 1e-6
+    ranked = {
+        f"q{i}": [["d1", 0, 10, 3000], ["d2", 0, 10, 3000], [f"d{i}", 0, 5, 1000]]
+        for i in range(100)
+    }
+    moved = dict(ranked)
+    moved["q1"] = [["d9", 0, 10, 3000], *ranked["q1"][1:]]
+    moved["q2"] = [["d9", 0, 10, 3000], *ranked["q2"][1:]]
+    # A unit past the 8K budget may move without changing the context set.
+    moved["q3"] = [*ranked["q3"], ["d8", 0, 5, 1500]]
+    assert context_agreement(ranked, moved) == (98, 100)
+    record = Equivalence((3, 3), vector_agreement(old, new), {"S1": (98, 100)})
+    assert record.failed == ["a vector at cosine 0.99900", "S1 context sets identical on 98 of 100"]
+    assert Equivalence((3, 3), 0.99995, {"S1": (99, 100)}).failed == []
