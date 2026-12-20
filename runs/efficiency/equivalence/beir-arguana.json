@@ -1,0 +1,11 @@
+{
+ "domain": "BeIR/arguana",
+ "expansions": [
+  500,
+  500
+ ],
+ "failed": [],
+ "rescore": false,
+ "min_cosine": 0.9999983310699463,
+ "vector_sample": 10000
+}

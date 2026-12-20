@@ -1,0 +1,11 @@
+# Efficiency round (spec 006): autonomous decisions
+
+Times in IST.
+
+- 08:55 — Hemanth authorised VMs and went to sleep; the round runs to the end autonomously. FR-1 is implemented as the name list with its compiled patterns built once: with 8,065 aliases, Python's 512-entry regex cache recompiled every pattern on each query (566 ms to 2.3 ms per query on the laptop, same output). Rule: spec 006 FR-1.
+- 09:11 — Started the L4 (memondemand-gpu-l4) and the c3 (memondemand-ref-c3), each with a 3-hour self-delete. GCP spend estimate: about $17 for the cross-domain stage so far; this round adds about $5 (L4 about 2.5 h, c3 about 2 h), for about $22. Rule: spec 006 NFR-4; Hemanth authorised VMs.
+- 09:14 — T001–T006 built and tested; groundwork verify passes. The freeze moved to 2e1c9c8. Check 1 ran on the laptop: every frozen question expands identically in each domain checked so far. The efficiency report is assembled by a script beside the runs (as for REPORT.md), not a CLI phase. Rule: spec 006 FR-3, FR-9.
+- 09:14 — The c3 uses the T013 vectors and re-embeds changed units on its CPU, as the overnight run did. The overnight pool vectors were deleted with their VMs, and the T013 ones are the reference for check 2. Rule: spec 006 FR-4, FR-6.
+- 09:14 — The fresh L4 cost runs for NQ and ERB 10M keep only their ingestion records (index costs). Their scores are deleted unread, as the c3 runs are the scored ones. Rule: spec 006 FR-5.
+- 12:03 — Correction: the VMs started at about 09:10 IST, not 03:47 as logged above (log lines were in UTC and were misread as IST). The session stopped watching after the c3 upload and only resumed at 12:00 IST, minutes before the 3-hour self-delete. Both VMs' work was copied back with matching hashes (L4 11af6f17…, c3 7bbe791f…), then both were deleted.
+- 12:03 — Done: check 2 passes in all seven domains (lowest cosine 0.999996 on 10K units, or all where fewer). The fresh NQ indexing cost is 3,491 s for 20.0M tokens: $0.0357 per 1M, under $0.05 (RFC-0006: $0.0531). The c3 finished ERB 10M and ERB 20M (5 runs). Lost: the ERB 10M cost run, cut by the deletion. Not run: LegalBench, SciFact, ArguAna, NQ and Aster on the c3. LegalBench spent two hours re-embedding units changed since T013 on the c3's CPU; the c3 should have had post-G1 vectors from the L4.

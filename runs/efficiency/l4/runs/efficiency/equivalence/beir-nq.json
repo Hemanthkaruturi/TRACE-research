@@ -1,0 +1,7 @@
+{
+ "domain": "BeIR/nq",
+ "min_cosine": 0.9999969005584717,
+ "vector_sample": 10000,
+ "failed": [],
+ "rescore": false
+}

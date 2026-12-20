@@ -1,0 +1,7 @@
+{
+ "domain": "BeIR/scifact",
+ "min_cosine": 0.9999992251396179,
+ "vector_sample": 8830,
+ "failed": [],
+ "rescore": false
+}

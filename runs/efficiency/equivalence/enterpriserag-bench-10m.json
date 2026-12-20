@@ -1,0 +1,11 @@
+{
+ "domain": "EnterpriseRAG-Bench 10M",
+ "expansions": [
+  427,
+  427
+ ],
+ "failed": [],
+ "rescore": false,
+ "min_cosine": 0.9999980330467224,
+ "vector_sample": 10000
+}

@@ -1,0 +1,11 @@
+{
+ "domain": "LegalBench-RAG",
+ "expansions": [
+  537,
+  537
+ ],
+ "failed": [],
+ "rescore": false,
+ "min_cosine": 0.9999961853027344,
+ "vector_sample": 10000
+}

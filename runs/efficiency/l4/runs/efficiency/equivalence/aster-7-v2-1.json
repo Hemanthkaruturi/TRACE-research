@@ -1,0 +1,7 @@
+{
+ "domain": "Aster 7 v2.1",
+ "min_cosine": 0.9999969601631165,
+ "vector_sample": 4055,
+ "failed": [],
+ "rescore": false
+}

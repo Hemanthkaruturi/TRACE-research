@@ -1,0 +1,11 @@
+{
+ "domain": "BeIR/scifact",
+ "expansions": [
+  332,
+  332
+ ],
+ "failed": [],
+ "rescore": false,
+ "min_cosine": 0.9999992251396179,
+ "vector_sample": 8830
+}

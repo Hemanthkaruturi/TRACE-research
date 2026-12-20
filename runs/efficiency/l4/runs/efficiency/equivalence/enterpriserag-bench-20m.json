@@ -1,0 +1,7 @@
+{
+ "domain": "EnterpriseRAG-Bench 20M",
+ "min_cosine": 0.9999971389770508,
+ "vector_sample": 10000,
+ "failed": [],
+ "rescore": false
+}

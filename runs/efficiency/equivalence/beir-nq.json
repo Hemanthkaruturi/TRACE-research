@@ -1,0 +1,11 @@
+{
+ "domain": "BeIR/nq",
+ "expansions": [
+  500,
+  500
+ ],
+ "failed": [],
+ "rescore": false,
+ "min_cosine": 0.9999969005584717,
+ "vector_sample": 10000
+}
