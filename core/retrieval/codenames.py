@@ -3,6 +3,7 @@
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from functools import cached_property
 
 from core.retrieval.corpus import Document
 
@@ -37,19 +38,38 @@ class CodenameBook:
     names: dict[str, Codename]
     unparsed: tuple[tuple[str, str], ...]
 
+    @cached_property
+    def _patterns(
+        self,
+    ) -> tuple[
+        tuple[tuple[Codename, re.Pattern[str]], ...], tuple[tuple[Codename, re.Pattern[str]], ...]
+    ]:
+        """Each product's and codename's pattern, compiled once: a book with thousands of
+        names (NQ's alias graph) would otherwise recompile them on every query."""
+        products = sorted(self.names.values(), key=lambda item: -len(item.product))
+        return (
+            tuple(
+                (item, re.compile(rf"(?<![\w]){re.escape(item.product)}(?![\w])", re.IGNORECASE))
+                for item in products
+            ),
+            tuple(
+                (item, re.compile(rf"(?<![\w]){re.escape(item.code.lower())}(?![\w])"))
+                for item in self.names.values()
+            ),
+        )
+
     def expand(self, query: str) -> str:
         """Append the codenames of products the query names, and the products of its codenames."""
         lowered = query.lower()
         added: list[str] = []
-        products = sorted(self.names.values(), key=lambda item: -len(item.product))
         named = query
-        for item in products:
-            pattern = rf"(?<![\w]){re.escape(item.product)}(?![\w])"
-            if re.search(pattern, named, re.IGNORECASE):
+        by_product, by_code = self._patterns
+        for item, pattern in by_product:
+            if pattern.search(named):
                 added.append(item.code)
-                named = re.sub(pattern, " ", named, flags=re.IGNORECASE)
-        for item in self.names.values():
-            if re.search(rf"(?<![\w]){re.escape(item.code.lower())}(?![\w])", lowered):
+                named = pattern.sub(" ", named)
+        for item, pattern in by_code:
+            if pattern.search(lowered):
                 added.append(item.product)
         fresh = [term for term in dict.fromkeys(added) if term.lower() not in lowered]
         return " ".join([query, *fresh])

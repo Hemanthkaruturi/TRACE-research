@@ -10,6 +10,7 @@ import re
 from collections import defaultdict
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
+from functools import cached_property
 
 from core.retrieval.codenames import Codename, CodenameBook, codenames
 from core.retrieval.corpus import Document
@@ -172,14 +173,19 @@ class AliasGraph:
     ambiguous: tuple[str, ...]
     lineage: tuple[Alias, ...]
 
-    def expand(self, query: str) -> str:
-        """The query with the other names of everything it names, as S6 expands codenames."""
+    @cached_property
+    def _book(self) -> CodenameBook:
+        """The expansion name list, built once per graph (spec 006 FR-1)."""
         names = {
             item.alias: Codename(item.alias, item.name, (item.document,))
             for item in self.aliases
             if item.scope == "global" and item.alias.lower() not in self.ambiguous
         }
-        return CodenameBook(names, ()).expand(query)
+        return CodenameBook(names, ())
+
+    def expand(self, query: str) -> str:
+        """The query with the other names of everything it names, as S6 expands codenames."""
+        return self._book.expand(query)
 
     def local_names(self, document: str, text: str) -> list[str]:
         """Full names of the local aliases a unit of document uses without naming them."""
