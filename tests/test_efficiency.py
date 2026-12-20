@@ -171,7 +171,8 @@ def test_e4_s7_is_the_hybrid_over_s1s_units_without_titles_or_aliases(
         for doc in domain.documents
         if doc.title
     )
-    # S7 reuses S8's vectors for units the local aliases left unchanged: no text twice.
-    assert len(encoder.documents) == len(set(encoder.documents))
+    # S7t and S8 embed their units; S7 reuses S8's vectors for units the local aliases left
+    # unchanged (all of them here), so it embeds nothing.
+    assert len(encoder.documents) == len(systems["S7t"].units) + len(s1)
     result = run_domain(domain, cast(ScaleEncoder, _CountingEncoder()), _offsets, tmp_path / "b")
     assert "S7" in {cell["system"] for cell in result["cells"]}
