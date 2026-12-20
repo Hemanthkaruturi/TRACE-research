@@ -163,10 +163,17 @@ def build_systems(
     place = _Place(domain, folder, source, offsets, encoder, costs)
     s8, s8_dense = _with_aliases(place, plain, {}, graph, "s8")
     s8t, s8t_dense = _with_aliases(place, titled, title_vectors, graph, "s8t")
+    # S7 (spec 006 FR-7): the hybrid over S1's units, no titles and no aliases. A unit whose
+    # text the local aliases left unchanged has the same vector as S8's.
+    plain_vectors = {**saved_vectors(folder / "s8", plain).vectors}
+    plain_vectors |= saved_vectors(source / "s7", plain).vectors
+    s7p = _suite(domain, folder, plain, offsets, "s7", {QWEN: ReusedVectors(plain_vectors)})
+    s7p_dense = _dense(s7p, encoder, folder / "s7", costs)
     c1 = _suite(domain, folder, windows, offsets, "c1", {})
     return [
         Built("S1", s1.lexical.rank, s1.units),
         Built("S1t", s7.lexical.rank, s7.units),
+        Built("S7", s7p.hybrid(s7p_dense), s7p.units),
         Built("S7t", s7.hybrid(s7_dense), s7.units),
         Built("S8", lambda query: s8.hybrid(s8_dense)(graph.expand(query)), s8.units),
         Built("S8t", lambda query: s8t.hybrid(s8t_dense)(graph.expand(query)), s8t.units),

@@ -1,15 +1,21 @@
 """Spec 006: the efficiency round. Each change must leave every output as it was."""
 
 import re
+from pathlib import Path
 from time import perf_counter
+from typing import cast
 
 import numpy as np
+import pytest
 from tokenizers import Tokenizer
 from tokenizers.models import WordLevel
 from tokenizers.pre_tokenizers import Whitespace
 
+from connectors.corpus import domain_sources
+from connectors.search.domain_runner import build_systems, run_domain
 from connectors.search.scale_models import ScaleEncoder
-from core.retrieval.aliases import Alias, AliasGraph
+from core.retrieval.aliases import Alias, AliasGraph, alias_graph
+from tests.test_confirmation import _CountingEncoder, _fixture_beir, _offsets
 
 
 def _expanded_per_query(graph: AliasGraph, query: str) -> str:
@@ -140,3 +146,32 @@ def test_e3_no_batch_passes_the_token_budget_except_one_long_unit() -> None:
     encoder.embed(texts)
     oversized = [shape for shape in session.shapes if shape[0] * shape[1] > 512]
     assert oversized == [(1, 600)]  # the 700-token text, cut at the cap, alone
+
+
+def test_e4_s7_is_the_hybrid_over_s1s_units_without_titles_or_aliases(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = _fixture_beir(tmp_path)
+    monkeypatch.setattr(domain_sources, "fetch_source", lambda name, asset, cache: files[asset])
+    domain = domain_sources.beir("BeIR/scifact", tmp_path)
+    encoder = _CountingEncoder()
+    graph = alias_graph(domain.documents)
+    systems = {
+        built.name: built
+        for built in build_systems(
+            domain, cast(ScaleEncoder, encoder), _offsets, tmp_path / "run", graph
+        )
+    }
+    assert list(systems) == ["S1", "S1t", "S7", "S7t", "S8", "S8t", "C1"]
+    s1, s7 = systems["S1"].units, systems["S7"].units
+    assert [u.index_text for u in s7] == [u.index_text for u in s1]
+    assert not any(
+        u.index_text.startswith(doc.title + "\n")
+        for u in s7
+        for doc in domain.documents
+        if doc.title
+    )
+    # S7 reuses S8's vectors for units the local aliases left unchanged: no text twice.
+    assert len(encoder.documents) == len(set(encoder.documents))
+    result = run_domain(domain, cast(ScaleEncoder, _CountingEncoder()), _offsets, tmp_path / "b")
+    assert "S7" in {cell["system"] for cell in result["cells"]}

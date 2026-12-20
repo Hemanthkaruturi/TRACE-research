@@ -384,7 +384,15 @@ def test_e17_vectors_are_reused_only_for_unchanged_text(
     domain = domain_sources.beir("BeIR/scifact", tmp_path)
     first = _CountingEncoder()
     result = run_domain(domain, cast(ScaleEncoder, first), _offsets, tmp_path / "gpu")
-    assert {cell["system"] for cell in result["cells"]} == {"S1", "S1t", "S7t", "S8", "S8t", "C1"}
+    assert {cell["system"] for cell in result["cells"]} == {
+        "S1",
+        "S1t",
+        "S7",
+        "S7t",
+        "S8",
+        "S8t",
+        "C1",
+    }
     assert first.documents
     reuse = _CountingEncoder()
     run_domain(domain, cast(ScaleEncoder, reuse), _offsets, tmp_path / "cpu", tmp_path / "gpu")
