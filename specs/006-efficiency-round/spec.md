@@ -2,7 +2,7 @@
 id: 006-efficiency-round
 rfc: RFC-0007
 title: Efficiency round for the cross-domain default
-status: draft
+status: approved
 created: 2026-12-20
 author: Claude Opus 5.5, drafted for Hemanth
 requested_by: Hemanth
@@ -13,7 +13,7 @@ extends: []
 depends_on: [005-cross-domain-confirmation]
 builds_against: []
 amends: [005-cross-domain-confirmation]
-approved_by: []
+approved_by: [karuturihemanth@gmail.com]
 ---
 
 # Spec: Efficiency round for the cross-domain default
