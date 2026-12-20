@@ -76,3 +76,10 @@ Evidence recall at 8K, S7 − S1, 95% interval, questions improved ↑ and worse
 ## 6. Re-scored domains
 
 - none
+
+## 7. Future work
+
+- **Title context for the hybrid, pre-registered.** Titles were dropped because BM25 loses with them (S1t − S1, Aster paraphrase). The hybrid's own title test, S7t against S7, has only been seen on question sets already scored. Pre-register it on fresh pilot questions, with its threshold fixed before any result.
+- **The alias graph as an unvalidated option for codename-heavy collections.** It loses clearly in NQ and failed G1 in ArguAna, LegalBench-RAG and SEC. It stays available as an option, but it has not passed validation anywhere, and it should not be offered as validated until a pre-registered test on a codename-heavy collection passes.
+- **The wrong-product issue.** On Aster 7 v2.1, S7 puts a wrong-product (`must_not`) file in the 8K context on 19.6% of answerable questions in both wordings, the same as BM25 (19.6% original, 21.4% paraphrase). No measured system clearly reduces it (S7t and S8t are lowest, at 16.1% on the original wording). The default does not fix it, and it needs its own design.
+- **Deferred domains.** Labelling and scoring the Wikinews, SEC, LegalBench-RAG and SciFact blind questions is in `specs/007-deferred-blind-domains` (deferred, not done).

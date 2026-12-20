@@ -58,6 +58,7 @@ for f in sorted(Path("runs/c3-scores/runs").glob("score-*/results.json")):
     rescore = equivalence[old["domain"]]["rescore"]
     scored.append(Scored(old | {"index_costs": index}, new | {"index_costs": index}, rescore))
 report = efficiency_report(scored, equivalence, costs, _settled(), USD_PER_HOUR)
-Path("runs/efficiency/REPORT.md").write_text(report)
+FUTURE_WORK = Path("runs/efficiency/future-work.md").read_text()
+Path("runs/efficiency/REPORT.md").write_text(report + "\n" + FUTURE_WORK)
 logging.basicConfig(level=logging.INFO)
 logging.getLogger(__name__).info("%d runs", len(scored))

@@ -92,7 +92,7 @@ created: 2026-12-18
   - **Covers:** FR-5, NFR-4
 - [ ] **T022** — Opus grading through Claude Code: alias ratings, persona questions, pooled-evidence judgements, each in a fresh headless session (no tools, no MCP, empty folder); every prompt, raw output, model ID and date saved; H1 agreement checks (15 aliases per domain, 20 judged candidates per domain)
   - **Files:** connectors/llm/claude_code.py (new), connectors/corpus/alias_ratings.py, connectors/corpus/sheets.py, confirmation_track.py, config/confirmation.py, tests/test_confirmation.py
-  - **Done when:** tests show a session gets only its stated inputs and every output is saved; `--phase g1` runs Opus on each sheet and checks H1's 15 ratings; questions are frozen with hashes before any judging
+  - **Done when:** tests show a session gets only its stated inputs and every output is saved; `--phase g1` runs Opus on each sheet and checks H1's 15 ratings; questions are frozen with hashes before any judging; pooled evidence is judged for EnterpriseRAG-Bench 20M (the other blind sets are labelled under 007-deferred-blind-domains)
   - **Covers:** FR-7, FR-11, NFR-5
 - [ ] **T013** — G1: ingest and index every domain on one L4 spot VM; alias precision sheets reviewed. Indexing runs on the frozen code; no retrieval result is read or kept until G1 passes on the re-rated sheets (T019)
   - **Files:** none (run folder)
@@ -105,7 +105,7 @@ created: 2026-12-18
   - **Covers:** FR-4, FR-5, FR-8, NFR-3
 - [ ] **T015** — Confirmation runs: blind questions and accepted paraphrases
   - **Files:** none (run folder)
-  - **Done when:** every domain has blind and paraphrase cells, or the report says why not
+  - **Done when:** every scored domain has its paraphrase cells and EnterpriseRAG-Bench 20M its blind cells, or the report says why not; the Wikinews, SEC, LegalBench-RAG and SciFact blind sets are in 007-deferred-blind-domains
   - **Covers:** FR-6, FR-7
   - **Waiting on:** T022 (Opus questions and labels); Hemanth (paraphrase review for SciFact and LegalBench-RAG)
 - [ ] **T016** — G2: report and decision
