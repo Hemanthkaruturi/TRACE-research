@@ -1,7 +1,7 @@
 ---
 id: RFC-0007
 title: Efficiency round for the cross-domain default
-status: draft
+status: approved
 classification: internal
 signoffs_required: 1
 approvers: [Hemanth]
@@ -12,7 +12,7 @@ supersedes: []
 related_rfcs: [RFC-0006]
 author: Claude Opus 5.5, drafted for Hemanth
 created: 2026-12-20
-approved_by: []
+approved_by: [karuturihemanth@gmail.com]
 ---
 
 # RFC-0007 — Efficiency round for the cross-domain default

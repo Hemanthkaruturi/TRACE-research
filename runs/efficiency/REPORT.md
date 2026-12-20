@@ -1,0 +1,78 @@
+# Efficiency round (spec 006)
+
+**PROVISIONAL until the H1 checks pass**, as the RFC-0006 results it builds on.
+
+## 1. Answer under the amended rule
+
+**S7 is the default, with the alias graph as an option.** Title context: dropped.
+- title context loses clearly: S1t against S1 in Aster 7 v2.1 (paraphrase)
+- the alias graph loses clearly in BeIR/nq
+- the alias graph failed G1 in BeIR/arguana, LegalBench-RAG, SEC EDGAR 10-K filings
+- S8t average gain over BM25: +13.0 [+11.5, +14.5]
+- S7t average gain over BM25: +12.2 [+10.7, +13.7]
+- S8 average gain over BM25: +8.3 [+6.9, +9.7]
+- S7 average gain over BM25: +8.6 [+7.4, +9.9]
+- Wins kept after Holm: BeIR/arguana (original), Aster 7 v2.1 (paraphrase), EnterpriseRAG-Bench 10M (paraphrase), LegalBench-RAG (original), BeIR/nq (original), BeIR/scifact (original), EnterpriseRAG-Bench 10M (original), EnterpriseRAG-Bench 20M (paraphrase), EnterpriseRAG-Bench 20M (original), BeIR/scifact (paraphrase).
+
+## 2. Equivalence checks
+
+| Domain | Expansions identical | Lowest vector cosine | Context sets identical (lowest system) | Verdict |
+| --- | --- | --- | --- | --- |
+| Aster 7 v2.1 | 112 of 112 | 0.999997 | 100.0% | carried over |
+| BeIR/arguana | 500 of 500 | 0.999998 | 100.0% | carried over |
+| BeIR/nq | 500 of 500 | 0.999997 | 100.0% | carried over |
+| BeIR/scifact | 332 of 332 | 0.999999 | 100.0% | carried over |
+| EnterpriseRAG-Bench 10M | 427 of 427 | 0.999998 | 100.0% | carried over |
+| EnterpriseRAG-Bench 20M | 487 of 487 | 0.999997 | 100.0% | carried over |
+| LegalBench-RAG | 537 of 537 | 0.999996 | 99.8% | carried over |
+
+## 3. Indexing cost per 1M tokens (L4)
+
+Limit $0.05.
+
+| Domain | RFC-0006 | This round |
+| --- | ---: | ---: |
+| EnterpriseRAG-Bench 10M | $0.0247 | $0.0232 |
+| BeIR/nq | $0.0531 | $0.0357 |
+
+## 4. Latency on the c3, p95 ms for queries up to 64 tokens
+
+Limit 300 ms. RFC-0006 → this round.
+
+| Domain | Wording | S1 | S7 | S7t | S8 | S8t |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| BeIR/arguana | original | 1 → 1 | 173 | 182 → 186 | 206 → 165 | 175 → 183 |
+| Aster 7 v2.1 | original | 0 → 0 | 138 | 144 → 141 | 151 → 144 | 141 → 143 |
+| Aster 7 v2.1 | paraphrase | 0 → 0 | 136 | 143 → 143 | 139 → 143 | 145 → 145 |
+| EnterpriseRAG-Bench 10M | original | 2 → 2 | 172 | 175 → 175 | 174 → 174 | 176 → 179 |
+| EnterpriseRAG-Bench 10M | paraphrase | 2 → 2 | 166 | 159 → 177 | 172 → 174 | 177 → 175 |
+| EnterpriseRAG-Bench 20M | blind | 3 → 3 | 150 | 153 → 148 | 157 → 153 | 150 → 147 |
+| EnterpriseRAG-Bench 20M | original | 3 → 3 | 175 | 177 → 175 | 182 → 179 | 179 → 177 |
+| EnterpriseRAG-Bench 20M | paraphrase | 4 → 4 | 175 | 171 → 170 | 169 → 177 | 165 → 176 |
+| LegalBench-RAG | original | 3 → 3 | 169 | 167 → 164 | 206 → 177 | 203 → 177 |
+| LegalBench-RAG | paraphrase | 3 → 4 | 147 | 153 → 161 | 188 → 182 | 187 → 168 |
+| BeIR/nq | original | 4 → 4 | 146 | 145 → 145 | 391 → 153 | 391 → 154 |
+| BeIR/scifact | original | 1 → 1 | 154 | 158 → 155 | 159 → 157 | 158 → 153 |
+| BeIR/scifact | paraphrase | 1 → 1 | 153 | 150 → 150 | 149 → 159 | 150 → 149 |
+
+## 5. S7 against BM25 (S1)
+
+Evidence recall at 8K, S7 − S1, 95% interval, questions improved ↑ and worsened ↓. These question sets were scored before and their results seen (RFC-0007 §4).
+
+- BeIR/arguana (original): +15.8 [+12.6, +19.0] (80↑ 1↓)
+- Aster 7 v2.1 (original): +3.0 [-2.3, +7.7] (8↑ 1↓)
+- Aster 7 v2.1 (paraphrase): +12.0 [+5.4, +19.3] (13↑ 1↓)
+- EnterpriseRAG-Bench 10M (original): +3.8 [+1.7, +6.1] (21↑ 11↓)
+- EnterpriseRAG-Bench 10M (paraphrase): +26.3 [+10.7, +42.9] (8↑ 1↓)
+- EnterpriseRAG-Bench 20M (blind): +6.3 [+0.1, +12.8] (15↑ 10↓)
+- EnterpriseRAG-Bench 20M (original): +2.8 [+0.8, +4.9] (18↑ 12↓)
+- EnterpriseRAG-Bench 20M (paraphrase): +19.6 [+7.1, +33.9] (6↑ 0↓)
+- LegalBench-RAG (original): +11.8 [+8.8, +14.7] (78↑ 10↓)
+- LegalBench-RAG (paraphrase): +28.6 [+0.0, +57.1] (2↑ 0↓)
+- BeIR/nq (original): +14.2 [+11.2, +17.3] (82↑ 1↓)
+- BeIR/scifact (original): +9.0 [+5.8, +12.5] (35↑ 2↓)
+- BeIR/scifact (paraphrase): +33.3 [+8.3, +58.3] (4↑ 0↓)
+
+## 6. Re-scored domains
+
+- none

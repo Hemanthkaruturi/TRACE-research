@@ -90,13 +90,33 @@
     "changes": 10
   },
   "specs/005-cross-domain-confirmation/spec.md": {
-    "hash": "114bd33a3a3d6ad66e37b224991a48168f70704cfcff8f0ee470d016db8eddef",
+    "hash": "b54e9b97dd117d259cf21d09358701acf2619e4e589b04b5a21779d85ef1be1a",
     "signers": [
       {
         "who": "karuturihemanth@gmail.com",
-        "at": "2026-12-19T20:43:07+0000"
+        "at": "2026-12-20T03:22:12+0000"
       }
     ],
-    "changes": 10
+    "changes": 12
+  },
+  "DECISIONS/RFC-0007-efficiency-round.md": {
+    "hash": "9fa6a909145a69efdd897c9fc8f267ed3e032b525174570e9fc8535cf1c3a052",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-20T03:19:08+0000"
+      }
+    ],
+    "changes": 1
+  },
+  "specs/006-efficiency-round/spec.md": {
+    "hash": "7e73b254a29c3ac4154c24f7a04d696c618495e6b8608bd18b9798f5f7200315",
+    "signers": [
+      {
+        "who": "karuturihemanth@gmail.com",
+        "at": "2026-12-20T03:20:20+0000"
+      }
+    ],
+    "changes": 1
   }
 }

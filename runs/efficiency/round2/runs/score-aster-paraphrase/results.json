@@ -1,0 +1,6942 @@
+{
+ "phase": "confirmation domain",
+ "frozen": true,
+ "wording": "paraphrase",
+ "git_commit": "6a15d84daf551f5dcb2c3e528a760701d7f10b67",
+ "hardware": "Linux-6.8.0-1077-gcp-x86_64-with-glibc2.35",
+ "device": "cpu",
+ "environment": {
+  "python": "3.12.16",
+  "uv_lock_sha256": "1c001745565d0608b87027062685618b665ee769dc46ba3e608e6b5b66aeb1ba",
+  "uncommitted": [],
+  "ld_library_path": "",
+  "packages": {
+   "anyio": "4.16.0",
+   "ast_serialize": "0.13.1",
+   "certifi": "2026.11.20",
+   "charset-normalizer": "3.5.3",
+   "click": "8.5.1",
+   "cloudpickle": "3.1.3",
+   "et_xmlfile": "2.0.0",
+   "filelock": "4.6.1",
+   "flatbuffers": "26.12.11",
+   "fsspec": "2026.9.0",
+   "h11": "0.16.0",
+   "hf-xet": "1.8.2",
+   "httpcore": "1.0.9",
+   "httpx": "0.29.0",
+   "huggingface_hub": "1.33.0",
+   "idna": "3.22",
+   "iniconfig": "2.3.1",
+   "joblib": "1.6.0",
+   "librt": "0.17.0",
+   "lightgbm": "4.7.0",
+   "lxml": "6.2.1",
+   "mypy": "2.5.0",
+   "mypy_extensions": "1.2.0",
+   "narwhals": "2.31.0",
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "openpyxl": "3.1.5",
+   "packaging": "26.4",
+   "pathspec": "1.1.1",
+   "pillow": "13.0.0",
+   "pluggy": "1.7.0",
+   "protobuf": "7.37.0",
+   "pyarrow": "26.0.1",
+   "pygments": "2.21.0",
+   "pypdf": "6.17.0",
+   "pytest": "9.2.0",
+   "python-docx": "1.2.0",
+   "python-pptx": "1.0.2",
+   "pyyaml": "6.0.5",
+   "reportlab": "5.1.3",
+   "ruff": "0.17.7",
+   "scikit-learn": "1.10.0",
+   "scipy": "1.18.1",
+   "tantivy": "0.27.0",
+   "threadpoolctl": "3.8.0",
+   "tokenizers": "0.22.2",
+   "tqdm": "4.70.2",
+   "typing_extensions": "4.16.0",
+   "xlsxwriter": "3.3.6"
+  }
+ },
+ "seed": 20261218,
+ "register": [
+  {
+   "name": "Aster 7 v2.1",
+   "domain": "company",
+   "licence": "in-house: a fictional company, written for this benchmark",
+   "verdict": "usable",
+   "evidence": "aster7_v2.1/README.md",
+   "revision": "115b4b6eb6d9595af0b09efd8161a670a14e8975a7268866835ddd471e69786a",
+   "assets": [],
+   "reason": "the corpus sha256 recorded in config/sources.py"
+  }
+ ],
+ "weights": "Qdrant/Qwen3-Embedding-0.6B-onnx@af95f2c416ffe9379369ad64f9113e865db6112c/onnx/model.onnx",
+ "vectors_from": "runs/vec-aster/domain",
+ "wall_seconds": 32.776191769000434,
+ "domain": "Aster 7 v2.1",
+ "documents": 51,
+ "questions": 56,
+ "excluded": {
+  "unanswerable": 3
+ },
+ "parse_failures": {},
+ "documents_excluded": {},
+ "subsample": null,
+ "aliases": {
+  "codename": 12
+ },
+ "ambiguous_aliases": 0,
+ "lineage_links": 0,
+ "index_costs": {
+  "s7t_seconds": 0.025120788000094763,
+  "s7t_tokens": 155581.0,
+  "s8_seconds": 0.02540807199966366,
+  "s8_tokens": 155581.0,
+  "s8t_seconds": 0.024221667999881902,
+  "s8t_tokens": 155581.0,
+  "s7_seconds": 0.024928223000642902,
+  "s7_tokens": 155581.0
+ },
+ "query_tokens": {
+  "Q01": 13,
+  "Q02": 12,
+  "Q03": 11,
+  "Q04": 20,
+  "Q05": 11,
+  "Q06": 14,
+  "Q07": 14,
+  "Q08": 13,
+  "Q09": 9,
+  "Q10": 9,
+  "Q11": 10,
+  "Q12": 14,
+  "Q13": 12,
+  "Q14": 13,
+  "Q15": 14,
+  "Q16": 16,
+  "Q17": 11,
+  "Q18": 11,
+  "Q19": 12,
+  "Q20": 12,
+  "Q21": 11,
+  "Q22": 12,
+  "Q23": 10,
+  "Q24": 12,
+  "Q25": 13,
+  "Q26": 14,
+  "Q27": 16,
+  "Q28": 20,
+  "Q29": 17,
+  "Q30": 19,
+  "Q31": 17,
+  "Q32": 12,
+  "Q33": 12,
+  "Q34": 19,
+  "Q35": 10,
+  "Q36": 9,
+  "Q37": 13,
+  "Q38": 9,
+  "Q39": 9,
+  "Q40": 22,
+  "Q41": 16,
+  "Q42": 16,
+  "Q43": 12,
+  "Q44": 10,
+  "Q45": 14,
+  "Q46": 13,
+  "Q47": 15,
+  "Q48": 11,
+  "Q49": 13,
+  "Q50": 12,
+  "Q51": 13,
+  "Q52": 19,
+  "Q53": 19,
+  "Q54": 17,
+  "Q55": 11,
+  "Q59": 12
+ },
+ "queries_cut": 0,
+ "cells": [
+  {
+   "system": "S1",
+   "budget": 2000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2372787610619469,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q02": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2392638036809816,
+     "current_recall": 0.5,
+     "contamination": 0.0
+    },
+    "Q03": {
+     "recall": 0.42857142857142855,
+     "distinct_files": 7.0,
+     "top_file_share": 0.21743537759756715,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22831293241085684,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.27823691460055094,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.2,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2372787610619469,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.25,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q07": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23252032520325203,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q08": {
+     "recall": 0.25,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21460730365182593,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.22194007110208228,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.26603982300884954,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.232646420824295,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22807017543859648,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2372787610619469,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2197745901639344,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 0.5,
+     "distinct_files": 4.0,
+     "top_file_share": 0.34630940343781597,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 9.0,
+     "top_file_share": 0.25614754098360654,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.22995991983967937,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 8.0,
+     "top_file_share": 0.4220489977728285,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.22079258878023675,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2541270635317659,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 11.0,
+     "top_file_share": 0.5711060948081265,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.5193998965338852,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.4876449823499748,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2455638236977676,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23252032520325203,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q26": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.22990353697749197,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22843450479233227,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.21492985971943887,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2372787610619469,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.25,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22425509670674335,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2584213172448467,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.21932515337423314,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22507869884575027,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.25422832980972515,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 0.75,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2408839779005525,
+     "current_recall": 0.5,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.4,
+     "distinct_files": 6.0,
+     "top_file_share": 0.24250832408435072,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.232646420824295,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 3.0,
+     "top_file_share": 0.8104089219330854,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.22262584327970938,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21666666666666667,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.22290502793296088,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2606354334948842,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.21503759398496242,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.25196437925615506,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2159033719174635,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2159033719174635,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.34062850729517397,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.21568627450980393,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.22194007110208228,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2430520464881253,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2675194660734149,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2523316062176166,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 0.5,
+     "distinct_files": 4.0,
+     "top_file_share": 0.3329583802024747,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.528281750266809,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2154696132596685,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.47705496722138174,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 0.4216324996377807,
+   "p95_ms": 0.45964924993313616,
+   "ms_per_question": {
+    "Q01": 0.7416249991365476,
+    "Q02": 0.5086699993626098,
+    "Q03": 0.42294699960621074,
+    "Q04": 0.45689299986406695,
+    "Q05": 0.43542399998841574,
+    "Q06": 0.429552999776206,
+    "Q07": 0.4323270004533697,
+    "Q08": 0.4217289997541229,
+    "Q09": 0.4085750006197486,
+    "Q10": 0.38332399981300114,
+    "Q11": 0.4070880004292121,
+    "Q12": 0.41845899977488443,
+    "Q13": 0.4215359995214385,
+    "Q14": 0.40967600034491625,
+    "Q15": 0.41357000009156764,
+    "Q16": 0.41655499990156386,
+    "Q17": 0.4049399994983105,
+    "Q18": 0.42743299945868785,
+    "Q19": 0.42343799941590987,
+    "Q20": 0.4092700000910554,
+    "Q21": 0.40795000040816376,
+    "Q22": 0.4160429998592008,
+    "Q23": 0.4075979995832313,
+    "Q24": 0.40866699964681175,
+    "Q25": 0.40088500009005656,
+    "Q26": 0.41461000000708736,
+    "Q27": 0.4679180001403438,
+    "Q28": 0.45378899994830135,
+    "Q29": 0.43766300041170325,
+    "Q30": 0.4232320006849477,
+    "Q31": 0.4112939996048226,
+    "Q32": 0.41364899971085833,
+    "Q33": 0.41674299973237794,
+    "Q34": 0.4382030001579551,
+    "Q35": 0.39500599996245,
+    "Q36": 0.4116299996894668,
+    "Q37": 0.41404199964745203,
+    "Q38": 0.4017969995402382,
+    "Q39": 0.42462700002943166,
+    "Q40": 0.4485950003072503,
+    "Q41": 0.4402410004331614,
+    "Q42": 0.44670199986285297,
+    "Q43": 0.4267250005796086,
+    "Q44": 0.39973200000531506,
+    "Q45": 0.4196190002403455,
+    "Q46": 0.3991229996245238,
+    "Q47": 0.42737199964903994,
+    "Q48": 0.4212660005578073,
+    "Q49": 0.4335869998612907,
+    "Q50": 0.4061190002175863,
+    "Q51": 0.42992300041078124,
+    "Q52": 0.43787400045403047,
+    "Q53": 0.44392199924914166,
+    "Q54": 0.4381499993542093,
+    "Q55": 0.42303400005039293,
+    "Q59": 0.4258619992469903
+   },
+   "units": 4055,
+   "citations_checked": 5836,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 2077,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 4930,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S1",
+   "budget": 8000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 18.0,
+     "top_file_share": 0.25118958176809414,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q02": {
+     "recall": 0.5,
+     "distinct_files": 14.0,
+     "top_file_share": 0.47995388753682594,
+     "current_recall": 0.5,
+     "contamination": 1.0
+    },
+    "Q03": {
+     "recall": 0.7142857142857143,
+     "distinct_files": 20.0,
+     "top_file_share": 0.21810278701099464,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q04": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 19.0,
+     "top_file_share": 0.12538422131147542,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 11.0,
+     "top_file_share": 0.21306494492973793,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.4,
+     "distinct_files": 19.0,
+     "top_file_share": 0.21367735470941884,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q07": {
+     "recall": 0.5,
+     "distinct_files": 16.0,
+     "top_file_share": 0.4437539632213063,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q08": {
+     "recall": 0.75,
+     "distinct_files": 12.0,
+     "top_file_share": 0.2529113924050633,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.5,
+     "distinct_files": 16.0,
+     "top_file_share": 0.3158027176648213,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.5,
+     "distinct_files": 21.0,
+     "top_file_share": 0.238875,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.15931684934998724,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 15.0,
+     "top_file_share": 0.37970353477765106,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.15227848101265823,
+     "contamination": 1.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.15717884130982368,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.27687832026309134,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.16962944416624937,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.2,
+     "distinct_files": 19.0,
+     "top_file_share": 0.1563517915309446,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.5,
+     "distinct_files": 15.0,
+     "top_file_share": 0.38285348688419707,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 0.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.2085889570552147,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.16021036428937918,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.20658415209901748,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.2891868186943992,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.25,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.186875,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 23.0,
+     "top_file_share": 0.12428107026756689,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q26": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.14594249201277956,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 1.0,
+     "distinct_files": 24.0,
+     "top_file_share": 0.10048211113930475,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.11772818455366098,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.09457929820148409,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.75,
+     "distinct_files": 20.0,
+     "top_file_share": 0.1243432574430823,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.1721728081321474,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 1.0,
+     "distinct_files": 22.0,
+     "top_file_share": 0.12996573169183906,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.2217573221757322,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.2529704867765427,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.13730894512653471,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.8,
+     "distinct_files": 19.0,
+     "top_file_share": 0.1451633087223126,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.21865233154144267,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 5.0,
+     "top_file_share": 0.5147375079063884,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.13275796420865593,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.0,
+     "distinct_files": 22.0,
+     "top_file_share": 0.1412797992471769,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.17667347981604498,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.21999237901689317,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.3461152882205514,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.2846613292667429,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.3525428060311781,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.38712578697160477,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 0.5,
+     "distinct_files": 17.0,
+     "top_file_share": 0.18789928598271327,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.25,
+     "distinct_files": 16.0,
+     "top_file_share": 0.346646571213263,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.20816122167980974,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.5,
+     "distinct_files": 18.0,
+     "top_file_share": 0.28853606700837603,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.2159363556004546,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.31353092783505154,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 0.5,
+     "distinct_files": 19.0,
+     "top_file_share": 0.14950293143002805,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.3147335423197492,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 22.0,
+     "top_file_share": 0.14122233400402415,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.4070729872084274,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 0.4216324996377807,
+   "p95_ms": 0.45964924993313616,
+   "ms_per_question": {
+    "Q01": 0.7416249991365476,
+    "Q02": 0.5086699993626098,
+    "Q03": 0.42294699960621074,
+    "Q04": 0.45689299986406695,
+    "Q05": 0.43542399998841574,
+    "Q06": 0.429552999776206,
+    "Q07": 0.4323270004533697,
+    "Q08": 0.4217289997541229,
+    "Q09": 0.4085750006197486,
+    "Q10": 0.38332399981300114,
+    "Q11": 0.4070880004292121,
+    "Q12": 0.41845899977488443,
+    "Q13": 0.4215359995214385,
+    "Q14": 0.40967600034491625,
+    "Q15": 0.41357000009156764,
+    "Q16": 0.41655499990156386,
+    "Q17": 0.4049399994983105,
+    "Q18": 0.42743299945868785,
+    "Q19": 0.42343799941590987,
+    "Q20": 0.4092700000910554,
+    "Q21": 0.40795000040816376,
+    "Q22": 0.4160429998592008,
+    "Q23": 0.4075979995832313,
+    "Q24": 0.40866699964681175,
+    "Q25": 0.40088500009005656,
+    "Q26": 0.41461000000708736,
+    "Q27": 0.4679180001403438,
+    "Q28": 0.45378899994830135,
+    "Q29": 0.43766300041170325,
+    "Q30": 0.4232320006849477,
+    "Q31": 0.4112939996048226,
+    "Q32": 0.41364899971085833,
+    "Q33": 0.41674299973237794,
+    "Q34": 0.4382030001579551,
+    "Q35": 0.39500599996245,
+    "Q36": 0.4116299996894668,
+    "Q37": 0.41404199964745203,
+    "Q38": 0.4017969995402382,
+    "Q39": 0.42462700002943166,
+    "Q40": 0.4485950003072503,
+    "Q41": 0.4402410004331614,
+    "Q42": 0.44670199986285297,
+    "Q43": 0.4267250005796086,
+    "Q44": 0.39973200000531506,
+    "Q45": 0.4196190002403455,
+    "Q46": 0.3991229996245238,
+    "Q47": 0.42737199964903994,
+    "Q48": 0.4212660005578073,
+    "Q49": 0.4335869998612907,
+    "Q50": 0.4061190002175863,
+    "Q51": 0.42992300041078124,
+    "Q52": 0.43787400045403047,
+    "Q53": 0.44392199924914166,
+    "Q54": 0.4381499993542093,
+    "Q55": 0.42303400005039293,
+    "Q59": 0.4258619992469903
+   },
+   "units": 4055,
+   "citations_checked": 5836,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 2077,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 4930,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S1t",
+   "budget": 2000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 7.0,
+     "top_file_share": 0.24944690265486727,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q02": {
+     "recall": 0.25,
+     "distinct_files": 5.0,
+     "top_file_share": 0.537272225289895,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q03": {
+     "recall": 0.42857142857142855,
+     "distinct_files": 7.0,
+     "top_file_share": 0.21688574317492418,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 9.0,
+     "top_file_share": 0.23116350589441312,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q05": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.27282549972987574,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.2,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22595190380761523,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.25,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q07": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.23637316561844865,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q08": {
+     "recall": 0.25,
+     "distinct_files": 7.0,
+     "top_file_share": 0.265857694429123,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.26666666666666666,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.36056931997891406,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.23452938117524702,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2435205183585313,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22595190380761523,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.3992950654582075,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.5221238938053098,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2829977628635347,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.23247422680412372,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.16666666666666666,
+     "distinct_files": 2.0,
+     "top_file_share": 0.9613079019073569,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3807594936708861,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.15325248070562295,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 9.0,
+     "top_file_share": 0.4611138986452584,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.5060483870967742,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.5330760749724366,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.26375496313102664,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22595190380761523,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q26": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3685,
+     "contamination": 0.0
+    },
+    "Q27": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2691477885652643,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.22595190380761523,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2408906882591093,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.23879810226673695,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 10.0,
+     "top_file_share": 0.2535569105691057,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22114895780376206,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23535302954431647,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.46773386693346675,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 0.25,
+     "distinct_files": 5.0,
+     "top_file_share": 0.4884766722878021,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.6,
+     "distinct_files": 10.0,
+     "top_file_share": 0.24849397590361447,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.24848484848484848,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 3.0,
+     "top_file_share": 0.8253109789075176,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.39436619718309857,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.3710337768679631,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.41152882205513786,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.28447837150127225,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.6060453400503778,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2964646464646465,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.3440134907251265,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.28367234744365033,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.37124463519313305,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.32774869109947646,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.45190380761523047,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.24087591240875914,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3705609881626351,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2862857142857143,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3869294605809129,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.8074233458848843,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.3197381671701913,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 3.0,
+     "top_file_share": 0.47513812154696133,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 0.42556100015644915,
+   "p95_ms": 0.45575175045087235,
+   "ms_per_question": {
+    "Q01": 0.5324640005710535,
+    "Q02": 0.4539300007309066,
+    "Q03": 0.4167360002611531,
+    "Q04": 0.45242299984238343,
+    "Q05": 0.41689699992275564,
+    "Q06": 0.4253670003890875,
+    "Q07": 0.4259910001565004,
+    "Q08": 0.44366800011630403,
+    "Q09": 0.40975299998535775,
+    "Q10": 0.39131700032157823,
+    "Q11": 0.4201440005999757,
+    "Q12": 0.41663599949970376,
+    "Q13": 0.4275309993317933,
+    "Q14": 0.4022679995614453,
+    "Q15": 0.43039899992436403,
+    "Q16": 0.4244210003889748,
+    "Q17": 0.41916200007108273,
+    "Q18": 0.4347220001363894,
+    "Q19": 0.4228909992889385,
+    "Q20": 0.42575499992381083,
+    "Q21": 0.4106380001758225,
+    "Q22": 0.4243139992468059,
+    "Q23": 0.3935860004276037,
+    "Q24": 0.42673999996623024,
+    "Q25": 0.4223420000926126,
+    "Q26": 0.42765800026245415,
+    "Q27": 0.4351420002421946,
+    "Q28": 0.46121699961076956,
+    "Q29": 0.4425870001796284,
+    "Q30": 0.4264310000507976,
+    "Q31": 0.4108619996259222,
+    "Q32": 0.431564999416878,
+    "Q33": 0.4360860002634581,
+    "Q34": 0.4321690003052936,
+    "Q35": 0.40494299992133165,
+    "Q36": 0.40393000017502345,
+    "Q37": 0.42587300049490295,
+    "Q38": 0.40903999979491346,
+    "Q39": 0.3979620005338802,
+    "Q40": 0.4471869997360045,
+    "Q41": 0.469264999992447,
+    "Q42": 0.44358900049701333,
+    "Q43": 0.42363599914096994,
+    "Q44": 0.41391899958398426,
+    "Q45": 0.42223099990224,
+    "Q46": 0.4261250005583861,
+    "Q47": 0.43668400030583143,
+    "Q48": 0.4122079999433481,
+    "Q49": 0.4485160006879596,
+    "Q50": 0.4040450003230944,
+    "Q51": 0.4273470003681723,
+    "Q52": 0.4472069995244965,
+    "Q53": 0.43311600074957823,
+    "Q54": 0.4221149993099971,
+    "Q55": 0.4090249994987971,
+    "Q59": 0.4198930000711698
+   },
+   "units": 4055,
+   "citations_checked": 6512,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 1706,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 6988,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S1t",
+   "budget": 8000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 15.0,
+     "top_file_share": 0.19319499935558707,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q02": {
+     "recall": 0.25,
+     "distinct_files": 9.0,
+     "top_file_share": 0.5914465408805032,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q03": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 16.0,
+     "top_file_share": 0.18538824429427514,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q04": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 19.0,
+     "top_file_share": 0.22819967471537594,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q05": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.3399624765478424,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.2,
+     "distinct_files": 15.0,
+     "top_file_share": 0.15467764766439326,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.25,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q07": {
+     "recall": 0.5,
+     "distinct_files": 16.0,
+     "top_file_share": 0.4187211093990755,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q08": {
+     "recall": 0.75,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2866063463744106,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.5,
+     "distinct_files": 11.0,
+     "top_file_share": 0.31550465643090864,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.5,
+     "distinct_files": 19.0,
+     "top_file_share": 0.1555388847211803,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.1538658474142345,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 12.0,
+     "top_file_share": 0.4095550233203076,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.17339518555667002,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.24620637329286799,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 0.5,
+     "distinct_files": 13.0,
+     "top_file_share": 0.27917357479913274,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.15846231920832277,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.21245926297317624,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.5,
+     "distinct_files": 13.0,
+     "top_file_share": 0.41473711142381986,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 0.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2777210015329586,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.1468628190619892,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.2200228397411496,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.14208880550343966,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.20357857857857858,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.17078795643818065,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.13289843949859298,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q26": {
+     "recall": 0.5,
+     "distinct_files": 13.0,
+     "top_file_share": 0.25038206826286297,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 0.8333333333333334,
+     "distinct_files": 22.0,
+     "top_file_share": 0.14844856443929444,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.14052953156822812,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.33793103448275863,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.75,
+     "distinct_files": 18.0,
+     "top_file_share": 0.19304826206551637,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.18292224865406284,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 0.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.16830419803496235,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.20750636132315523,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.238716148445336,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.5382371591629677,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.8,
+     "distinct_files": 16.0,
+     "top_file_share": 0.14582023884349465,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.1917138445702522,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 5.0,
+     "top_file_share": 0.5064463637501565,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 0.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.3127890986373297,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.17093363902687556,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.23162919231252355,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.3537145774827674,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.2925292529252925,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.33902776033161663,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.35017134154080465,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.3546272493573265,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 0.5,
+     "distinct_files": 15.0,
+     "top_file_share": 0.21896896896896897,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.25,
+     "distinct_files": 10.0,
+     "top_file_share": 0.28226311177869573,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.21321664129883308,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.5,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2530964594019767,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.19243771128083134,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.3362521891418564,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.22484534780962,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.28226311177869573,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.15817157169693175,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.34671027802239274,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 0.42556100015644915,
+   "p95_ms": 0.45575175045087235,
+   "ms_per_question": {
+    "Q01": 0.5324640005710535,
+    "Q02": 0.4539300007309066,
+    "Q03": 0.4167360002611531,
+    "Q04": 0.45242299984238343,
+    "Q05": 0.41689699992275564,
+    "Q06": 0.4253670003890875,
+    "Q07": 0.4259910001565004,
+    "Q08": 0.44366800011630403,
+    "Q09": 0.40975299998535775,
+    "Q10": 0.39131700032157823,
+    "Q11": 0.4201440005999757,
+    "Q12": 0.41663599949970376,
+    "Q13": 0.4275309993317933,
+    "Q14": 0.4022679995614453,
+    "Q15": 0.43039899992436403,
+    "Q16": 0.4244210003889748,
+    "Q17": 0.41916200007108273,
+    "Q18": 0.4347220001363894,
+    "Q19": 0.4228909992889385,
+    "Q20": 0.42575499992381083,
+    "Q21": 0.4106380001758225,
+    "Q22": 0.4243139992468059,
+    "Q23": 0.3935860004276037,
+    "Q24": 0.42673999996623024,
+    "Q25": 0.4223420000926126,
+    "Q26": 0.42765800026245415,
+    "Q27": 0.4351420002421946,
+    "Q28": 0.46121699961076956,
+    "Q29": 0.4425870001796284,
+    "Q30": 0.4264310000507976,
+    "Q31": 0.4108619996259222,
+    "Q32": 0.431564999416878,
+    "Q33": 0.4360860002634581,
+    "Q34": 0.4321690003052936,
+    "Q35": 0.40494299992133165,
+    "Q36": 0.40393000017502345,
+    "Q37": 0.42587300049490295,
+    "Q38": 0.40903999979491346,
+    "Q39": 0.3979620005338802,
+    "Q40": 0.4471869997360045,
+    "Q41": 0.469264999992447,
+    "Q42": 0.44358900049701333,
+    "Q43": 0.42363599914096994,
+    "Q44": 0.41391899958398426,
+    "Q45": 0.42223099990224,
+    "Q46": 0.4261250005583861,
+    "Q47": 0.43668400030583143,
+    "Q48": 0.4122079999433481,
+    "Q49": 0.4485160006879596,
+    "Q50": 0.4040450003230944,
+    "Q51": 0.4273470003681723,
+    "Q52": 0.4472069995244965,
+    "Q53": 0.43311600074957823,
+    "Q54": 0.4221149993099971,
+    "Q55": 0.4090249994987971,
+    "Q59": 0.4198930000711698
+   },
+   "units": 4055,
+   "citations_checked": 6512,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 1706,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 6988,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S7",
+   "budget": 2000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21943734015345268,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q02": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.2180986273512964,
+     "current_recall": 0.5,
+     "contamination": 1.0
+    },
+    "Q03": {
+     "recall": 0.42857142857142855,
+     "distinct_files": 8.0,
+     "top_file_share": 0.23623348017621146,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 8.0,
+     "top_file_share": 0.24430523917995445,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2223950233281493,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.2,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22193481634764614,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.25,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q07": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2243723849372385,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q08": {
+     "recall": 0.25,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2218200620475698,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23489583333333333,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23002680965147454,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21943734015345268,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22193481634764614,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22472498690413828,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.21798780487804878,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.24720812182741117,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.24305949008498584,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27951674903898954,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.18433179723502305,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23869346733668342,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 0.75,
+     "distinct_files": 10.0,
+     "top_file_share": 0.24904004388370818,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.47921348314606743,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.5265486725663717,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.49173333333333336,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.28655597214783074,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21776649746192894,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q26": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21534391534391534,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2233211868818324,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23714759535655058,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21732522796352582,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.25,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21754563894523327,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 9.0,
+     "top_file_share": 0.21568627450980393,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22572572572572572,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22777777777777777,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.38670212765957446,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 0.75,
+     "distinct_files": 7.0,
+     "top_file_share": 0.33758286588475267,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.4,
+     "distinct_files": 8.0,
+     "top_file_share": 0.338100102145046,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.3333333333333333,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22472498690413828,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 0.0,
+     "distinct_files": 2.0,
+     "top_file_share": 0.9525252525252526,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23806881243063263,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2621951219512195,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.19718309859154928,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.259656652360515,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2323943661971831,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.24486301369863014,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.24361158432708688,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.25,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.29594523433385994,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22193481634764614,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.33678474114441415,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2176560121765601,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2077590607452782,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.3719174635128334,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.30978809283551967,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23741007194244604,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.1486697965571205,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.47347347347347346,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 123.32005950020175,
+   "p95_ms": 135.7380352499149,
+   "ms_per_question": {
+    "Q01": 73.88388500021392,
+    "Q02": 115.06273899976804,
+    "Q03": 119.58358199990471,
+    "Q04": 130.22166500013554,
+    "Q05": 97.56573600043339,
+    "Q06": 130.27145900014148,
+    "Q07": 103.31740799938416,
+    "Q08": 127.69391300025745,
+    "Q09": 116.90602999988187,
+    "Q10": 112.61037399981433,
+    "Q11": 117.14859699986846,
+    "Q12": 135.69378400006826,
+    "Q13": 140.51727900005062,
+    "Q14": 122.63199700009864,
+    "Q15": 116.60980000033305,
+    "Q16": 123.49855200045567,
+    "Q17": 118.36730600043666,
+    "Q18": 113.85893300030148,
+    "Q19": 124.61775500014483,
+    "Q20": 120.49277799997071,
+    "Q21": 122.34190500021214,
+    "Q22": 130.59226800032775,
+    "Q23": 118.54019899965351,
+    "Q24": 119.62302200026897,
+    "Q25": 132.4261750005462,
+    "Q26": 123.52928800009977,
+    "Q27": 118.47345800015319,
+    "Q28": 135.87078899945482,
+    "Q29": 131.55562300016754,
+    "Q30": 130.46457300060865,
+    "Q31": 135.4591259996596,
+    "Q32": 126.37897000058729,
+    "Q33": 102.42158199980622,
+    "Q34": 130.58765700043296,
+    "Q35": 116.3957010003287,
+    "Q36": 123.14156699994783,
+    "Q37": 132.22497500009922,
+    "Q38": 122.07534499975736,
+    "Q39": 132.42899400029273,
+    "Q40": 127.79731699993135,
+    "Q41": 121.5419540003495,
+    "Q42": 123.55227300031402,
+    "Q43": 125.48020800022641,
+    "Q44": 127.52256800013129,
+    "Q45": 110.68210199937312,
+    "Q46": 115.99937500068336,
+    "Q47": 126.64824199964642,
+    "Q48": 114.90390000017214,
+    "Q49": 117.77203499968891,
+    "Q50": 114.45193399958953,
+    "Q51": 111.80373600018356,
+    "Q52": 136.4723269998649,
+    "Q53": 126.79779100017186,
+    "Q54": 129.18661200001225,
+    "Q55": 127.2020460000931,
+    "Q59": 124.6344549999776
+   },
+   "units": 4055,
+   "citations_checked": 5808,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 2162,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 4834,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S7",
+   "budget": 8000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 20.0,
+     "top_file_share": 0.12998874014762918,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q02": {
+     "recall": 0.5,
+     "distinct_files": 17.0,
+     "top_file_share": 0.311144540554093,
+     "current_recall": 0.5,
+     "contamination": 1.0
+    },
+    "Q03": {
+     "recall": 0.8571428571428571,
+     "distinct_files": 21.0,
+     "top_file_share": 0.16023586719651325,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q04": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 19.0,
+     "top_file_share": 0.1605858170606372,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 17.0,
+     "top_file_share": 0.14933837429111532,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.4,
+     "distinct_files": 20.0,
+     "top_file_share": 0.15673981191222572,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q07": {
+     "recall": 0.5,
+     "distinct_files": 19.0,
+     "top_file_share": 0.15707464186981654,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q08": {
+     "recall": 0.75,
+     "distinct_files": 17.0,
+     "top_file_share": 0.15599548928705675,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.5,
+     "distinct_files": 16.0,
+     "top_file_share": 0.25938346446536825,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.5,
+     "distinct_files": 19.0,
+     "top_file_share": 0.17883774749292877,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.2531677330322419,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.17035175879396985,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.1484639498432602,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.14256383934300013,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.1766297346044834,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 22.0,
+     "top_file_share": 0.17261146496815286,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.6,
+     "distinct_files": 19.0,
+     "top_file_share": 0.17813095994914177,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.5,
+     "distinct_files": 18.0,
+     "top_file_share": 0.24984243035421658,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.11674347158218126,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.16933466733366684,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.27482472912683237,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.2845839714139867,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.23041243575278927,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.1626764112903226,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.12745223746634185,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q26": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.1550788643533123,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.2283099297893681,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.13576076076076077,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.13257624090851092,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.75,
+     "distinct_files": 19.0,
+     "top_file_share": 0.1614985444880395,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.17495158166559072,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 1.0,
+     "distinct_files": 23.0,
+     "top_file_share": 0.15084876543209877,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.1254700426171973,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.23822820154841984,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.2035364457448162,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.8,
+     "distinct_files": 18.0,
+     "top_file_share": 0.15873214733149588,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.12437437437437437,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 5.0,
+     "top_file_share": 0.5513093597293572,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.2315059861373661,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.5,
+     "distinct_files": 25.0,
+     "top_file_share": 0.152858958068615,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.5,
+     "distinct_files": 17.0,
+     "top_file_share": 0.1273705791901589,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.3166327568667345,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.5,
+     "distinct_files": 21.0,
+     "top_file_share": 0.12482732638452844,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.2436684574059862,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 17.0,
+     "top_file_share": 0.17007656583406552,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.5,
+     "distinct_files": 14.0,
+     "top_file_share": 0.2056472408457968,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.14329229597664678,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.25,
+     "distinct_files": 19.0,
+     "top_file_share": 0.2254447022428461,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.5,
+     "distinct_files": 19.0,
+     "top_file_share": 0.1597944604587041,
+     "current_recall": 0.5,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.5,
+     "distinct_files": 16.0,
+     "top_file_share": 0.29536728948041974,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 17.0,
+     "top_file_share": 0.14206198608475648,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.24057608015028178,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.14891708317313854,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.19357750838277019,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.11102766303667543,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.3772710186693397,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 123.32005950020175,
+   "p95_ms": 135.7380352499149,
+   "ms_per_question": {
+    "Q01": 73.88388500021392,
+    "Q02": 115.06273899976804,
+    "Q03": 119.58358199990471,
+    "Q04": 130.22166500013554,
+    "Q05": 97.56573600043339,
+    "Q06": 130.27145900014148,
+    "Q07": 103.31740799938416,
+    "Q08": 127.69391300025745,
+    "Q09": 116.90602999988187,
+    "Q10": 112.61037399981433,
+    "Q11": 117.14859699986846,
+    "Q12": 135.69378400006826,
+    "Q13": 140.51727900005062,
+    "Q14": 122.63199700009864,
+    "Q15": 116.60980000033305,
+    "Q16": 123.49855200045567,
+    "Q17": 118.36730600043666,
+    "Q18": 113.85893300030148,
+    "Q19": 124.61775500014483,
+    "Q20": 120.49277799997071,
+    "Q21": 122.34190500021214,
+    "Q22": 130.59226800032775,
+    "Q23": 118.54019899965351,
+    "Q24": 119.62302200026897,
+    "Q25": 132.4261750005462,
+    "Q26": 123.52928800009977,
+    "Q27": 118.47345800015319,
+    "Q28": 135.87078899945482,
+    "Q29": 131.55562300016754,
+    "Q30": 130.46457300060865,
+    "Q31": 135.4591259996596,
+    "Q32": 126.37897000058729,
+    "Q33": 102.42158199980622,
+    "Q34": 130.58765700043296,
+    "Q35": 116.3957010003287,
+    "Q36": 123.14156699994783,
+    "Q37": 132.22497500009922,
+    "Q38": 122.07534499975736,
+    "Q39": 132.42899400029273,
+    "Q40": 127.79731699993135,
+    "Q41": 121.5419540003495,
+    "Q42": 123.55227300031402,
+    "Q43": 125.48020800022641,
+    "Q44": 127.52256800013129,
+    "Q45": 110.68210199937312,
+    "Q46": 115.99937500068336,
+    "Q47": 126.64824199964642,
+    "Q48": 114.90390000017214,
+    "Q49": 117.77203499968891,
+    "Q50": 114.45193399958953,
+    "Q51": 111.80373600018356,
+    "Q52": 136.4723269998649,
+    "Q53": 126.79779100017186,
+    "Q54": 129.18661200001225,
+    "Q55": 127.2020460000931,
+    "Q59": 124.6344549999776
+   },
+   "units": 4055,
+   "citations_checked": 5808,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 2162,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 4834,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S7t",
+   "budget": 2000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3365287588294652,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q02": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.26730190571715146,
+     "current_recall": 0.5,
+     "contamination": 0.0
+    },
+    "Q03": {
+     "recall": 0.42857142857142855,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2426470588235294,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23468271334792123,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.21525338685398895,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.2,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2185430463576159,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.25,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q07": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.2364939360529217,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q08": {
+     "recall": 0.25,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22193481634764614,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.3331608898085877,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.30582774626095927,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22640562248995985,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2572732458642327,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2545846817691478,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3065,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.565600882028666,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.25968586387434556,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2531578947368421,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.16666666666666666,
+     "distinct_files": 7.0,
+     "top_file_share": 0.24423269809428286,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2538243626062323,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 0.75,
+     "distinct_files": 10.0,
+     "top_file_share": 0.18209408194233687,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.21930803571428573,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3395810363836825,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.30939226519337015,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.36741048261546444,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23846581434130074,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q26": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.34513274336283184,
+     "contamination": 0.0
+    },
+    "Q27": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 7.0,
+     "top_file_share": 0.4473684210526316,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.21633888048411498,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 8.0,
+     "top_file_share": 0.232646420824295,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.25,
+     "distinct_files": 7.0,
+     "top_file_share": 0.34884937238493724,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 8.0,
+     "top_file_share": 0.186,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.31322272498743087,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.24444444444444444,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.276369168356998,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 0.75,
+     "distinct_files": 4.0,
+     "top_file_share": 0.4335201222618441,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.4,
+     "distinct_files": 5.0,
+     "top_file_share": 0.4117647058823529,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.3333333333333333,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2572732458642327,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 3.0,
+     "top_file_share": 0.8366211431461811,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.26357022943480696,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.5233494363929146,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.3122615803814714,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.24807790876473604,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.4855614973262032,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2864450127877238,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.37065439672801637,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.39177001127395716,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.43023872679045094,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.3440974060349391,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.4370249728555918,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.23468271334792123,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.24573202276254527,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.37613751263902934,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2541436464088398,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.369,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2552954292084727,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.7015151515151515,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 128.30122099967411,
+   "p95_ms": 143.10687674969813,
+   "ms_per_question": {
+    "Q01": 129.04652199995326,
+    "Q02": 107.31735900026251,
+    "Q03": 134.51535399963177,
+    "Q04": 129.4131250006103,
+    "Q05": 109.52388000077917,
+    "Q06": 147.51234600043972,
+    "Q07": 113.37774299954617,
+    "Q08": 128.62729099924763,
+    "Q09": 119.02643000030366,
+    "Q10": 120.66772500020306,
+    "Q11": 108.89895400032401,
+    "Q12": 131.72272800056817,
+    "Q13": 132.71474999964994,
+    "Q14": 136.7857940003887,
+    "Q15": 131.75031999981002,
+    "Q16": 138.6252370002694,
+    "Q17": 115.45357199975115,
+    "Q18": 105.86290900027961,
+    "Q19": 130.9049559995401,
+    "Q20": 125.59274399973219,
+    "Q21": 138.54302799973084,
+    "Q22": 133.54479800000263,
+    "Q23": 131.60151299962308,
+    "Q24": 113.64328900071996,
+    "Q25": 129.81725999998162,
+    "Q26": 123.42589099989709,
+    "Q27": 130.72190399998362,
+    "Q28": 123.0114459995093,
+    "Q29": 113.46563700044499,
+    "Q30": 131.44335899960424,
+    "Q31": 135.54542699966987,
+    "Q32": 136.34317199921497,
+    "Q33": 130.69969299976947,
+    "Q34": 145.50992399927054,
+    "Q35": 97.27945600025123,
+    "Q36": 134.51150099990627,
+    "Q37": 146.3470660000894,
+    "Q38": 127.9751510001006,
+    "Q39": 123.46753200017702,
+    "Q40": 142.30586099984066,
+    "Q41": 131.78502200025832,
+    "Q42": 134.95377199978975,
+    "Q43": 127.17333100044925,
+    "Q44": 101.376691999576,
+    "Q45": 119.22099799994612,
+    "Q46": 120.73939700076153,
+    "Q47": 119.58026899992547,
+    "Q48": 124.51288400006888,
+    "Q49": 120.08187499941414,
+    "Q50": 118.626483999833,
+    "Q51": 103.2109190000483,
+    "Q52": 133.67490200016618,
+    "Q53": 130.46147800014296,
+    "Q54": 116.4171209993583,
+    "Q55": 116.52292399958242,
+    "Q59": 125.59116800002812
+   },
+   "units": 4055,
+   "citations_checked": 6307,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 1537,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 7758,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S7t",
+   "budget": 8000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 10.0,
+     "top_file_share": 0.2202824133504493,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q02": {
+     "recall": 0.5,
+     "distinct_files": 10.0,
+     "top_file_share": 0.19083291010665313,
+     "current_recall": 0.5,
+     "contamination": 1.0
+    },
+    "Q03": {
+     "recall": 0.5714285714285714,
+     "distinct_files": 12.0,
+     "top_file_share": 0.24522091403975188,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q04": {
+     "recall": 0.42857142857142855,
+     "distinct_files": 13.0,
+     "top_file_share": 0.313001002004008,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2900861514722901,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.2,
+     "distinct_files": 11.0,
+     "top_file_share": 0.221,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.25,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q07": {
+     "recall": 0.5,
+     "distinct_files": 11.0,
+     "top_file_share": 0.25419240953221534,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q08": {
+     "recall": 0.5,
+     "distinct_files": 12.0,
+     "top_file_share": 0.22947880650531438,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.19719200607133822,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.19923761118170266,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.22520140986908357,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 10.0,
+     "top_file_share": 0.25463426853707416,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 0.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.21790281329923275,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2970866342959366,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 1.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.3131416837782341,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.17591185410334345,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.8,
+     "distinct_files": 14.0,
+     "top_file_share": 0.3227016885553471,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 10.0,
+     "top_file_share": 0.2892434379825013,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.23402374336953777,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.17452948557089085,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.12890825217837007,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.17491499811106914,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.15430913049045972,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.19562226391494683,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.21747840240390634,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q26": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.29451530612244897,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 0.8333333333333334,
+     "distinct_files": 12.0,
+     "top_file_share": 0.20656370656370657,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.23823823823823823,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.26517368621962084,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.5,
+     "distinct_files": 10.0,
+     "top_file_share": 0.31028858218318695,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.17849949647532729,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 0.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.252375,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.1980384760467748,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.26549004881712357,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.334375,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.6,
+     "distinct_files": 14.0,
+     "top_file_share": 0.18442256042972247,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.26472062139814584,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 5.0,
+     "top_file_share": 0.5068167604752971,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 0.5,
+     "distinct_files": 10.0,
+     "top_file_share": 0.3302028549962434,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.23629920263257814,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.3235028976175145,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 1.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.21942985746436608,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.3491745872936468,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.5,
+     "distinct_files": 10.0,
+     "top_file_share": 0.24513520343694717,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 11.0,
+     "top_file_share": 0.19448328460658446,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.21637866265965439,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.2719067318540805,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.2372664448425902,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.5,
+     "distinct_files": 11.0,
+     "top_file_share": 0.36090513935054974,
+     "current_recall": 0.5,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2792481779823552,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 13.0,
+     "top_file_share": 0.23825331971399388,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.25731875863801984,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 1.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.25190935269813447,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.2755561270412756,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2261601223865375,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.6372487040080921,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 128.30122099967411,
+   "p95_ms": 143.10687674969813,
+   "ms_per_question": {
+    "Q01": 129.04652199995326,
+    "Q02": 107.31735900026251,
+    "Q03": 134.51535399963177,
+    "Q04": 129.4131250006103,
+    "Q05": 109.52388000077917,
+    "Q06": 147.51234600043972,
+    "Q07": 113.37774299954617,
+    "Q08": 128.62729099924763,
+    "Q09": 119.02643000030366,
+    "Q10": 120.66772500020306,
+    "Q11": 108.89895400032401,
+    "Q12": 131.72272800056817,
+    "Q13": 132.71474999964994,
+    "Q14": 136.7857940003887,
+    "Q15": 131.75031999981002,
+    "Q16": 138.6252370002694,
+    "Q17": 115.45357199975115,
+    "Q18": 105.86290900027961,
+    "Q19": 130.9049559995401,
+    "Q20": 125.59274399973219,
+    "Q21": 138.54302799973084,
+    "Q22": 133.54479800000263,
+    "Q23": 131.60151299962308,
+    "Q24": 113.64328900071996,
+    "Q25": 129.81725999998162,
+    "Q26": 123.42589099989709,
+    "Q27": 130.72190399998362,
+    "Q28": 123.0114459995093,
+    "Q29": 113.46563700044499,
+    "Q30": 131.44335899960424,
+    "Q31": 135.54542699966987,
+    "Q32": 136.34317199921497,
+    "Q33": 130.69969299976947,
+    "Q34": 145.50992399927054,
+    "Q35": 97.27945600025123,
+    "Q36": 134.51150099990627,
+    "Q37": 146.3470660000894,
+    "Q38": 127.9751510001006,
+    "Q39": 123.46753200017702,
+    "Q40": 142.30586099984066,
+    "Q41": 131.78502200025832,
+    "Q42": 134.95377199978975,
+    "Q43": 127.17333100044925,
+    "Q44": 101.376691999576,
+    "Q45": 119.22099799994612,
+    "Q46": 120.73939700076153,
+    "Q47": 119.58026899992547,
+    "Q48": 124.51288400006888,
+    "Q49": 120.08187499941414,
+    "Q50": 118.626483999833,
+    "Q51": 103.2109190000483,
+    "Q52": 133.67490200016618,
+    "Q53": 130.46147800014296,
+    "Q54": 116.4171209993583,
+    "Q55": 116.52292399958242,
+    "Q59": 125.59116800002812
+   },
+   "units": 4055,
+   "citations_checked": 6307,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 1537,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 7758,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8",
+   "budget": 2000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2154696132596685,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q02": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.24444444444444444,
+     "current_recall": 0.5,
+     "contamination": 0.0
+    },
+    "Q03": {
+     "recall": 0.7142857142857143,
+     "distinct_files": 10.0,
+     "top_file_share": 0.23754152823920266,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q04": {
+     "recall": 0.42857142857142855,
+     "distinct_files": 9.0,
+     "top_file_share": 0.22320499479708636,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2197745901639344,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.2,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22193481634764614,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.25,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q07": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2288,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q08": {
+     "recall": 0.25,
+     "distinct_files": 9.0,
+     "top_file_share": 0.2147147147147147,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23340587595212187,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.24033613445378152,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2154696132596685,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21787709497206703,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2165572942958102,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22941176470588234,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1814516129032258,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.2289220917822839,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27088738972496107,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.21164846593863754,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.20903954802259886,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 0.75,
+     "distinct_files": 10.0,
+     "top_file_share": 0.24904004388370818,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.47921348314606743,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23484848484848486,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.49173333333333336,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2420734776044288,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22193481634764614,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q26": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2145,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 0.8333333333333334,
+     "distinct_files": 7.0,
+     "top_file_share": 0.223,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.232646420824295,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22626582278481014,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.25,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2159033719174635,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 9.0,
+     "top_file_share": 0.21044467425025853,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.21567596002104156,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22109419063733785,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.24141812042768712,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 0.75,
+     "distinct_files": 7.0,
+     "top_file_share": 0.33758286588475267,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.4,
+     "distinct_files": 7.0,
+     "top_file_share": 0.37806967447173045,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.3333333333333333,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21568627450980393,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2739240506329114,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.35476718403547675,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.16268191268191268,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.1973816717019134,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2682926829268293,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2313915857605178,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2624113475177305,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2147147147147147,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2324468085106383,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.28540887226082307,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.23939732142857142,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2757158006362672,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.23504043126684637,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2115171650055371,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.20891514500537056,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.302678120262759,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22746553552492046,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2846902201740911,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.4741854636591479,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 127.33535200004553,
+   "p95_ms": 142.82358225023017,
+   "ms_per_question": {
+    "Q01": 123.0168739994042,
+    "Q02": 133.7477859997307,
+    "Q03": 119.48498600031598,
+    "Q04": 126.26198900034069,
+    "Q05": 117.2221669994542,
+    "Q06": 127.12382900008379,
+    "Q07": 129.49178800045047,
+    "Q08": 114.38550200000464,
+    "Q09": 119.74773999918398,
+    "Q10": 111.43530200024543,
+    "Q11": 116.98723700010305,
+    "Q12": 139.71354699970107,
+    "Q13": 118.58085600033519,
+    "Q14": 127.54687500000728,
+    "Q15": 134.62140899991937,
+    "Q16": 130.42340299944044,
+    "Q17": 135.27207300012378,
+    "Q18": 130.16189699919778,
+    "Q19": 120.58531200000289,
+    "Q20": 128.67313799961266,
+    "Q21": 116.22491300022375,
+    "Q22": 130.61578500037285,
+    "Q23": 110.53389600056107,
+    "Q24": 138.4313779999502,
+    "Q25": 142.60847700006707,
+    "Q26": 140.33760699931008,
+    "Q27": 134.5300490002046,
+    "Q28": 135.6444390003162,
+    "Q29": 134.49054800003069,
+    "Q30": 211.6193400006523,
+    "Q31": 92.0207589997517,
+    "Q32": 130.37459400038642,
+    "Q33": 121.28748899976927,
+    "Q34": 143.64695200038113,
+    "Q35": 137.1602700000949,
+    "Q36": 121.13809699985723,
+    "Q37": 142.50042799994844,
+    "Q38": 113.03390100056276,
+    "Q39": 124.15919299928646,
+    "Q40": 129.80782400063617,
+    "Q41": 123.51796799976,
+    "Q42": 121.57810099961353,
+    "Q43": 129.4675039998765,
+    "Q44": 129.6419810005318,
+    "Q45": 133.9116590006597,
+    "Q46": 129.27928099998098,
+    "Q47": 124.60466299944528,
+    "Q48": 127.00059199960378,
+    "Q49": 126.87621599980048,
+    "Q50": 120.41055600002437,
+    "Q51": 123.66267499965033,
+    "Q52": 121.50847999964753,
+    "Q53": 143.4688980007195,
+    "Q54": 120.02038199989329,
+    "Q55": 128.13500900028885,
+    "Q59": 126.54906500029028
+   },
+   "units": 4055,
+   "citations_checked": 6547,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 2057,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 4566,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8",
+   "budget": 8000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.7142857142857143,
+     "distinct_files": 21.0,
+     "top_file_share": 0.12555205047318613,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q02": {
+     "recall": 0.75,
+     "distinct_files": 17.0,
+     "top_file_share": 0.3103663873952732,
+     "current_recall": 0.5,
+     "contamination": 1.0
+    },
+    "Q03": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.12773066049858647,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q04": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.1284519888522929,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 16.0,
+     "top_file_share": 0.14577332498434564,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.4,
+     "distinct_files": 19.0,
+     "top_file_share": 0.11515378844711177,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q07": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.15681846694266716,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q08": {
+     "recall": 0.75,
+     "distinct_files": 17.0,
+     "top_file_share": 0.1891378655526016,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.18886380737396538,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.18589825321943135,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.27249357326478146,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.17015936754925334,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.1317142122847597,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 1.0,
+     "distinct_files": 22.0,
+     "top_file_share": 0.13896630352166203,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.17319353208691257,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.17289779252264897,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.6,
+     "distinct_files": 21.0,
+     "top_file_share": 0.16581089542892924,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.5,
+     "distinct_files": 17.0,
+     "top_file_share": 0.25348510039647015,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.1483936766955635,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.16933466733366684,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.27482472912683237,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.21209465381244522,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.23041243575278927,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.19601952684941795,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.11717557251908398,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q26": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.19511258955987718,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.20724674022066197,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.11647402514924425,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.13344464423323915,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.75,
+     "distinct_files": 20.0,
+     "top_file_share": 0.13594297148574286,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.17472679311644265,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 1.0,
+     "distinct_files": 23.0,
+     "top_file_share": 0.15918776635748308,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.19208968383927447,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 0.5,
+     "distinct_files": 18.0,
+     "top_file_share": 0.20756134201301954,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.14038171772978403,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.8,
+     "distinct_files": 18.0,
+     "top_file_share": 0.20310932798395184,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.12459303781617831,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.3139372379621395,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.17865632428374828,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.5,
+     "distinct_files": 21.0,
+     "top_file_share": 0.1387645478961504,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.5,
+     "distinct_files": 18.0,
+     "top_file_share": 0.12507864602994842,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.31505635051285297,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.5,
+     "distinct_files": 17.0,
+     "top_file_share": 0.19644696189495364,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.5,
+     "distinct_files": 16.0,
+     "top_file_share": 0.23940053797873703,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 16.0,
+     "top_file_share": 0.18799546998867497,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.26965148817094886,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.12487437185929648,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.15861803236578473,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.5,
+     "distinct_files": 18.0,
+     "top_file_share": 0.20505758637956936,
+     "current_recall": 0.5,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.5,
+     "distinct_files": 16.0,
+     "top_file_share": 0.28922305764411027,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 20.0,
+     "top_file_share": 0.16825118839129347,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.19465988556897648,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 0.5,
+     "distinct_files": 19.0,
+     "top_file_share": 0.13203710763756513,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.22559095580678315,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.11241862794191287,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 21.0,
+     "top_file_share": 0.28702057404114806,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 127.33535200004553,
+   "p95_ms": 142.82358225023017,
+   "ms_per_question": {
+    "Q01": 123.0168739994042,
+    "Q02": 133.7477859997307,
+    "Q03": 119.48498600031598,
+    "Q04": 126.26198900034069,
+    "Q05": 117.2221669994542,
+    "Q06": 127.12382900008379,
+    "Q07": 129.49178800045047,
+    "Q08": 114.38550200000464,
+    "Q09": 119.74773999918398,
+    "Q10": 111.43530200024543,
+    "Q11": 116.98723700010305,
+    "Q12": 139.71354699970107,
+    "Q13": 118.58085600033519,
+    "Q14": 127.54687500000728,
+    "Q15": 134.62140899991937,
+    "Q16": 130.42340299944044,
+    "Q17": 135.27207300012378,
+    "Q18": 130.16189699919778,
+    "Q19": 120.58531200000289,
+    "Q20": 128.67313799961266,
+    "Q21": 116.22491300022375,
+    "Q22": 130.61578500037285,
+    "Q23": 110.53389600056107,
+    "Q24": 138.4313779999502,
+    "Q25": 142.60847700006707,
+    "Q26": 140.33760699931008,
+    "Q27": 134.5300490002046,
+    "Q28": 135.6444390003162,
+    "Q29": 134.49054800003069,
+    "Q30": 211.6193400006523,
+    "Q31": 92.0207589997517,
+    "Q32": 130.37459400038642,
+    "Q33": 121.28748899976927,
+    "Q34": 143.64695200038113,
+    "Q35": 137.1602700000949,
+    "Q36": 121.13809699985723,
+    "Q37": 142.50042799994844,
+    "Q38": 113.03390100056276,
+    "Q39": 124.15919299928646,
+    "Q40": 129.80782400063617,
+    "Q41": 123.51796799976,
+    "Q42": 121.57810099961353,
+    "Q43": 129.4675039998765,
+    "Q44": 129.6419810005318,
+    "Q45": 133.9116590006597,
+    "Q46": 129.27928099998098,
+    "Q47": 124.60466299944528,
+    "Q48": 127.00059199960378,
+    "Q49": 126.87621599980048,
+    "Q50": 120.41055600002437,
+    "Q51": 123.66267499965033,
+    "Q52": 121.50847999964753,
+    "Q53": 143.4688980007195,
+    "Q54": 120.02038199989329,
+    "Q55": 128.13500900028885,
+    "Q59": 126.54906500029028
+   },
+   "units": 4055,
+   "citations_checked": 6547,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 2057,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 4566,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8t",
+   "budget": 2000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3365287588294652,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q02": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.26958904109589044,
+     "current_recall": 0.5,
+     "contamination": 0.0
+    },
+    "Q03": {
+     "recall": 0.7142857142857143,
+     "distinct_files": 9.0,
+     "top_file_share": 0.21482223335002504,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q04": {
+     "recall": 0.42857142857142855,
+     "distinct_files": 8.0,
+     "top_file_share": 0.23015021459227467,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22339246119733924,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.2,
+     "distinct_files": 7.0,
+     "top_file_share": 0.22720403022670024,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.25,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q07": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.2364939360529217,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q08": {
+     "recall": 0.25,
+     "distinct_files": 8.0,
+     "top_file_share": 0.22710428798305982,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.3274021352313167,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3036354326676907,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.25308641975308643,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2504164353137146,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.25738850080601827,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2728740581270183,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.565600882028666,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.25319040326697295,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2580472103004292,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.16666666666666666,
+     "distinct_files": 8.0,
+     "top_file_share": 0.24831460674157305,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2650137741046832,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 0.75,
+     "distinct_files": 10.0,
+     "top_file_share": 0.18209408194233687,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.21930803571428573,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.323869610935857,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.30939226519337015,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.3691345151199166,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.25097384529771843,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q26": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.36006372809346787,
+     "contamination": 0.0
+    },
+    "Q27": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 8.0,
+     "top_file_share": 0.24169014084507043,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.24570446735395188,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 8.0,
+     "top_file_share": 0.21568627450980393,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.25,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2658291457286432,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.2861736334405145,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2960361264425489,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2402770378263186,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.34452394056136487,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 0.75,
+     "distinct_files": 4.0,
+     "top_file_share": 0.4335201222618441,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.4,
+     "distinct_files": 7.0,
+     "top_file_share": 0.30606060606060603,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.3333333333333333,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2577826324412889,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 8.0,
+     "top_file_share": 0.3564189189189189,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 0.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.229,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.31104033970276007,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.45707915273132665,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2834728033472803,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.46476510067114096,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2904040404040404,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.3333333333333333,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2781232334652346,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.3554987212276215,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 0.5,
+     "distinct_files": 4.0,
+     "top_file_share": 0.32049947970863685,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.23581757508342602,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.4460592509782001,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.23468271334792123,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.24573202276254527,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.41939120631341603,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2682803832576904,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.332955832389581,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2672316384180791,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.6705173279758915,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    }
+   },
+   "p50_ms": 131.284168500315,
+   "p95_ms": 145.068094500175,
+   "ms_per_question": {
+    "Q01": 119.8782299998129,
+    "Q02": 131.06147200051055,
+    "Q03": 116.27066999972158,
+    "Q04": 140.16874000026291,
+    "Q05": 128.3126460002677,
+    "Q06": 129.03077099963411,
+    "Q07": 126.05581000025268,
+    "Q08": 124.53042100059974,
+    "Q09": 118.66441999973176,
+    "Q10": 130.68878600006428,
+    "Q11": 123.40198699985194,
+    "Q12": 131.63245000032475,
+    "Q13": 117.56335200061585,
+    "Q14": 133.68136899953242,
+    "Q15": 124.64384099985182,
+    "Q16": 149.47997299987037,
+    "Q17": 134.35751399993023,
+    "Q18": 126.02969399995345,
+    "Q19": 137.7374849998887,
+    "Q20": 133.63056299931486,
+    "Q21": 153.227536000486,
+    "Q22": 118.50083799981803,
+    "Q23": 116.42608400052268,
+    "Q24": 136.49216100020567,
+    "Q25": 124.73998299992672,
+    "Q26": 126.36526799997227,
+    "Q27": 144.5136040001671,
+    "Q28": 143.9340719998654,
+    "Q29": 133.49276400003873,
+    "Q30": 136.57079500080727,
+    "Q31": 131.50686500011943,
+    "Q32": 132.31868599996233,
+    "Q33": 132.55712699992728,
+    "Q34": 146.73156600019865,
+    "Q35": 116.4918390004459,
+    "Q36": 122.87590199957776,
+    "Q37": 134.1409870001371,
+    "Q38": 134.96879499962233,
+    "Q39": 122.45872299990879,
+    "Q40": 144.3226270002924,
+    "Q41": 129.4818189999205,
+    "Q42": 140.478217999771,
+    "Q43": 118.82511000021623,
+    "Q44": 133.0630749998818,
+    "Q45": 136.6054840000288,
+    "Q46": 128.7073399998917,
+    "Q47": 130.31229999978677,
+    "Q48": 125.42816499990295,
+    "Q49": 135.74197300022206,
+    "Q50": 142.5932140000441,
+    "Q51": 119.4932449998305,
+    "Q52": 134.537786000692,
+    "Q53": 133.543427999939,
+    "Q54": 111.45029299950693,
+    "Q55": 126.46961100017506,
+    "Q59": 140.66348300002574
+   },
+   "units": 4055,
+   "citations_checked": 6670,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 1467,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 8064,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "S8t",
+   "budget": 8000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 12.0,
+     "top_file_share": 0.21914199698946313,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q02": {
+     "recall": 0.5,
+     "distinct_files": 10.0,
+     "top_file_share": 0.24909250219051196,
+     "current_recall": 0.5,
+     "contamination": 1.0
+    },
+    "Q03": {
+     "recall": 0.8571428571428571,
+     "distinct_files": 14.0,
+     "top_file_share": 0.24046957838929564,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q04": {
+     "recall": 0.7142857142857143,
+     "distinct_files": 15.0,
+     "top_file_share": 0.2888944472236118,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 11.0,
+     "top_file_share": 0.28430619559651815,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.4,
+     "distinct_files": 13.0,
+     "top_file_share": 0.21744579521243262,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q07": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.22973996465539007,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q08": {
+     "recall": 0.5,
+     "distinct_files": 13.0,
+     "top_file_share": 0.1876957774714948,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.5,
+     "distinct_files": 11.0,
+     "top_file_share": 0.19075512542977205,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.2214644189936945,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.18815906492186507,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2238339377266475,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 0.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.22229275104735305,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.28799497171590194,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 1.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.28073256397390867,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.18951207243460766,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.8,
+     "distinct_files": 15.0,
+     "top_file_share": 0.32828604148110446,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 11.0,
+     "top_file_share": 0.314329152413531,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.24403387220939185,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.17452948557089085,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.12890825217837007,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.17517028659555328,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.15430913049045972,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.18095357276936552,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.1920430376579507,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q26": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.2418104526131533,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 0.8333333333333334,
+     "distinct_files": 14.0,
+     "top_file_share": 0.23148030897809294,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.24696663296258847,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.2669620253164557,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.5,
+     "distinct_files": 13.0,
+     "top_file_share": 0.28112852664576804,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.19654913728432108,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 0.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.25413533834586466,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.21955510870931255,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 0.5,
+     "distinct_files": 13.0,
+     "top_file_share": 0.317550505050505,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.29735598416145104,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.1619566594854898,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.2180385288966725,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.30662762842693636,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q39": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.2813164810411713,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.5,
+     "distinct_files": 16.0,
+     "top_file_share": 0.27154180516491944,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.3515634890492467,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 1.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.22534123100695339,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.5,
+     "distinct_files": 10.0,
+     "top_file_share": 0.32476166583040644,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.5,
+     "distinct_files": 13.0,
+     "top_file_share": 0.242864296444667,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.206126356094448,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 1.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.21968365553602812,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.24201892744479495,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.20558407412044571,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.5,
+     "distinct_files": 11.0,
+     "top_file_share": 0.3159114315139032,
+     "current_recall": 0.5,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.2578584846587351,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.2271759549154665,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.263171421228476,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.24824912456228115,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.26925,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 11.0,
+     "top_file_share": 0.19580507410198442,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.6317372775131612,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 131.284168500315,
+   "p95_ms": 145.068094500175,
+   "ms_per_question": {
+    "Q01": 119.8782299998129,
+    "Q02": 131.06147200051055,
+    "Q03": 116.27066999972158,
+    "Q04": 140.16874000026291,
+    "Q05": 128.3126460002677,
+    "Q06": 129.03077099963411,
+    "Q07": 126.05581000025268,
+    "Q08": 124.53042100059974,
+    "Q09": 118.66441999973176,
+    "Q10": 130.68878600006428,
+    "Q11": 123.40198699985194,
+    "Q12": 131.63245000032475,
+    "Q13": 117.56335200061585,
+    "Q14": 133.68136899953242,
+    "Q15": 124.64384099985182,
+    "Q16": 149.47997299987037,
+    "Q17": 134.35751399993023,
+    "Q18": 126.02969399995345,
+    "Q19": 137.7374849998887,
+    "Q20": 133.63056299931486,
+    "Q21": 153.227536000486,
+    "Q22": 118.50083799981803,
+    "Q23": 116.42608400052268,
+    "Q24": 136.49216100020567,
+    "Q25": 124.73998299992672,
+    "Q26": 126.36526799997227,
+    "Q27": 144.5136040001671,
+    "Q28": 143.9340719998654,
+    "Q29": 133.49276400003873,
+    "Q30": 136.57079500080727,
+    "Q31": 131.50686500011943,
+    "Q32": 132.31868599996233,
+    "Q33": 132.55712699992728,
+    "Q34": 146.73156600019865,
+    "Q35": 116.4918390004459,
+    "Q36": 122.87590199957776,
+    "Q37": 134.1409870001371,
+    "Q38": 134.96879499962233,
+    "Q39": 122.45872299990879,
+    "Q40": 144.3226270002924,
+    "Q41": 129.4818189999205,
+    "Q42": 140.478217999771,
+    "Q43": 118.82511000021623,
+    "Q44": 133.0630749998818,
+    "Q45": 136.6054840000288,
+    "Q46": 128.7073399998917,
+    "Q47": 130.31229999978677,
+    "Q48": 125.42816499990295,
+    "Q49": 135.74197300022206,
+    "Q50": 142.5932140000441,
+    "Q51": 119.4932449998305,
+    "Q52": 134.537786000692,
+    "Q53": 133.543427999939,
+    "Q54": 111.45029299950693,
+    "Q55": 126.46961100017506,
+    "Q59": 140.66348300002574
+   },
+   "units": 4055,
+   "citations_checked": 6670,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 1467,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 8064,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "C1",
+   "budget": 2000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27292110874200426,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q02": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.42857142857142855,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q03": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q05": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.42857142857142855,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27292110874200426,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q07": {
+     "recall": 0.25,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27292110874200426,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q08": {
+     "recall": 0.25,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.2616249361267246,
+     "current_recall": 0.0,
+     "contamination": 1.0
+    },
+    "Q11": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27292110874200426,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27292110874200426,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27292110874200426,
+     "contamination": 0.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.42857142857142855,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.40442338072669826,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13646055437100213,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.5714285714285714,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.42857142857142855,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 0.75,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.6636568848758465,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.4732510288065844,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27292110874200426,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q26": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27292110874200426,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 0.6666666666666666,
+     "distinct_files": 8.0,
+     "top_file_share": 0.13646055437100213,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 1.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285,
+     "contamination": 0.0
+    },
+    "Q35": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.6,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.27292110874200426,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 1.0,
+     "distinct_files": 9.0,
+     "top_file_share": 0.13108038914490527,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    },
+    "Q39": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.42857142857142855,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.5714285714285714,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.5714285714285714,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 0.5,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.0,
+     "distinct_files": 5.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.5,
+     "distinct_files": 6.0,
+     "top_file_share": 0.27292110874200426,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 7.0,
+     "top_file_share": 0.14285714285714285,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 6.0,
+     "top_file_share": 0.2629686697483308,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.5714285714285714,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.2857142857142857,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 0.0,
+     "distinct_files": 4.0,
+     "top_file_share": 0.5714285714285714,
+     "current_recall": 0.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 0.3900444999089814,
+   "p95_ms": 0.5638242496388557,
+   "ms_per_question": {
+    "Q01": 0.7156639994718716,
+    "Q02": 0.5653819998769904,
+    "Q03": 0.5425469998954213,
+    "Q04": 0.5891139999221195,
+    "Q05": 0.5382160006774939,
+    "Q06": 0.5543469997064676,
+    "Q07": 0.5582339999818942,
+    "Q08": 0.5633049995594774,
+    "Q09": 0.5268889999570092,
+    "Q10": 0.4024179997941246,
+    "Q11": 0.5370959997890168,
+    "Q12": 0.5378139994718367,
+    "Q13": 0.5434310005512089,
+    "Q14": 0.5254170000625891,
+    "Q15": 0.5494299994097673,
+    "Q16": 0.3895480003848206,
+    "Q17": 0.38928499998291954,
+    "Q18": 0.4032850001749466,
+    "Q19": 0.3863749998345156,
+    "Q20": 0.3748179997273837,
+    "Q21": 0.37532499936787644,
+    "Q22": 0.3880039994328399,
+    "Q23": 0.3658440000435803,
+    "Q24": 0.37308999981178204,
+    "Q25": 0.37999699998181313,
+    "Q26": 0.3876920000038808,
+    "Q27": 0.40096399970934726,
+    "Q28": 0.41179500021826243,
+    "Q29": 0.41833600062091136,
+    "Q30": 0.4044600000270293,
+    "Q31": 0.3855579998344183,
+    "Q32": 0.3983770002378151,
+    "Q33": 0.3819390003627632,
+    "Q34": 0.3996320001533604,
+    "Q35": 0.375739999981306,
+    "Q36": 0.3714840004249709,
+    "Q37": 0.3858680001940229,
+    "Q38": 0.38500599930557655,
+    "Q39": 0.3725930000655353,
+    "Q40": 0.4113100003451109,
+    "Q41": 0.4204400001981412,
+    "Q42": 0.4117130001759506,
+    "Q43": 0.38777000008849427,
+    "Q44": 0.3672140001071966,
+    "Q45": 0.3864520003844518,
+    "Q46": 0.36782999995921273,
+    "Q47": 0.389572000131011,
+    "Q48": 0.37595499998133164,
+    "Q49": 0.3800120002779295,
+    "Q50": 0.3648229994723806,
+    "Q51": 0.3813299999819719,
+    "Q52": 0.40075099968817085,
+    "Q53": 0.3928969999833498,
+    "Q54": 0.39051699968695175,
+    "Q55": 0.373807999494602,
+    "Q59": 0.3756670002985629
+   },
+   "units": 632,
+   "citations_checked": 1780,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 629,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 3465,
+    "unauthorized_units": 0
+   }
+  },
+  {
+   "system": "C1",
+   "budget": 8000,
+   "per_question": {
+    "Q01": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 17.0,
+     "top_file_share": 0.1648634724368882,
+     "current_recall": 0.5,
+     "conflict_coverage": 0.6666666666666666,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q02": {
+     "recall": 0.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.4000767165324127,
+     "current_recall": 0.0,
+     "contamination": 1.0
+    },
+    "Q03": {
+     "recall": 0.7142857142857143,
+     "distinct_files": 16.0,
+     "top_file_share": 0.1491628614916286,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q04": {
+     "recall": 0.2857142857142857,
+     "distinct_files": 17.0,
+     "top_file_share": 0.1439989850291804,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q05": {
+     "recall": 0.5,
+     "distinct_files": 14.0,
+     "top_file_share": 0.1292276627965674,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q06": {
+     "recall": 0.2,
+     "distinct_files": 15.0,
+     "top_file_share": 0.13189077794951057,
+     "current_recall": 1.0,
+     "conflict_coverage": 0.25,
+     "all_values": 0.0,
+     "contamination": 1.0
+    },
+    "Q07": {
+     "recall": 0.25,
+     "distinct_files": 16.0,
+     "top_file_share": 0.1293092562192196,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q08": {
+     "recall": 0.75,
+     "distinct_files": 12.0,
+     "top_file_share": 0.1816797767064197,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q09": {
+     "recall": 0.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.1291461722789759,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q10": {
+     "recall": 0.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.1291461722789759,
+     "current_recall": 0.0,
+     "contamination": 1.0
+    },
+    "Q11": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.16239533113422988,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q12": {
+     "recall": 0.5,
+     "distinct_files": 12.0,
+     "top_file_share": 0.29675425038639874,
+     "contamination": 0.0
+    },
+    "Q13": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.1816797767064197,
+     "contamination": 1.0
+    },
+    "Q14": {
+     "recall": 0.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.19403739262253664,
+     "contamination": 0.0
+    },
+    "Q15": {
+     "recall": 0.5,
+     "distinct_files": 9.0,
+     "top_file_share": 0.3616283549505586,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q16": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.18163368848300354,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q17": {
+     "recall": 0.2,
+     "distinct_files": 14.0,
+     "top_file_share": 0.19783616692426584,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q18": {
+     "recall": 0.5,
+     "distinct_files": 13.0,
+     "top_file_share": 0.326822417975233,
+     "current_recall": 0.5,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q19": {
+     "recall": 0.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.1648634724368882,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q20": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.18089944416371906,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q21": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.18089944416371906,
+     "contamination": 0.0
+    },
+    "Q22": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.18191056910569106,
+     "contamination": 0.0
+    },
+    "Q23": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.15059546676911256,
+     "contamination": 0.0
+    },
+    "Q24": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.13189077794951057,
+     "contamination": 0.0
+    },
+    "Q25": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.1291461722789759,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 1.0
+    },
+    "Q26": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.25881460887147734,
+     "contamination": 1.0
+    },
+    "Q27": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.16524657887942162,
+     "contamination": 0.0
+    },
+    "Q28": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.16233354470513633,
+     "contamination": 0.0
+    },
+    "Q29": {
+     "recall": 1.0,
+     "distinct_files": 19.0,
+     "top_file_share": 0.13189077794951057,
+     "contamination": 0.0
+    },
+    "Q30": {
+     "recall": 0.5,
+     "distinct_files": 16.0,
+     "top_file_share": 0.1614327153487199,
+     "contamination": 0.0
+    },
+    "Q31": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.18163368848300354,
+     "contamination": 0.0
+    },
+    "Q32": {
+     "recall": 1.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.16180002528125395,
+     "contamination": 0.0
+    },
+    "Q33": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.1614327153487199,
+     "contamination": 0.0
+    },
+    "Q34": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.16297428062133945,
+     "contamination": 1.0
+    },
+    "Q35": {
+     "recall": 1.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.160481444332999,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q36": {
+     "recall": 0.8,
+     "distinct_files": 18.0,
+     "top_file_share": 0.1614327153487199,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q37": {
+     "recall": 1.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.16028049085900326,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q38": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.555031246014539,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    },
+    "Q39": {
+     "recall": 1.0,
+     "distinct_files": 16.0,
+     "top_file_share": 0.13016397610270752,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q40": {
+     "recall": 0.0,
+     "distinct_files": 18.0,
+     "top_file_share": 0.19475085583872195,
+     "contamination": 0.0
+    },
+    "Q41": {
+     "recall": 0.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.23080886141164347,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q42": {
+     "recall": 1.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.19783616692426584,
+     "current_recall": 1.0,
+     "conflict_coverage": 1.0,
+     "all_values": 1.0,
+     "contamination": 0.0
+    },
+    "Q43": {
+     "recall": 0.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.32229636157623065,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q44": {
+     "recall": 0.0,
+     "distinct_files": 17.0,
+     "top_file_share": 0.19371925841846388,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q45": {
+     "recall": 0.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.29675425038639874,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q46": {
+     "recall": 0.0,
+     "distinct_files": 12.0,
+     "top_file_share": 0.29675425038639874,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q47": {
+     "recall": 0.5,
+     "distinct_files": 14.0,
+     "top_file_share": 0.1614327153487199,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.5,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q48": {
+     "recall": 0.0,
+     "distinct_files": 15.0,
+     "top_file_share": 0.13189077794951057,
+     "current_recall": 0.0,
+     "conflict_coverage": 0.0,
+     "all_values": 0.0,
+     "contamination": 0.0
+    },
+    "Q49": {
+     "recall": 0.5,
+     "distinct_files": 17.0,
+     "top_file_share": 0.19783616692426584,
+     "current_recall": 0.5,
+     "contamination": 0.0
+    },
+    "Q50": {
+     "recall": 0.5,
+     "distinct_files": 17.0,
+     "top_file_share": 0.1614327153487199,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q51": {
+     "recall": 0.5,
+     "distinct_files": 15.0,
+     "top_file_share": 0.19411095665360797,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q52": {
+     "recall": 1.0,
+     "distinct_files": 13.0,
+     "top_file_share": 0.2617921513485875,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q53": {
+     "recall": 0.0,
+     "distinct_files": 14.0,
+     "top_file_share": 0.16349469919529952,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q54": {
+     "recall": 0.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.29675425038639874,
+     "current_recall": 0.0,
+     "contamination": 0.0
+    },
+    "Q55": {
+     "recall": 1.0,
+     "distinct_files": 20.0,
+     "top_file_share": 0.163015792154865,
+     "current_recall": 1.0,
+     "contamination": 0.0
+    },
+    "Q59": {
+     "recall": 1.0,
+     "distinct_files": 10.0,
+     "top_file_share": 0.29194120628484543,
+     "current_recall": 1.0,
+     "contamination": 1.0
+    }
+   },
+   "p50_ms": 0.3900444999089814,
+   "p95_ms": 0.5638242496388557,
+   "ms_per_question": {
+    "Q01": 0.7156639994718716,
+    "Q02": 0.5653819998769904,
+    "Q03": 0.5425469998954213,
+    "Q04": 0.5891139999221195,
+    "Q05": 0.5382160006774939,
+    "Q06": 0.5543469997064676,
+    "Q07": 0.5582339999818942,
+    "Q08": 0.5633049995594774,
+    "Q09": 0.5268889999570092,
+    "Q10": 0.4024179997941246,
+    "Q11": 0.5370959997890168,
+    "Q12": 0.5378139994718367,
+    "Q13": 0.5434310005512089,
+    "Q14": 0.5254170000625891,
+    "Q15": 0.5494299994097673,
+    "Q16": 0.3895480003848206,
+    "Q17": 0.38928499998291954,
+    "Q18": 0.4032850001749466,
+    "Q19": 0.3863749998345156,
+    "Q20": 0.3748179997273837,
+    "Q21": 0.37532499936787644,
+    "Q22": 0.3880039994328399,
+    "Q23": 0.3658440000435803,
+    "Q24": 0.37308999981178204,
+    "Q25": 0.37999699998181313,
+    "Q26": 0.3876920000038808,
+    "Q27": 0.40096399970934726,
+    "Q28": 0.41179500021826243,
+    "Q29": 0.41833600062091136,
+    "Q30": 0.4044600000270293,
+    "Q31": 0.3855579998344183,
+    "Q32": 0.3983770002378151,
+    "Q33": 0.3819390003627632,
+    "Q34": 0.3996320001533604,
+    "Q35": 0.375739999981306,
+    "Q36": 0.3714840004249709,
+    "Q37": 0.3858680001940229,
+    "Q38": 0.38500599930557655,
+    "Q39": 0.3725930000655353,
+    "Q40": 0.4113100003451109,
+    "Q41": 0.4204400001981412,
+    "Q42": 0.4117130001759506,
+    "Q43": 0.38777000008849427,
+    "Q44": 0.3672140001071966,
+    "Q45": 0.3864520003844518,
+    "Q46": 0.36782999995921273,
+    "Q47": 0.389572000131011,
+    "Q48": 0.37595499998133164,
+    "Q49": 0.3800120002779295,
+    "Q50": 0.3648229994723806,
+    "Q51": 0.3813299999819719,
+    "Q52": 0.40075099968817085,
+    "Q53": 0.3928969999833498,
+    "Q54": 0.39051699968695175,
+    "Q55": 0.373807999494602,
+    "Q59": 0.3756670002985629
+   },
+   "units": 632,
+   "citations_checked": 1780,
+   "citations_invalid": 0,
+   "access": {
+    "unique_unit_citations_checked": 629,
+    "invalid_citations": 0,
+    "query_personas": 168,
+    "returned_units": 3465,
+    "unauthorized_units": 0
+   }
+  }
+ ]
+}

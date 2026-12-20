@@ -7,5 +7,55 @@
  "failed": [],
  "rescore": false,
  "min_cosine": 0.9999980330467224,
- "vector_sample": 10000
+ "vector_sample": 10000,
+ "contexts": {
+  "original:c1": [
+   399,
+   399
+  ],
+  "original:s1": [
+   399,
+   399
+  ],
+  "original:s1t": [
+   399,
+   399
+  ],
+  "original:s7t": [
+   399,
+   399
+  ],
+  "original:s8": [
+   399,
+   399
+  ],
+  "original:s8t": [
+   399,
+   399
+  ],
+  "paraphrase:c1": [
+   28,
+   28
+  ],
+  "paraphrase:s1": [
+   28,
+   28
+  ],
+  "paraphrase:s1t": [
+   28,
+   28
+  ],
+  "paraphrase:s7t": [
+   28,
+   28
+  ],
+  "paraphrase:s8": [
+   28,
+   28
+  ],
+  "paraphrase:s8t": [
+   28,
+   28
+  ]
+ }
 }

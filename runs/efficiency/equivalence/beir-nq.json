@@ -7,5 +7,31 @@
  "failed": [],
  "rescore": false,
  "min_cosine": 0.9999969005584717,
- "vector_sample": 10000
+ "vector_sample": 10000,
+ "contexts": {
+  "original:c1": [
+   500,
+   500
+  ],
+  "original:s1": [
+   500,
+   500
+  ],
+  "original:s1t": [
+   500,
+   500
+  ],
+  "original:s7t": [
+   500,
+   500
+  ],
+  "original:s8": [
+   500,
+   500
+  ],
+  "original:s8t": [
+   500,
+   500
+  ]
+ }
 }
