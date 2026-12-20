@@ -9,10 +9,13 @@ from tokenizers import Tokenizer
 
 from core.retrieval.context import title_frame
 from core.retrieval.corpus import table_units
-import confirmation_track as ct
-from confirmation_track import CACHE, QWEN_EMBED, _base_domain, fetch
+from config.scale_sources import QWEN_EMBED
+from config.sources import ENCODER
+from confirmation_track import _base_domain
+from connectors.corpus.annotation_runner import CACHE
+from connectors.corpus.releases import fetch
 
-raw = Tokenizer.from_file(str(fetch(ct.ENCODER, ct.ENCODER.assets[0], CACHE)))
+raw = Tokenizer.from_file(str(fetch(ENCODER, ENCODER.assets[0], CACHE)))
 raw.no_padding(); raw.no_truncation()
 offsets = lambda text: raw.encode(text, add_special_tokens=False).offsets
 qwen = Tokenizer.from_file(str(fetch(QWEN_EMBED, "tokenizer.json", CACHE)))

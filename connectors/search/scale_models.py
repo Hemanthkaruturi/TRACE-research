@@ -39,6 +39,7 @@ class ScaleEncoder:
         cap: int = 272,
         batch: int = 16,
         device: str = "cpu",
+        token_budget: int | None = None,
     ) -> None:
         self.tokenizer = Tokenizer.from_file(str(tokenizer))
         pad = self.tokenizer.token_to_id("<|endoftext|>")
@@ -49,6 +50,8 @@ class ScaleEncoder:
         self.cap = cap
         self.session = _session(weights, threads, device)
         self.batch = batch
+        # Padded tokens per document batch; the old worst case (batch units at the cap) by default.
+        self.token_budget = token_budget or batch * cap
         self.inputs = {item.name for item in self.session.get_inputs()}
         self.pooling = pooling
         self.width = width
@@ -63,41 +66,69 @@ class ScaleEncoder:
 
     def embed(self, items: Sequence[str], query: bool = False) -> Vectors:
         output = np.empty((len(items), self.width), dtype=np.float32)
-        for start in range(0, len(items), self.batch):
-            batch = list(items[start : start + self.batch])
-            if query and self.pooling == "last":
-                batch = [
-                    "Instruct: Given a search query, retrieve relevant passages that answer "
-                    f"the query.\nQuery: {text}"
-                    for text in batch
-                ]
-            encodings = self.tokenizer.encode_batch(batch)
-            ids = np.asarray([item.ids for item in encodings], dtype=np.int64)
-            mask = np.asarray([item.attention_mask for item in encodings], dtype=np.int64)
-            features = {"input_ids": ids, "attention_mask": mask}
-            if "token_type_ids" in self.inputs:
-                features["token_type_ids"] = np.asarray(
-                    [item.type_ids for item in encodings], dtype=np.int64
-                )
-            if "position_ids" in self.inputs:
-                features["position_ids"] = np.maximum(np.cumsum(mask, axis=1) - 1, 0)
-            hidden = np.asarray(self.session.run(None, features)[0], dtype=np.float32)
-            if hidden.ndim == 2:
-                pooled = hidden
-            elif self.pooling == "cls":
-                pooled = hidden[:, 0, :]
-            elif self.pooling == "last":
-                positions = np.where(mask != 0, np.arange(mask.shape[1]), -1).max(axis=1)
-                pooled = hidden[np.arange(len(batch)), positions]
-            else:
-                pooled = (hidden * mask[:, :, None]).sum(axis=1) / np.maximum(
-                    1, mask.sum(axis=1, keepdims=True)
-                )
-            shortened = pooled[:, : self.width]
-            output[start : start + len(batch)] = shortened / np.maximum(
-                np.linalg.norm(shortened, axis=1, keepdims=True), 1e-12
-            )
+        if query:
+            for start in range(0, len(items), self.batch):
+                batch = list(items[start : start + self.batch])
+                output[start : start + len(batch)] = self._vectors(batch, query=True)
+            return output
+        for rows in self.batches(items):
+            output[rows] = self._vectors([items[row] for row in rows], query=False)
         return output
+
+    def batches(self, items: Sequence[str]) -> list[list[int]]:
+        """Document batches by token length (spec 006 FR-2): units sorted by length fill each
+        batch up to the token budget counted with padding, so short units no longer ride with
+        long ones. A unit longer than the budget is a batch of its own."""
+        lengths: list[int] = []
+        for start in range(0, len(items), 4096):
+            chunk = self.tokenizer.encode_batch(list(items[start : start + 4096]))
+            lengths += [sum(item.attention_mask) for item in chunk]
+        order = sorted(range(len(items)), key=lambda row: lengths[row])
+        batches: list[list[int]] = []
+        current: list[int] = []
+        for row in order:
+            if current and (len(current) + 1) * lengths[row] > self.token_budget:
+                batches.append(current)
+                current = []
+            current.append(row)
+        if current:
+            batches.append(current)
+        return batches
+
+    def _vectors(self, batch: list[str], query: bool) -> Vectors:
+        if query and self.pooling == "last":
+            batch = [
+                "Instruct: Given a search query, retrieve relevant passages that answer "
+                f"the query.\nQuery: {text}"
+                for text in batch
+            ]
+        encodings = self.tokenizer.encode_batch(batch)
+        ids = np.asarray([item.ids for item in encodings], dtype=np.int64)
+        mask = np.asarray([item.attention_mask for item in encodings], dtype=np.int64)
+        features = {"input_ids": ids, "attention_mask": mask}
+        if "token_type_ids" in self.inputs:
+            features["token_type_ids"] = np.asarray(
+                [item.type_ids for item in encodings], dtype=np.int64
+            )
+        if "position_ids" in self.inputs:
+            features["position_ids"] = np.maximum(np.cumsum(mask, axis=1) - 1, 0)
+        hidden = np.asarray(self.session.run(None, features)[0], dtype=np.float32)
+        if hidden.ndim == 2:
+            pooled = hidden
+        elif self.pooling == "cls":
+            pooled = hidden[:, 0, :]
+        elif self.pooling == "last":
+            positions = np.where(mask != 0, np.arange(mask.shape[1]), -1).max(axis=1)
+            pooled = hidden[np.arange(len(batch)), positions]
+        else:
+            pooled = (hidden * mask[:, :, None]).sum(axis=1) / np.maximum(
+                1, mask.sum(axis=1, keepdims=True)
+            )
+        shortened = pooled[:, : self.width]
+        vectors: Vectors = (
+            shortened / np.maximum(np.linalg.norm(shortened, axis=1, keepdims=True), 1e-12)
+        ).astype(np.float32, copy=False)
+        return vectors
 
 
 @dataclass(frozen=True)

@@ -3,6 +3,12 @@
 import re
 from time import perf_counter
 
+import numpy as np
+from tokenizers import Tokenizer
+from tokenizers.models import WordLevel
+from tokenizers.pre_tokenizers import Whitespace
+
+from connectors.search.scale_models import ScaleEncoder
 from core.retrieval.aliases import Alias, AliasGraph
 
 
@@ -71,3 +77,66 @@ def test_e1_a_large_name_list_expands_a_query_faster_once_built() -> None:
         _expanded_per_query(graph, f"tell me about N{i}X")
     per_query = perf_counter() - begin
     assert built_once < per_query / 2
+
+
+class _Session:
+    """Stands in for ONNX Runtime: each token's hidden state is a fixed function of its id,
+    so mean pooling over real tokens ignores padding as the real model's mask does."""
+
+    def __init__(self) -> None:
+        self.shapes: list[tuple[int, int]] = []
+
+    def run(self, _: None, features: dict[str, np.ndarray]) -> list[np.ndarray]:
+        ids = features["input_ids"]
+        self.shapes.append(ids.shape)
+        table = np.random.default_rng(0).normal(size=(64, 8)).astype(np.float32)
+        return [table[ids % 64]]
+
+    def get_inputs(self) -> list[object]:
+        return []
+
+
+def _encoder(budget: int) -> tuple[ScaleEncoder, _Session]:
+    words = {f"w{i}": i for i in range(1, 60)} | {"[PAD]": 0, "[UNK]": 63}
+    tokenizer = Tokenizer(WordLevel(words, unk_token="[UNK]"))  # noqa: S106 -- a token name, not a password
+    tokenizer.pre_tokenizer = Whitespace()
+    tokenizer.enable_padding(pad_id=0)
+    tokenizer.enable_truncation(max_length=600)
+    encoder = object.__new__(ScaleEncoder)
+    session = _Session()
+    encoder.__dict__.update(
+        tokenizer=tokenizer,
+        cap=600,
+        session=session,
+        batch=4,
+        inputs=set(),
+        pooling="mean",
+        width=8,
+        token_budget=budget,
+    )
+    return encoder, session
+
+
+def _texts() -> list[str]:
+    rng = np.random.default_rng(1)
+    lengths = [int(n) for n in rng.integers(1, 300, size=49)] + [700]
+    return [" ".join(f"w{1 + (j * 7 + k) % 59}" for j in range(n)) for k, n in enumerate(lengths)]
+
+
+def test_e2_bucketed_batches_keep_order_and_vectors() -> None:
+    texts = _texts()
+    encoder, _ = _encoder(512)
+    together = encoder.embed(texts)
+    alone = np.vstack([encoder.embed([text]) for text in texts])
+    assert together.shape == (len(texts), 8)
+    assert float(np.min(np.sum(together * alone, axis=1))) >= 0.9999
+
+
+def test_e3_no_batch_passes_the_token_budget_except_one_long_unit() -> None:
+    texts = _texts()
+    encoder, session = _encoder(512)
+    batches = encoder.batches(texts)
+    assert sorted(row for batch in batches for row in batch) == list(range(len(texts)))
+    encoder.embed(texts)
+    oversized = [shape for shape in session.shapes if shape[0] * shape[1] > 512]
+    assert oversized == [(1, 600)]  # the 700-token text, cut at the cap, alone
