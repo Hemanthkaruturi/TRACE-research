@@ -29,6 +29,8 @@ The results are AI-graded with a same-family cross-check and have not been verif
 
 The collections are EnterpriseRAG-Bench (10M and 20M tokens), BeIR ArguAna, NQ and SciFact, LegalBench-RAG, and the generated Aster 7 product briefs (`aster7_v2.1/`). Each was tested with its original questions and, where the questions were written from the documents, with paraphrases that keep every name. Seven systems were compared under a decision rule that was fixed before any result: S1, S1t, S7, S7t, S8, S8t and C1. Wikinews and SEC 10-K scoring is deferred to [`specs/007-deferred-blind-domains`](specs/007-deferred-blind-domains).
 
+[Aster 7: which questions retrieve a flagged file in both wordings?](docs/aster-contamination.md) breaks down the published wrong-product rate using the archived scores.
+
 ## History
 
 | RFC | Question | Outcome |
