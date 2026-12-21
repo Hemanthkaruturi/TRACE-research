@@ -15,6 +15,8 @@ The recommended engine is **S7**: BM25 and a small open embedding model over str
 
 The results are AI-graded with a same-family cross-check and have not been verified by a human. Three rows whose spot checks failed are left out of every claim. Title context and wrong-product context are still open questions. [`runs/efficiency/REPORT.md`](runs/efficiency/REPORT.md) is the final report, with its caveats, the rows left out and the future work.
 
+[Hybrid recall with and without titles](docs/hybrid-title-comparison.md) compares S7t with S7 on the previously scored questions. This exploratory comparison does not change the default.
+
 ### S7 settings
 
 | Part | Setting |
