@@ -43,6 +43,8 @@ The collections are EnterpriseRAG-Bench (10M and 20M tokens), BeIR ArguAna, NQ a
 
 The `research-v1` tag marks the finished research.
 
+[Where does S7 lose labelled evidence?](docs/s7-miss-attribution.md) compares misses at 2K and 8K and identifies what the archived scores cannot explain.
+
 ## Layout
 
 | Path | Holds |
